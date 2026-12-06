@@ -70,5 +70,9 @@
  {
   "t": 1796524085476,
   "text": "B1, B5 and B10 verified: all 244 sources re-opened, 29 corrected (e.g. METR's ~40 h is one model, GPT-6 Astra; DeepSeek-R1 AIME now 77.9% in the current paper version, 71.0% in Jan 2025), 3 spurious edges and 3 orphaned nodes removed, 5 vague checks rewritten."
+ },
+ {
+  "t": 1796524114038,
+  "text": "B2, B3 and B7 verified: 341 sources re-read, 36 corrected. Three snippet-tagged sources in B7 had fabricated titles and were replaced; 'no frontier lab uses FP4' was outdated (gpt-oss MXFP4, DeepSeek-V4 FP4 QAT); 3 spurious edges removed."
  }
 ]
