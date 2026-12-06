@@ -49,6 +49,35 @@ for f in sorted(glob.glob(str(DIR / "subgraph_B*.json"))) + sorted(glob.glob(str
         edges.append([A(e[0]), A(e[1])] + ([e[2]] if len(e) > 2 else []))
     excluded += [dict(x, branch=b) for x in sg.get("excluded", [])]
 
+# verified currency-audit verdicts (research_notes/Lab currency audit/verdicts_*.json) applied as an overlay
+AUD = HERE / "research_notes" / "Lab currency audit"
+for f in sorted(glob.glob(str(AUD / "verdicts_*.json"))):
+    vs = [v for v in json.loads(Path(f).read_text())["verdicts"] if v.get("verdict") in ("accept", "accept-modified")]
+    for v in sorted(vs, key=lambda v: 0 if v.get("merged_into") else 1):   # primaries applied last, so they win
+        a, i = v.get("apply") or {}, A(v["node"])
+        nn = a.get("new_node")
+        if nn and i not in nodes:
+            nodes[i] = {"id": i, "name": nn["name"], "definition": nn.get("definition", ""), "competence_check": nn.get("competence_check", ""),
+                        "learn_from": nn.get("learn_from", []), "in_the_world": [], "status": "current", "kind": "topic", "branches": ["audit"]}
+            edges.append([i, A(nn["parent"])]); edges += [[A(x), i] for x in nn.get("prerequisites", [])]
+        if i not in nodes: problems.append(f"audit verdict {v['lab']}#{v['index']}: unknown node {i}"); continue
+        n = nodes[i]; n.setdefault("audit", []).append(f"{v['lab']}#{v['index']}")
+        if a.get("set_status"): n["status"] = a["set_status"]
+        if a.get("status_note"): n["status_note"] = a["status_note"]
+        if a.get("definition"): n["definition"] = a["definition"]
+        if a.get("remove_sources_tagged_snippet"): n["in_the_world"] = [x for x in n.get("in_the_world", []) if x.get("tag") != "snippet"]
+        for k, src in (("in_the_world", "add_sources"), ("learn_from", "add_learn_from")):
+            seen = {x.get("url") for x in n.get(k, [])}
+            n[k] = n.get(k, []) + [x for x in a.get(src, []) if x.get("url") not in seen]
+        edges += [[A(e[0]), A(e[1])] for e in a.get("add_edges", [])]
+        rm = {(A(e[0]), A(e[1])) for e in a.get("remove_edges", [])}
+        edges = [e for e in edges if (e[0], e[1]) not in rm]
+        gone = {x["name"] for x in a.get("remove_excluded", [])}
+        rev = {x["name"]: x.get("new_reason") for x in a.get("revise_excluded", [])}
+        excluded = [x for x in excluded if x.get("name") not in gone]
+        for x in excluded:
+            if x.get("name") in rev: x["reason"] = rev[x["name"]]; x["audit"] = True
+
 RM = DIR / "edge_removals.json"
 removed = {(A(r[0]), A(r[1])) for r in json.loads(RM.read_text())} if RM.exists() else set()
 edges = [e for e in edges if (e[0], e[1]) not in removed]

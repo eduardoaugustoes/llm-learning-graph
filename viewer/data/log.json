@@ -110,5 +110,9 @@
  {
   "t": 1796525066486,
   "text": "Currency audit: all five labs reported (125 proposals: 3 supersedes, 11 missing, 34 contests, 75 confirms). Now verifying before anything changes in the graph."
+ },
+ {
+  "t": 1796525821837,
+  "text": "Audit verdicts applied for agents, interpretability, evaluation and safety: 48 proposals checked, 0 rejected, 30 corrected; 6 new nodes (interleaved thinking in agent loops, instruction hierarchy, inoculation prompting, activation verbalisers, synthetic-document fine-tuning, safe-completions); transcoders and superposition now contested. Training-side verifier stopped by a safeguard; its source checks are saved."
  }
 ]
