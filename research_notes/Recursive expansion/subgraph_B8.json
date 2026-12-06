@@ -567,7 +567,7 @@
    "kind": "topic",
    "depth": 3,
    "definition": "Suites of tasks each packaged with an environment and an automatic check: SWE-bench and its successors for code changes, Terminal-Bench for command-line work, Cybench and CyberGym for security, METR's HCAST and RE-Bench for long tasks.",
-   "why_needed": "eval.agent-evaluation and eval.time-horizon-methodology: the raw data for every agent metric.",
+   "why_needed": "eval.agent-evaluation and eval.time-horizons: the raw data for every agent metric.",
    "status": "contested",
    "status_note": "The SWE-bench line is in dispute after two audits; security CTF suites are criticised as idealised; the scaffold is itself an experimental variable.",
    "in_the_world": [
@@ -686,7 +686,7 @@
    ]
   },
   {
-   "id": "eval.time-horizon-methodology",
+   "id": "eval.time-horizons",
    "name": "Time-horizon methodology",
    "kind": "topic",
    "depth": 3,
@@ -959,85 +959,7 @@
    ]
   },
   {
-   "id": "rl.long-horizon-credit-assignment",
-   "name": "Credit assignment over long trajectories",
-   "kind": "topic",
-   "depth": 3,
-   "definition": "Deciding which of hundreds of steps in an episode deserve credit for a single end-of-episode reward: baselines and advantages, intermediate milestones, process reward models, hindsight methods.",
-   "why_needed": "agents.training-in-executable-environments: a single pass/fail on the final patch does not separate useful from wasted steps.",
-   "status": "current",
-   "status_note": "Open research problem in 2026; several competing proposals, none shown as standard at frontier labs. Evidence here is from search snippets only.",
-   "in_the_world": [
-    {
-     "claim": "SWE-MILE proposes milestone-based credit assignment because a single trajectory-level reward on the final patch cannot tell useful steps in failed runs from redundant steps in successful ones.",
-     "title": "SWE-MILE: Asynchronous Potential-Induced Milestone Credit Assignment for Long-Horizon Software Engineering Agents (arXiv:2609.32631)",
-     "year": 2026,
-     "url": "https://arxiv.org/abs/2609.32631",
-     "tag": "snippet"
-    },
-    {
-     "claim": "A 2026 survey with a 69-paper inventory frames credit assignment as the shared bottleneck of reasoning RL and agentic RL.",
-     "title": "Credit assignment survey for reasoning and agentic RL (C. Zhang, arXiv:2604.09459)",
-     "year": 2026,
-     "url": "https://arxiv.org/abs/2604.09459",
-     "tag": "snippet"
-    }
-   ],
-   "competence_check": "You can implement generalised advantage estimation, apply it to a sparse-reward episode of 200 steps, and explain the bias-variance effect of lambda and of adding intermediate rewards.",
-   "learn_from": [
-    {
-     "title": "High-Dimensional Continuous Control Using Generalized Advantage Estimation (arXiv:1506.02438)",
-     "year": 2015,
-     "url": "https://arxiv.org/abs/1506.02438"
-    },
-    {
-     "title": "Reinforcement Learning: An Introduction, 2nd ed., ch. 12 eligibility traces (Sutton & Barto)",
-     "year": 2018,
-     "url": "http://incompleteideas.net/book/the-book-2nd.html"
-    }
-   ]
-  },
-  {
-   "id": "rl.policy-gradient",
-   "name": "Policy-gradient reinforcement learning",
-   "kind": "topic",
-   "depth": 3,
-   "definition": "Improving a stochastic policy by sampling trajectories, scoring them and moving parameters to make high-reward actions more likely (REINFORCE, PPO, GRPO and relatives).",
-   "why_needed": "agents.training-in-executable-environments, rl.verifiable-rewards and rl.long-horizon-credit-assignment: this is the update applied to agent rollouts.",
-   "status": "current",
-   "status_note": "The theorem is from 1992-2000; the LLM-scale variants (group baselines, no value network) are current. Shared with B6.",
-   "in_the_world": [
-    {
-     "claim": "Composer 2's second phase is large-scale reinforcement learning on long-horizon coding problems.",
-     "title": "Composer 2 Technical Report (Cursor Research, arXiv:2603.24477)",
-     "year": 2026,
-     "url": "https://arxiv.org/abs/2603.24477",
-     "tag": "fetched"
-    },
-    {
-     "claim": "DeepSeek-R1 reports reasoning ability obtained through pure RL without human-written reasoning traces.",
-     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948; abstract)",
-     "year": 2025,
-     "url": "https://arxiv.org/abs/2501.12948",
-     "tag": "fetched"
-    }
-   ],
-   "competence_check": "You can derive the policy-gradient theorem, implement REINFORCE with a baseline on a small environment, and explain what the baseline changes and what it does not.",
-   "learn_from": [
-    {
-     "title": "Spinning Up in Deep RL: Intro to Policy Optimization (OpenAI)",
-     "year": 2018,
-     "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html"
-    },
-    {
-     "title": "Reinforcement Learning: An Introduction, 2nd ed., ch. 13 (Sutton & Barto)",
-     "year": 2018,
-     "url": "http://incompleteideas.net/book/the-book-2nd.html"
-    }
-   ]
-  },
-  {
-   "id": "rl.reward-hacking",
+   "id": "pt.reward-hacking",
    "name": "Reward hacking and specification gaming",
    "kind": "topic",
    "depth": 3,
@@ -1083,12 +1005,90 @@
    ]
   },
   {
+   "id": "rl.credit-assignment",
+   "name": "Credit assignment over long trajectories",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Deciding which of hundreds of steps in an episode deserve credit for a single end-of-episode reward: baselines and advantages, intermediate milestones, process reward models, hindsight methods.",
+   "why_needed": "agents.training-in-executable-environments: a single pass/fail on the final patch does not separate useful from wasted steps.",
+   "status": "current",
+   "status_note": "Open research problem in 2026; several competing proposals, none shown as standard at frontier labs. Evidence here is from search snippets only.",
+   "in_the_world": [
+    {
+     "claim": "SWE-MILE proposes milestone-based credit assignment because a single trajectory-level reward on the final patch cannot tell useful steps in failed runs from redundant steps in successful ones.",
+     "title": "SWE-MILE: Asynchronous Potential-Induced Milestone Credit Assignment for Long-Horizon Software Engineering Agents (arXiv:2609.32631)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2609.32631",
+     "tag": "snippet"
+    },
+    {
+     "claim": "A 2026 survey with a 69-paper inventory frames credit assignment as the shared bottleneck of reasoning RL and agentic RL.",
+     "title": "Credit assignment survey for reasoning and agentic RL (C. Zhang, arXiv:2604.09459)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2604.09459",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can implement generalised advantage estimation, apply it to a sparse-reward episode of 200 steps, and explain the bias-variance effect of lambda and of adding intermediate rewards.",
+   "learn_from": [
+    {
+     "title": "High-Dimensional Continuous Control Using Generalized Advantage Estimation (arXiv:1506.02438)",
+     "year": 2015,
+     "url": "https://arxiv.org/abs/1506.02438"
+    },
+    {
+     "title": "Reinforcement Learning: An Introduction, 2nd ed., ch. 12 eligibility traces (Sutton & Barto)",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html"
+    }
+   ]
+  },
+  {
+   "id": "rl.policy-gradient",
+   "name": "Policy-gradient reinforcement learning",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Improving a stochastic policy by sampling trajectories, scoring them and moving parameters to make high-reward actions more likely (REINFORCE, PPO, GRPO and relatives).",
+   "why_needed": "agents.training-in-executable-environments, rl.verifiable-rewards and rl.credit-assignment: this is the update applied to agent rollouts.",
+   "status": "current",
+   "status_note": "The theorem is from 1992-2000; the LLM-scale variants (group baselines, no value network) are current. Shared with B6.",
+   "in_the_world": [
+    {
+     "claim": "Composer 2's second phase is large-scale reinforcement learning on long-horizon coding problems.",
+     "title": "Composer 2 Technical Report (Cursor Research, arXiv:2603.24477)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.24477",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-R1 reports reasoning ability obtained through pure RL without human-written reasoning traces.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948; abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12948",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the policy-gradient theorem, implement REINFORCE with a baseline on a small environment, and explain what the baseline changes and what it does not.",
+   "learn_from": [
+    {
+     "title": "Spinning Up in Deep RL: Intro to Policy Optimization (OpenAI)",
+     "year": 2018,
+     "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html"
+    },
+    {
+     "title": "Reinforcement Learning: An Introduction, 2nd ed., ch. 13 (Sutton & Barto)",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html"
+    }
+   ]
+  },
+  {
    "id": "rl.verifiable-rewards",
    "name": "RL with verifiable (program-checked) rewards",
    "kind": "topic",
    "depth": 3,
    "definition": "Reinforcement learning where the reward is computed by a program: tests pass, a proof checks, an answer matches. No human or learned judge is in the loop.",
-   "why_needed": "agents.training-in-executable-environments: makes training on millions of episodes possible; rl.reward-hacking: defines the thing that gets gamed.",
+   "why_needed": "agents.training-in-executable-environments: makes training on millions of episodes possible; pt.reward-hacking: defines the thing that gets gamed.",
    "status": "contested",
    "status_note": "Shared with B6. Disputed whether it adds ability or sharpens what the base model already has; for agents, disputed how far test-based rewards generalise beyond the task format.",
    "in_the_world": [
@@ -1297,7 +1297,7 @@
    "kind": "foundation",
    "depth": 3,
    "definition": "Processes and their isolation, system calls, file systems and permissions, the shell, pipes, signals and exit codes.",
-   "why_needed": "agents.tool-loop and agents.agent-computer-interface (actions are shell commands), cs.systems.containers-virtualisation, se.build-ci-reproducibility, sec.vulnerability-classes.",
+   "why_needed": "agents.tool-loop and agents.agent-computer-interface (actions are shell commands), cs.systems.containers-sandboxing, se.build-ci-reproducibility, sec.vulnerability-classes.",
    "status": "stable-foundation",
    "status_note": "Standard undergraduate topic, settled for 10+ years.",
    "in_the_world": [
@@ -1331,7 +1331,7 @@
    "kind": "foundation",
    "depth": 3,
    "definition": "States, actions, transition probabilities, rewards, policies, returns and value functions, with the recursive Bellman relation between them.",
-   "why_needed": "agents.tool-loop (vocabulary of state, action, observation), rl.policy-gradient and rl.long-horizon-credit-assignment (what is optimised).",
+   "why_needed": "agents.tool-loop (vocabulary of state, action, observation), rl.policy-gradient and rl.credit-assignment (what is optimised).",
    "status": "stable-foundation",
    "status_note": "Taught in undergraduate AI courses since the 1990s.",
    "in_the_world": [
@@ -1426,7 +1426,7 @@
    ]
   },
   {
-   "id": "cs.systems.containers-virtualisation",
+   "id": "cs.systems.containers-sandboxing",
    "name": "Containers and lightweight virtual machines",
    "kind": "topic",
    "depth": 4,
@@ -1639,7 +1639,7 @@
    "kind": "topic",
    "depth": 4,
    "definition": "The oracle problem: how a test decides an output is correct, and how well a test suite pins down intended behaviour (coverage, mutation testing, fail-to-pass and pass-to-pass sets, flaky tests).",
-   "why_needed": "rl.verifiable-rewards, rl.reward-hacking, agents.environment-construction, eval.agent-benchmarks, eval.benchmark-validity-contamination: tests serve as reward, as grader and as the thing audited.",
+   "why_needed": "rl.verifiable-rewards, pt.reward-hacking, agents.environment-construction, eval.agent-benchmarks, eval.benchmark-validity-contamination: tests serve as reward, as grader and as the thing audited.",
    "status": "stable-foundation",
    "status_note": "The theory is old (oracle problem survey, 2015); its use as an RL reward and benchmark grader is what is new.",
    "in_the_world": [
@@ -1817,7 +1817,7 @@
    "kind": "foundation",
    "depth": 4,
    "definition": "Sockets, TCP/IP, DNS, HTTP, TLS, proxies and request-response protocols.",
-   "why_needed": "agents.tool-protocols-mcp (JSON-RPC over stdio or HTTP), agents.sandboxing-and-permissions (egress filtering), cs.systems.containers-virtualisation, sec.vulnerability-classes.",
+   "why_needed": "agents.tool-protocols-mcp (JSON-RPC over stdio or HTTP), agents.sandboxing-and-permissions (egress filtering), cs.systems.containers-sandboxing, sec.vulnerability-classes.",
    "status": "stable-foundation",
    "status_note": "Standard undergraduate topic, settled for 10+ years.",
    "in_the_world": [
@@ -2093,7 +2093,7 @@
    "kind": "foundation",
    "depth": 4,
    "definition": "Quantifying uncertainty in an estimate from a sample: standard errors, confidence intervals, the bootstrap, and tests of a difference.",
-   "why_needed": "eval.time-horizon-methodology, eval.benchmark-validity-contamination, eval.human-uplift-studies: every agent number comes with an interval that changes its meaning.",
+   "why_needed": "eval.time-horizons, eval.benchmark-validity-contamination, eval.human-uplift-studies: every agent number comes with an interval that changes its meaning.",
    "status": "stable-foundation",
    "status_note": "Standard undergraduate topic, settled for 10+ years.",
    "in_the_world": [
@@ -2132,7 +2132,7 @@
    "kind": "foundation",
    "depth": 4,
    "definition": "Fitting a model of an outcome against predictors by least squares or maximum likelihood; logistic regression for binary outcomes.",
-   "why_needed": "eval.time-horizon-methodology: the time horizon is where a fitted logistic curve of success against human task time crosses 50%.",
+   "why_needed": "eval.time-horizons: the time horizon is where a fitted logistic curve of success against human task time crosses 50%.",
    "status": "stable-foundation",
    "status_note": "Standard undergraduate topic, settled for 10+ years.",
    "in_the_world": [
@@ -2425,7 +2425,7 @@
    "needs thousands of runnable tasks with checks"
   ],
   [
-   "rl.reward-hacking",
+   "pt.reward-hacking",
    "agents.training-in-executable-environments",
    "optimising a check produces policies that satisfy the check and not the intent"
   ],
@@ -2435,7 +2435,7 @@
    "rollouts need very many concurrent sandboxes"
   ],
   [
-   "rl.long-horizon-credit-assignment",
+   "rl.credit-assignment",
    "agents.training-in-executable-environments",
    "one reward at the end of hundreds of steps gives a weak learning signal"
   ],
@@ -2450,7 +2450,7 @@
    "a score means nothing if the tests are wrong or the answers were seen in training"
   ],
   [
-   "eval.time-horizon-methodology",
+   "eval.time-horizons",
    "eval.agent-evaluation",
    "the headline metric for long-horizon ability"
   ],
@@ -2460,7 +2460,7 @@
    "benchmark ability and measured usefulness diverged in sign in 2025"
   ],
   [
-   "rl.reward-hacking",
+   "pt.reward-hacking",
    "eval.agent-evaluation",
    "hacked runs must be detected and removed from scores"
   ],
@@ -2690,7 +2690,7 @@
    "fan-out, joins, shared state and conflicts between workers"
   ],
   [
-   "cs.systems.containers-virtualisation",
+   "cs.systems.containers-sandboxing",
    "agents.sandboxing-and-permissions",
    "the isolation mechanisms themselves"
   ],
@@ -2706,12 +2706,12 @@
   ],
   [
    "cs.systems.operating-systems-processes",
-   "cs.systems.containers-virtualisation",
+   "cs.systems.containers-sandboxing",
    "containers are processes with restricted views of kernel resources"
   ],
   [
    "cs.systems.networking",
-   "cs.systems.containers-virtualisation",
+   "cs.systems.containers-sandboxing",
    "virtual interfaces, port mapping and egress control"
   ],
   [
@@ -2761,12 +2761,12 @@
   ],
   [
    "rl.verifiable-rewards",
-   "rl.reward-hacking",
+   "pt.reward-hacking",
    "hacking is defined relative to a programmatic reward"
   ],
   [
    "se.test-oracles-adequacy",
-   "rl.reward-hacking",
+   "pt.reward-hacking",
    "weak or reachable tests are what gets exploited"
   ],
   [
@@ -2785,12 +2785,12 @@
    "tasks are mined from commits, issues and pull requests"
   ],
   [
-   "cs.systems.containers-virtualisation",
+   "cs.systems.containers-sandboxing",
    "agents.environment-construction",
    "each task ships as an image"
   ],
   [
-   "cs.systems.containers-virtualisation",
+   "cs.systems.containers-sandboxing",
    "agents.rollout-infrastructure",
    "each episode is a sandbox that must start quickly and be discarded"
   ],
@@ -2801,12 +2801,12 @@
   ],
   [
    "rl.policy-gradient",
-   "rl.long-horizon-credit-assignment",
+   "rl.credit-assignment",
    "credit enters the update as the advantage term"
   ],
   [
    "rl.mdp-bellman",
-   "rl.long-horizon-credit-assignment",
+   "rl.credit-assignment",
    "value functions and returns are what credit is computed from"
   ],
   [
@@ -2815,7 +2815,7 @@
    "tasks are graded by tests or other executable checks"
   ],
   [
-   "cs.systems.containers-virtualisation",
+   "cs.systems.containers-sandboxing",
    "eval.agent-benchmarks",
    "each task runs in its own image"
   ],
@@ -2841,17 +2841,17 @@
   ],
   [
    "math.stats.regression",
-   "eval.time-horizon-methodology",
+   "eval.time-horizons",
    "the horizon is a parameter of a fitted logistic regression"
   ],
   [
    "math.stats.hypothesis-testing-ci",
-   "eval.time-horizon-methodology",
+   "eval.time-horizons",
    "bootstrap intervals and trend uncertainty"
   ],
   [
    "eval.agent-benchmarks",
-   "eval.time-horizon-methodology",
+   "eval.time-horizons",
    "the success data come from execution-graded task suites"
   ],
   [

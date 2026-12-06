@@ -46,5 +46,9 @@
  {
   "t": 1796523229191,
   "text": "B11 alignment researched: 52 nodes, 118 edges, 20 foundations; sceptical sources now found (Hopman et al. 2026: almost no scheming with realistic scaffolds), so deception is contested; alignment-faking figure is 14% in the paper abstract, 12% in the blog."
+ },
+ {
+  "t": 1796523287145,
+  "text": "B8 agents researched: 64 nodes, 126 edges, 24 foundations; test oracles feed five nodes (RL reward, grader, reward hacking target, audited benchmarks); agent evaluation added as a missing core."
  }
 ]
