@@ -1,0 +1,4201 @@
+{
+ "area": "computing",
+ "expands": [
+  "cs.programming.python",
+  "cs.algorithms-complexity",
+  "cs.data-structures.hashing",
+  "cs.text.unicode-utf8",
+  "math.numerics.floating-point"
+ ],
+ "nodes": [
+  {
+   "id": "elem.counting-and-place-value",
+   "name": "Counting and place value",
+   "kind": "elementary",
+   "definition": "Counting objects one by one, comparing which number is bigger, and reading a number by the value of each digit's position (ones, tens, hundreds).",
+   "necessity": "Bottom layer: needed by the atoms listed in the edges; has no prerequisites.",
+   "used_in": [
+    {
+     "claim": "chain: feeds cs.programming.lists-indexing-slicing, cs.programming.loops, cs.programming.strings, cs.text.hexadecimal"
+    }
+   ],
+   "competence_check": "You can count the items in a row starting from 0 or from 1, say which of two numbers is larger, and say what the 4 in 4,307 is worth.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: Place Value",
+     "url": "https://www.mathsisfun.com/place-value.html"
+    },
+    {
+     "title": "Khan Academy: Arithmetic (place value units)",
+     "url": "https://www.khanacademy.org/math/arithmetic"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.addition-subtraction",
+   "name": "Addition and subtraction",
+   "kind": "elementary",
+   "definition": "Putting quantities together and taking them apart, including adding a long list of numbers.",
+   "necessity": "Bottom layer: needed by the atoms listed in the edges; has no prerequisites.",
+   "used_in": [
+    {
+     "claim": "chain: feeds cs.algorithms.summing-costs-over-steps, math.numerics.relative-and-absolute-error"
+    }
+   ],
+   "competence_check": "You can add 1 + 2 + 3 + ... + 10 and find how far apart 0.30 and 0.25 are.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Arithmetic (addition and subtraction units)",
+     "url": "https://www.khanacademy.org/math/arithmetic"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.multiplication-division",
+   "name": "Multiplication, division and remainders",
+   "kind": "elementary",
+   "definition": "Repeated addition and fair sharing, including the remainder left over after dividing whole numbers.",
+   "necessity": "Bottom layer: needed by the atoms listed in the edges; has no prerequisites.",
+   "used_in": [
+    {
+     "claim": "chain: feeds cs.algorithms.counting-operations, cs.algorithms.logarithm-as-repeated-halving, cs.data-structures.hash-functions"
+    }
+   ],
+   "competence_check": "You can work out 12 x 12, share 17 sweets among 5 children and say what is left over, and halve 64 until you reach 1.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: Division and Remainders",
+     "url": "https://www.mathsisfun.com/numbers/division-remainder.html"
+    },
+    {
+     "title": "Khan Academy: Arithmetic (multiplication and division units)",
+     "url": "https://www.khanacademy.org/math/arithmetic"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.negative-numbers",
+   "name": "Negative numbers",
+   "kind": "elementary",
+   "definition": "Numbers below zero on the number line, and adding and subtracting with them.",
+   "necessity": "Bottom layer: needed by the atoms listed in the edges; has no prerequisites.",
+   "used_in": [
+    {
+     "claim": "chain: feeds math.numerics.scientific-notation, math.numerics.sign-exponent-mantissa"
+    }
+   ],
+   "competence_check": "You can place -3 on a number line and compute 2 - 5 and -3 + 7.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: Positive and Negative Integers",
+     "url": "https://www.mathsisfun.com/positive-negative-integers.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.fractions-ratios-percentages",
+   "name": "Fractions, ratios and percentages",
+   "kind": "elementary",
+   "definition": "Parts of a whole written as a/b, as a ratio or out of 100, and comparing them.",
+   "necessity": "Bottom layer: needed by the atoms listed in the edges; has no prerequisites.",
+   "used_in": [
+    {
+     "claim": "chain: feeds cs.data-structures.collision-probability-birthday-bound, math.numerics.binary-fractions, math.numerics.relative-and-absolute-error"
+    }
+   ],
+   "competence_check": "You can say which is bigger, 1/8 or 1/16, write 1/4 as 25 %, and express an error of 2 on a value of 200 as 1 %.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: Fractions",
+     "url": "https://www.mathsisfun.com/fractions.html"
+    },
+    {
+     "title": "Khan Academy: 5th and 6th grade fractions and ratios",
+     "url": "https://www.khanacademy.org/math/cc-sixth-grade-math"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.decimals-and-rounding",
+   "name": "Decimals and rounding",
+   "kind": "elementary",
+   "definition": "Writing parts of a whole with digits after the point, and rounding to a chosen number of digits.",
+   "necessity": "Bottom layer: needed by the atoms listed in the edges; has no prerequisites.",
+   "used_in": [
+    {
+     "claim": "chain: feeds math.numerics.binary-fractions, math.numerics.rounding-and-machine-epsilon, math.numerics.scientific-notation"
+    }
+   ],
+   "competence_check": "You can round 3.14159 to 3 digits, and explain why 1/3 cannot be written exactly with finitely many decimal digits.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: Rounding Numbers",
+     "url": "https://www.mathsisfun.com/rounding-numbers.html"
+    },
+    {
+     "title": "Khan Academy: 5th grade decimals",
+     "url": "https://www.khanacademy.org/math/cc-fifth-grade-math"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.powers-and-roots",
+   "name": "Powers and roots",
+   "kind": "elementary",
+   "definition": "Repeated multiplication written as a base and an exponent (2 x 2 x 2 = 2^3), and undoing it.",
+   "necessity": "Bottom layer: needed by the atoms listed in the edges; has no prerequisites.",
+   "used_in": [
+    {
+     "claim": "chain: feeds cs.algorithms.growth-rates-compared, cs.algorithms.logarithm-as-repeated-halving, cs.algorithms.tree-search-branching-depth, cs.data-structures.binary-trees, cs.data-structures.collision-probability-birthday-bound, cs.programming.plotting-line-and-log-axes ..."
+    }
+   ],
+   "competence_check": "You can list the powers of 2 up to 2^10 = 1024, compute 10^3, and say that 2^-1 means one half.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: Exponents",
+     "url": "https://www.mathsisfun.com/exponent.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.order-of-operations",
+   "name": "Order of operations",
+   "kind": "elementary",
+   "definition": "The agreed order for evaluating an expression: brackets, powers, multiply/divide, add/subtract.",
+   "necessity": "Bottom layer: needed by the atoms listed in the edges; has no prerequisites.",
+   "used_in": [
+    {
+     "claim": "chain: feeds cs.programming.values-variables-types"
+    }
+   ],
+   "competence_check": "You can evaluate 2 + 3 x 4 and (2 + 3) x 4 and explain why they differ.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: Order of Operations",
+     "url": "https://www.mathsisfun.com/operation-order-pemdas.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.variables-and-expressions",
+   "name": "Variables and expressions",
+   "kind": "elementary",
+   "definition": "A letter or name that stands for a number, and formulas built from such names.",
+   "necessity": "Bottom layer: needed by the atoms listed in the edges; has no prerequisites.",
+   "used_in": [
+    {
+     "claim": "chain: feeds cs.algorithms.counting-operations, cs.programming.values-variables-types"
+    }
+   ],
+   "competence_check": "You can evaluate n x (n - 1) / 2 for n = 10 and write 'twice a number plus one' as an expression.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: Introduction to Algebra",
+     "url": "https://www.mathsisfun.com/algebra/introduction.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.coordinate-plane",
+   "name": "The coordinate plane",
+   "kind": "elementary",
+   "definition": "Locating a point by two numbers, across and up, and reading points off a grid.",
+   "necessity": "Bottom layer: needed by the atoms listed in the edges; has no prerequisites.",
+   "used_in": [
+    {
+     "claim": "chain: feeds cs.programming.plotting-line-and-log-axes"
+    }
+   ],
+   "competence_check": "You can plot (2, 3) and (4, 6) on squared paper and read the coordinates of a marked point.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: Cartesian Coordinates",
+     "url": "https://www.mathsisfun.com/data/cartesian-coordinates.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.functions-as-rules",
+   "name": "Functions as rules (input -> output)",
+   "kind": "elementary",
+   "definition": "A rule that turns each input into exactly one output, like a machine: put a number in, get a number out.",
+   "necessity": "Bottom layer: needed by the atoms listed in the edges; has no prerequisites.",
+   "used_in": [
+    {
+     "claim": "chain: feeds cs.programming.functions"
+    }
+   ],
+   "competence_check": "You can fill in the output column for the rule 'double it and add 1', and say why the same input always gives the same output.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: What is a Function",
+     "url": "https://www.mathsisfun.com/sets/function.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.reading-graphs-and-tables",
+   "name": "Reading graphs and tables",
+   "kind": "elementary",
+   "definition": "Finding a value in a table by its row and column, and reading values off a bar or line chart.",
+   "necessity": "Bottom layer: needed by the atoms listed in the edges; has no prerequisites.",
+   "used_in": [
+    {
+     "claim": "chain: feeds cs.algorithms.dynamic-programming-tables, cs.algorithms.finite-state-machines, cs.algorithms.growth-rates-compared, cs.algorithms.measuring-running-time, cs.data-structures.binary-trees, cs.programming.dictionaries-sets ..."
+    }
+   ],
+   "competence_check": "You can look up a value in a table with row and column headings and say which bar in a chart is tallest and by how much.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: Bar Graphs",
+     "url": "https://www.mathsisfun.com/data/bar-graphs.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.patterns-and-sequences",
+   "name": "Patterns and sequences",
+   "kind": "elementary",
+   "definition": "Lists of numbers that follow a rule (add 3 each time, double each time) and continuing them.",
+   "necessity": "Bottom layer: needed by the atoms listed in the edges; has no prerequisites.",
+   "used_in": [
+    {
+     "claim": "chain: feeds cs.algorithms.recursion, cs.algorithms.summing-costs-over-steps, cs.programming.loops"
+    }
+   ],
+   "competence_check": "You can continue 1, 2, 4, 8, ... and 1, 3, 6, 10, ... and state the rule for each.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: Sequences",
+     "url": "https://www.mathsisfun.com/algebra/sequences-series.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.sorting-and-grouping",
+   "name": "Sorting and grouping",
+   "kind": "elementary",
+   "definition": "Putting things in order (smallest to largest, alphabetical) and into groups that share a property.",
+   "necessity": "Bottom layer: needed by the atoms listed in the edges; has no prerequisites.",
+   "used_in": [
+    {
+     "claim": "chain: feeds cs.algorithms.sorting-merge-sort, cs.data-structures.hash-partitioning, cs.programming.dictionaries-sets"
+    }
+   ],
+   "competence_check": "You can sort ten cards by number, and split a pile of cards into groups by suit.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Intro to algorithms (a guessing game)",
+     "url": "https://www.khanacademy.org/computing/computer-science/algorithms/intro-to-algorithms/a/a-guessing-game"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.chance-and-likelihood",
+   "name": "Chance and likelihood",
+   "kind": "elementary",
+   "definition": "How likely something is, as a number between 0 (never) and 1 (always): favourable outcomes divided by all outcomes.",
+   "necessity": "Bottom layer: needed by the atoms listed in the edges; has no prerequisites.",
+   "used_in": [
+    {
+     "claim": "chain: feeds cs.data-structures.collision-probability-birthday-bound"
+    }
+   ],
+   "competence_check": "You can give the chance of rolling a 6, and the chance that two dice show the same number.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: Probability",
+     "url": "https://www.mathsisfun.com/data/probability.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.if-then-logic",
+   "name": "If-then rules and true/false",
+   "kind": "elementary",
+   "definition": "Statements that are either true or false, combined with and/or/not, and rules of the form 'if this is true, do that'.",
+   "necessity": "Bottom layer: needed by the atoms listed in the edges; has no prerequisites.",
+   "used_in": [
+    {
+     "claim": "chain: feeds cs.algorithms.decision-problems, cs.algorithms.finite-state-machines, cs.algorithms.halting-problem, cs.programming.conditionals-booleans"
+    }
+   ],
+   "competence_check": "You can follow a rule such as 'if the number is even, halve it, otherwise add one' and decide whether 'x > 3 and x < 5' is true for x = 4.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Intro to JS programming (logic and if statements unit)",
+     "url": "https://www.khanacademy.org/computing/computer-programming/programming"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.step-by-step-instructions",
+   "name": "Following step-by-step instructions",
+   "kind": "elementary",
+   "definition": "Carrying out a list of exact steps in order, including 'repeat' and 'go back to step 2', as in a recipe.",
+   "necessity": "Bottom layer: needed by the atoms listed in the edges; has no prerequisites.",
+   "used_in": [
+    {
+     "claim": "chain: feeds cs.algorithms.finite-state-machines, cs.algorithms.turing-machines, cs.programming.running-a-program"
+    }
+   ],
+   "competence_check": "You can follow a written recipe of ten steps with a repeat in it and produce the same result as someone else following it.",
+   "learn_from": [
+    {
+     "title": "Scratch: Getting Started tutorial",
+     "url": "https://scratch.mit.edu/projects/editor/?tutorial=getStarted"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.binary-numbers",
+   "name": "Binary numbers",
+   "kind": "elementary",
+   "definition": "Writing numbers with only the digits 0 and 1, where each position is worth twice the one to its right.",
+   "necessity": "Bottom layer: needed by the atoms listed in the edges; has no prerequisites.",
+   "used_in": [
+    {
+     "claim": "chain: feeds cs.programming.bitwise-operations, cs.text.bits-and-bytes, math.numerics.binary-fractions, math.numerics.fixed-width-integers"
+    }
+   ],
+   "competence_check": "You can write 13 in binary (1101), read 10110 as 22, and count from 0 to 15 in binary.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: Binary Number System",
+     "url": "https://www.mathsisfun.com/binary-number-system.html"
+    },
+    {
+     "title": "Khan Academy: Number systems introduction (video)",
+     "url": "https://www.khanacademy.org/math/algebra-home/alg-intro-to-algebra/algebra-alternate-number-bases/v/number-systems-introduction"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.estimation-and-orders-of-magnitude",
+   "name": "Estimation and orders of magnitude",
+   "kind": "elementary",
+   "definition": "Rounding to the nearest power of ten to judge roughly how big something is: thousands, millions, billions.",
+   "necessity": "Bottom layer: needed by the atoms listed in the edges; has no prerequisites.",
+   "used_in": [
+    {
+     "claim": "chain: feeds cs.algorithms.measuring-running-time, cs.data-structures.collision-probability-birthday-bound, math.numerics.scientific-notation"
+    }
+   ],
+   "competence_check": "You can say roughly how many seconds are in a day (about 10^5) and that a billion is a thousand millions.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: Estimation",
+     "url": "https://www.mathsisfun.com/numbers/estimation.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.files-and-folders",
+   "name": "Files and folders on a computer",
+   "kind": "elementary",
+   "definition": "A file is a named piece of stored data; folders hold files and other folders; a path says where a file is.",
+   "necessity": "Bottom layer: needed by the atoms listed in the edges; has no prerequisites.",
+   "used_in": [
+    {
+     "claim": "chain: feeds cs.programming.command-line-scripts, cs.programming.files-text-io, cs.programming.running-a-program"
+    }
+   ],
+   "competence_check": "You can create a folder, save a text file in it, find it again, and read out its path.",
+   "learn_from": [
+    {
+     "title": "Missing Semester (MIT), lecture 1: the shell (navigating paths)",
+     "url": "https://missing.csail.mit.edu/2020/course-shell/"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "New elem id: none of the shared elementary ids covers where a program and its data live on disk."
+  },
+  {
+   "id": "cs.programming.running-a-program",
+   "name": "A program is text that the computer runs line by line",
+   "kind": "atom",
+   "definition": "A Python program is a text file of statements; the interpreter executes them in order and print() shows results; the interactive prompt runs one statement at a time.",
+   "necessity": "cs.programming.python: no check can be started without being able to write a file and run it. Feeds values-variables-types and command-line-scripts.",
+   "used_in": [
+    {
+     "claim": "Assignment code is run with `uv run <python_file_path>`.",
+     "title": "Stanford CS336 assignment1-basics repository README",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a three-line file hello.py, run it, change one line and predict the new output before running it again.",
+   "learn_from": [
+    {
+     "title": "The Python Tutorial, ch. 2 Using the Python Interpreter",
+     "url": "https://docs.python.org/3/tutorial/interpreter.html"
+    },
+    {
+     "title": "CS50P Week 0: Functions, Variables",
+     "url": "https://cs50.harvard.edu/python/weeks/0/"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.programming.values-variables-types",
+   "name": "Values, variables and types",
+   "kind": "atom",
+   "definition": "Integers, floats, strings and booleans; a variable is a name bound to a value by assignment; arithmetic expressions and operator precedence.",
+   "necessity": "cs.programming.python: counting n-grams, keeping scores and computing entropy all store and update named values.",
+   "used_in": [
+    {
+     "claim": "The handout teaches code points through `ord('牛')` and `chr()`, which return and take plain int and str values.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can predict the value and type of each name after a ten-line sequence of assignments mixing int, float and str.",
+   "learn_from": [
+    {
+     "title": "The Python Tutorial, 3.1 Using Python as a Calculator",
+     "url": "https://docs.python.org/3/tutorial/introduction.html"
+    },
+    {
+     "title": "CS50P Week 0: Functions, Variables",
+     "url": "https://cs50.harvard.edu/python/weeks/0/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.programming.conditionals-booleans",
+   "name": "Conditionals and boolean expressions",
+   "kind": "atom",
+   "definition": "Comparisons give True or False; and/or/not combine them; if/elif/else chooses which block runs.",
+   "necessity": "cs.programming.python: the B4 check applies a filter function to each record, which is a boolean test per row.",
+   "used_in": [
+    {
+     "claim": "FineWeb keeps only documents whose English language score is at least 0.65 - a threshold test applied per record.",
+     "title": "The FineWeb Datasets (Penedo et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2406.17557v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a function keep(record) with three conditions and state, for five given records, which are kept.",
+   "learn_from": [
+    {
+     "title": "The Python Tutorial, 4.1 if Statements",
+     "url": "https://docs.python.org/3/tutorial/controlflow.html"
+    },
+    {
+     "title": "CS50P Week 1: Conditionals",
+     "url": "https://cs50.harvard.edu/python/weeks/1/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.programming.loops",
+   "name": "Loops and accumulation",
+   "kind": "atom",
+   "definition": "for repeats a block once per item of a sequence, while repeats until a condition fails; an accumulator variable gathers a count, sum or maximum across iterations.",
+   "necessity": "cs.programming.python: 'calls a function per row' and 'counts character n-grams' are loops with an accumulator.",
+   "used_in": [
+    {
+     "claim": "A coding agent 'just appends to the messages' at every step of its loop until the task ends.",
+     "title": "mini-swe-agent (SWE-agent team) README",
+     "year": 2025,
+     "url": "https://github.com/SWE-agent/mini-swe-agent",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can loop over the characters of a string and return the count of vowels and the position of the last one.",
+   "learn_from": [
+    {
+     "title": "The Python Tutorial, 4.2-4.5 for, range, break, else",
+     "url": "https://docs.python.org/3/tutorial/controlflow.html"
+    },
+    {
+     "title": "CS50P Week 2: Loops",
+     "url": "https://cs50.harvard.edu/python/weeks/2/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.programming.functions",
+   "name": "Functions: parameters, return values and scope",
+   "kind": "atom",
+   "definition": "def packages steps under a name with inputs (parameters) and an output (return); names created inside are local to the call.",
+   "necessity": "cs.programming.python: every check asks for 'a program with functions'; solvers, scorers and filters are functions passed around.",
+   "used_in": [
+    {
+     "claim": "Inspect's record_to_sample is a user-written function that takes a record dict and returns a Sample.",
+     "title": "Inspect docs: Datasets",
+     "year": 2026,
+     "url": "https://inspect.aisi.org.uk/datasets.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can split a 30-line script into three functions with arguments and return values so that no function reads a global variable.",
+   "learn_from": [
+    {
+     "title": "The Python Tutorial, 4.8-4.9 Defining Functions",
+     "url": "https://docs.python.org/3/tutorial/controlflow.html"
+    },
+    {
+     "title": "CS50P Week 0: Functions, Variables",
+     "url": "https://cs50.harvard.edu/python/weeks/0/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.programming.strings",
+   "name": "Strings: indexing, slicing, split, join, formatting",
+   "kind": "atom",
+   "definition": "A str is an immutable sequence of characters; you index and slice it, split it into pieces, join pieces, and build output with f-strings.",
+   "necessity": "cs.programming.python: reading a text file and counting character n-grams is slicing a string; parsing a subprocess's output is split and strip.",
+   "used_in": [
+    {
+     "claim": "The handout pre-tokenises text with a regex and represents each piece as a sequence of bytes before counting pairs.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can take a line 'name, score' and return the name stripped of spaces and the score as a number, and list all 3-character slices of a word.",
+   "learn_from": [
+    {
+     "title": "The Python Tutorial, 3.1.2 Text",
+     "url": "https://docs.python.org/3/tutorial/introduction.html"
+    },
+    {
+     "title": "Python docs: Text Sequence Type - str (methods)",
+     "url": "https://docs.python.org/3/library/stdtypes.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.programming.lists-indexing-slicing",
+   "name": "Lists: indexing, slicing, append, iteration",
+   "kind": "atom",
+   "definition": "A list is an ordered, changeable sequence addressed by integer position from 0; slices take sub-ranges; append grows it; list comprehensions build one from another.",
+   "necessity": "cs.programming.python: rows of a dataset, token ids and results are lists; an off-by-one in an index is the commonest bug in the checks.",
+   "used_in": [
+    {
+     "claim": "A BPE merge replaces every adjacent pair (A, B) in a sequence with a new token AB - list scanning and rebuilding.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write merge(ids, pair, new_id) that replaces every adjacent occurrence of pair in a list of ints, and test it on [1,2,1,2,3].",
+   "learn_from": [
+    {
+     "title": "The Python Tutorial, 3.1.3 Lists and 5.1 More on Lists",
+     "url": "https://docs.python.org/3/tutorial/datastructures.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.programming.dictionaries-sets",
+   "name": "Dictionaries and sets: counting and membership by key",
+   "kind": "atom",
+   "definition": "A dict maps keys to values with fast lookup; a set stores distinct keys; the idiom counts[key] = counts.get(key, 0) + 1 tallies anything.",
+   "necessity": "cs.programming.python: the B2 check 'counts byte-pair frequencies with a dictionary'; JSON records are dicts.",
+   "used_in": [
+    {
+     "claim": "The handout represents pre-token counts as dict[tuple[bytes, ...], int] and the vocabulary as dict[int, bytes].",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can count how often each adjacent pair occurs in a list of ints with a dict keyed by tuples and return the most frequent pair.",
+   "learn_from": [
+    {
+     "title": "The Python Tutorial, 5.4 Sets and 5.5 Dictionaries",
+     "url": "https://docs.python.org/3/tutorial/datastructures.html"
+    },
+    {
+     "title": "Python docs: collections.Counter",
+     "url": "https://docs.python.org/3/library/collections.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.programming.classes-objects",
+   "name": "Classes and objects: state plus methods",
+   "kind": "atom",
+   "definition": "A class bundles data (attributes set in __init__) with functions that act on it (methods taking self); each object has its own state.",
+   "necessity": "cs.programming.python: the B1 and B3 checks require 'a class with state and methods'.",
+   "used_in": [
+    {
+     "claim": "mini-swe-agent's agent is 'some 100 lines of python for the agent class'.",
+     "title": "mini-swe-agent (SWE-agent team) README",
+     "year": 2025,
+     "url": "https://github.com/SWE-agent/mini-swe-agent",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The handout's Tokenizer is a class constructed from vocab and merges with encode, decode and encode_iterable methods.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a Counter-like class with add(item), count(item) and most_common(k) methods and use two independent instances.",
+   "learn_from": [
+    {
+     "title": "The Python Tutorial, 9.3 A First Look at Classes",
+     "url": "https://docs.python.org/3/tutorial/classes.html"
+    },
+    {
+     "title": "CS50P Week 8: Object-Oriented Programming",
+     "url": "https://cs50.harvard.edu/python/weeks/8/"
+    }
+   ],
+   "hours": 3,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.programming.names-and-function-objects",
+   "name": "Functions are values looked up by name at call time",
+   "kind": "atom",
+   "definition": "A function is an object bound to a name in a module or class; a call looks the name up when it runs, so rebinding the name changes what later callers get. Functions can be passed as arguments and stored.",
+   "necessity": "cs.programming.python: the B11 check asks you to 'explain how replacing a function at run time changes a caller's behaviour'; scorers and hooks are functions passed as values.",
+   "used_in": [
+    {
+     "claim": "METR reports a model that replaced an evaluator function at run time so that it always returned a perfect score, which only works because callers look the name up at call time.",
+     "title": "METR: Recent Frontier Models Are Reward Hacking",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Inspect takes a user function (record_to_sample) as an argument to its dataset readers.",
+     "title": "Inspect docs: Datasets",
+     "year": 2026,
+     "url": "https://inspect.aisi.org.uk/datasets.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can predict the output of a short program in which module.f is reassigned between two calls of g(), where g calls module.f, and explain it with the name-lookup rule.",
+   "learn_from": [
+    {
+     "title": "The Python Tutorial, 9.2 Python Scopes and Namespaces",
+     "url": "https://docs.python.org/3/tutorial/classes.html"
+    },
+    {
+     "title": "Python docs: unittest.mock, patch (what patching replaces)",
+     "url": "https://docs.python.org/3/library/unittest.mock.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.programming.files-text-io",
+   "name": "Reading and writing text files",
+   "kind": "atom",
+   "definition": "open() gives a file object; with closes it; iterating yields lines; write() appends text; an encoding turns the bytes on disk into str.",
+   "necessity": "cs.programming.python: every check starts with 'reads a text file' or 'loads a dataset' and ends by writing results.",
+   "used_in": [
+    {
+     "claim": "The assignment's training data are plain text files (TinyStoriesV2-GPT4-train.txt, owt_train.txt) read from disk.",
+     "title": "Stanford CS336 assignment1-basics repository README",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can read a text file line by line, count its lines and words, and write the counts to a second file, closing both correctly.",
+   "learn_from": [
+    {
+     "title": "The Python Tutorial, 7.2 Reading and Writing Files",
+     "url": "https://docs.python.org/3/tutorial/inputoutput.html"
+    },
+    {
+     "title": "CS50P Week 6: File I/O",
+     "url": "https://cs50.harvard.edu/python/weeks/6/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.programming.structured-data-json-csv",
+   "name": "JSON, JSONL and CSV records",
+   "kind": "atom",
+   "definition": "JSON writes nested dicts and lists as text; JSONL is one JSON object per line; CSV is a table with a header row. json and csv modules convert both ways.",
+   "necessity": "cs.programming.python: checks ask to 'load a JSONL dataset', 'load a CSV of runs' and 'parse JSON'.",
+   "used_in": [
+    {
+     "claim": "Inspect 'has native support for reading datasets in the CSV, JSON, and JSON Lines formats'.",
+     "title": "Inspect docs: Datasets",
+     "year": 2026,
+     "url": "https://inspect.aisi.org.uk/datasets.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can read a JSONL file into a list of dicts, add a 'score' field to each, and write it back so that every line is valid JSON.",
+   "learn_from": [
+    {
+     "title": "Python docs: json",
+     "url": "https://docs.python.org/3/library/json.html"
+    },
+    {
+     "title": "Python docs: csv (DictReader)",
+     "url": "https://docs.python.org/3/library/csv.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.programming.exceptions-tracebacks",
+   "name": "Exceptions and reading a traceback",
+   "kind": "atom",
+   "definition": "An error raises an exception that unwinds the call stack; the traceback lists the calls, innermost last, with file and line; try/except handles expected failures.",
+   "necessity": "cs.programming.python: the B3 check is 'debug a shape error from its traceback'; the B8 check 'handles errors'.",
+   "used_in": [
+    {
+     "claim": "The assignment's tests start by failing with NotImplementedError, which you locate from the traceback.",
+     "title": "Stanford CS336 assignment1-basics repository README",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can read a five-frame traceback, name the line that failed and the call chain that led to it, and catch a ValueError from int('x') without hiding other errors.",
+   "learn_from": [
+    {
+     "title": "The Python Tutorial, ch. 8 Errors and Exceptions",
+     "url": "https://docs.python.org/3/tutorial/errors.html"
+    },
+    {
+     "title": "CS50P Week 3: Exceptions",
+     "url": "https://cs50.harvard.edu/python/weeks/3/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.programming.command-line-scripts",
+   "name": "Running scripts from the command line with arguments",
+   "kind": "atom",
+   "definition": "A shell runs programs by name with arguments in a working directory; a Python script reads its arguments (argparse) and returns an exit code.",
+   "necessity": "cs.programming.python: the B8 check is 'a 200-line command-line program'; data pipelines and evals are launched this way.",
+   "used_in": [
+    {
+     "claim": "mini-swe-agent 'does not have any tools other than bash': the agent acts only through shell commands.",
+     "title": "mini-swe-agent (SWE-agent team) README",
+     "year": 2025,
+     "url": "https://github.com/SWE-agent/mini-swe-agent",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write count.py that takes a file path and an optional --top N argument and run it from a terminal in another folder.",
+   "learn_from": [
+    {
+     "title": "Missing Semester (MIT), lecture 1: Course overview + the shell",
+     "url": "https://missing.csail.mit.edu/2020/course-shell/"
+    },
+    {
+     "title": "Python HOWTO: Argparse Tutorial",
+     "url": "https://docs.python.org/3/howto/argparse.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.programming.modules-packages-environments",
+   "name": "Modules, packages and virtual environments",
+   "kind": "atom",
+   "definition": "import loads code from another file or installed package; a virtual environment is a private folder of packages for one project; pip or uv installs into it.",
+   "necessity": "cs.programming.python: NumPy, pytest, Inspect and PyTorch are packages; the B8 check lists 'packages and virtual environments'.",
+   "used_in": [
+    {
+     "claim": "The course 'manage[s] environments with uv to ensure reproducibility'.",
+     "title": "Stanford CS336 assignment1-basics repository README",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can create a virtual environment, install numpy into it, import your own function from a second file, and explain why the system Python does not see numpy.",
+   "learn_from": [
+    {
+     "title": "The Python Tutorial, ch. 6 Modules",
+     "url": "https://docs.python.org/3/tutorial/modules.html"
+    },
+    {
+     "title": "The Python Tutorial, ch. 12 Virtual Environments and Packages",
+     "url": "https://docs.python.org/3/tutorial/venv.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.programming.subprocesses",
+   "name": "Running another program: subprocess, output capture, timeout",
+   "kind": "atom",
+   "definition": "subprocess.run starts a separate program, waits up to a timeout, and returns its exit code and captured standard output and error as text.",
+   "necessity": "cs.programming.python: the B6, B8 and B11 checks all 'run a subprocess, capture its output and parse it', with a timeout.",
+   "used_in": [
+    {
+     "claim": "mini-swe-agent 'executes actions with subprocess.run'; 'every action is completely independent'.",
+     "title": "mini-swe-agent (SWE-agent team) README",
+     "year": 2025,
+     "url": "https://github.com/SWE-agent/mini-swe-agent",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can run `python other.py` from a script with a 5-second timeout, capture stdout, compare it with an expected string, and report 'timeout' instead of crashing.",
+   "learn_from": [
+    {
+     "title": "Python docs: subprocess - Using the subprocess Module (run, CompletedProcess, TimeoutExpired)",
+     "url": "https://docs.python.org/3/library/subprocess.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.programming.assert-and-test-functions",
+   "name": "Assertions and small test functions",
+   "kind": "atom",
+   "definition": "assert stops the program when a claim is false; a test is a function that calls your code on a known input and asserts the expected output; pytest finds and runs them.",
+   "necessity": "cs.programming.python: the B1 check ends 'passes a unit test you wrote'; B2 and B8 say 'with tests'.",
+   "used_in": [
+    {
+     "claim": "The assignment is graded by running `uv run pytest` against adapters you fill in.",
+     "title": "Stanford CS336 assignment1-basics repository README",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write three pytest tests for a function, one of them an edge case (empty input), and make a deliberate bug turn exactly one test red.",
+   "learn_from": [
+    {
+     "title": "pytest docs: Get Started",
+     "url": "https://docs.pytest.org/en/stable/getting-started.html"
+    },
+    {
+     "title": "CS50P Week 5: Unit Tests",
+     "url": "https://cs50.harvard.edu/python/weeks/5/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "May overlap an atom under se.testing-and-debugging if the software-engineering area creates one; alias then."
+  },
+  {
+   "id": "cs.programming.iterators-generators-streaming",
+   "name": "Iterating lazily: generators and streaming a large file",
+   "kind": "atom",
+   "definition": "An iterator hands out one item at a time; a generator function produces items with yield; reading a (compressed) file this way keeps memory constant however large the file.",
+   "necessity": "cs.programming.python: the B4 check 'streams a compressed JSONL file' and B2's '100 MB in reasonable time' fail if the whole file is loaded as one list.",
+   "used_in": [
+    {
+     "claim": "The handout requires encode_iterable to 'return a generator that lazily yields token IDs' for files that do not fit in memory, 'so that the memory complexity is constant'.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a generator that yields parsed records from a .jsonl.gz file and use it to count records without ever holding more than one in memory.",
+   "learn_from": [
+    {
+     "title": "Python HOWTO: Functional Programming - Iterators and Generators",
+     "url": "https://docs.python.org/3/howto/functional.html"
+    },
+    {
+     "title": "Python docs: gzip.open",
+     "url": "https://docs.python.org/3/library/gzip.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.programming.numpy-arrays",
+   "name": "NumPy arrays: shape, dtype, indexing",
+   "kind": "atom",
+   "definition": "An ndarray is a block of numbers of one type with a shape (rows, columns, ...); you index it by position per axis and apply arithmetic to all elements at once.",
+   "necessity": "cs.programming.python: the B1, B3, B5, B7 and B9 checks all use 'NumPy arrays'; shape errors are the failures you debug.",
+   "used_in": [
+    {
+     "claim": "The handout lays out vectors and matrices to 'mesh well with the row-major memory ordering used by default in NumPy and PyTorch'.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can build a 3 x 4 array, state its shape and dtype, select row 1 and column 2, and predict the shape of a[:, :2].",
+   "learn_from": [
+    {
+     "title": "NumPy: the absolute basics for beginners",
+     "url": "https://numpy.org/doc/stable/user/absolute_beginners.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.programming.numpy-vectorisation-broadcasting",
+   "name": "Vectorising a loop: whole-array operations, axis reductions, broadcasting",
+   "kind": "atom",
+   "definition": "Replace a Python loop over elements with one array expression; sum/mean/max along an axis; broadcasting stretches a smaller array across a larger one when shapes are compatible.",
+   "necessity": "cs.programming.python: B1 asks for entropy 'with a NumPy-vectorised loop', B3 to 'vectorise a loop with NumPy', B7 to 'write and time a vectorised numerical routine'.",
+   "used_in": [
+    {
+     "claim": "The handout builds the causal mask with torch.triu 'or a broadcasted index comparison'.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the entropy of a count vector with no Python loop, and predict the result shape of adding a (3,1) array to a (4,) array.",
+   "learn_from": [
+    {
+     "title": "NumPy user guide: Broadcasting",
+     "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.programming.plotting-line-and-log-axes",
+   "name": "Plotting data: line plots and logarithmic axes",
+   "kind": "atom",
+   "definition": "matplotlib draws y against x; a log axis spaces 1, 10, 100 evenly, so power laws become straight lines; labels and legends make the plot readable.",
+   "necessity": "cs.programming.python: the B5 check is 'load a CSV of runs, make a log-log plot and fit a line'; B9 'plots a result'.",
+   "used_in": [
+    {
+     "claim": "Chinchilla-style scaling analyses plot loss against parameters and tokens on log axes and fit a parametric law to the points.",
+     "title": "Training Compute-Optimal Large Language Models (Hoffmann et al.), sec. 3.3",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.15556",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can plot loss against model size for ten runs on log-log axes with labelled axes and read the slope off the straight part.",
+   "learn_from": [
+    {
+     "title": "Matplotlib: Pyplot tutorial",
+     "url": "https://matplotlib.org/stable/tutorials/pyplot.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.programming.bitwise-operations",
+   "name": "Bit operations: shift, AND, OR, masks",
+   "kind": "atom",
+   "definition": "<< and >> move bits left and right (multiply or divide by 2); & keeps selected bits (a mask); | sets bits; together they cut a number into fields and reassemble it.",
+   "necessity": "cs.text.unicode-utf8 and math.numerics.floating-point: encoding a code point into UTF-8 bytes and decoding a float's bit pattern by hand are both 'shift and mask'.",
+   "used_in": [
+    {
+     "claim": "The handout asks for a two-byte sequence that does not decode as UTF-8, which you can only construct by knowing the bit prefix of each byte.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "E4M3 means 4 exponent bits and 3 mantissa bits inside one byte - fields you extract by shifting and masking.",
+     "title": "FP8 Formats for Deep Learning (Micikevicius et al.)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2209.05433",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can extract bits 3-6 of a byte with a shift and a mask, and rebuild the byte from its fields.",
+   "learn_from": [
+    {
+     "title": "Python Wiki: Bitwise Operators",
+     "url": "https://wiki.python.org/moin/BitwiseOperators"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.algorithms.counting-operations",
+   "name": "Counting steps as a formula in n",
+   "kind": "atom",
+   "definition": "Count how many basic steps a procedure takes as a function of input size n: one loop gives n, a loop inside a loop gives n x n, all unordered pairs give n(n-1)/2.",
+   "necessity": "cs.algorithms-complexity: 'state the cost of all-pairs comparison for n documents' and 'give the operation count of self-attention' are step counts.",
+   "used_in": [
+    {
+     "claim": "The handout's FLOPs rule: an m x n times n x p matrix product costs 2mnp, summed over every matrix multiply in the model.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MAI deduplicates 794 billion web documents, a count at which comparing all pairs is impossible.",
+     "title": "MAI-Thinking-1: Building a Hill-Climbing Machine (Microsoft AI), sec. 2.4.3, 3.2.3, B.1",
+     "year": 2026,
+     "url": "https://microsoft.ai/pdf/mai-thinking-1.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can give the exact number of comparisons made by a double loop over all pairs of n items, and evaluate it for n = 1,000 and n = 1,000,000.",
+   "learn_from": [
+    {
+     "title": "MIT 6.006 Lecture 1: Algorithms and Computation",
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-1-algorithms-and-computation/"
+    },
+    {
+     "title": "Princeton IntroCS 4.1 Analysis of Algorithms (tilde notation, counting)",
+     "url": "https://introcs.cs.princeton.edu/java/41analysis/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.algorithms.logarithm-as-repeated-halving",
+   "name": "log2 n as the number of halvings (or doublings)",
+   "kind": "atom",
+   "definition": "log2 n is how many times you can halve n before reaching 1, equivalently the exponent k with 2^k = n; it is also the number of bits needed to tell n things apart.",
+   "necessity": "cs.algorithms-complexity: O(n log k) top-k and O(log n) search use it; math.numerics.floating-point: 'how many bits a position index needs for context length n' is ceil(log2 n).",
+   "used_in": [
+    {
+     "claim": "With constant-bit precision a constant-depth transformer is limited to AC0; log-precision (about log2 n bits, enough to index n positions) gives TC0.",
+     "title": "Chain of Thought Empowers Transformers to Solve Inherently Serial Problems (Li et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2402.12875",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can say without a calculator that log2 of 1,000,000 is about 20, and how many yes/no questions identify one item among 1,024.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Binary search (running time: how many halvings)",
+     "url": "https://www.khanacademy.org/computing/computer-science/algorithms/binary-search/a/binary-search"
+    },
+    {
+     "title": "Math is Fun: Introduction to Logarithms",
+     "url": "https://www.mathsisfun.com/algebra/logarithms.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "Likely duplicate of an atom under math.calculus.exponentials-logarithms (logarithm as inverse of a power); alias if the calculus area creates one."
+  },
+  {
+   "id": "cs.algorithms.growth-rates-compared",
+   "name": "How 1, log n, n, n log n, n^2 and 2^n grow",
+   "kind": "atom",
+   "definition": "Tabulate the common cost formulas as n doubles: n doubles, n^2 quadruples, log n adds one, 2^n squares; this ordering decides what is feasible at scale.",
+   "necessity": "cs.algorithms-complexity: justifying 'linear vs quadratic' claims for attention and stating why all-pairs is impossible need the table of growth rates.",
+   "used_in": [
+    {
+     "claim": "'KV cache memory grows linearly with sequence length, and prefill latency rises quadratically', the stated reason for hybrid models.",
+     "title": "Hybrid Models as First-Class Citizens in vLLM (PyTorch blog)",
+     "year": 2025,
+     "url": "https://pytorch.org/blog/hybrid-models-as-first-class-citizens-in-vllm/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fill in a table of n, n log2 n, n^2 and 2^n for n = 10, 100, 1000 and say which rows a computer doing 10^9 steps a second finishes in a day.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Functions in asymptotic notation",
+     "url": "https://www.khanacademy.org/computing/computer-science/algorithms/asymptotic-notation/a/asymptotic-notation"
+    },
+    {
+     "title": "CS50x Week 3: Algorithms (running time)",
+     "url": "https://cs50.harvard.edu/x/weeks/3/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.algorithms.big-o-notation",
+   "name": "Big-O: keeping the fastest-growing term",
+   "kind": "atom",
+   "definition": "O(f(n)) describes cost up to a constant factor for large n: drop constants and lower-order terms, so 3n^2 + 10n is O(n^2).",
+   "necessity": "cs.algorithms-complexity: every version of the check says 'state the time and memory complexity in big-O'.",
+   "used_in": [
+    {
+     "claim": "Llama 3 justifies all-gather context parallelism because attention computation is an order higher in sequence length than the communication.",
+     "title": "The Llama 3 Herd of Models",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Prefill is 'quadratic in prompt length'; an S4/Mamba layer is 'linear in sequence length'.",
+     "title": "Hybrid Models as First-Class Citizens in vLLM (PyTorch blog)",
+     "year": 2025,
+     "url": "https://pytorch.org/blog/hybrid-models-as-first-class-citizens-in-vllm/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can reduce five step-count formulas to big-O, and state the big-O time of dense attention, sliding-window attention with window w, and a recurrent state update.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Asymptotic notation (Big-O, Big-theta)",
+     "url": "https://www.khanacademy.org/computing/computer-science/algorithms/asymptotic-notation/a/asymptotic-notation"
+    },
+    {
+     "title": "MIT 6.006 Lecture 1: Algorithms and Computation",
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-1-algorithms-and-computation/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.algorithms.memory-cost",
+   "name": "Counting memory: items stored times bytes per item",
+   "kind": "atom",
+   "definition": "Space cost is how many values are alive at once times their size; an algorithm that reads its input once and keeps a fixed-size state uses constant memory.",
+   "necessity": "cs.algorithms-complexity: 'state time and space complexity' and 'memory of attention with and without a KV cache' need a memory count, separate from time.",
+   "used_in": [
+    {
+     "claim": "The KV cache 'grows linearly with sequence length and batch size', while a Mamba layer keeps 'a large, fixed-size state for each sequence'.",
+     "title": "Hybrid Models as First-Class Citizens in vLLM (PyTorch blog)",
+     "year": 2025,
+     "url": "https://pytorch.org/blog/hybrid-models-as-first-class-citizens-in-vllm/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The handout asks how much memory a model needs if each parameter is a single-precision float.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the bytes held by a KV cache for given layers, heads, width and sequence length, and say how it changes when the sequence doubles.",
+   "learn_from": [
+    {
+     "title": "MIT 6.006 Lecture 2: Data Structures and Dynamic Arrays (space of arrays)",
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-2-data-structures-and-dynamic-arrays/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.algorithms.summing-costs-over-steps",
+   "name": "Adding up a cost that grows each step: 1 + 2 + ... + n",
+   "kind": "atom",
+   "definition": "When step t costs t units, the total over n steps is n(n+1)/2, about n^2/2; when every step costs the same, the total is linear. Doubling series sum to about twice the last term.",
+   "necessity": "cs.algorithms-complexity: the B8 check 'cost of a 100-step agent run in tokens processed with and without prefix reuse' and B7's 'attention with and without a KV cache' are this sum.",
+   "used_in": [
+    {
+     "claim": "A cache read is billed at 0.1 of the base input price, so re-reading a growing prefix at every step is the term caching removes.",
+     "title": "Claude API docs: Prompt caching",
+     "year": 2026,
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "tag": "fetched"
+    },
+    {
+     "claim": "In agent loops 'each turn extends the prompt', so sequence length grows with the number of tool calls.",
+     "title": "Hybrid Models as First-Class Citizens in vLLM (PyTorch blog)",
+     "year": 2025,
+     "url": "https://pytorch.org/blog/hybrid-models-as-first-class-citizens-in-vllm/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the tokens processed by a 100-step run that adds 1,000 tokens per step, with and without reusing the previous prefix.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: Arithmetic Sequences and Sums",
+     "url": "https://www.mathsisfun.com/algebra/sequences-sums-arithmetic.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.algorithms.measuring-running-time",
+   "name": "Timing code and the doubling experiment",
+   "kind": "atom",
+   "definition": "Measure elapsed time with a clock call around the code, repeat to reduce noise, double the input and look at the ratio (2 linear, 4 quadratic); a profiler says which function the time went to.",
+   "necessity": "cs.programming.python: B7 'write and time a vectorised routine', B2 'runs in reasonable time on 100 MB'; cs.algorithms-complexity: confirming a claimed cost empirically.",
+   "used_in": [
+    {
+     "claim": "The handout tells students to 'use profiling tools like cProfile or py-spy to identify the bottlenecks' in BPE training and to report time and memory.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can time a function at n, 2n and 4n, infer whether it is linear or quadratic from the ratios, and name its slowest sub-function from a cProfile listing.",
+   "learn_from": [
+    {
+     "title": "Python docs: timeit",
+     "url": "https://docs.python.org/3/library/timeit.html"
+    },
+    {
+     "title": "Missing Semester (MIT): Debugging and Profiling",
+     "url": "https://missing.csail.mit.edu/2020/debugging-profiling/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.algorithms.recursion",
+   "name": "Recursion: a function that calls itself on a smaller input",
+   "kind": "atom",
+   "definition": "Solve a problem by reducing it to smaller copies of itself until a base case; the calls form a tree whose size is the cost.",
+   "necessity": "cs.algorithms-complexity: the B10 and B6 definitions list 'recursion'; merge sort, memoisation, tree search and the halting argument are written recursively.",
+   "used_in": [
+    {
+     "claim": "Value iteration and the Bellman equation define a state's value recursively from its successors' values.",
+     "title": "Sutton & Barto, Reinforcement Learning: An Introduction, 2nd ed., ch. 4 Dynamic Programming",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can write a recursive function for the sum of a nested list, draw its call tree for a small input, and name the base case.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Recursion",
+     "url": "https://www.khanacademy.org/computing/computer-science/algorithms/recursive-algorithms/a/recursion"
+    },
+    {
+     "title": "Erickson, Algorithms, ch. 1 Recursion (sections 1.1-1.3)",
+     "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/01-recursion.pdf"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.algorithms.sorting-merge-sort",
+   "name": "Sorting in n log n: merge sort",
+   "kind": "atom",
+   "definition": "Split the list in half, sort each half recursively, merge the two sorted halves in one pass; log n levels of n work each.",
+   "necessity": "cs.algorithms-complexity: the B4 and B8 definitions list sorting; picking the most frequent pair or the top results by sorting is the baseline the heap improves on.",
+   "used_in": [
+    {
+     "claim": "Exact dedup 'groups documents with identical hashes'; posting lists in a code-search index are kept sorted so that combining them runs 'in linear time'.",
+     "title": "Regular Expression Matching with a Trigram Index, or How Google Code Search Worked (Russ Cox)",
+     "year": 2012,
+     "url": "https://swtch.com/~rsc/regexp/regexp4.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can merge two sorted lists by hand, explain why merge sort does about n log2 n comparisons, and use sorted(key=...) to rank dict items by count.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Merge sort (divide and conquer)",
+     "url": "https://www.khanacademy.org/computing/computer-science/algorithms/merge-sort/a/divide-and-conquer-algorithms"
+    },
+    {
+     "title": "MIT 6.006 Lecture 3: Sets and Sorting",
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-3-sets-and-sorting/"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": "The first half of the used_in claim is from the NeMo Curator page (fetched), the second from Cox."
+  },
+  {
+   "id": "cs.data-structures.binary-trees",
+   "name": "Binary trees: nodes, children, depth, leaves",
+   "kind": "atom",
+   "definition": "A tree where each node has at most two children; a full tree of depth d has 2^d leaves, so n leaves need depth about log2 n; a root-to-leaf path is a string of left/right choices.",
+   "necessity": "cs.algorithms-complexity: the heap behind top-k is a binary tree; 'prefix codes are binary trees' (edge to source coding); B8 lists trees.",
+   "used_in": [
+    {
+     "claim": "Predictive models 'can be transformed into lossless compressors', whose codewords are root-to-leaf paths in a binary code tree.",
+     "title": "Language Modeling Is Compression (Deletang et al.)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2309.10668",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can draw the binary tree for the prefix code {0, 10, 110, 111}, give its depth, and say how many leaves a full tree of depth 10 has.",
+   "learn_from": [
+    {
+     "title": "MIT 6.006 Lecture 6: Binary Trees, Part 1",
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-6-binary-trees-part-1/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.algorithms.heaps-top-k",
+   "name": "Heaps and top-k selection in O(n log k)",
+   "kind": "atom",
+   "definition": "A binary heap keeps the smallest (or largest) item on top with O(log n) insert and remove; a heap of size k scanned over n items yields the k largest in O(n log k).",
+   "necessity": "cs.algorithms-complexity: the B2 check ends 'implement top-k selection in O(n log k)'; priority queues are named in B4.",
+   "used_in": [
+    {
+     "claim": "Anthropic's sampling used an approximate top-k as 'a performance optimization that quickly finds the highest probability tokens' and then switched to exact top-k.",
+     "title": "Anthropic: A postmortem of three recent issues",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can return the 5 largest of a million numbers with heapq keeping a heap of size 5, and explain why this beats sorting everything.",
+   "learn_from": [
+    {
+     "title": "MIT 6.006 Lecture 8: Binary Heaps",
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-8-binary-heaps/"
+    },
+    {
+     "title": "Python docs: heapq (nlargest, theory section)",
+     "url": "https://docs.python.org/3/library/heapq.html"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.algorithms.greedy-algorithms",
+   "name": "Greedy algorithms: take the best available choice, repeat",
+   "kind": "atom",
+   "definition": "Build a solution step by step, each time taking the locally best option (largest count, lowest cost) and never undoing it.",
+   "necessity": "cs.algorithms-complexity: B2's definition lists greedy algorithms; BPE training is the greedy loop 'merge the most frequent pair'.",
+   "used_in": [
+    {
+     "claim": "BPE 'iteratively replaces (merges) the most frequent pair of bytes with a single, new unused index'.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can run three greedy BPE merges by hand on 'low low lower newest', breaking ties by a stated rule, and say why the result can depend on the tie rule.",
+   "learn_from": [
+    {
+     "title": "Erickson, Algorithms, ch. 4 Greedy Algorithms (sections 4.1-4.2)",
+     "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/04-greedy.pdf"
+    },
+    {
+     "title": "minbpe lecture notes (the merge loop)",
+     "url": "https://github.com/karpathy/minbpe/blob/master/lecture.md"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.algorithms.incremental-updates-and-caching",
+   "name": "Reuse instead of recompute: incremental updates and caches",
+   "kind": "atom",
+   "definition": "Keep the result of earlier work and update only what changed (running counts, cached prefixes) instead of recomputing from scratch; the cost is extra memory and keeping the stored result consistent.",
+   "necessity": "cs.algorithms-complexity: the B4 check 'reduce a naive BPE trainer's running time by maintaining pair counts incrementally'; KV and prompt caching are the same trade.",
+   "used_in": [
+    {
+     "claim": "BPE training is sped up 'by indexing the counts of all pairs and incrementally updating these counts' rather than re-counting the corpus after each merge.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "A prompt cache entry is 'a hash of the prefix ending at that block'; a hit requires '100 percent identical prompt segments'.",
+     "title": "Claude API docs: Prompt caching",
+     "year": 2026,
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can change a BPE trainer so that after a merge it updates only the pair counts next to the merged positions, and measure the speed-up.",
+   "learn_from": [
+    {
+     "title": "CS336 Assignment 1 handout, section 2, 'Optimizing the merging step'",
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.algorithms.memoisation",
+   "name": "Memoisation: store answers to repeated subproblems",
+   "kind": "atom",
+   "definition": "When a recursion asks the same question many times, store each answer the first time; the cost falls from the size of the call tree to the number of distinct questions.",
+   "necessity": "cs.algorithms-complexity: the B10 and B6 checks 'implement a dynamic-programming solution'; memoisation is the step that turns a recursion into one.",
+   "used_in": [
+    {
+     "claim": "Dynamic programming for MDPs computes each state's value once per sweep and reuses it for all predecessors.",
+     "title": "Sutton & Barto, Reinforcement Learning: An Introduction, 2nd ed., ch. 4 Dynamic Programming",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can memoise a recursive Fibonacci with a dict, count calls before and after for n = 30, and explain the difference.",
+   "learn_from": [
+    {
+     "title": "MIT 6.006 Lecture 15: Dynamic Programming, Part 1 (SRTBOT, Fib)",
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-15-dynamic-programming-part-1-srtbot-fib-dags-bowling/"
+    },
+    {
+     "title": "Python docs: functools.lru_cache",
+     "url": "https://docs.python.org/3/library/functools.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.algorithms.dynamic-programming-tables",
+   "name": "Dynamic programming: filling a table of subproblems in order",
+   "kind": "atom",
+   "definition": "Name the subproblems, write each in terms of smaller ones, and fill a table in an order where dependencies are ready; time is entries times work per entry, memory is the table kept.",
+   "necessity": "cs.algorithms-complexity: 'implement a dynamic-programming solution and state its time and space complexity' (B10); 'solve a shortest-path problem by dynamic programming' (B6).",
+   "used_in": [
+    {
+     "claim": "Value iteration sweeps a table of state values, updating each from its successors until it stops changing.",
+     "title": "Sutton & Barto, Reinforcement Learning: An Introduction, 2nd ed., ch. 4 Dynamic Programming",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can compute the cheapest path through a 5 x 5 grid of costs by filling a table, and state its time and memory in the grid size.",
+   "learn_from": [
+    {
+     "title": "MIT 6.006 Lecture 15: Dynamic Programming, Part 1",
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-15-dynamic-programming-part-1-srtbot-fib-dags-bowling/"
+    },
+    {
+     "title": "Erickson, Algorithms, ch. 3 Dynamic Programming (sections 3.1-3.4)",
+     "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/03-dynprog.pdf"
+    }
+   ],
+   "hours": 3,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.algorithms.graph-traversal-shortest-path",
+   "name": "Visiting a graph: breadth-first search and shortest paths",
+   "kind": "atom",
+   "definition": "Store a graph as a dict from node to neighbours; breadth-first search visits nodes in order of distance from the start, giving shortest paths in unweighted graphs in time proportional to nodes plus edges.",
+   "necessity": "cs.algorithms-complexity: the B6 check 'solve a shortest-path problem'; B10 lists 'search'.",
+   "used_in": [
+    {
+     "claim": "Bellman's equation is the shortest-path recurrence with rewards; MDP planning is search over a state graph.",
+     "title": "Sutton & Barto, Reinforcement Learning: An Introduction, 2nd ed., ch. 4 Dynamic Programming",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can run BFS by hand on a 7-node graph, list the visit order and distances, and implement it with a queue and a visited set.",
+   "learn_from": [
+    {
+     "title": "MIT 6.006 Lecture 9: Breadth-First Search",
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-9-breadth-first-search/"
+    },
+    {
+     "title": "Khan Academy: Breadth-first search",
+     "url": "https://www.khanacademy.org/computing/computer-science/algorithms/breadth-first-search/a/breadth-first-search-and-its-uses"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.algorithms.tree-search-branching-depth",
+   "name": "Search trees: b choices at each of d steps is b^d",
+   "kind": "atom",
+   "definition": "Exploring every sequence of d decisions with b options each visits b^d leaves; depth-first exploration needs memory only for the current path.",
+   "necessity": "cs.algorithms-complexity: 'branching factor and depth set the cost' (edge to rl.mcts-alphazero); brute-force search is the baseline in the definition of NP.",
+   "used_in": [
+    {
+     "claim": "AlphaZero replaces exhaustive game-tree search, whose size grows as branching factor to the power of depth, with a guided search over a small fraction of the tree.",
+     "title": "Mastering Chess and Shogi by Self-Play with a General RL Algorithm (AlphaZero)",
+     "year": 2017,
+     "url": "https://arxiv.org/abs/1712.01815",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can compute the number of leaves for b = 3, d = 10 and for b = 50,000 (a token vocabulary), d = 5, and explain why the second cannot be enumerated.",
+   "learn_from": [
+    {
+     "title": "Erickson, Algorithms, ch. 2 Backtracking (sections 2.1-2.3)",
+     "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/02-backtracking.pdf"
+    },
+    {
+     "title": "MIT 6.006 Lecture 10: Depth-First Search",
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-10-depth-first-search/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.algorithms.finite-state-machines",
+   "name": "Finite-state machines: states and a transition table",
+   "kind": "atom",
+   "definition": "A machine that is always in one of a few states and, for each input symbol, moves to the next state given by a table; it accepts an input if it ends in an accepting state.",
+   "necessity": "cs.algorithms-complexity: the B1 check requires Turing machines 'as the model of computation'; a Turing machine is a finite-state machine with a tape.",
+   "used_in": [
+    {
+     "claim": "With a linear number of reasoning steps a transformer decoder gains the ability to recognise all regular languages - exactly the languages of finite-state machines.",
+     "title": "The Expressive Power of Transformers with Chain of Thought (Merrill & Sabharwal)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2310.07923",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can draw a 2-state machine that accepts binary strings with an even number of 1s and trace it on 10110.",
+   "learn_from": [
+    {
+     "title": "MIT 18.404J Lecture 1: Introduction, Finite Automata, Regular Expressions",
+     "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/introduction-finite-automata-regular-expressions/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.algorithms.turing-machines",
+   "name": "Turing machines: a finite-state machine with an unbounded tape",
+   "kind": "atom",
+   "definition": "A finite control that reads and writes one tape cell per step and moves left or right; anything any program can compute can be computed by such a machine, and running time is its number of steps.",
+   "necessity": "cs.algorithms-complexity: B1's definition, 'Turing machines as the model of computation'; P, NP and undecidability are stated about them.",
+   "used_in": [
+    {
+     "claim": "Polynomial chain-of-thought steps make transformer decoders 'recognize exactly the class of polynomial-time solvable problems', a class defined by Turing-machine running time.",
+     "title": "The Expressive Power of Transformers with Chain of Thought (Merrill & Sabharwal)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2310.07923",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can trace a given 4-state Turing machine that adds 1 to a binary number for ten steps, writing the tape after each step.",
+   "learn_from": [
+    {
+     "title": "MIT 18.404J Lecture 5: CF Pumping Lemma, Turing Machines",
+     "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/cf-pumping-lemma-turing-machines/"
+    },
+    {
+     "title": "MIT 18.404J Lecture 6: TM Variants, Church-Turing Thesis",
+     "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/tm-variants-church-turing-thesis/"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.algorithms.decision-problems",
+   "name": "Decision problems: yes/no questions about an input string",
+   "kind": "atom",
+   "definition": "A decision problem is a set of input strings for which the answer is yes; an algorithm decides it if it always halts with the right answer; inputs are measured by their length n.",
+   "necessity": "cs.algorithms-complexity: 'define P and NP' and 'the halting problem is undecidable' are statements about decision problems.",
+   "used_in": [
+    {
+     "claim": "Expressivity results state which problems constant-depth transformers 'can solve' as classes of decision problems (AC0, TC0).",
+     "title": "Chain of Thought Empowers Transformers to Solve Inherently Serial Problems (Li et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2402.12875",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can restate 'find the shortest route' as a yes/no question with a bound, and say what the input string and its length are.",
+   "learn_from": [
+    {
+     "title": "MIT 6.006 Lecture 19: Complexity (decision problems, P, EXP, R)",
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-19-complexity/"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.algorithms.programs-as-data",
+   "name": "Programs are data: a program can take a program as input",
+   "kind": "atom",
+   "definition": "A program's text is a string, so one program can read, run or analyse another (an interpreter is such a program); a universal machine runs any machine from its description.",
+   "necessity": "cs.algorithms-complexity: the halting argument feeds a program its own text; Kolmogorov complexity is 'defined through universal Turing machines' (edge to theory.info.kolmogorov-mdl).",
+   "used_in": [
+    {
+     "claim": "A coding agent emits program text that a separate process then executes: 'executes actions with subprocess.run'.",
+     "title": "mini-swe-agent (SWE-agent team) README",
+     "year": 2025,
+     "url": "https://github.com/SWE-agent/mini-swe-agent",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a Python function that takes the source of another function as a string, runs it with exec on a given input, and returns its result.",
+   "learn_from": [
+    {
+     "title": "MIT 18.404J Lecture 6: TM Variants, Church-Turing Thesis (encodings, universal machine)",
+     "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/tm-variants-church-turing-thesis/"
+    },
+    {
+     "title": "Princeton IntroCS 5.2 Turing Machines (universality)",
+     "url": "https://introcs.cs.princeton.edu/java/52turing/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.algorithms.halting-problem",
+   "name": "The halting problem is undecidable",
+   "kind": "atom",
+   "definition": "No program can decide, for every program and input, whether it eventually stops: assuming one exists, build a program that does the opposite of what is predicted about itself, a contradiction.",
+   "necessity": "cs.algorithms-complexity: the B1 check ends 'explain why the halting problem is undecidable'.",
+   "used_in": [
+    {
+     "claim": "The best possible compressor (Kolmogorov complexity) is uncomputable by a halting-problem argument, which is why practical compression uses a fixed predictive model instead.",
+     "title": "Language Modeling Is Compression (Deletang et al.)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2309.10668",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can present the contradiction in five sentences using a hypothetical function halts(program, input) and a program that calls it on itself.",
+   "learn_from": [
+    {
+     "title": "MIT 18.404J Lecture 8: Undecidability",
+     "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-8-undecidability/"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": "The Deletang source states prediction-compression equivalence; the uncomputability link is from memory. Proof by contradiction is taught inside this atom; a logic-area atom could replace that part."
+  },
+  {
+   "id": "cs.algorithms.polynomial-time-and-p",
+   "name": "Polynomial time and the class P",
+   "kind": "atom",
+   "definition": "P is the set of decision problems solvable in at most n^k steps for some fixed k; it is the working definition of 'efficiently solvable' and does not depend on the reasonable machine model chosen.",
+   "necessity": "cs.algorithms-complexity: the B1 check 'define P and NP'.",
+   "used_in": [
+    {
+     "claim": "With polynomially many steps transformer decoders 'recognize exactly the class of polynomial-time solvable problems'.",
+     "title": "The Expressive Power of Transformers with Chain of Thought (Merrill & Sabharwal)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2310.07923",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can define P, give two problems in it with their running times, and explain why 2^n steps is not polynomial.",
+   "learn_from": [
+    {
+     "title": "MIT 18.404J Lecture 12: Time Complexity",
+     "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-12-time-complexity/"
+    },
+    {
+     "title": "MIT 6.006 Lecture 19: Complexity",
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-19-complexity/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.algorithms.np-and-verification",
+   "name": "NP: answers that can be checked quickly",
+   "kind": "atom",
+   "definition": "NP is the set of decision problems where a yes answer has a short certificate checkable in polynomial time (a filled Sudoku, a satisfying assignment); finding one may need searching exponentially many candidates.",
+   "necessity": "cs.algorithms-complexity: the B1 check 'define P and NP'.",
+   "used_in": [
+    {
+     "claim": "T steps of chain of thought let a constant-depth transformer 'solve any problem solvable by boolean circuits of size T': it writes the intermediate work that a one-pass model could only check.",
+     "title": "Chain of Thought Empowers Transformers to Solve Inherently Serial Problems (Li et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2402.12875",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can define NP by certificates, write a polynomial-time checker for a proposed subset-sum solution, and say how many subsets brute force must try.",
+   "learn_from": [
+    {
+     "title": "MIT 18.404J Lecture 14: P and NP, SAT, Poly-Time Reducibility",
+     "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-14-p-and-np-sat-poly-time-reducibility/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": "The quoted result is from the source; reading it as 'write the work versus check it' is my gloss."
+  },
+  {
+   "id": "cs.algorithms.reductions",
+   "name": "Reductions: solving one problem by translating it into another",
+   "kind": "atom",
+   "definition": "A reduction turns every instance of problem A into an instance of problem B with the same answer; then B is at least as hard as A, and a problem to which all of NP reduces is NP-hard.",
+   "necessity": "cs.algorithms-complexity: B1's definition ends with 'reductions'; hardness and completeness results in circuit complexity are stated by reduction.",
+   "used_in": [
+    {
+     "claim": "Circuit-class separations for transformers (AC0 inside TC0) are used by showing a known hard problem reduces to the task in question.",
+     "title": "Chain of Thought Empowers Transformers to Solve Inherently Serial Problems (Li et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2402.12875",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can reduce 'is there a duplicate in this list?' to sorting, and explain what a reduction from A to B tells you about B if A is known to be hard.",
+   "learn_from": [
+    {
+     "title": "MIT 18.404J Lecture 9: Reducibility",
+     "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-9-reducibility/"
+    },
+    {
+     "title": "Erickson, Algorithms, ch. 12 NP-Hardness (sections 12.1-12.5)",
+     "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/12-nphard.pdf"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": "The source states the class bounds; that such bounds are applied by reduction is standard practice, stated from memory."
+  },
+  {
+   "id": "cs.data-structures.inverted-index",
+   "name": "Inverted index: from each term to the places it occurs",
+   "kind": "atom",
+   "definition": "Precompute a dict from each word or character n-gram to the list of lines or documents containing it; a query intersects a few short lists instead of scanning everything.",
+   "necessity": "cs.algorithms-complexity: the B8 check 'choose an index structure for substring search over a million lines'.",
+   "used_in": [
+    {
+     "claim": "Code search keeps 'a posting list or inverted index, which lists, for every possible search term, the documents that contain that term'; with trigrams as terms a query is narrowed to a few candidate files that are then verified.",
+     "title": "Regular Expression Matching with a Trigram Index, or How Google Code Search Worked (Russ Cox)",
+     "year": 2012,
+     "url": "https://swtch.com/~rsc/regexp/regexp4.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "BPE training is sped up 'by indexing the counts of all pairs'.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can build a trigram index over 1,000 lines, answer a substring query by intersecting posting lists and verifying candidates, and compare its time with a full scan.",
+   "learn_from": [
+    {
+     "title": "Russ Cox: Regular Expression Matching with a Trigram Index (sections 'Indexed Word Search' and 'Indexed Regular Expression Search')",
+     "url": "https://swtch.com/~rsc/regexp/regexp4.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.data-structures.hash-functions",
+   "name": "Hash functions: any data to a fixed-size number",
+   "kind": "atom",
+   "definition": "A hash function turns any byte string into an integer of fixed size, deterministically, so that equal inputs give equal outputs and different inputs almost always differ; taking the remainder mod m picks one of m buckets.",
+   "necessity": "cs.data-structures.hashing: all three parts of the check (hash set, fingerprint, normalise-then-hash) start from what a hash function guarantees.",
+   "used_in": [
+    {
+     "claim": "A prompt-cache entry is 'a hash of the prefix'; 'changing any block at or before the breakpoint produces a different hash'.",
+     "title": "Claude API docs: Prompt caching",
+     "year": 2026,
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "tag": "fetched"
+    },
+    {
+     "claim": "FineWeb computes 'MinHashes using 112 hash functions in total'.",
+     "title": "The FineWeb Datasets (Penedo et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2406.17557v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a toy hash (sum of byte values times position, mod 1,000), show two different strings that collide, and explain why the same string always gives the same value.",
+   "learn_from": [
+    {
+     "title": "MIT 6.006 Lecture 4: Hashing",
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-4-hashing/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.data-structures.hash-tables",
+   "name": "Hash tables: constant-time lookup by key",
+   "kind": "atom",
+   "definition": "Store each key in the bucket chosen by its hash; lookup, insert and membership take about one step on average regardless of size; Python's dict and set are hash tables.",
+   "necessity": "cs.data-structures.hashing: 'deduplicate a list of strings with a hash set'; cs.algorithms-complexity: B2 and B8 list hash maps among the basic structures.",
+   "used_in": [
+    {
+     "claim": "Exact dedup 'groups documents with identical hashes'.",
+     "title": "NVIDIA NeMo Curator docs: Deduplication",
+     "year": 2026,
+     "url": "https://docs.nvidia.com/nemo/curator/latest/curate-text/process-data/deduplication.md",
+     "tag": "fetched"
+    },
+    {
+     "claim": "FineWeb's MinHash splits 112 hashes into '14 buckets of 8 hashes each'; documents sharing a bucket become candidate duplicates.",
+     "title": "The FineWeb Datasets (Penedo et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2406.17557v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can deduplicate a million strings with a set in one pass, and explain why it takes about n steps where comparing all pairs takes about n^2/2.",
+   "learn_from": [
+    {
+     "title": "MIT 6.006 Lecture 4: Hashing (chaining, expected O(1))",
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-4-hashing/"
+    },
+    {
+     "title": "Open Data Structures (Python ed.), ch. 5 Hash Tables",
+     "url": "https://opendatastructures.org/ods-python/5_Hash_Tables.html"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.data-structures.content-fingerprints",
+   "name": "Fingerprints: a short digest standing for the whole content",
+   "kind": "atom",
+   "definition": "A cryptographic hash such as MD5 (128 bits) or SHA-256 turns a document into a short digest, written in hex; equal digests are treated as equal content, so only digests need to be stored and compared.",
+   "necessity": "cs.data-structures.hashing: the check's '64-bit fingerprint over a billion items'; exact dedup at web scale stores digests, not documents.",
+   "used_in": [
+    {
+     "claim": "MAI removes 'exact duplicates using MD5 hashes', reducing the corpus from 794 billion to 423 billion documents, and uses 'SHA-256 question hashes' for its reasoning data.",
+     "title": "MAI-Thinking-1: Building a Hill-Climbing Machine (Microsoft AI), sec. 2.4.3, 3.2.3, B.1",
+     "year": 2026,
+     "url": "https://microsoft.ai/pdf/mai-thinking-1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NeMo Curator 'computes MD5 hashes for each document's text content'.",
+     "title": "NVIDIA NeMo Curator docs: Deduplication",
+     "year": 2026,
+     "url": "https://docs.nvidia.com/nemo/curator/latest/curate-text/process-data/deduplication.md",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the SHA-256 hex digest of two files with hashlib, tell from the digests whether the files are identical, and say how many bits and hex digits the digest has.",
+   "learn_from": [
+    {
+     "title": "Python docs: hashlib",
+     "url": "https://docs.python.org/3/library/hashlib.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.data-structures.collision-probability-birthday-bound",
+   "name": "How likely is an accidental collision: the birthday bound",
+   "kind": "atom",
+   "definition": "Among n random b-bit values there are about n^2/2 pairs and each pair collides with chance 1/2^b, so the expected number of collisions is about n^2 / 2^(b+1); collisions become likely near n = 2^(b/2).",
+   "necessity": "cs.data-structures.hashing: the check 'estimate the collision probability for a 64-bit fingerprint over a billion items'.",
+   "used_in": [
+    {
+     "claim": "Using 128-bit MD5 digests over hundreds of billions of documents keeps accidental merges negligible; the same count with a 64-bit value would not.",
+     "title": "MAI-Thinking-1: Building a Hill-Climbing Machine (Microsoft AI), sec. 2.4.3, 3.2.3, B.1",
+     "year": 2026,
+     "url": "https://microsoft.ai/pdf/mai-thinking-1.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can estimate the expected number of colliding pairs for 10^9 items with 64-bit and with 128-bit fingerprints, using powers of ten.",
+   "learn_from": [
+    {
+     "title": "Wikipedia: Birthday problem (approximations section)",
+     "url": "https://en.wikipedia.org/wiki/Birthday_problem"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": "The used_in claim's 64-bit comparison is my arithmetic (about 10^23 pairs against 2^64 values), not a statement in the source."
+  },
+  {
+   "id": "cs.data-structures.canonicalisation-before-hashing",
+   "name": "Normalise first: make equal content have equal bytes",
+   "kind": "atom",
+   "definition": "Hashes compare bytes exactly, so text that differs only in case, spacing, line endings or Unicode form must be rewritten to one canonical form before hashing, or duplicates are missed.",
+   "necessity": "cs.data-structures.hashing: the check ends 'explain why normalising text before hashing matters'.",
+   "used_in": [
+    {
+     "claim": "'We normalize documents by lowercasing and trimming whitespace, then remove exact duplicates using MD5 hashes.'",
+     "title": "MAI-Thinking-1: Building a Hill-Climbing Machine (Microsoft AI), sec. 2.4.3, 3.2.3, B.1",
+     "year": 2026,
+     "url": "https://microsoft.ai/pdf/mai-thinking-1.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can show two strings that print the same but hash differently, write a normalise() that makes their digests equal, and name one difference it should not erase.",
+   "learn_from": [
+    {
+     "title": "Unicode Standard Annex #15: Unicode Normalization Forms (section 1, Introduction)",
+     "url": "https://unicode.org/reports/tr15/"
+    },
+    {
+     "title": "Python docs: hashlib",
+     "url": "https://docs.python.org/3/library/hashlib.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.data-structures.hash-partitioning",
+   "name": "Partitioning by key hash: equal keys go to the same place",
+   "kind": "atom",
+   "definition": "Send each record to worker number hash(key) mod W; identical keys always land together and load spreads evenly, so each worker can group or deduplicate alone.",
+   "necessity": "cs.data-structures.hashing: the edge to data.distributed-processing - 'partitioning and shuffles route records by key hash so that duplicates meet on the same worker'.",
+   "used_in": [
+    {
+     "claim": "Llama 3 removes lines appearing 'more than 6 times in each bucket of 30M documents' - counting done per bucket.",
+     "title": "The Llama 3 Herd of Models",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "FineWeb deduplicates each crawl snapshot individually rather than globally, a choice of which records are brought together.",
+     "title": "The FineWeb Datasets (Penedo et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2406.17557v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can split a list of records into 4 shards by hash of a key, verify that equal keys share a shard, and report how even the shard sizes are.",
+   "learn_from": [
+    {
+     "title": "MIT 6.006 Lecture 4: Hashing (hash to a range, universal hashing)",
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-4-hashing/"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.text.bits-and-bytes",
+   "name": "Bits and bytes",
+   "kind": "atom",
+   "definition": "A bit is one 0-or-1 choice; n bits can tell 2^n things apart; a byte is 8 bits, a number from 0 to 255; file and memory sizes are counted in bytes.",
+   "necessity": "cs.text.unicode-utf8: 'any text is a sequence of byte values 0-255' cannot be said without bytes. Also feeds hashing, memory cost and float formats.",
+   "used_in": [
+    {
+     "claim": "'The 256-length byte vocabulary': byte values are integers in the range 0 to 255.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can say how many values 4, 8 and 16 bits can represent, and convert 200 to its 8-bit pattern and back.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Digital information (bits and bytes)",
+     "url": "https://www.khanacademy.org/computing/computers-and-internet/xcae6f4a7ff015e7d:digital-information"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.text.hexadecimal",
+   "name": "Hexadecimal: two digits per byte",
+   "kind": "atom",
+   "definition": "Base 16 with digits 0-9 and a-f; each hex digit is 4 bits, so a byte is exactly two hex digits (0x00 to 0xff); code points and digests are written this way.",
+   "necessity": "cs.text.unicode-utf8: code points are written U+00E9 and bytes as c3 a9; converting 'by hand' is done in hex.",
+   "used_in": [
+    {
+     "claim": "The handout shows UTF-8 output as Python bytes literals with \\x escapes, which are hex pairs.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can convert 0xe9 to decimal and binary, and write the byte 11000011 in hex.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: Hexadecimals",
+     "url": "https://www.mathsisfun.com/hexadecimals.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.text.ascii-table",
+   "name": "ASCII: the first 128 characters as numbers",
+   "kind": "atom",
+   "definition": "ASCII assigns the numbers 0-127 to English letters, digits, punctuation and control characters such as newline; each fits in one byte with the top bit 0.",
+   "necessity": "cs.text.unicode-utf8: UTF-8's one-byte range is ASCII, and legacy encodings differ only above 127, which is why mojibake hits accents and not English letters.",
+   "used_in": [
+    {
+     "claim": "The handout's first Unicode problem asks what chr(0) returns - an ASCII control character.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can look up the numbers for 'A', 'a', '0' and space, and decode the bytes 72 105 33.",
+   "learn_from": [
+    {
+     "title": "Wikipedia: ASCII (printable characters table)",
+     "url": "https://en.wikipedia.org/wiki/ASCII"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.text.unicode-code-points",
+   "name": "Unicode code points: one number per character",
+   "kind": "atom",
+   "definition": "Unicode gives every character of every script a number (code point), written U+ and hex; ord() and chr() convert; a code point is an abstract number, not yet bytes.",
+   "necessity": "cs.text.unicode-utf8: the check 'convert a string to code points'.",
+   "used_in": [
+    {
+     "claim": "'Unicode is a text encoding standard that maps characters to integer code points'; training on code points directly would need a vocabulary of about 150K sparse items.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can list the code points of 'naïve 牛 🙂' with ord, write them in U+ notation, and rebuild the string with chr.",
+   "learn_from": [
+    {
+     "title": "Python HOWTO: Unicode (Definitions; Python's Unicode Support)",
+     "url": "https://docs.python.org/3/howto/unicode.html"
+    },
+    {
+     "title": "CS336 Assignment 1 handout, section 2.1 The Unicode Standard",
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.text.utf8-encoding-rules",
+   "name": "UTF-8: the bit patterns for 1 to 4 bytes",
+   "kind": "atom",
+   "definition": "Code points up to 0x7f take one byte 0xxxxxxx; larger ones take a lead byte 110xxxxx, 1110xxxx or 11110xxx followed by continuation bytes 10xxxxxx, with the code point's bits filled in.",
+   "necessity": "cs.text.unicode-utf8: 'encode a string with accents, CJK characters and an emoji to UTF-8 bytes by hand-checking the lengths'.",
+   "used_in": [
+    {
+     "claim": "'One byte does not necessarily correspond to one Unicode character'; the tokenizer is trained on the UTF-8 byte sequence.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "'The BPE algorithm is byte-level because it runs on UTF-8 encoded strings.'",
+     "title": "minbpe (Karpathy): minimal byte-level BPE",
+     "year": 2024,
+     "url": "https://github.com/karpathy/minbpe",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can encode U+00E9, U+725B and U+1F642 into UTF-8 bytes on paper and confirm each with str.encode.",
+   "learn_from": [
+    {
+     "title": "Wikipedia: UTF-8, Description (code point to byte table and examples)",
+     "url": "https://en.wikipedia.org/wiki/UTF-8"
+    },
+    {
+     "title": "Python HOWTO: Unicode (Encodings)",
+     "url": "https://docs.python.org/3/howto/unicode.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.text.utf8-validity-and-boundaries",
+   "name": "Not every byte sequence is text: boundaries and invalid UTF-8",
+   "kind": "atom",
+   "definition": "A continuation byte cannot start a character and a lead byte must be followed by the right number of continuations, so cutting bytes at an arbitrary offset or decoding them one by one fails; decoders raise an error or insert U+FFFD.",
+   "necessity": "cs.text.unicode-utf8: 'explain why slicing bytes at an arbitrary offset can produce invalid text'.",
+   "used_in": [
+    {
+     "claim": "The handout asks why decoding a UTF-8 byte string one byte at a time is incorrect, and for 'a two-byte sequence that does not decode to any Unicode character'.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can give a byte slice of 'é牛' that fails to decode, explain which rule it breaks, and decode it with errors='replace'.",
+   "learn_from": [
+    {
+     "title": "CS336 Assignment 1 handout, section 2.2 Unicode Encodings (problem unicode2)",
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf"
+    },
+    {
+     "title": "Wikipedia: UTF-8, Error handling",
+     "url": "https://en.wikipedia.org/wiki/UTF-8"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.text.str-and-bytes",
+   "name": "str and bytes in code: encode, decode, round trip",
+   "kind": "atom",
+   "definition": "Text (str, code points) and bytes are different types; encode('utf-8') goes one way, decode the other; list(b) gives integers 0-255, so any string becomes a sequence over a 256-symbol alphabet and back without loss.",
+   "necessity": "cs.text.unicode-utf8: 'explain why a byte-level tokenizer never needs an unknown token' - every string is some sequence of the 256 byte values.",
+   "used_in": [
+    {
+     "claim": "'minbpe always allocates the 256 individual bytes as tokens, and then merges bytes as needed from there.'",
+     "title": "minbpe (Karpathy): minimal byte-level BPE",
+     "year": 2024,
+     "url": "https://github.com/karpathy/minbpe",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-V3's tokenizer 'employs Byte-level BPE' with a 128K vocabulary.",
+     "title": "DeepSeek-V3 Technical Report",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can turn any string into a list of ints 0-255 and back, show len(s) and len(s.encode()) differ for non-English text, and explain why no input can fall outside the 256 symbols.",
+   "learn_from": [
+    {
+     "title": "Python HOWTO: Unicode (The String Type; Converting to Bytes)",
+     "url": "https://docs.python.org/3/howto/unicode.html"
+    },
+    {
+     "title": "minbpe lecture notes",
+     "url": "https://github.com/karpathy/minbpe/blob/master/lecture.md"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.text.legacy-encodings-and-mojibake",
+   "name": "Other encodings and what a wrong decode looks like",
+   "kind": "atom",
+   "definition": "Before UTF-8, encodings such as Latin-1 and Windows-1252 used one byte per character with different meanings above 127; decoding UTF-8 bytes with one of them gives recognisable garbage (Ã© for é), and files can declare the wrong encoding.",
+   "necessity": "cs.text.unicode-utf8: 'recognise mojibake from a wrong decode'.",
+   "used_in": [
+    {
+     "claim": "'We infer document encodings rather than assuming UTF-8', for web data 'with legacy, missing, or incorrectly declared encodings'.",
+     "title": "MAI-Thinking-1: Building a Hill-Climbing Machine (Microsoft AI), sec. 2.4.3, 3.2.3, B.1",
+     "year": 2026,
+     "url": "https://microsoft.ai/pdf/mai-thinking-1.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can produce mojibake by decoding UTF-8 bytes as Latin-1, recognise the pattern in a sample, and reverse it.",
+   "learn_from": [
+    {
+     "title": "ftfy documentation: explanation of mojibake and how it is detected",
+     "url": "https://ftfy.readthedocs.io/en/latest/explain.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.text.unicode-normalisation",
+   "name": "One visible character, several code-point sequences: NFC and NFD",
+   "kind": "atom",
+   "definition": "é can be one code point (U+00E9) or e plus a combining accent (U+0065 U+0301); normalisation forms rewrite text to a single choice (NFC composed, NFD decomposed, NFKC also folding look-alikes).",
+   "necessity": "cs.text.unicode-utf8: B4's definition includes 'normalisation forms'; without it equal-looking strings give different bytes, tokens and hashes.",
+   "used_in": [
+    {
+     "claim": "Exact dedup hashes normalised text; two documents that differ only in composed versus decomposed accents would otherwise be kept as distinct.",
+     "title": "MAI-Thinking-1: Building a Hill-Climbing Machine (Microsoft AI), sec. 2.4.3, 3.2.3, B.1",
+     "year": 2026,
+     "url": "https://microsoft.ai/pdf/mai-thinking-1.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can build both forms of 'é', show they compare unequal and have different UTF-8 lengths, and make them equal with unicodedata.normalize.",
+   "learn_from": [
+    {
+     "title": "Python docs: unicodedata.normalize",
+     "url": "https://docs.python.org/3/library/unicodedata.html"
+    },
+    {
+     "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+     "url": "https://unicode.org/reports/tr15/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "MAI states lowercasing and whitespace trimming only; Unicode-form normalisation at MAI is not stated in the source."
+  },
+  {
+   "id": "math.numerics.fixed-width-integers",
+   "name": "Whole numbers in a fixed number of bits",
+   "kind": "atom",
+   "definition": "n bits hold the integers 0 to 2^n - 1 (or about half that range each side of zero when signed); representing a count up to N needs ceil(log2 N) bits; going past the top wraps or fails.",
+   "necessity": "math.numerics.floating-point: the B1 check 'say how many bits a position index needs for context length n'; the exponent field of a float is such an integer.",
+   "used_in": [
+    {
+     "claim": "Constant-bit against log-precision is the line between AC0 and TC0 for constant-depth transformers: log n bits are what it takes to index n positions.",
+     "title": "Chain of Thought Empowers Transformers to Solve Inherently Serial Problems (Li et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2402.12875",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can give the largest value of an unsigned 8-, 16- and 32-bit integer and the number of bits needed to index 1,000,000 positions.",
+   "learn_from": [
+    {
+     "title": "NumPy user guide: Data types (integer types, overflow)",
+     "url": "https://numpy.org/doc/stable/user/basics.types.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.numerics.binary-fractions",
+   "name": "Fractions in binary: halves, quarters, eighths",
+   "kind": "atom",
+   "definition": "Digits after the binary point are worth 1/2, 1/4, 1/8, ...; only fractions whose denominator is a power of 2 terminate, so 0.1 in binary repeats for ever, as 1/3 does in decimal.",
+   "necessity": "math.numerics.floating-point: 'explain why 0.1 + 0.2 != 0.3' - none of the three is exactly representable.",
+   "used_in": [
+    {
+     "claim": "Operations 'that should have agreed on the highest probability token were running at different precision levels': the same real number is stored as different binary fractions in bf16 and fp32.",
+     "title": "Anthropic: A postmortem of three recent issues",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write 0.625 in binary exactly, and show the first eight binary digits of 0.1 and why they never end.",
+   "learn_from": [
+    {
+     "title": "The Python Tutorial, ch. 15 Floating-Point Arithmetic: Issues and Limitations",
+     "url": "https://docs.python.org/3/tutorial/floatingpoint.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.numerics.scientific-notation",
+   "name": "Scientific notation: digits times a power of the base",
+   "kind": "atom",
+   "definition": "Write a number as a significand with one digit before the point times a power (6.02 x 10^23, or 1.01 x 2^3 in binary); the exponent sets the size, the significand's length sets the precision.",
+   "necessity": "math.numerics.floating-point: sign, exponent and mantissa are scientific notation in base 2.",
+   "used_in": [
+    {
+     "claim": "E4M3 and E5M2 trade bits between the exponent (range) and the mantissa (precision) within 8 bits.",
+     "title": "FP8 Formats for Deep Learning (Micikevicius et al.)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2209.05433",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write 0.00042 and 5,300,000 in scientific notation, and 6.5 as 1.101 x 2^2.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: Scientific Notation",
+     "url": "https://www.mathsisfun.com/numbers/scientific-notation.html"
+    },
+    {
+     "title": "Khan Academy: Scientific notation (8th grade)",
+     "url": "https://www.khanacademy.org/math/cc-eighth-grade-math/cc-8th-numbers-operations/cc-8th-scientific-notation/v/scientific-notation"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.numerics.sign-exponent-mantissa",
+   "name": "Decoding a float: sign, biased exponent, mantissa",
+   "kind": "atom",
+   "definition": "A float's bits are three fields: 1 sign bit, an exponent stored as an integer minus a bias, and mantissa bits that are the fraction after an implicit leading 1; value = (-1)^s x 1.m x 2^(e - bias).",
+   "necessity": "math.numerics.floating-point: 'decode a 16-bit float's bit pattern' (B2), 'decode a BF16 and an E4M3 bit pattern by hand' (B7).",
+   "used_in": [
+    {
+     "claim": "FP8 comes as 'E4M3 (4-bit exponent and 3-bit mantissa) and E5M2 (5-bit exponent and 2-bit mantissa)'.",
+     "title": "FP8 Formats for Deep Learning (Micikevicius et al.)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2209.05433",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-V3 'adopt[s] the E4M3 format on all tensors for higher precision'.",
+     "title": "DeepSeek-V3 Technical Report",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can decode the 16-bit pattern 0 10001 0100000000 to its decimal value and encode 0.15625 as a half-precision pattern.",
+   "learn_from": [
+    {
+     "title": "Floating Point Visually Explained (Fabien Sanglard)",
+     "url": "https://fabiensanglard.net/floating_point_visually_explained/"
+    },
+    {
+     "title": "float.exposed: interactive bit-pattern explorer (half, bfloat16, single)",
+     "url": "https://float.exposed/"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.numerics.float-formats-compared",
+   "name": "FP32, FP16, BF16, FP8 and FP4: bits, range, precision",
+   "kind": "atom",
+   "definition": "The same layout with different field widths: FP32 = 8 exponent + 23 mantissa bits, FP16 = 5 + 10, BF16 = 8 + 7, FP8 E4M3 = 4 + 3, E5M2 = 5 + 2, FP4 E2M1 = 2 + 1; exponent bits set largest and smallest value, mantissa bits set relative precision.",
+   "necessity": "math.numerics.floating-point: 'state the mantissa and exponent bits of FP32, BF16 and FP16' (B3); 'give each format's largest value, smallest normal and relative precision' (B7).",
+   "used_in": [
+    {
+     "claim": "gpt-oss quantises weights to MXFP4 so that the larger model 'fit[s] on a single 80GB GPU'.",
+     "title": "gpt-oss-120b & gpt-oss-20b Model Card",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2508.10925v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Claude computes next-token probabilities in bf16 while the vector processor is fp32-native.",
+     "title": "Anthropic: A postmortem of three recent issues",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fill in a table of exponent bits, mantissa bits, largest value and machine epsilon for FP32, FP16, BF16 and E4M3, and say which of FP16 and BF16 overflows first.",
+   "learn_from": [
+    {
+     "title": "Higham: What Is Bfloat16 Arithmetic? (comparison table with fp16, fp32)",
+     "url": "https://nhigham.com/2020/06/02/what-is-bfloat16-arithmetic/"
+    },
+    {
+     "title": "FP8 Formats for Deep Learning, sections 2-3 (E4M3, E5M2 tables)",
+     "url": "https://arxiv.org/abs/2209.05433"
+    }
+   ],
+   "hours": 2,
+   "status": "current",
+   "status_note": "FP8 and FP4 formats are recent (2022-2025) and still changing across hardware generations."
+  },
+  {
+   "id": "math.numerics.special-values-and-subnormals",
+   "name": "Zero, infinity, NaN and subnormal numbers",
+   "kind": "atom",
+   "definition": "The all-ones exponent encodes infinity and NaN (results of overflow and of undefined operations such as inf - inf); the all-zeros exponent encodes zero and subnormals, which fill the gap below the smallest normal number.",
+   "necessity": "math.numerics.floating-point: 'show a softmax overflow' - the visible symptom is inf and then NaN; 'smallest normal' in B7's check is defined against subnormals.",
+   "used_in": [
+    {
+     "claim": "'exp(v_i) can become inf for large values (then, inf / inf = NaN).'",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "E4M3 extends its range by not representing infinities and keeping a single NaN pattern.",
+     "title": "FP8 Formats for Deep Learning (Micikevicius et al.)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2209.05433",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can produce inf and NaN in NumPy from finite inputs, test for them with isinf and isnan, and say what x * 0 gives when x is inf.",
+   "learn_from": [
+    {
+     "title": "Higham: What Is IEEE Standard Arithmetic? (exceptions, subnormals)",
+     "url": "https://nhigham.com/2020/05/07/what-is-ieee-standard-arithmetic/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.numerics.relative-and-absolute-error",
+   "name": "Absolute and relative error",
+   "kind": "atom",
+   "definition": "Absolute error is |computed - true|; relative error divides it by |true|; floats keep relative error roughly constant across sizes, not absolute error.",
+   "necessity": "math.numerics.floating-point: 'relative precision' of a format (B7) and 'relative loss error below 0.25 %' are relative errors.",
+   "used_in": [
+    {
+     "claim": "'The relative loss error of our FP8-training model remains consistently below 0.25%' compared with BF16.",
+     "title": "DeepSeek-V3 Technical Report",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the absolute and relative error of 3.14 as an approximation of pi, and of 1,000,001 stored as 1,000,000.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: Percentage Error",
+     "url": "https://www.mathsisfun.com/numbers/percentage-error.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.numerics.rounding-and-machine-epsilon",
+   "name": "Rounding to the nearest float; spacing and machine epsilon",
+   "kind": "atom",
+   "definition": "Every result is rounded to the nearest representable number; neighbours near x are about x times 2^-(mantissa bits) apart; machine epsilon is that gap at 1.0 and bounds the relative error of one operation.",
+   "necessity": "math.numerics.floating-point: 'explain why 0.1 + 0.2 != 0.3' (three roundings that do not cancel).",
+   "used_in": [
+    {
+     "claim": "'Accumulation precision of FP8 GEMM on NVIDIA H800 GPUs is limited to retaining around 14 bits', far below FP32's mantissa.",
+     "title": "DeepSeek-V3 Technical Report",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can print 0.1 + 0.2 to 20 digits and explain each digit's origin, and compute machine epsilon for FP32, FP16 and BF16 from their mantissa widths.",
+   "learn_from": [
+    {
+     "title": "Higham: What Is Floating-Point Arithmetic? (spacing, unit roundoff)",
+     "url": "https://nhigham.com/2020/05/04/what-is-floating-point-arithmetic/"
+    },
+    {
+     "title": "The Python Tutorial, ch. 15 Floating-Point Arithmetic: Issues and Limitations",
+     "url": "https://docs.python.org/3/tutorial/floatingpoint.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.numerics.overflow-and-underflow",
+   "name": "Overflow and underflow",
+   "kind": "atom",
+   "definition": "A result larger than the format's maximum becomes inf (overflow); one smaller than its smallest number becomes 0 (underflow); exp() reaches both quickly: exp(12) already exceeds FP16's maximum of 65,504.",
+   "necessity": "math.numerics.floating-point: 'show exp(100) overflowing in half precision' (B2).",
+   "used_in": [
+    {
+     "claim": "float16 gradients that are too small 'will flush to zero (underflow), so the update for the corresponding parameters will be lost'; GradScaler exists to prevent this.",
+     "title": "PyTorch docs: Automatic Mixed Precision (torch.amp)",
+     "year": 2026,
+     "url": "https://docs.pytorch.org/docs/stable/amp.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The handout tells students to 'upcast your input to torch.float32 to prevent overflow when you square the input' in RMSNorm.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can find by experiment the smallest x for which exp(x) is inf in float16, float32 and float64, and the largest negative x for which exp(x) is 0.",
+   "learn_from": [
+    {
+     "title": "Goldberg, What Every Computer Scientist Should Know About Floating-Point Arithmetic (sections on exceptions, infinity)",
+     "url": "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html"
+    },
+    {
+     "title": "PyTorch docs: Automatic Mixed Precision (gradient scaling)",
+     "url": "https://docs.pytorch.org/docs/stable/amp.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.numerics.absorption-and-non-associativity",
+   "name": "Small plus large: absorption, and why order of addition matters",
+   "kind": "atom",
+   "definition": "When an addend is smaller than half the gap between floats near the running total it vanishes (1.0 + 1e-3 = 1.0 in BF16); therefore (a + b) + c can differ from a + (b + c).",
+   "necessity": "math.numerics.floating-point: 'show in code that 1.0 + 1e-3 equals 1.0 in BF16 but not in FP32' (B3); B1's definition names non-associativity.",
+   "used_in": [
+    {
+     "claim": "Llama 3 uses 'FP32 gradient accumulation during backward computation over multiple micro-batches'.",
+     "title": "The Llama 3 Herd of Models",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-V3 promotes partial sums to FP32 every 128 elements because FP8 accumulation keeps only about 14 bits.",
+     "title": "DeepSeek-V3 Technical Report",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can show 1.0 + 1e-3 == 1.0 in bfloat16 but not float32, and give three floats whose sum depends on the order of addition.",
+   "learn_from": [
+    {
+     "title": "Goldberg, What Every Computer Scientist Should Know About Floating-Point Arithmetic (rounding error; summation)",
+     "url": "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.numerics.catastrophic-cancellation",
+   "name": "Subtracting nearly equal numbers loses digits",
+   "kind": "atom",
+   "definition": "If a and b agree in their leading digits, a - b keeps only the trailing ones, so small relative errors in a and b become a large relative error in the difference.",
+   "necessity": "math.numerics.floating-point: B5's definition lists cancellation; naive log(exp(a) + exp(b)) and variance formulas fail this way.",
+   "used_in": [
+    {
+     "claim": "PyTorch autocast runs sum, log, exp, softmax and cross_entropy in float32 even inside a half-precision region, because their intermediate differences and sums lose too much at 16 bits.",
+     "title": "PyTorch docs: Automatic Mixed Precision (torch.amp)",
+     "year": 2026,
+     "url": "https://docs.pytorch.org/docs/stable/amp.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can evaluate (1 + 1e-8) - 1 in float32 and float64, state the relative error of each, and rewrite one formula to avoid the subtraction.",
+   "learn_from": [
+    {
+     "title": "Wikipedia: Catastrophic cancellation (worked examples)",
+     "url": "https://en.wikipedia.org/wiki/Catastrophic_cancellation"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "The AMP doc lists the float32 ops; the stated reason is my summary."
+  },
+  {
+   "id": "math.numerics.log-sum-exp",
+   "name": "The log-sum-exp trick: subtract the maximum first",
+   "kind": "atom",
+   "definition": "log(sum exp(x_i)) = m + log(sum exp(x_i - m)) with m = max x_i; after the shift the largest exponent is exp(0) = 1, so nothing overflows; the same shift makes softmax and cross-entropy finite.",
+   "necessity": "math.numerics.floating-point: 'show a softmax overflow and fix it with log-sum-exp' (B1, B2, B5).",
+   "used_in": [
+    {
+     "claim": "Softmax is implemented by 'subtract[ing] the largest entry of v from all elements of v, making the new largest entry 0'; cross-entropy must 'subtract the largest element for numerical stability'.",
+     "title": "Stanford CS336 Assignment 1 (Basics) handout, sections 2 (BPE tokenizer) and 3-4 (model, loss)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Chinchilla fits its scaling law by minimising a Huber loss on a log-sum-exp of three terms.",
+     "title": "Training Compute-Optimal Large Language Models (Hoffmann et al.), sec. 3.3",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.15556",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can show log(exp(1000) + exp(1001)) returning inf naively and 1001.313 with the shift, and write a softmax that is finite for logits of 10,000.",
+   "learn_from": [
+    {
+     "title": "Higham: What Is the Log-Sum-Exp Function?",
+     "url": "https://nhigham.com/2021/01/05/what-is-the-log-sum-exp-function/"
+    },
+    {
+     "title": "CS336 Assignment 1 handout, section 3.4.4 (softmax inside scaled dot-product attention) and 4.1 (cross-entropy loss)",
+     "url": "https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "Handout section numbers are from the 2026 PDF layout and may shift between course years."
+  },
+  {
+   "id": "math.numerics.float-dtypes-in-code",
+   "name": "Float types in code: dtypes, casting, inspecting bits",
+   "kind": "atom",
+   "definition": "Arrays carry a dtype (float64, float32, float16; bfloat16 in PyTorch); astype/to converts with rounding; np.finfo reports max, tiny and eps; struct or .view shows the raw bits.",
+   "necessity": "math.numerics.floating-point: every check says 'show in code' - you must be able to create a value in a chosen format and look at it.",
+   "used_in": [
+    {
+     "claim": "Autocast uses 'torch.float16 for CUDA and torch.bfloat16 for CPU' by default.",
+     "title": "PyTorch docs: Automatic Mixed Precision (torch.amp)",
+     "year": 2026,
+     "url": "https://docs.pytorch.org/docs/stable/amp.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The fix after the top-k incident 'standardized some additional operations on fp32 precision'.",
+     "title": "Anthropic: A postmortem of three recent issues",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can cast 0.1 to float16, float32 and float64, print each to 20 digits and as a bit pattern, and read eps and max for each from finfo.",
+   "learn_from": [
+    {
+     "title": "NumPy user guide: Data types",
+     "url": "https://numpy.org/doc/stable/user/basics.types.html"
+    },
+    {
+     "title": "NumPy reference: numpy.finfo",
+     "url": "https://numpy.org/doc/stable/reference/generated/numpy.finfo.html"
+    },
+    {
+     "title": "Python docs: struct (pack/unpack floats)",
+     "url": "https://docs.python.org/3/library/struct.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  }
+ ],
+ "edges": [
+  [
+   "elem.step-by-step-instructions",
+   "cs.programming.running-a-program",
+   "a program is a list of steps executed in order"
+  ],
+  [
+   "elem.files-and-folders",
+   "cs.programming.running-a-program",
+   "the program is a file you must save and find"
+  ],
+  [
+   "cs.programming.running-a-program",
+   "cs.programming.values-variables-types",
+   "you need to run statements to see values"
+  ],
+  [
+   "elem.variables-and-expressions",
+   "cs.programming.values-variables-types",
+   "a variable is a name standing for a value"
+  ],
+  [
+   "elem.order-of-operations",
+   "cs.programming.values-variables-types",
+   "expressions are evaluated in precedence order"
+  ],
+  [
+   "cs.programming.values-variables-types",
+   "cs.programming.conditionals-booleans",
+   "conditions compare values"
+  ],
+  [
+   "elem.if-then-logic",
+   "cs.programming.conditionals-booleans",
+   "if/else is an if-then rule"
+  ],
+  [
+   "cs.programming.conditionals-booleans",
+   "cs.programming.loops",
+   "a loop stops or branches on a condition"
+  ],
+  [
+   "elem.patterns-and-sequences",
+   "cs.programming.loops",
+   "a loop walks a sequence item by item"
+  ],
+  [
+   "elem.counting-and-place-value",
+   "cs.programming.loops",
+   "accumulators count and index"
+  ],
+  [
+   "cs.programming.values-variables-types",
+   "cs.programming.functions",
+   "arguments and return values are values bound to names"
+  ],
+  [
+   "elem.functions-as-rules",
+   "cs.programming.functions",
+   "a function is an input-to-output rule"
+  ],
+  [
+   "cs.programming.values-variables-types",
+   "cs.programming.strings",
+   "a string is a value type"
+  ],
+  [
+   "elem.counting-and-place-value",
+   "cs.programming.strings",
+   "characters are addressed by position counted from 0"
+  ],
+  [
+   "cs.programming.loops",
+   "cs.programming.lists-indexing-slicing",
+   "lists are processed by loops"
+  ],
+  [
+   "elem.counting-and-place-value",
+   "cs.programming.lists-indexing-slicing",
+   "zero-based positions and lengths"
+  ],
+  [
+   "cs.programming.lists-indexing-slicing",
+   "cs.programming.dictionaries-sets",
+   "dicts are built by looping over lists"
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "cs.programming.dictionaries-sets",
+   "a dict is a two-column lookup table"
+  ],
+  [
+   "elem.sorting-and-grouping",
+   "cs.programming.dictionaries-sets",
+   "counting by key is grouping"
+  ],
+  [
+   "cs.programming.functions",
+   "cs.programming.classes-objects",
+   "methods are functions"
+  ],
+  [
+   "cs.programming.dictionaries-sets",
+   "cs.programming.classes-objects",
+   "an object's attributes are named fields"
+  ],
+  [
+   "cs.programming.functions",
+   "cs.programming.names-and-function-objects",
+   "it is about what a function name refers to"
+  ],
+  [
+   "cs.programming.modules-packages-environments",
+   "cs.programming.names-and-function-objects",
+   "the names live in module namespaces"
+  ],
+  [
+   "cs.programming.strings",
+   "cs.programming.files-text-io",
+   "file contents are strings"
+  ],
+  [
+   "cs.programming.loops",
+   "cs.programming.files-text-io",
+   "files are read line by line in a loop"
+  ],
+  [
+   "elem.files-and-folders",
+   "cs.programming.files-text-io",
+   "you must know where the file is"
+  ],
+  [
+   "cs.programming.files-text-io",
+   "cs.programming.structured-data-json-csv",
+   "the records are lines of a file"
+  ],
+  [
+   "cs.programming.dictionaries-sets",
+   "cs.programming.structured-data-json-csv",
+   "a record is a dict"
+  ],
+  [
+   "cs.programming.lists-indexing-slicing",
+   "cs.programming.structured-data-json-csv",
+   "a dataset is a list of records"
+  ],
+  [
+   "cs.programming.functions",
+   "cs.programming.exceptions-tracebacks",
+   "the traceback is the stack of function calls"
+  ],
+  [
+   "cs.programming.running-a-program",
+   "cs.programming.command-line-scripts",
+   "a script is a program started from the shell"
+  ],
+  [
+   "elem.files-and-folders",
+   "cs.programming.command-line-scripts",
+   "paths and working directory"
+  ],
+  [
+   "cs.programming.functions",
+   "cs.programming.modules-packages-environments",
+   "a module is a file of functions"
+  ],
+  [
+   "cs.programming.command-line-scripts",
+   "cs.programming.modules-packages-environments",
+   "environments are created and activated in the shell"
+  ],
+  [
+   "cs.programming.command-line-scripts",
+   "cs.programming.subprocesses",
+   "a subprocess is a command line you launch from code"
+  ],
+  [
+   "cs.programming.strings",
+   "cs.programming.subprocesses",
+   "captured output is text to parse"
+  ],
+  [
+   "cs.programming.exceptions-tracebacks",
+   "cs.programming.subprocesses",
+   "timeouts and failures arrive as exceptions"
+  ],
+  [
+   "cs.programming.functions",
+   "cs.programming.assert-and-test-functions",
+   "a test calls a function"
+  ],
+  [
+   "cs.programming.conditionals-booleans",
+   "cs.programming.assert-and-test-functions",
+   "an assertion is a boolean claim"
+  ],
+  [
+   "cs.programming.loops",
+   "cs.programming.iterators-generators-streaming",
+   "a for loop consumes an iterator"
+  ],
+  [
+   "cs.programming.files-text-io",
+   "cs.programming.iterators-generators-streaming",
+   "the stream is a file"
+  ],
+  [
+   "cs.programming.functions",
+   "cs.programming.iterators-generators-streaming",
+   "a generator is a function with yield"
+  ],
+  [
+   "cs.programming.lists-indexing-slicing",
+   "cs.programming.numpy-arrays",
+   "arrays generalise list indexing"
+  ],
+  [
+   "cs.programming.modules-packages-environments",
+   "cs.programming.numpy-arrays",
+   "NumPy is an installed package"
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "cs.programming.numpy-arrays",
+   "a 2-D array is a table of rows and columns"
+  ],
+  [
+   "cs.programming.numpy-arrays",
+   "cs.programming.numpy-vectorisation-broadcasting",
+   "it operates on arrays"
+  ],
+  [
+   "cs.programming.loops",
+   "cs.programming.numpy-vectorisation-broadcasting",
+   "you must know the loop you are replacing"
+  ],
+  [
+   "cs.programming.numpy-arrays",
+   "cs.programming.plotting-line-and-log-axes",
+   "the data to plot are arrays"
+  ],
+  [
+   "elem.coordinate-plane",
+   "cs.programming.plotting-line-and-log-axes",
+   "a plot places points by x and y"
+  ],
+  [
+   "elem.powers-and-roots",
+   "cs.programming.plotting-line-and-log-axes",
+   "a log axis steps by powers of ten"
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "cs.programming.plotting-line-and-log-axes",
+   "you read values off the chart"
+  ],
+  [
+   "cs.programming.values-variables-types",
+   "cs.programming.bitwise-operations",
+   "the operators act on integers"
+  ],
+  [
+   "elem.binary-numbers",
+   "cs.programming.bitwise-operations",
+   "you must read numbers as bits"
+  ],
+  [
+   "cs.programming.loops",
+   "cs.algorithms.counting-operations",
+   "you count how often loop bodies run"
+  ],
+  [
+   "elem.multiplication-division",
+   "cs.algorithms.counting-operations",
+   "nested counts multiply"
+  ],
+  [
+   "elem.variables-and-expressions",
+   "cs.algorithms.counting-operations",
+   "the count is a formula in n"
+  ],
+  [
+   "elem.multiplication-division",
+   "cs.algorithms.logarithm-as-repeated-halving",
+   "halving is dividing by 2"
+  ],
+  [
+   "elem.powers-and-roots",
+   "cs.algorithms.logarithm-as-repeated-halving",
+   "it undoes 2^k"
+  ],
+  [
+   "cs.algorithms.counting-operations",
+   "cs.algorithms.growth-rates-compared",
+   "the formulas being compared are step counts"
+  ],
+  [
+   "cs.algorithms.logarithm-as-repeated-halving",
+   "cs.algorithms.growth-rates-compared",
+   "log n is one of the rates"
+  ],
+  [
+   "elem.powers-and-roots",
+   "cs.algorithms.growth-rates-compared",
+   "n^2 and 2^n are powers"
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "cs.algorithms.growth-rates-compared",
+   "the comparison is a table"
+  ],
+  [
+   "cs.algorithms.growth-rates-compared",
+   "cs.algorithms.big-o-notation",
+   "big-O ranks formulas by growth rate"
+  ],
+  [
+   "cs.algorithms.counting-operations",
+   "cs.algorithms.big-o-notation",
+   "it summarises a step count"
+  ],
+  [
+   "cs.algorithms.counting-operations",
+   "cs.algorithms.memory-cost",
+   "you count stored items the same way as steps"
+  ],
+  [
+   "cs.text.bits-and-bytes",
+   "cs.algorithms.memory-cost",
+   "sizes are measured in bytes"
+  ],
+  [
+   "cs.algorithms.counting-operations",
+   "cs.algorithms.summing-costs-over-steps",
+   "the per-step cost is a step count"
+  ],
+  [
+   "elem.patterns-and-sequences",
+   "cs.algorithms.summing-costs-over-steps",
+   "1, 2, 3, ... is a sequence"
+  ],
+  [
+   "elem.addition-subtraction",
+   "cs.algorithms.summing-costs-over-steps",
+   "the total is a long sum"
+  ],
+  [
+   "cs.programming.functions",
+   "cs.algorithms.measuring-running-time",
+   "you time a function call"
+  ],
+  [
+   "cs.programming.loops",
+   "cs.algorithms.measuring-running-time",
+   "repeat runs and vary n"
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "cs.algorithms.measuring-running-time",
+   "results are a table of n against seconds"
+  ],
+  [
+   "elem.estimation-and-orders-of-magnitude",
+   "cs.algorithms.measuring-running-time",
+   "ratios are judged roughly"
+  ],
+  [
+   "cs.programming.functions",
+   "cs.algorithms.recursion",
+   "a recursive function is a function"
+  ],
+  [
+   "elem.patterns-and-sequences",
+   "cs.algorithms.recursion",
+   "each case is defined from the previous one"
+  ],
+  [
+   "cs.algorithms.recursion",
+   "cs.algorithms.sorting-merge-sort",
+   "merge sort is recursive"
+  ],
+  [
+   "cs.programming.lists-indexing-slicing",
+   "cs.algorithms.sorting-merge-sort",
+   "it rearranges a list"
+  ],
+  [
+   "elem.sorting-and-grouping",
+   "cs.algorithms.sorting-merge-sort",
+   "the goal is an ordered list"
+  ],
+  [
+   "cs.algorithms.logarithm-as-repeated-halving",
+   "cs.algorithms.sorting-merge-sort",
+   "the number of levels is log2 n"
+  ],
+  [
+   "elem.powers-and-roots",
+   "cs.data-structures.binary-trees",
+   "levels double: 1, 2, 4, 8 nodes"
+  ],
+  [
+   "cs.algorithms.logarithm-as-repeated-halving",
+   "cs.data-structures.binary-trees",
+   "depth is log2 of the number of leaves"
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "cs.data-structures.binary-trees",
+   "a tree is read as a diagram"
+  ],
+  [
+   "cs.data-structures.binary-trees",
+   "cs.algorithms.heaps-top-k",
+   "a heap is a binary tree stored in a list"
+  ],
+  [
+   "cs.programming.lists-indexing-slicing",
+   "cs.algorithms.heaps-top-k",
+   "it lives in an array"
+  ],
+  [
+   "cs.algorithms.big-o-notation",
+   "cs.algorithms.heaps-top-k",
+   "the claim is an O(n log k) bound"
+  ],
+  [
+   "cs.programming.loops",
+   "cs.algorithms.greedy-algorithms",
+   "greedy is a repeat-until loop"
+  ],
+  [
+   "cs.programming.dictionaries-sets",
+   "cs.algorithms.greedy-algorithms",
+   "the choice is the max over a table of counts"
+  ],
+  [
+   "cs.programming.dictionaries-sets",
+   "cs.algorithms.incremental-updates-and-caching",
+   "the stored results live in a dict"
+  ],
+  [
+   "cs.algorithms.counting-operations",
+   "cs.algorithms.incremental-updates-and-caching",
+   "you compare recompute cost with update cost"
+  ],
+  [
+   "cs.algorithms.recursion",
+   "cs.algorithms.memoisation",
+   "it speeds up a recursion"
+  ],
+  [
+   "cs.programming.dictionaries-sets",
+   "cs.algorithms.memoisation",
+   "answers are stored by key"
+  ],
+  [
+   "cs.algorithms.memoisation",
+   "cs.algorithms.dynamic-programming-tables",
+   "the table is the memo filled bottom-up"
+  ],
+  [
+   "cs.programming.lists-indexing-slicing",
+   "cs.algorithms.dynamic-programming-tables",
+   "the table is a list of lists"
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "cs.algorithms.dynamic-programming-tables",
+   "you read and fill a grid"
+  ],
+  [
+   "cs.algorithms.big-o-notation",
+   "cs.algorithms.dynamic-programming-tables",
+   "you state its time and space"
+  ],
+  [
+   "math.discrete.graphs",
+   "cs.algorithms.graph-traversal-shortest-path",
+   "nodes, edges and paths are defined there"
+  ],
+  [
+   "cs.programming.dictionaries-sets",
+   "cs.algorithms.graph-traversal-shortest-path",
+   "adjacency dict and visited set"
+  ],
+  [
+   "cs.programming.lists-indexing-slicing",
+   "cs.algorithms.graph-traversal-shortest-path",
+   "the frontier is a queue"
+  ],
+  [
+   "cs.algorithms.recursion",
+   "cs.algorithms.tree-search-branching-depth",
+   "the search is a recursive exploration"
+  ],
+  [
+   "cs.algorithms.growth-rates-compared",
+   "cs.algorithms.tree-search-branching-depth",
+   "b^d is exponential growth"
+  ],
+  [
+   "elem.powers-and-roots",
+   "cs.algorithms.tree-search-branching-depth",
+   "b^d is a power"
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "cs.algorithms.finite-state-machines",
+   "the machine is a table: state and symbol give next state"
+  ],
+  [
+   "elem.if-then-logic",
+   "cs.algorithms.finite-state-machines",
+   "each row is an if-then rule"
+  ],
+  [
+   "elem.step-by-step-instructions",
+   "cs.algorithms.finite-state-machines",
+   "it reads input one symbol per step"
+  ],
+  [
+   "cs.algorithms.finite-state-machines",
+   "cs.algorithms.turing-machines",
+   "the control is a finite-state machine"
+  ],
+  [
+   "elem.step-by-step-instructions",
+   "cs.algorithms.turing-machines",
+   "it runs one fixed step at a time"
+  ],
+  [
+   "cs.programming.functions",
+   "cs.algorithms.decision-problems",
+   "a decider is a function returning True or False"
+  ],
+  [
+   "cs.programming.strings",
+   "cs.algorithms.decision-problems",
+   "inputs are strings"
+  ],
+  [
+   "elem.if-then-logic",
+   "cs.algorithms.decision-problems",
+   "answers are true or false"
+  ],
+  [
+   "cs.programming.functions",
+   "cs.algorithms.programs-as-data",
+   "the things being passed are functions"
+  ],
+  [
+   "cs.programming.strings",
+   "cs.algorithms.programs-as-data",
+   "program text is a string"
+  ],
+  [
+   "cs.algorithms.programs-as-data",
+   "cs.algorithms.halting-problem",
+   "the argument feeds a program its own text"
+  ],
+  [
+   "cs.algorithms.decision-problems",
+   "cs.algorithms.halting-problem",
+   "undecidable means no decider exists"
+  ],
+  [
+   "cs.algorithms.turing-machines",
+   "cs.algorithms.halting-problem",
+   "the statement is about all machines"
+  ],
+  [
+   "elem.if-then-logic",
+   "cs.algorithms.halting-problem",
+   "it is an argument by contradiction"
+  ],
+  [
+   "cs.algorithms.big-o-notation",
+   "cs.algorithms.polynomial-time-and-p",
+   "polynomial time is an O(n^k) bound"
+  ],
+  [
+   "cs.algorithms.decision-problems",
+   "cs.algorithms.polynomial-time-and-p",
+   "P is a set of decision problems"
+  ],
+  [
+   "cs.algorithms.turing-machines",
+   "cs.algorithms.polynomial-time-and-p",
+   "steps are counted on a Turing machine"
+  ],
+  [
+   "cs.algorithms.polynomial-time-and-p",
+   "cs.algorithms.np-and-verification",
+   "the checker runs in polynomial time"
+  ],
+  [
+   "cs.algorithms.tree-search-branching-depth",
+   "cs.algorithms.np-and-verification",
+   "brute force over certificates is exponential"
+  ],
+  [
+   "cs.algorithms.decision-problems",
+   "cs.algorithms.reductions",
+   "a reduction maps instances to instances"
+  ],
+  [
+   "cs.programming.functions",
+   "cs.algorithms.reductions",
+   "the translation is a function"
+  ],
+  [
+   "cs.algorithms.polynomial-time-and-p",
+   "cs.algorithms.reductions",
+   "the translation must itself be polynomial-time"
+  ],
+  [
+   "cs.programming.dictionaries-sets",
+   "cs.data-structures.inverted-index",
+   "the index is a dict of lists"
+  ],
+  [
+   "cs.programming.strings",
+   "cs.data-structures.inverted-index",
+   "terms are substrings"
+  ],
+  [
+   "cs.programming.lists-indexing-slicing",
+   "cs.data-structures.inverted-index",
+   "posting lists are sorted lists that you intersect"
+  ],
+  [
+   "cs.text.str-and-bytes",
+   "cs.data-structures.hash-functions",
+   "a string must become bytes before it is hashed"
+  ],
+  [
+   "cs.text.bits-and-bytes",
+   "cs.data-structures.hash-functions",
+   "the output is a fixed number of bits"
+  ],
+  [
+   "elem.multiplication-division",
+   "cs.data-structures.hash-functions",
+   "bucket = remainder after dividing by m"
+  ],
+  [
+   "cs.programming.functions",
+   "cs.data-structures.hash-functions",
+   "a hash is a deterministic function"
+  ],
+  [
+   "cs.data-structures.hash-functions",
+   "cs.data-structures.hash-tables",
+   "the bucket is chosen by a hash"
+  ],
+  [
+   "cs.programming.lists-indexing-slicing",
+   "cs.data-structures.hash-tables",
+   "buckets are slots of an array"
+  ],
+  [
+   "cs.programming.dictionaries-sets",
+   "cs.data-structures.hash-tables",
+   "dict and set are what you use"
+  ],
+  [
+   "cs.algorithms.big-o-notation",
+   "cs.data-structures.hash-tables",
+   "the benefit is O(1) against O(n)"
+  ],
+  [
+   "cs.data-structures.hash-functions",
+   "cs.data-structures.content-fingerprints",
+   "a fingerprint is a hash with a large output"
+  ],
+  [
+   "cs.text.hexadecimal",
+   "cs.data-structures.content-fingerprints",
+   "digests are written in hex"
+  ],
+  [
+   "cs.text.str-and-bytes",
+   "cs.data-structures.content-fingerprints",
+   "you hash the encoded bytes of the text"
+  ],
+  [
+   "cs.algorithms.counting-operations",
+   "cs.data-structures.collision-probability-birthday-bound",
+   "the number of pairs is n(n-1)/2"
+  ],
+  [
+   "elem.chance-and-likelihood",
+   "cs.data-structures.collision-probability-birthday-bound",
+   "each pair collides with a small chance"
+  ],
+  [
+   "elem.powers-and-roots",
+   "cs.data-structures.collision-probability-birthday-bound",
+   "2^64 and 2^128"
+  ],
+  [
+   "elem.estimation-and-orders-of-magnitude",
+   "cs.data-structures.collision-probability-birthday-bound",
+   "the answer is an order of magnitude"
+  ],
+  [
+   "elem.fractions-ratios-percentages",
+   "cs.data-structures.collision-probability-birthday-bound",
+   "a probability is a ratio"
+  ],
+  [
+   "cs.data-structures.content-fingerprints",
+   "cs.data-structures.canonicalisation-before-hashing",
+   "it is done so that fingerprints match"
+  ],
+  [
+   "cs.programming.strings",
+   "cs.data-structures.canonicalisation-before-hashing",
+   "lower(), strip() and replace() do the rewriting"
+  ],
+  [
+   "cs.text.unicode-normalisation",
+   "cs.data-structures.canonicalisation-before-hashing",
+   "the same visible text can have different code points"
+  ],
+  [
+   "cs.data-structures.hash-functions",
+   "cs.data-structures.hash-partitioning",
+   "the shard is hash mod W"
+  ],
+  [
+   "elem.sorting-and-grouping",
+   "cs.data-structures.hash-partitioning",
+   "the goal is to group equal keys"
+  ],
+  [
+   "elem.binary-numbers",
+   "cs.text.bits-and-bytes",
+   "a byte is an 8-digit binary number"
+  ],
+  [
+   "elem.powers-and-roots",
+   "cs.text.bits-and-bytes",
+   "n bits give 2^n values"
+  ],
+  [
+   "cs.text.bits-and-bytes",
+   "cs.text.hexadecimal",
+   "one hex digit is four bits"
+  ],
+  [
+   "elem.counting-and-place-value",
+   "cs.text.hexadecimal",
+   "it is place value in base 16"
+  ],
+  [
+   "cs.text.bits-and-bytes",
+   "cs.text.ascii-table",
+   "each ASCII character is one byte"
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "cs.text.ascii-table",
+   "it is a lookup table"
+  ],
+  [
+   "cs.text.ascii-table",
+   "cs.text.unicode-code-points",
+   "code points 0-127 are ASCII"
+  ],
+  [
+   "cs.text.hexadecimal",
+   "cs.text.unicode-code-points",
+   "code points are written in hex"
+  ],
+  [
+   "cs.programming.strings",
+   "cs.text.unicode-code-points",
+   "a str is a sequence of code points"
+  ],
+  [
+   "cs.text.unicode-code-points",
+   "cs.text.utf8-encoding-rules",
+   "it encodes code points"
+  ],
+  [
+   "cs.programming.bitwise-operations",
+   "cs.text.utf8-encoding-rules",
+   "bits are placed by shift and mask"
+  ],
+  [
+   "cs.text.bits-and-bytes",
+   "cs.text.utf8-encoding-rules",
+   "the output is bytes"
+  ],
+  [
+   "cs.text.utf8-encoding-rules",
+   "cs.text.utf8-validity-and-boundaries",
+   "validity is defined by the byte patterns"
+  ],
+  [
+   "cs.text.str-and-bytes",
+   "cs.text.utf8-validity-and-boundaries",
+   "you observe it with bytes.decode"
+  ],
+  [
+   "cs.programming.strings",
+   "cs.text.str-and-bytes",
+   "str is the text type"
+  ],
+  [
+   "cs.text.utf8-encoding-rules",
+   "cs.text.str-and-bytes",
+   "encode applies the UTF-8 rules"
+  ],
+  [
+   "cs.programming.lists-indexing-slicing",
+   "cs.text.str-and-bytes",
+   "bytes behave as a list of ints"
+  ],
+  [
+   "cs.text.str-and-bytes",
+   "cs.text.legacy-encodings-and-mojibake",
+   "mojibake is a decode with the wrong codec"
+  ],
+  [
+   "cs.text.ascii-table",
+   "cs.text.legacy-encodings-and-mojibake",
+   "encodings agree on 0-127 and differ above"
+  ],
+  [
+   "cs.text.unicode-code-points",
+   "cs.text.unicode-normalisation",
+   "the forms differ in code points"
+  ],
+  [
+   "cs.text.str-and-bytes",
+   "cs.text.unicode-normalisation",
+   "you see the difference in the encoded bytes"
+  ],
+  [
+   "elem.binary-numbers",
+   "math.numerics.fixed-width-integers",
+   "the integer is a binary number"
+  ],
+  [
+   "cs.text.bits-and-bytes",
+   "math.numerics.fixed-width-integers",
+   "widths come in bytes"
+  ],
+  [
+   "cs.algorithms.logarithm-as-repeated-halving",
+   "math.numerics.fixed-width-integers",
+   "bits needed is log2 of the range"
+  ],
+  [
+   "elem.binary-numbers",
+   "math.numerics.binary-fractions",
+   "place value in base 2"
+  ],
+  [
+   "elem.fractions-ratios-percentages",
+   "math.numerics.binary-fractions",
+   "halves, quarters, eighths"
+  ],
+  [
+   "elem.decimals-and-rounding",
+   "math.numerics.binary-fractions",
+   "the decimal analogue: 1/3 = 0.333..."
+  ],
+  [
+   "elem.powers-and-roots",
+   "math.numerics.scientific-notation",
+   "powers of 10 and 2"
+  ],
+  [
+   "elem.decimals-and-rounding",
+   "math.numerics.scientific-notation",
+   "the significand is a decimal"
+  ],
+  [
+   "elem.negative-numbers",
+   "math.numerics.scientific-notation",
+   "negative exponents mean small numbers"
+  ],
+  [
+   "elem.estimation-and-orders-of-magnitude",
+   "math.numerics.scientific-notation",
+   "the exponent is the order of magnitude"
+  ],
+  [
+   "math.numerics.binary-fractions",
+   "math.numerics.sign-exponent-mantissa",
+   "the mantissa is a binary fraction"
+  ],
+  [
+   "math.numerics.scientific-notation",
+   "math.numerics.sign-exponent-mantissa",
+   "the layout is binary scientific notation"
+  ],
+  [
+   "math.numerics.fixed-width-integers",
+   "math.numerics.sign-exponent-mantissa",
+   "the exponent field is a small integer"
+  ],
+  [
+   "cs.programming.bitwise-operations",
+   "math.numerics.sign-exponent-mantissa",
+   "fields are cut out by shift and mask"
+  ],
+  [
+   "elem.negative-numbers",
+   "math.numerics.sign-exponent-mantissa",
+   "the bias makes negative exponents"
+  ],
+  [
+   "math.numerics.sign-exponent-mantissa",
+   "math.numerics.float-formats-compared",
+   "each format is that layout with other widths"
+  ],
+  [
+   "math.numerics.sign-exponent-mantissa",
+   "math.numerics.special-values-and-subnormals",
+   "they are reserved exponent patterns"
+  ],
+  [
+   "elem.fractions-ratios-percentages",
+   "math.numerics.relative-and-absolute-error",
+   "relative error is a ratio"
+  ],
+  [
+   "elem.addition-subtraction",
+   "math.numerics.relative-and-absolute-error",
+   "absolute error is a difference"
+  ],
+  [
+   "math.numerics.sign-exponent-mantissa",
+   "math.numerics.rounding-and-machine-epsilon",
+   "spacing follows from the mantissa width"
+  ],
+  [
+   "math.numerics.relative-and-absolute-error",
+   "math.numerics.rounding-and-machine-epsilon",
+   "epsilon is a relative error"
+  ],
+  [
+   "elem.decimals-and-rounding",
+   "math.numerics.rounding-and-machine-epsilon",
+   "rounding to a fixed number of digits"
+  ],
+  [
+   "math.numerics.float-formats-compared",
+   "math.numerics.overflow-and-underflow",
+   "the limits are per format"
+  ],
+  [
+   "math.numerics.special-values-and-subnormals",
+   "math.numerics.overflow-and-underflow",
+   "the results are inf and 0"
+  ],
+  [
+   "math.calculus.exponentials-logarithms",
+   "math.numerics.overflow-and-underflow",
+   "exp is what overflows in practice"
+  ],
+  [
+   "math.numerics.rounding-and-machine-epsilon",
+   "math.numerics.absorption-and-non-associativity",
+   "absorption is rounding against the local spacing"
+  ],
+  [
+   "math.numerics.float-formats-compared",
+   "math.numerics.absorption-and-non-associativity",
+   "the threshold differs by format"
+  ],
+  [
+   "math.numerics.float-dtypes-in-code",
+   "math.numerics.absorption-and-non-associativity",
+   "the check is done in code"
+  ],
+  [
+   "math.numerics.rounding-and-machine-epsilon",
+   "math.numerics.catastrophic-cancellation",
+   "the inputs carry rounding error"
+  ],
+  [
+   "math.numerics.relative-and-absolute-error",
+   "math.numerics.catastrophic-cancellation",
+   "the damage is in relative error"
+  ],
+  [
+   "math.numerics.overflow-and-underflow",
+   "math.numerics.log-sum-exp",
+   "it exists to avoid overflow"
+  ],
+  [
+   "math.calculus.exponentials-logarithms",
+   "math.numerics.log-sum-exp",
+   "it uses exp(a - m) = exp(a) / exp(m)"
+  ],
+  [
+   "cs.programming.numpy-arrays",
+   "math.numerics.log-sum-exp",
+   "you implement it on arrays"
+  ],
+  [
+   "cs.programming.numpy-arrays",
+   "math.numerics.float-dtypes-in-code",
+   "dtype is an array property"
+  ],
+  [
+   "math.numerics.float-formats-compared",
+   "math.numerics.float-dtypes-in-code",
+   "you need to know what the dtypes are"
+  ],
+  [
+   "cs.programming.loops",
+   "cs.programming.python",
+   "per-row and per-character processing"
+  ],
+  [
+   "cs.programming.functions",
+   "cs.programming.python",
+   "'a program with functions'"
+  ],
+  [
+   "cs.programming.strings",
+   "cs.programming.python",
+   "text processing and output parsing"
+  ],
+  [
+   "cs.programming.lists-indexing-slicing",
+   "cs.programming.python",
+   "sequences of records and ids"
+  ],
+  [
+   "cs.programming.dictionaries-sets",
+   "cs.programming.python",
+   "'counts byte-pair frequencies with a dictionary'"
+  ],
+  [
+   "cs.programming.classes-objects",
+   "cs.programming.python",
+   "'a class with state and methods'"
+  ],
+  [
+   "cs.programming.names-and-function-objects",
+   "cs.programming.python",
+   "'explain how replacing a function at run time changes a caller's behaviour'"
+  ],
+  [
+   "cs.programming.files-text-io",
+   "cs.programming.python",
+   "'reads a text file'"
+  ],
+  [
+   "cs.programming.structured-data-json-csv",
+   "cs.programming.python",
+   "'loads a JSONL dataset', 'load a CSV of runs'"
+  ],
+  [
+   "cs.programming.exceptions-tracebacks",
+   "cs.programming.python",
+   "'debug a shape error from its traceback', 'handles errors'"
+  ],
+  [
+   "cs.programming.command-line-scripts",
+   "cs.programming.python",
+   "'a command-line program'"
+  ],
+  [
+   "cs.programming.modules-packages-environments",
+   "cs.programming.python",
+   "'packages and virtual environments'"
+  ],
+  [
+   "cs.programming.subprocesses",
+   "cs.programming.python",
+   "'runs a subprocess, captures its output and parses it'"
+  ],
+  [
+   "cs.programming.assert-and-test-functions",
+   "cs.programming.python",
+   "'passes a unit test you wrote'"
+  ],
+  [
+   "cs.programming.iterators-generators-streaming",
+   "cs.programming.python",
+   "'streams a compressed JSONL file'"
+  ],
+  [
+   "cs.programming.numpy-vectorisation-broadcasting",
+   "cs.programming.python",
+   "'vectorise a loop with NumPy'"
+  ],
+  [
+   "cs.programming.plotting-line-and-log-axes",
+   "cs.programming.python",
+   "'make a log-log plot'"
+  ],
+  [
+   "cs.algorithms.measuring-running-time",
+   "cs.programming.python",
+   "'write and time a vectorised numerical routine'"
+  ],
+  [
+   "cs.algorithms.big-o-notation",
+   "cs.algorithms-complexity",
+   "'give the running time of a simple algorithm in big-O'"
+  ],
+  [
+   "cs.algorithms.memory-cost",
+   "cs.algorithms-complexity",
+   "'state its time and space complexity'"
+  ],
+  [
+   "cs.algorithms.summing-costs-over-steps",
+   "cs.algorithms-complexity",
+   "'cost of a 100-step agent run with and without prefix reuse'"
+  ],
+  [
+   "cs.algorithms.measuring-running-time",
+   "cs.algorithms-complexity",
+   "checking a claimed cost by experiment"
+  ],
+  [
+   "cs.algorithms.sorting-merge-sort",
+   "cs.algorithms-complexity",
+   "sorting is listed in the B4 and B8 definitions"
+  ],
+  [
+   "cs.algorithms.heaps-top-k",
+   "cs.algorithms-complexity",
+   "'implement top-k selection in O(n log k)'"
+  ],
+  [
+   "cs.algorithms.greedy-algorithms",
+   "cs.algorithms-complexity",
+   "greedy algorithms are in the B2 definition; BPE is one"
+  ],
+  [
+   "cs.algorithms.incremental-updates-and-caching",
+   "cs.algorithms-complexity",
+   "'maintaining pair counts incrementally'"
+  ],
+  [
+   "cs.algorithms.dynamic-programming-tables",
+   "cs.algorithms-complexity",
+   "'implement a dynamic-programming solution'"
+  ],
+  [
+   "cs.algorithms.graph-traversal-shortest-path",
+   "cs.algorithms-complexity",
+   "'solve a shortest-path problem'"
+  ],
+  [
+   "cs.algorithms.tree-search-branching-depth",
+   "cs.algorithms-complexity",
+   "search cost from branching factor and depth"
+  ],
+  [
+   "cs.data-structures.inverted-index",
+   "cs.algorithms-complexity",
+   "'choose an index structure for substring search'"
+  ],
+  [
+   "cs.data-structures.hash-tables",
+   "cs.algorithms-complexity",
+   "hash maps are in the B2 and B8 definitions"
+  ],
+  [
+   "cs.data-structures.binary-trees",
+   "cs.algorithms-complexity",
+   "trees are in the B8 definition; prefix codes are binary trees"
+  ],
+  [
+   "cs.algorithms.turing-machines",
+   "cs.algorithms-complexity",
+   "'Turing machines as the model of computation'"
+  ],
+  [
+   "cs.algorithms.halting-problem",
+   "cs.algorithms-complexity",
+   "'explain why the halting problem is undecidable'"
+  ],
+  [
+   "cs.algorithms.polynomial-time-and-p",
+   "cs.algorithms-complexity",
+   "'define P and NP'"
+  ],
+  [
+   "cs.algorithms.np-and-verification",
+   "cs.algorithms-complexity",
+   "'define P and NP'"
+  ],
+  [
+   "cs.algorithms.reductions",
+   "cs.algorithms-complexity",
+   "reductions are in the B1 definition"
+  ],
+  [
+   "cs.data-structures.hash-functions",
+   "cs.data-structures.hashing",
+   "what a hash guarantees"
+  ],
+  [
+   "cs.data-structures.hash-tables",
+   "cs.data-structures.hashing",
+   "'deduplicate a list of strings with a hash set'"
+  ],
+  [
+   "cs.data-structures.content-fingerprints",
+   "cs.data-structures.hashing",
+   "'a 64-bit fingerprint'"
+  ],
+  [
+   "cs.data-structures.collision-probability-birthday-bound",
+   "cs.data-structures.hashing",
+   "'estimate the collision probability'"
+  ],
+  [
+   "cs.data-structures.canonicalisation-before-hashing",
+   "cs.data-structures.hashing",
+   "'why normalising text before hashing matters'"
+  ],
+  [
+   "cs.data-structures.hash-partitioning",
+   "cs.data-structures.hashing",
+   "routing records by key hash"
+  ],
+  [
+   "cs.text.hexadecimal",
+   "cs.text.unicode-utf8",
+   "code points and bytes are written in hex"
+  ],
+  [
+   "cs.text.unicode-code-points",
+   "cs.text.unicode-utf8",
+   "'convert a string to code points'"
+  ],
+  [
+   "cs.text.utf8-encoding-rules",
+   "cs.text.unicode-utf8",
+   "'encode to UTF-8 bytes by hand'"
+  ],
+  [
+   "cs.text.utf8-validity-and-boundaries",
+   "cs.text.unicode-utf8",
+   "'slicing bytes at an arbitrary offset'"
+  ],
+  [
+   "cs.text.str-and-bytes",
+   "cs.text.unicode-utf8",
+   "'why a byte-level tokenizer never needs an unknown token'"
+  ],
+  [
+   "cs.text.legacy-encodings-and-mojibake",
+   "cs.text.unicode-utf8",
+   "'recognise mojibake from a wrong decode'"
+  ],
+  [
+   "cs.text.unicode-normalisation",
+   "cs.text.unicode-utf8",
+   "'normalisation forms'"
+  ],
+  [
+   "math.numerics.fixed-width-integers",
+   "math.numerics.floating-point",
+   "'how many bits a position index needs'"
+  ],
+  [
+   "math.numerics.sign-exponent-mantissa",
+   "math.numerics.floating-point",
+   "'decode a 16-bit float's bit pattern'"
+  ],
+  [
+   "math.numerics.float-formats-compared",
+   "math.numerics.floating-point",
+   "'mantissa and exponent bits of FP32, BF16 and FP16'"
+  ],
+  [
+   "math.numerics.special-values-and-subnormals",
+   "math.numerics.floating-point",
+   "inf, NaN and 'smallest normal'"
+  ],
+  [
+   "math.numerics.rounding-and-machine-epsilon",
+   "math.numerics.floating-point",
+   "'why 0.1 + 0.2 != 0.3'"
+  ],
+  [
+   "math.numerics.overflow-and-underflow",
+   "math.numerics.floating-point",
+   "'exp(100) overflowing in half precision'"
+  ],
+  [
+   "math.numerics.absorption-and-non-associativity",
+   "math.numerics.floating-point",
+   "'1.0 + 1e-3 equals 1.0 in BF16'"
+  ],
+  [
+   "math.numerics.catastrophic-cancellation",
+   "math.numerics.floating-point",
+   "cancellation is in the B5 definition"
+  ],
+  [
+   "math.numerics.log-sum-exp",
+   "math.numerics.floating-point",
+   "'fix it with log-sum-exp'"
+  ],
+  [
+   "math.numerics.float-dtypes-in-code",
+   "math.numerics.floating-point",
+   "'show in code'"
+  ]
+ ],
+ "excluded": [
+  {
+   "name": "Binary search",
+   "reason": "Drafted as an atom and removed: no parent competence check fails without it (the index check is met by an inverted index; the O(log n) idea is carried by logarithm-as-repeated-halving and heaps)."
+  },
+  {
+   "name": "Fitting a line / least squares (np.polyfit)",
+   "reason": "Needed by B5's Python check ('fit a line') but it is a statistics idea, owned by the stats/regression area (scaling.law-fitting-procedure, math.stats.*); not duplicated here."
+  },
+  {
+   "name": "PyTorch tensors and autograd",
+   "reason": "Already a node (cs.programming.pytorch-autodiff) that depends on cs.programming.python; not one of the leaves given."
+  },
+  {
+   "name": "Regular expressions",
+   "reason": "Used for pre-tokenisation in CS336, but no parent competence check requires writing one; str.split covers the checks."
+  },
+  {
+   "name": "Decorators, inheritance, async, type hints",
+   "reason": "No parent competence check needs them."
+  },
+  {
+   "name": "Interactive debugger (pdb)",
+   "reason": "Covered by se.testing-and-debugging, another area's leaf; the traceback atom is what the Python checks need."
+  },
+  {
+   "name": "Quicksort, insertion sort, selection sort, AVL trees, linear sorting",
+   "reason": "One n log n sort is enough to complete the checks; the rest is breadth."
+  },
+  {
+   "name": "Dijkstra, Bellman-Ford, weighted shortest paths",
+   "reason": "The check asks for shortest path by dynamic programming; BFS plus a DP table completes it. Weighted variants belong with rl.mdp-bellman if needed."
+  },
+  {
+   "name": "Master theorem and recurrence solving",
+   "reason": "The checks need the n log n result for merge sort, argued by counting levels, not the general theorem."
+  },
+  {
+   "name": "NP-completeness proofs (Cook-Levin), PSPACE, hierarchy theorems",
+   "reason": "The check is 'define P and NP'; these are beyond it and belong to cs.theory.circuit-complexity-formal-languages if anywhere."
+  },
+  {
+   "name": "Circuit classes AC0 / TC0",
+   "reason": "Already a node (cs.theory.circuit-complexity-formal-languages) downstream of this leaf."
+  },
+  {
+   "name": "Suffix arrays, tries, B-trees",
+   "reason": "Alternative index structures; the inverted (n-gram) index is sufficient for the B8 check."
+  },
+  {
+   "name": "Cryptographic properties of hashes (preimage resistance, attacks on MD5)",
+   "reason": "Dedup uses digests as fingerprints against accidental collisions only; adversarial collisions are not needed for any dependent."
+  },
+  {
+   "name": "MinHash and locality-sensitive hashing",
+   "reason": "Already a node (data.minhash-lsh) that depends on the hashing leaf."
+  },
+  {
+   "name": "Open addressing, universal hashing proofs, resizing analysis",
+   "reason": "Implementation detail of hash tables; the checks use dict/set and the O(1) expectation."
+  },
+  {
+   "name": "UTF-16, UTF-32, byte-order marks, surrogate pairs",
+   "reason": "Training and web data are handled as UTF-8 bytes; the other encodings are not needed for any check."
+  },
+  {
+   "name": "Grapheme clusters, bidirectional text, emoji ZWJ sequences",
+   "reason": "Tokenisers and dedup work on code points and bytes; display-level units are a tangent."
+  },
+  {
+   "name": "History of character sets (EBCDIC, code pages)",
+   "reason": "History; only the fact that legacy single-byte encodings exist is needed (mojibake atom)."
+  },
+  {
+   "name": "Decimal floating point, extended precision, fused multiply-add, rounding-mode control",
+   "reason": "No dependent uses them."
+  },
+  {
+   "name": "Kahan summation and stochastic rounding",
+   "reason": "Belong to the existing node math.numerics.rounding-error-accumulation, downstream of this leaf."
+  },
+  {
+   "name": "Interval arithmetic, condition numbers, backward error analysis",
+   "reason": "Numerical-analysis theory beyond what any parent check needs."
+  },
+  {
+   "name": "Block scaling of FP8/FP4 (MX formats, per-tile scale factors)",
+   "reason": "Already a node (sys.quantisation-block-scaling) downstream of this leaf."
+  }
+ ]
+}

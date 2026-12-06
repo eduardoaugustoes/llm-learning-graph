@@ -1,0 +1,4468 @@
+{
+ "area": "systems",
+ "expands": [
+  "cs.systems.computer-organisation",
+  "cs.systems.machine-level-programming",
+  "cs.systems.memory-hierarchy",
+  "cs.systems.networking",
+  "cs.systems.operating-systems-processes",
+  "cs.systems.parallel-computing",
+  "phys.electric-power-heat"
+ ],
+ "nodes": [
+  {
+   "id": "cs.systems.bytes-and-hex",
+   "name": "Bits, bytes, hexadecimal and KB/MB/GB",
+   "kind": "atom",
+   "definition": "A byte is 8 bits; hexadecimal writes a byte as two digits; sizes are counted in kilo-, mega-, giga- and terabytes.",
+   "necessity": "cs.systems.machine-level-programming: a stack/heap drawing is a list of byte addresses written in hex. cs.systems.memory-hierarchy: 'read N GB' cannot be estimated without the size units.",
+   "used_in": [
+    {
+     "claim": "Erdil: Mistral Large 2 has ~360 KB of KV cache per token, so a 100K context is ~36 GB re-read per generated token -> sys.kv-cache-attention-memory",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Llama 3: checkpoints of '1 MB to 4 GB per GPU' go to a 240 PB storage fabric -> sys.checkpoint-restart",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can convert 0x2F to decimal and binary, and say how many bytes 80 GB is and how many 360 KB items fit in it.",
+   "learn_from": [
+    {
+     "title": "Dive into Systems 4.1 Number Bases and Unsigned Integers",
+     "url": "https://diveintosystems.org/book/C4-Binary/bases.html"
+    },
+    {
+     "title": "Maths Is Fun: Hexadecimals",
+     "url": "https://www.mathsisfun.com/hexadecimals.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "phys.units-prefixes-and-rates",
+   "name": "Unit prefixes and rates (amount per second)",
+   "kind": "atom",
+   "definition": "A rate is an amount divided by a time (bytes per second, joules per second); prefixes kilo, mega, giga, tera and milli, micro, nano scale a unit by powers of 1000; converting means multiplying by ratios equal to one.",
+   "necessity": "phys.electric-power-heat: its check converts watts x days into MWh. cs.systems.memory-hierarchy: its check divides GB by GB/s. Neither can be done without unit conversion and the idea of a rate.",
+   "used_in": [
+    {
+     "claim": "Erdil: 'reading the contents of 80 GB of HBM alone would take ~24 ms at the theoretical peak HBM bandwidth of 3.3 TB/s', capping one stream near 41 tokens/s -> sys.memory-capacity-bandwidth, sys.roofline-model",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Epoch AI: 'Power demands for frontier training runs have historically grown at a rate of 2.2x per year'; the largest runs 'now exceed 100 MW' and 2030 runs 'will likely draw 4-16 gigawatts' -> sys.power-energy-cooling",
+     "title": "Epoch AI, Power demands of frontier AI training",
+     "year": 2025,
+     "url": "https://epoch.ai/publications/power-demands-of-frontier-ai-training",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can convert 700 W x 54 days into kWh and 3.3 TB/s into GB per millisecond, showing the conversion factors.",
+   "learn_from": [
+    {
+     "title": "OpenStax College Physics 2e, 1.2 Physical Quantities and Units",
+     "url": "https://openstax.org/books/college-physics-2e/pages/1-2-physical-quantities-and-units"
+    },
+    {
+     "title": "Maths Is Fun: unit conversion method",
+     "url": "https://www.mathsisfun.com/measure/unit-conversion-method.html"
+    },
+    {
+     "title": "Maths Is Fun: Metric Numbers (prefixes)",
+     "url": "https://www.mathsisfun.com/metric-numbers.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.bandwidth-latency-transfer-time",
+   "name": "Bandwidth, latency and transfer time",
+   "kind": "atom",
+   "definition": "Moving data costs a fixed start-up delay (latency) plus size divided by bandwidth; small transfers are latency-bound, large ones bandwidth-bound.",
+   "necessity": "cs.systems.memory-hierarchy: 'estimate time to read N GB at a given bandwidth' is this formula. cs.systems.networking: the cost of a request or message over a link is the same formula (its dependants sys.collective-communication and sys.interconnect-topology use it directly).",
+   "used_in": [
+    {
+     "claim": "Erdil: 'reading the contents of 80 GB of HBM alone would take ~24 ms at the theoretical peak HBM bandwidth of 3.3 TB/s', capping one stream near 41 tokens/s -> sys.memory-capacity-bandwidth, sys.roofline-model",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Erdil: 'the base latency for launching GPU collectives in NCCL is around 6.8 us'; latency is the main bottleneck for short-context decoding -> sys.collective-communication",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-V3: 'NVLink offers a bandwidth of 160 GB/s, roughly 3.2 times that of IB (50 GB/s)' -> sys.interconnect-topology",
+     "title": "DeepSeek-V3 Technical Report, sec. 3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the time to move 80 GB at 3.3 TB/s and at 50 GB/s, and say for a 1 KB message with 7 microseconds of latency which term dominates.",
+   "learn_from": [
+    {
+     "title": "Dive into Deep Learning 13.2.1.1 Bandwidth and Latency",
+     "url": "https://d2l.ai/chapter_computational-performance/hardware.html"
+    },
+    {
+     "title": "Algorithmica HPC: Memory Bandwidth",
+     "url": "https://en.algorithmica.org/hpc/cpu-cache/bandwidth/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.org.logic-gates",
+   "name": "Logic gates and truth tables",
+   "kind": "atom",
+   "definition": "AND, OR, NOT and XOR take bits in and give one bit out according to a fixed table; any rule on bits can be built by wiring gates together.",
+   "necessity": "cs.systems.computer-organisation: 'describe how an adder is built' means naming its gates; without gates there is nothing to build from.",
+   "used_in": [
+    {
+     "claim": "DeepSeek-V3: FP8 GEMM accumulation on H800 'is limited to retaining around 14 bits', so partial sums are promoted to CUDA cores every 128 elements -> sys.gpu-architecture",
+     "title": "DeepSeek-V3 Technical Report, sec. 3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NVIDIA NVFP4: 'Blackwell GPUs provide native support for general matrix multiplications (GEMMs)' in FP4; tensor cores deliver FP4 at 2x FP8 on GB200 -> sys.gpu-architecture",
+     "title": "NVIDIA, Pretraining Large Language Models with NVFP4 (v2)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2509.25149v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fill in the truth table of a circuit of five gates and build XOR from AND, OR and NOT.",
+   "learn_from": [
+    {
+     "title": "Crash Course Computer Science #3: Boolean Logic & Logic Gates",
+     "url": "https://www.youtube.com/watch?v=gI-qXk7XojA"
+    },
+    {
+     "title": "Dive into Systems 5.3 Logic Gates",
+     "url": "https://diveintosystems.org/book/C5-Arch/gates.html"
+    },
+    {
+     "title": "nand2tetris Project 1: Boolean Logic",
+     "url": "https://www.nand2tetris.org/project01"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.org.transistor-as-switch",
+   "name": "The transistor as a voltage-controlled switch (CMOS)",
+   "kind": "atom",
+   "definition": "A transistor connects or disconnects two wires depending on the voltage at a third; pairs of them pull a gate's output wire up to the supply voltage or down to zero, and that output wire behaves as a small capacitor.",
+   "necessity": "cs.systems.computer-organisation: 'why dynamic power scales with V^2 f' is a statement about charging and discharging gate outputs through transistors.",
+   "used_in": [
+    {
+     "claim": "Llama 3: 'a diurnal 1-2% throughput variation' from 'higher mid-day temperatures impacting GPU dynamic voltage and frequency scaling' -> sys.power-energy-cooling",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NVIDIA NVFP4: narrower formats are used 'to lower computational cost, memory demand, and energy consumption during training' -> sys.gpu-architecture, sys.power-energy-cooling",
+     "title": "NVIDIA, Pretraining Large Language Models with NVFP4 (v2)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2509.25149v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can draw a CMOS inverter from two switches and say which one conducts for input 0 and for input 1.",
+   "learn_from": [
+    {
+     "title": "MIT 6.004 Computation Structures: CMOS lecture",
+     "url": "https://computationstructures.org/lectures/cmos/cmos.html"
+    },
+    {
+     "title": "Veritasium: How Does a Transistor Work?",
+     "url": "https://www.youtube.com/watch?v=IcrBqCFLHIY"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.org.binary-addition-carry",
+   "name": "Adding binary numbers with carries",
+   "kind": "atom",
+   "definition": "Binary numbers are added column by column from the right; each column adds two bits and a carry and passes a carry on.",
+   "necessity": "cs.systems.computer-organisation: an adder circuit is this pencil-and-paper procedure, one column per stage.",
+   "used_in": [
+    {
+     "claim": "DeepSeek-V3: FP8 GEMM accumulation on H800 'is limited to retaining around 14 bits', so partial sums are promoted to CUDA cores every 128 elements -> sys.gpu-architecture",
+     "title": "DeepSeek-V3 Technical Report, sec. 3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can add 1011 and 0110 by hand, showing each carry, and check the result in decimal.",
+   "learn_from": [
+    {
+     "title": "Dive into Systems 4.4.1 Addition",
+     "url": "https://diveintosystems.org/book/C4-Binary/arithmetic_addition.html"
+    },
+    {
+     "title": "Maths Is Fun: Binary Number System",
+     "url": "https://www.mathsisfun.com/binary-number-system.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.org.adder-circuit",
+   "name": "Half adder, full adder and ripple-carry adder",
+   "kind": "atom",
+   "definition": "A full adder turns two bits and a carry-in into a sum bit and a carry-out using XOR, AND and OR; chaining n of them adds two n-bit numbers.",
+   "necessity": "cs.systems.computer-organisation: the check asks directly how an adder is built.",
+   "used_in": [
+    {
+     "claim": "DeepSeek-V3: FP8 GEMM accumulation on H800 'is limited to retaining around 14 bits', so partial sums are promoted to CUDA cores every 128 elements -> sys.gpu-architecture",
+     "title": "DeepSeek-V3 Technical Report, sec. 3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NVIDIA NVFP4: 'Blackwell GPUs provide native support for general matrix multiplications (GEMMs)' in FP4; tensor cores deliver FP4 at 2x FP8 on GB200 -> sys.gpu-architecture",
+     "title": "NVIDIA, Pretraining Large Language Models with NVFP4 (v2)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2509.25149v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can draw a full adder from gates and chain four of them to add two 4-bit numbers, tracing one example through.",
+   "learn_from": [
+    {
+     "title": "Crash Course Computer Science #5: How Computers Calculate - the ALU",
+     "url": "https://www.youtube.com/watch?v=1I5ZMmrOfnA"
+    },
+    {
+     "title": "Dive into Systems 5.4.1 Arithmetic and Logic Circuits",
+     "url": "https://diveintosystems.org/book/C5-Arch/arithlogiccircs.html"
+    },
+    {
+     "title": "nand2tetris Project 2: Boolean Arithmetic",
+     "url": "https://www.nand2tetris.org/project02"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.org.shift-and-add-multiplication",
+   "name": "Binary multiplication as shift and add",
+   "kind": "atom",
+   "definition": "Multiplying in binary is long multiplication with digits 0 and 1: for each 1 bit of one number, add a shifted copy of the other.",
+   "necessity": "cs.systems.computer-organisation: a multiply-accumulate unit's multiplier is an array of adders summing shifted copies; without this the unit cannot be described.",
+   "used_in": [
+    {
+     "claim": "NVIDIA NVFP4: 'Blackwell GPUs provide native support for general matrix multiplications (GEMMs)' in FP4; tensor cores deliver FP4 at 2x FP8 on GB200 -> sys.gpu-architecture",
+     "title": "NVIDIA, Pretraining Large Language Models with NVFP4 (v2)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2509.25149v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can multiply 1101 by 101 by hand as shifted additions and count how many adders a 4x4-bit multiplier needs.",
+   "learn_from": [
+    {
+     "title": "Dive into Systems 4.4.3 Multiplication and Division",
+     "url": "https://diveintosystems.org/book/C4-Binary/arithmetic_mult_div.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.org.registers-and-clock",
+   "name": "Registers, the clock and clock frequency",
+   "kind": "atom",
+   "definition": "A register stores bits between steps using gates that feed back on themselves; a clock signal ticks so that all registers update together, and the clock frequency is the number of ticks per second.",
+   "necessity": "cs.systems.computer-organisation: the accumulator of a multiply-accumulate unit is a register, and the f in V^2 f is the clock frequency.",
+   "used_in": [
+    {
+     "claim": "DeepSeek-V3: FP8 GEMM accumulation on H800 'is limited to retaining around 14 bits', so partial sums are promoted to CUDA cores every 128 elements -> sys.gpu-architecture",
+     "title": "DeepSeek-V3 Technical Report, sec. 3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Llama 3: 'a diurnal 1-2% throughput variation' from 'higher mid-day temperatures impacting GPU dynamic voltage and frequency scaling' -> sys.power-energy-cooling",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can explain what a 4-bit register holds before and after a clock tick and how many ticks a 3 GHz clock makes in a millisecond.",
+   "learn_from": [
+    {
+     "title": "Crash Course Computer Science #6: Registers and RAM",
+     "url": "https://www.youtube.com/watch?v=fpnE6UAfbtU"
+    },
+    {
+     "title": "Dive into Systems 5.4.3 Storage Circuits",
+     "url": "https://diveintosystems.org/book/C5-Arch/storagecircs.html"
+    },
+    {
+     "title": "nand2tetris Project 3: Memory",
+     "url": "https://www.nand2tetris.org/project03"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.org.multiply-accumulate-unit",
+   "name": "The multiply-accumulate (MAC) unit",
+   "kind": "atom",
+   "definition": "A multiplier feeding an adder whose result is kept in an accumulator register: acc = acc + a x b each step. A dot product is a run of such steps, and the accumulator's width limits its precision.",
+   "necessity": "cs.systems.computer-organisation: the check asks how a multiply-accumulate unit is built.",
+   "used_in": [
+    {
+     "claim": "DeepSeek-V3: FP8 GEMM accumulation on H800 'is limited to retaining around 14 bits', so partial sums are promoted to CUDA cores every 128 elements -> sys.gpu-architecture",
+     "title": "DeepSeek-V3 Technical Report, sec. 3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NVIDIA NVFP4: 'Blackwell GPUs provide native support for general matrix multiplications (GEMMs)' in FP4; tensor cores deliver FP4 at 2x FP8 on GB200 -> sys.gpu-architecture",
+     "title": "NVIDIA, Pretraining Large Language Models with NVFP4 (v2)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2509.25149v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can draw a MAC unit from a multiplier, an adder and a register, run a 3-term dot product through it, and say what goes wrong if the accumulator is too narrow.",
+   "learn_from": [
+    {
+     "title": "Wikipedia: Multiply-accumulate operation",
+     "url": "https://en.wikipedia.org/wiki/Multiply%E2%80%93accumulate_operation"
+    },
+    {
+     "title": "Dive into Deep Learning 13.2.3.2 Tensor Cores and Number Formats",
+     "url": "https://d2l.ai/chapter_computational-performance/hardware.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.org.fetch-decode-execute",
+   "name": "The fetch-decode-execute cycle",
+   "kind": "atom",
+   "definition": "A processor repeats: fetch the instruction the program counter points to, decode it, execute it on registers through the arithmetic unit, and advance the program counter.",
+   "necessity": "cs.systems.computer-organisation: 'how a processor executes instructions' (the node's definition) is this cycle; the check's arithmetic units are only reachable through it.",
+   "used_in": [
+    {
+     "claim": "DeepSeek-V3 allocates '20 out of the 132 SMs available in the H800 GPU' to communication -> sys.gpu-architecture",
+     "title": "DeepSeek-V3 Technical Report, sec. 3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can step a five-instruction program (load, add, store, jump) through a toy processor by hand, writing the registers after each step.",
+   "learn_from": [
+    {
+     "title": "Crash Course Computer Science #7: The Central Processing Unit",
+     "url": "https://www.youtube.com/watch?v=FZGugFqdr60"
+    },
+    {
+     "title": "Dive into Systems 5.6 The Processor's Execution of Program Instructions",
+     "url": "https://diveintosystems.org/book/C5-Arch/instrexec.html"
+    },
+    {
+     "title": "nand2tetris Project 5: Computer Architecture",
+     "url": "https://www.nand2tetris.org/project05"
+    }
+   ],
+   "hours": 3,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.org.simd-vector-lanes",
+   "name": "SIMD: one instruction on many data lanes",
+   "kind": "atom",
+   "definition": "A vector instruction applies the same operation to several numbers held side by side in a wide register; a GPU extends this to many threads running the same instruction (SIMT).",
+   "necessity": "cs.systems.computer-organisation: SIMD is in the node's definition and is the link its dependant sys.gpu-architecture relies on ('SIMD lanes').",
+   "used_in": [
+    {
+     "claim": "DeepSeek-V3 allocates '20 out of the 132 SMs available in the H800 GPU' to communication -> sys.gpu-architecture",
+     "title": "DeepSeek-V3 Technical Report, sec. 3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NVIDIA NVFP4: 'Blackwell GPUs provide native support for general matrix multiplications (GEMMs)' in FP4; tensor cores deliver FP4 at 2x FP8 on GB200 -> sys.gpu-architecture",
+     "title": "NVIDIA, Pretraining Large Language Models with NVFP4 (v2)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2509.25149v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can rewrite a loop adding two 8-element arrays as two 4-lane vector additions and state the speed-up limit.",
+   "learn_from": [
+    {
+     "title": "Algorithmica HPC: SIMD Parallelism",
+     "url": "https://en.algorithmica.org/hpc/simd/"
+    },
+    {
+     "title": "Wikipedia: Single instruction, multiple threads",
+     "url": "https://en.wikipedia.org/wiki/Single_instruction,_multiple_threads"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "phys.frequency-and-period",
+   "name": "Frequency and period",
+   "kind": "atom",
+   "definition": "Frequency is how many times something repeats per second (hertz); the period is the time of one repeat; each is one divided by the other.",
+   "necessity": "cs.systems.computer-organisation: the f in 'power scales with V^2 f' is a frequency; cs.systems.org.registers-and-clock cannot define clock speed without it.",
+   "used_in": [
+    {
+     "claim": "Llama 3: 'a diurnal 1-2% throughput variation' from 'higher mid-day temperatures impacting GPU dynamic voltage and frequency scaling' -> sys.power-energy-cooling",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can convert 2.5 GHz to a period in nanoseconds and back.",
+   "learn_from": [
+    {
+     "title": "OpenStax College Physics 2e, 16.2 Period and Frequency in Oscillations",
+     "url": "https://openstax.org/books/college-physics-2e/pages/16-2-period-and-frequency-in-oscillations"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "phys.capacitor-energy",
+   "name": "Capacitors and the energy to charge them",
+   "kind": "atom",
+   "definition": "A capacitor stores charge in proportion to voltage (Q = CV); charging it to voltage V from a supply draws energy C V^2, half stored and half lost as heat, and the stored half is lost on discharge.",
+   "necessity": "cs.systems.computer-organisation: the V^2 in dynamic power comes from this energy; it cannot be explained otherwise.",
+   "used_in": [
+    {
+     "claim": "Llama 3: 'a diurnal 1-2% throughput variation' from 'higher mid-day temperatures impacting GPU dynamic voltage and frequency scaling' -> sys.power-energy-cooling",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the energy drawn to charge 1 fF to 0.8 V and show that halving the voltage quarters it.",
+   "learn_from": [
+    {
+     "title": "OpenStax University Physics vol. 2, 8.1 Capacitors and Capacitance",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance"
+    },
+    {
+     "title": "OpenStax University Physics vol. 2, 8.3 Energy Stored in a Capacitor",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.org.dynamic-switching-power",
+   "name": "Dynamic switching power: P = a C V^2 f",
+   "kind": "atom",
+   "definition": "Each time a gate output switches, energy of order C V^2 is turned into heat; with a fraction a of gates switching f times a second, power is a C V^2 f. Lowering voltage also lowers the highest usable frequency, which is why chips trade speed for power (DVFS).",
+   "necessity": "cs.systems.computer-organisation: the check asks why dynamic power scales with V^2 f.",
+   "used_in": [
+    {
+     "claim": "Llama 3: 'a diurnal 1-2% throughput variation' from 'higher mid-day temperatures impacting GPU dynamic voltage and frequency scaling' -> sys.power-energy-cooling",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Llama 3: 'tens of thousands of GPUs may increase or decrease power consumption at the same time' -> sys.power-energy-cooling",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NVIDIA NVFP4: narrower formats are used 'to lower computational cost, memory demand, and energy consumption during training' -> sys.gpu-architecture, sys.power-energy-cooling",
+     "title": "NVIDIA, Pretraining Large Language Models with NVFP4 (v2)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2509.25149v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive P = a C V^2 f from the energy of one switching event and compute the saving from running at 90% voltage and 90% frequency.",
+   "learn_from": [
+    {
+     "title": "Wikipedia: Processor power dissipation (dynamic power)",
+     "url": "https://en.wikipedia.org/wiki/Processor_power_dissipation"
+    },
+    {
+     "title": "Wikipedia: Dynamic frequency scaling",
+     "url": "https://en.wikipedia.org/wiki/Dynamic_frequency_scaling"
+    },
+    {
+     "title": "Dive into Deep Learning 13.2.2.3 Energy per Operation",
+     "url": "https://d2l.ai/chapter_computational-performance/hardware.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "phys.voltage-current-resistance",
+   "name": "Voltage, current and resistance",
+   "kind": "atom",
+   "definition": "Current is charge flowing per second (amperes); voltage is the push per unit charge (volts); resistance is how much a part resists flow, with V = I R.",
+   "necessity": "phys.electric-power-heat: P = V x I is meaningless without V and I.",
+   "used_in": [
+    {
+     "claim": "Llama 3 405B: 'up to 16K H100 GPUs, each running at 700W TDP with 80GB HBM3'; a 54-day snapshot saw 466 job interruptions -> sys.power-energy-cooling",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can find the current through a 12 ohm resistor on a 6 V battery and say what happens to it if the voltage doubles.",
+   "learn_from": [
+    {
+     "title": "OpenStax University Physics vol. 2, 9.1 Electrical Current",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/9-1-electrical-current"
+    },
+    {
+     "title": "OpenStax University Physics vol. 2, 9.4 Ohm's Law",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "phys.energy-and-conservation",
+   "name": "Energy and its conservation",
+   "kind": "atom",
+   "definition": "Energy is a measured quantity (joules) that changes form (electrical, heat, motion) but whose total stays the same.",
+   "necessity": "phys.electric-power-heat: 'all electrical power becomes heat to remove' is conservation of energy applied to a chip.",
+   "used_in": [
+    {
+     "claim": "Llama 3 405B: 'up to 16K H100 GPUs, each running at 700W TDP with 80GB HBM3'; a 54-day snapshot saw 466 job interruptions -> sys.power-energy-cooling",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Epoch AI: 'Power demands for frontier training runs have historically grown at a rate of 2.2x per year'; the largest runs 'now exceed 100 MW' and 2030 runs 'will likely draw 4-16 gigawatts' -> sys.power-energy-cooling",
+     "title": "Epoch AI, Power demands of frontier AI training",
+     "year": 2025,
+     "url": "https://epoch.ai/publications/power-demands-of-frontier-ai-training",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can track where 100 J of electrical energy goes in a heater and in a lamp and show the forms add up to 100 J.",
+   "learn_from": [
+    {
+     "title": "OpenStax College Physics 2e, 7.6 Conservation of Energy",
+     "url": "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "phys.energy-power-time",
+   "name": "Power as energy per time; Wh, kWh, MWh",
+   "kind": "atom",
+   "definition": "Power is energy per second (1 W = 1 J/s), so energy = power x time; a kilowatt-hour is 1 kW for one hour (3.6 MJ).",
+   "necessity": "phys.electric-power-heat: the check computes MWh from watts and days.",
+   "used_in": [
+    {
+     "claim": "Llama 3 405B: 'up to 16K H100 GPUs, each running at 700W TDP with 80GB HBM3'; a 54-day snapshot saw 466 job interruptions -> sys.power-energy-cooling",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Epoch AI: 'Power demands for frontier training runs have historically grown at a rate of 2.2x per year'; the largest runs 'now exceed 100 MW' and 2030 runs 'will likely draw 4-16 gigawatts' -> sys.power-energy-cooling",
+     "title": "Epoch AI, Power demands of frontier AI training",
+     "year": 2025,
+     "url": "https://epoch.ai/publications/power-demands-of-frontier-ai-training",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the energy in MWh used by 16,000 chips at 700 W over 54 days.",
+   "learn_from": [
+    {
+     "title": "OpenStax College Physics 2e, 7.7 Power",
+     "url": "https://openstax.org/books/college-physics-2e/pages/7-7-power"
+    },
+    {
+     "title": "OpenStax College Physics 2e, 20.4 Electric Power and Energy",
+     "url": "https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "phys.electric-power-vi",
+   "name": "Electric power: P = V x I",
+   "kind": "atom",
+   "definition": "The power delivered to a part is the voltage across it times the current through it; with Ohm's law, P = I^2 R = V^2 / R.",
+   "necessity": "phys.electric-power-heat: it is the first formula in the node's definition, needed to go from a chip's supply voltage and current to its watts.",
+   "used_in": [
+    {
+     "claim": "Llama 3 405B: 'up to 16K H100 GPUs, each running at 700W TDP with 80GB HBM3'; a 54-day snapshot saw 466 job interruptions -> sys.power-energy-cooling",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can find the current drawn by a 700 W chip at 0.8 V and by a 120 kW rack at 400 V.",
+   "learn_from": [
+    {
+     "title": "OpenStax University Physics vol. 2, 9.5 Electrical Energy and Power",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "phys.joule-heating",
+   "name": "Electrical power dissipated becomes heat",
+   "kind": "atom",
+   "definition": "A chip stores no energy and does no mechanical work, so the electrical power it draws leaves as heat at the same rate.",
+   "necessity": "phys.electric-power-heat: the check's 'heat to remove' equals the electrical power only because of this.",
+   "used_in": [
+    {
+     "claim": "Llama 3: 'a diurnal 1-2% throughput variation' from 'higher mid-day temperatures impacting GPU dynamic voltage and frequency scaling' -> sys.power-energy-cooling",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Epoch AI: 'Power demands for frontier training runs have historically grown at a rate of 2.2x per year'; the largest runs 'now exceed 100 MW' and 2030 runs 'will likely draw 4-16 gigawatts' -> sys.power-energy-cooling",
+     "title": "Epoch AI, Power demands of frontier AI training",
+     "year": 2025,
+     "url": "https://epoch.ai/publications/power-demands-of-frontier-ai-training",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can state the heat output in watts of a rack drawing 120 kW and justify the answer in one sentence.",
+   "learn_from": [
+    {
+     "title": "OpenStax University Physics vol. 2, 9.5 Electrical Energy and Power",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "phys.temperature-and-specific-heat",
+   "name": "Temperature and specific heat",
+   "kind": "atom",
+   "definition": "Heating a mass m by a temperature rise dT takes energy Q = m c dT, where c (specific heat) depends on the material; water's c is about four times air's per kilogram.",
+   "necessity": "phys.electric-power-heat: 'heat that must be carried away' is quantified by how much a coolant warms per joule.",
+   "used_in": [
+    {
+     "claim": "Llama 3: 'a diurnal 1-2% throughput variation' from 'higher mid-day temperatures impacting GPU dynamic voltage and frequency scaling' -> sys.power-energy-cooling",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the energy needed to warm 2 kg of water by 10 degrees C.",
+   "learn_from": [
+    {
+     "title": "OpenStax University Physics vol. 2, 1.4 Heat Transfer, Specific Heat, and Calorimetry",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/1-4-heat-transfer-specific-heat-and-calorimetry"
+    },
+    {
+     "title": "OpenStax College Physics 2e, 14.2 Temperature Change and Heat Capacity",
+     "url": "https://openstax.org/books/college-physics-2e/pages/14-2-temperature-change-and-heat-capacity"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "phys.heat-removal-by-coolant-flow",
+   "name": "Carrying heat away with a coolant flow",
+   "kind": "atom",
+   "definition": "A coolant flowing at a mass rate carries away power = flow rate x c x temperature rise; this sets how much air or water a given heat load needs.",
+   "necessity": "phys.electric-power-heat: the check asks for the heat to remove; this turns it into a coolant requirement and explains why dense racks are liquid cooled.",
+   "used_in": [
+    {
+     "claim": "Llama 3: 'a diurnal 1-2% throughput variation' from 'higher mid-day temperatures impacting GPU dynamic voltage and frequency scaling' -> sys.power-energy-cooling",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Epoch AI: 'Power demands for frontier training runs have historically grown at a rate of 2.2x per year'; the largest runs 'now exceed 100 MW' and 2030 runs 'will likely draw 4-16 gigawatts' -> sys.power-energy-cooling",
+     "title": "Epoch AI, Power demands of frontier AI training",
+     "year": 2025,
+     "url": "https://epoch.ai/publications/power-demands-of-frontier-ai-training",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the water flow in litres per second that removes 1 MW with a 10 degree C rise.",
+   "learn_from": [
+    {
+     "title": "OpenStax University Physics vol. 2, 1.4 Heat Transfer, Specific Heat, and Calorimetry",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/1-4-heat-transfer-specific-heat-and-calorimetry"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "phys.facility-overhead-pue",
+   "name": "Rated chip power and facility overhead (TDP, PUE)",
+   "kind": "atom",
+   "definition": "TDP is the heat a chip is designed to give off at full load; a site also powers other server parts, cooling and power conversion, so total power = chip power x overhead factors. PUE is facility power divided by IT power.",
+   "necessity": "phys.electric-power-heat: the check starts 'from per-chip TDP and an overhead factor'.",
+   "used_in": [
+    {
+     "claim": "Llama 3 405B: 'up to 16K H100 GPUs, each running at 700W TDP with 80GB HBM3'; a 54-day snapshot saw 466 job interruptions -> sys.power-energy-cooling",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Epoch AI: 'Power demands for frontier training runs have historically grown at a rate of 2.2x per year'; the largest runs 'now exceed 100 MW' and 2030 runs 'will likely draw 4-16 gigawatts' -> sys.power-energy-cooling",
+     "title": "Epoch AI, Power demands of frontier AI training",
+     "year": 2025,
+     "url": "https://epoch.ai/publications/power-demands-of-frontier-ai-training",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can go from 16,000 chips at 700 W, a server overhead of 1.5 and a PUE of 1.1 to total megawatts.",
+   "learn_from": [
+    {
+     "title": "Wikipedia: Power usage effectiveness",
+     "url": "https://en.wikipedia.org/wiki/Power_usage_effectiveness"
+    },
+    {
+     "title": "Google Data Centers: Efficiency (how PUE is measured)",
+     "url": "https://datacenters.google/efficiency/"
+    },
+    {
+     "title": "Wikipedia: Thermal design power",
+     "url": "https://en.wikipedia.org/wiki/Thermal_design_power"
+    }
+   ],
+   "hours": 1,
+   "status": "current",
+   "status_note": "PUE is the reporting standard; what counts as IT power for AI servers is not uniform across operators."
+  },
+  {
+   "id": "cs.systems.mlp.memory-addresses",
+   "name": "Memory as a numbered row of bytes",
+   "kind": "atom",
+   "definition": "A program's memory is a long row of bytes, each with a number (its address); a value occupies one or more neighbouring bytes.",
+   "necessity": "cs.systems.machine-level-programming: a stack-and-heap drawing is boxes at addresses; pointers, arrays and frames are all defined on this picture.",
+   "used_in": [
+    {
+     "claim": "AddressSanitizer detects 'out-of-bounds accesses to heap, stack and globals', 'use-after-free', 'use-after-return', 'double-free, invalid free'; typical slowdown 2x -> pl.dynamic-analysis-sanitizers",
+     "title": "AddressSanitizer, Clang documentation",
+     "year": 2026,
+     "url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Erdil: Mistral Large 2 has ~360 KB of KV cache per token, so a 100K context is ~36 GB re-read per generated token -> sys.kv-cache-attention-memory",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can draw 16 bytes of memory with hex addresses and place a 4-byte and an 8-byte value in it.",
+   "learn_from": [
+    {
+     "title": "Dive into Systems 2.1 Parts of Program Memory and Scope",
+     "url": "https://diveintosystems.org/book/C2-C_depth/scope_memory.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.mlp.c-variables-types-sizes",
+   "name": "C variables, types and their sizes",
+   "kind": "atom",
+   "definition": "A C variable is a named box of a fixed number of bytes set by its type (char 1, int 4, double 8, a pointer 8 on common machines); the compiler turns names into addresses.",
+   "necessity": "cs.systems.machine-level-programming: drawing a C program's memory needs the size and place of each variable.",
+   "used_in": [
+    {
+     "claim": "AddressSanitizer detects 'out-of-bounds accesses to heap, stack and globals', 'use-after-free', 'use-after-return', 'double-free, invalid free'; typical slowdown 2x -> pl.dynamic-analysis-sanitizers",
+     "title": "AddressSanitizer, Clang documentation",
+     "year": 2026,
+     "url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compile and run a C program that prints sizeof for five types and predict the output.",
+   "learn_from": [
+    {
+     "title": "Beej's Guide to C Programming, ch. 3 Variables and Statements",
+     "url": "https://beej.us/guide/bgc/html/split/variables-and-statements.html"
+    },
+    {
+     "title": "Dive into Systems 1.1 Getting Started Programming in C",
+     "url": "https://diveintosystems.org/book/C1-C_intro/getting_started.html"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.mlp.c-functions-and-control-flow",
+   "name": "C functions, parameters and control flow",
+   "kind": "atom",
+   "definition": "C code is functions that take copies of their arguments, run if/while/for statements, and return one value to the caller.",
+   "necessity": "cs.systems.machine-level-programming: the 'small C program at a given line' in the check is function calls; each call creates the stack frame to be drawn.",
+   "used_in": [
+    {
+     "claim": "AddressSanitizer detects 'out-of-bounds accesses to heap, stack and globals', 'use-after-free', 'use-after-return', 'double-free, invalid free'; typical slowdown 2x -> pl.dynamic-analysis-sanitizers",
+     "title": "AddressSanitizer, Clang documentation",
+     "year": 2026,
+     "url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a C function with a loop and a condition, call it from main, and say which variables exist while it runs.",
+   "learn_from": [
+    {
+     "title": "Beej's Guide to C Programming, ch. 4 Functions",
+     "url": "https://beej.us/guide/bgc/html/split/functions.html"
+    },
+    {
+     "title": "Dive into Systems 1.4 Functions",
+     "url": "https://diveintosystems.org/book/C1-C_intro/functions.html"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.mlp.pointers",
+   "name": "Pointers: variables that hold addresses",
+   "kind": "atom",
+   "definition": "A pointer is a variable whose value is the address of another; &x gives x's address and *p reads or writes the bytes p points to.",
+   "necessity": "cs.systems.machine-level-programming: the check's drawing has arrows from pointers to stack and heap boxes; both errors it names are pointer errors.",
+   "used_in": [
+    {
+     "claim": "AddressSanitizer detects 'out-of-bounds accesses to heap, stack and globals', 'use-after-free', 'use-after-return', 'double-free, invalid free'; typical slowdown 2x -> pl.dynamic-analysis-sanitizers",
+     "title": "AddressSanitizer, Clang documentation",
+     "year": 2026,
+     "url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Mythos Preview: 'The bugs we describe in this section are primarily memory safety vulnerabilities' (out-of-bounds writes, use-after-free, double-free) -> sec.vulnerability-classes",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can trace a ten-line C program with two pointers, drawing every box and arrow after each line.",
+   "learn_from": [
+    {
+     "title": "Beej's Guide to C Programming, ch. 5 Pointers",
+     "url": "https://beej.us/guide/bgc/html/split/pointers.html"
+    },
+    {
+     "title": "Dive into Systems 2.2 C's Pointer Variables",
+     "url": "https://diveintosystems.org/book/C2-C_depth/pointers.html"
+    }
+   ],
+   "hours": 3,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.mlp.arrays-and-pointer-arithmetic",
+   "name": "Arrays and pointer arithmetic",
+   "kind": "atom",
+   "definition": "An array is equal-sized elements side by side; a[i] is the element at address a + i x element size, and C computes that address without checking that i is in range.",
+   "necessity": "cs.systems.machine-level-programming: 'an out-of-bounds write' in the check is an index outside an array; it cannot be explained without how a[i] becomes an address.",
+   "used_in": [
+    {
+     "claim": "AddressSanitizer detects 'out-of-bounds accesses to heap, stack and globals', 'use-after-free', 'use-after-return', 'double-free, invalid free'; typical slowdown 2x -> pl.dynamic-analysis-sanitizers",
+     "title": "AddressSanitizer, Clang documentation",
+     "year": 2026,
+     "url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Mythos Preview: 'The bugs we describe in this section are primarily memory safety vulnerabilities' (out-of-bounds writes, use-after-free, double-free) -> sec.vulnerability-classes",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the address of a[3] for an int array starting at 0x1000 and say which address a[10] touches in an 8-element array.",
+   "learn_from": [
+    {
+     "title": "Beej's Guide to C Programming, ch. 6 Arrays",
+     "url": "https://beej.us/guide/bgc/html/split/arrays.html"
+    },
+    {
+     "title": "Dive into Systems 2.5 Arrays in C",
+     "url": "https://diveintosystems.org/book/C2-C_depth/arrays.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.mlp.machine-call-and-return",
+   "name": "Call and return at machine level",
+   "kind": "atom",
+   "definition": "A call instruction saves where to continue (the return address) and jumps to the function; return jumps back to it. A stack-pointer register marks the top of the stack, which grows on call and shrinks on return.",
+   "necessity": "cs.systems.machine-level-programming: 'how this maps to machine code' is in the node's definition, and a stack frame's saved return address in the check's drawing comes from here.",
+   "used_in": [
+    {
+     "claim": "AddressSanitizer detects 'out-of-bounds accesses to heap, stack and globals', 'use-after-free', 'use-after-return', 'double-free, invalid free'; typical slowdown 2x -> pl.dynamic-analysis-sanitizers",
+     "title": "AddressSanitizer, Clang documentation",
+     "year": 2026,
+     "url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Mythos Preview: 'The bugs we describe in this section are primarily memory safety vulnerabilities' (out-of-bounds writes, use-after-free, double-free) -> sec.vulnerability-classes",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can step a call and a return through a toy machine, showing the stack pointer and saved return address at each step.",
+   "learn_from": [
+    {
+     "title": "Dive into Systems 7.5 Functions in Assembly",
+     "url": "https://diveintosystems.org/book/C7-x86_64/functions.html"
+    },
+    {
+     "title": "Algorithmica HPC: Functions and Recursion",
+     "url": "https://en.algorithmica.org/hpc/architecture/functions/"
+    }
+   ],
+   "hours": 3,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.mlp.call-stack-frames",
+   "name": "The call stack and stack frames",
+   "kind": "atom",
+   "definition": "Each running function call owns a frame on the stack holding its parameters, local variables and return address; frames are pushed on call and popped on return, last in first out.",
+   "necessity": "cs.systems.machine-level-programming: 'draw the stack ... at a given line' is drawing these frames.",
+   "used_in": [
+    {
+     "claim": "AddressSanitizer detects 'out-of-bounds accesses to heap, stack and globals', 'use-after-free', 'use-after-return', 'double-free, invalid free'; typical slowdown 2x -> pl.dynamic-analysis-sanitizers",
+     "title": "AddressSanitizer, Clang documentation",
+     "year": 2026,
+     "url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Mythos Preview: 'The bugs we describe in this section are primarily memory safety vulnerabilities' (out-of-bounds writes, use-after-free, double-free) -> sec.vulnerability-classes",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can draw the stack of a program three calls deep, and show which boxes vanish when the innermost call returns.",
+   "learn_from": [
+    {
+     "title": "Dive into Systems 2.1 Parts of Program Memory and Scope",
+     "url": "https://diveintosystems.org/book/C2-C_depth/scope_memory.html"
+    },
+    {
+     "title": "learncpp: The stack and the heap",
+     "url": "https://www.learncpp.com/cpp-tutorial/the-stack-and-the-heap/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.mlp.heap-malloc-free",
+   "name": "The heap: malloc and free",
+   "kind": "atom",
+   "definition": "malloc hands out a block of bytes that stays valid until the program calls free on it, independent of which function is running; the program keeps only a pointer to it.",
+   "necessity": "cs.systems.machine-level-programming: 'draw the ... heap' and 'use-after-free' in the check both need allocation and release.",
+   "used_in": [
+    {
+     "claim": "AddressSanitizer detects 'out-of-bounds accesses to heap, stack and globals', 'use-after-free', 'use-after-return', 'double-free, invalid free'; typical slowdown 2x -> pl.dynamic-analysis-sanitizers",
+     "title": "AddressSanitizer, Clang documentation",
+     "year": 2026,
+     "url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Mythos Preview: 'The bugs we describe in this section are primarily memory safety vulnerabilities' (out-of-bounds writes, use-after-free, double-free) -> sec.vulnerability-classes",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a C program that allocates an array of n ints, fills it, frees it, and draw stack and heap before and after free.",
+   "learn_from": [
+    {
+     "title": "Dive into Systems 2.4 Dynamic Memory Allocation",
+     "url": "https://diveintosystems.org/book/C2-C_depth/dynamic_memory.html"
+    },
+    {
+     "title": "Beej's Guide to C Programming, ch. 12 Manual Memory Allocation",
+     "url": "https://beej.us/guide/bgc/html/split/manual-memory-allocation.html"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.mlp.object-lifetime-dangling-pointers",
+   "name": "Object lifetime and dangling pointers (use-after-free)",
+   "kind": "atom",
+   "definition": "Every object is valid only for a span: a local until its function returns, a heap block until free. A pointer that outlives its object still holds the address, and using it reads or changes whatever is there now.",
+   "necessity": "cs.systems.machine-level-programming: the check asks what a use-after-free does to the stack-and-heap picture.",
+   "used_in": [
+    {
+     "claim": "AddressSanitizer detects 'out-of-bounds accesses to heap, stack and globals', 'use-after-free', 'use-after-return', 'double-free, invalid free'; typical slowdown 2x -> pl.dynamic-analysis-sanitizers",
+     "title": "AddressSanitizer, Clang documentation",
+     "year": 2026,
+     "url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Mythos Preview: 'The bugs we describe in this section are primarily memory safety vulnerabilities' (out-of-bounds writes, use-after-free, double-free) -> sec.vulnerability-classes",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Mythos Preview: 'Tools like Address Sanitizer perfectly separate real bugs from hallucinations' -> pl.dynamic-analysis-sanitizers",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can mark, in a 15-line C program, the line where each pointer becomes dangling and describe what a sanitizer would report.",
+   "learn_from": [
+    {
+     "title": "Dive into Systems 3.3 Debugging Memory with Valgrind",
+     "url": "https://diveintosystems.org/book/C3-C_debug/valgrind.html"
+    },
+    {
+     "title": "AddressSanitizer, Clang documentation",
+     "url": "https://clang.llvm.org/docs/AddressSanitizer.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.mlp.out-of-bounds-access",
+   "name": "Out-of-bounds reads and writes",
+   "kind": "atom",
+   "definition": "An index outside an array reaches the neighbouring bytes: other variables, bookkeeping of the frame or of the heap. A write there silently changes them.",
+   "necessity": "cs.systems.machine-level-programming: the check asks what an out-of-bounds write does to the stack-and-heap picture.",
+   "used_in": [
+    {
+     "claim": "AddressSanitizer detects 'out-of-bounds accesses to heap, stack and globals', 'use-after-free', 'use-after-return', 'double-free, invalid free'; typical slowdown 2x -> pl.dynamic-analysis-sanitizers",
+     "title": "AddressSanitizer, Clang documentation",
+     "year": 2026,
+     "url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Mythos Preview: 'The bugs we describe in this section are primarily memory safety vulnerabilities' (out-of-bounds writes, use-after-free, double-free) -> sec.vulnerability-classes",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Mythos Preview: 'Tools like Address Sanitizer perfectly separate real bugs from hallucinations' -> pl.dynamic-analysis-sanitizers",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can show on a stack drawing which neighbouring boxes change when a loop writes two elements past the end of a local array, and name the sanitizer report.",
+   "learn_from": [
+    {
+     "title": "Dive into Systems 7.10 Real World: Buffer Overflow",
+     "url": "https://diveintosystems.org/book/C7-x86_64/buffer_overflow.html"
+    },
+    {
+     "title": "AddressSanitizer, Clang documentation",
+     "url": "https://clang.llvm.org/docs/AddressSanitizer.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.mlp.undefined-behaviour",
+   "name": "Undefined behaviour in C",
+   "kind": "atom",
+   "definition": "For some operations (out-of-range access, use after free, signed overflow, uninitialised reads) the C standard promises nothing, so the same program may crash, appear to work or change with the compiler.",
+   "necessity": "cs.systems.machine-level-programming: undefined behaviour is in the node's definition; it is why the check's errors have no fixed result and need tools to detect.",
+   "used_in": [
+    {
+     "claim": "AddressSanitizer detects 'out-of-bounds accesses to heap, stack and globals', 'use-after-free', 'use-after-return', 'double-free, invalid free'; typical slowdown 2x -> pl.dynamic-analysis-sanitizers",
+     "title": "AddressSanitizer, Clang documentation",
+     "year": 2026,
+     "url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Mythos Preview: 'Tools like Address Sanitizer perfectly separate real bugs from hallucinations' -> pl.dynamic-analysis-sanitizers",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can list four kinds of undefined behaviour and explain why 'it ran fine on my machine' does not show a program is correct.",
+   "learn_from": [
+    {
+     "title": "cppreference: Undefined behavior (C)",
+     "url": "https://en.cppreference.com/w/c/language/behavior"
+    },
+    {
+     "title": "LLVM blog: What Every C Programmer Should Know About Undefined Behavior #1/3",
+     "url": "https://blog.llvm.org/2011/05/what-every-c-programmer-should-know.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.mem.storage-tiers",
+   "name": "Storage tiers: size against speed",
+   "kind": "atom",
+   "definition": "A computer keeps data in tiers (registers, caches, main memory, SSD, network storage); each step down is roughly ten to a thousand times larger and slower.",
+   "necessity": "cs.systems.memory-hierarchy: the node is defined as these tiers; the blocked-multiply explanation compares two of them.",
+   "used_in": [
+    {
+     "claim": "Erdil: 'reading the contents of 80 GB of HBM alone would take ~24 ms at the theoretical peak HBM bandwidth of 3.3 TB/s', capping one stream near 41 tokens/s -> sys.memory-capacity-bandwidth, sys.roofline-model",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek hardware reflections: current hardware is limited by 'memory capacity, computational efficiency, and interconnection bandwidth' -> sys.memory-capacity-bandwidth, sys.interconnect-topology",
+     "title": "Insights into DeepSeek-V3: Scaling Challenges and Reflections on Hardware for AI Architectures (abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2505.09343",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Llama 3: checkpoints of '1 MB to 4 GB per GPU' go to a 240 PB storage fabric -> sys.checkpoint-restart",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can order six tiers by size and by access time, giving each an order of magnitude.",
+   "learn_from": [
+    {
+     "title": "Dive into Systems 11.1 The Memory Hierarchy",
+     "url": "https://diveintosystems.org/book/C11-MemHierarchy/mem_hierarchy.html"
+    },
+    {
+     "title": "Algorithmica HPC: Memory Hierarchy",
+     "url": "https://en.algorithmica.org/hpc/external-memory/hierarchy/"
+    },
+    {
+     "title": "Dive into Deep Learning 13.2.1 The Memory Hierarchy",
+     "url": "https://d2l.ai/chapter_computational-performance/hardware.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.mem.locality-of-reference",
+   "name": "Locality of reference",
+   "kind": "atom",
+   "definition": "Programs tend to reuse what they used recently (temporal locality) and to use what sits next to it (spatial locality).",
+   "necessity": "cs.systems.memory-hierarchy: locality is in the definition and is the property blocking increases; without it 'why blocked is faster' has no answer.",
+   "used_in": [
+    {
+     "claim": "FlashAttention 'uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM' -> sys.gpu-kernel-programming",
+     "title": "Dao et al., FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (abstract)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2205.14135",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can label each variable and array access in a short loop as temporal locality, spatial locality or neither.",
+   "learn_from": [
+    {
+     "title": "Dive into Systems 11.3 Locality",
+     "url": "https://diveintosystems.org/book/C11-MemHierarchy/locality.html"
+    },
+    {
+     "title": "Algorithmica HPC: Spatial and Temporal Locality",
+     "url": "https://en.algorithmica.org/hpc/external-memory/locality/"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.mem.array-layout-row-major",
+   "name": "How a 2D array is laid out in memory",
+   "kind": "atom",
+   "definition": "A matrix is stored as one long row of numbers, row after row, so element (i, j) is at position i x columns + j: walking along a row touches neighbours, walking down a column jumps.",
+   "necessity": "cs.systems.memory-hierarchy: the naive matrix multiply is slow because one of its matrices is walked by column; that needs the layout.",
+   "used_in": [
+    {
+     "claim": "FlashAttention 'uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM' -> sys.gpu-kernel-programming",
+     "title": "Dao et al., FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (abstract)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2205.14135",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can give the position of element (2, 3) in a 4x5 matrix and list the positions touched when reading column 1.",
+   "learn_from": [
+    {
+     "title": "Dive into Systems 2.5.2 Two-Dimensional Arrays",
+     "url": "https://diveintosystems.org/book/C2-C_depth/arrays.html"
+    },
+    {
+     "title": "Algorithmica HPC: Matrix Multiplication",
+     "url": "https://en.algorithmica.org/hpc/algorithms/matmul/"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.mem.cache-lines-hits-misses",
+   "name": "CPU caches: lines, hits and misses",
+   "kind": "atom",
+   "definition": "A cache keeps recently used blocks (lines, typically 64 bytes) of memory in a small fast store; an access to a present line is a hit, otherwise a miss that fetches the whole line and evicts another.",
+   "necessity": "cs.systems.memory-hierarchy: 'caching' is in the definition, and the check's speed difference is a difference in miss counts.",
+   "used_in": [
+    {
+     "claim": "FlashAttention 'uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM' -> sys.gpu-kernel-programming",
+     "title": "Dao et al., FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (abstract)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2205.14135",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Erdil: Mistral Large 2 has ~360 KB of KV cache per token, so a 100K context is ~36 GB re-read per generated token -> sys.kv-cache-attention-memory",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can count hits and misses for a given sequence of 20 addresses on a tiny cache of four 16-byte lines and compute the average access time.",
+   "learn_from": [
+    {
+     "title": "Dive into Systems 11.4 CPU Caches",
+     "url": "https://diveintosystems.org/book/C11-MemHierarchy/caching.html"
+    },
+    {
+     "title": "Algorithmica HPC: Cache Lines",
+     "url": "https://en.algorithmica.org/hpc/cpu-cache/cache-lines/"
+    }
+   ],
+   "hours": 3,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.mem.loop-order-cache-misses",
+   "name": "Counting cache misses in the matrix-multiply loop",
+   "kind": "atom",
+   "definition": "In the three-loop matrix multiply, the order of the loops decides whether each matrix is walked along rows or down columns, and so how many cache misses each inner step costs.",
+   "necessity": "cs.systems.memory-hierarchy: the check compares the naive loop with the blocked one; this is the analysis of the naive loop.",
+   "used_in": [
+    {
+     "claim": "FlashAttention 'uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM' -> sys.gpu-kernel-programming",
+     "title": "Dao et al., FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (abstract)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2205.14135",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can estimate misses per inner-loop step for the ijk and ikj orders of an n x n multiply when n is much larger than the cache.",
+   "learn_from": [
+    {
+     "title": "Algorithmica HPC: Matrix Multiplication",
+     "url": "https://en.algorithmica.org/hpc/algorithms/matmul/"
+    },
+    {
+     "title": "MIT 6.172 Lecture 1: Intro and Matrix Multiplication",
+     "url": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/resources/lecture-1-intro-and-matrix-multiplication/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.mem.cache-blocking-tiling",
+   "name": "Cache blocking (tiling)",
+   "kind": "atom",
+   "definition": "Split the work into blocks small enough that everything a block touches fits in the fast tier, finish a block before moving on, and each datum is fetched from the slow tier once rather than many times.",
+   "necessity": "cs.systems.memory-hierarchy: the check asks why a blocked matrix multiply is faster.",
+   "used_in": [
+    {
+     "claim": "FlashAttention 'uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM' -> sys.gpu-kernel-programming",
+     "title": "Dao et al., FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (abstract)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2205.14135",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Erdil: 'reading the contents of 80 GB of HBM alone would take ~24 ms at the theoretical peak HBM bandwidth of 3.3 TB/s', capping one stream near 41 tokens/s -> sys.memory-capacity-bandwidth, sys.roofline-model",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can choose a block size for a given cache size, write the six-loop blocked multiply, and estimate the miss reduction.",
+   "learn_from": [
+    {
+     "title": "MIT 6.172 Lecture 14: Caching and Cache-Efficient Algorithms",
+     "url": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/resources/lecture-14-caching-and-cache-efficient-algorithms/"
+    },
+    {
+     "title": "Algorithmica HPC: Matrix Multiplication (blocking section)",
+     "url": "https://en.algorithmica.org/hpc/algorithms/matmul/"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.net.packets-and-layering",
+   "name": "Packets and protocol layers",
+   "kind": "atom",
+   "definition": "Data crosses a network as small packets, each wrapped in headers added by layers: the application's message inside a transport segment inside an IP packet inside a link frame.",
+   "necessity": "cs.systems.networking: tracing a request means saying what each layer adds and removes.",
+   "used_in": [
+    {
+     "claim": "Llama 3: '24K GPUs connected by a three-layer Clos network', 400 Gbps RoCE links -> sys.interconnect-topology",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-V3: 'NVLink offers a bandwidth of 160 GB/s, roughly 3.2 times that of IB (50 GB/s)' -> sys.interconnect-topology",
+     "title": "DeepSeek-V3 Technical Report, sec. 3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can draw one HTTP request as nested envelopes (application, TCP, IP, link) and say which device reads which envelope.",
+   "learn_from": [
+    {
+     "title": "Kurose & Ross, video lectures ch. 1 (1.5 Protocol layers, service models)",
+     "url": "https://gaia.cs.umass.edu/kurose_ross/videos/1/"
+    },
+    {
+     "title": "Beej's Guide to Network Programming: What is a socket? (2.2 layered model)",
+     "url": "https://beej.us/guide/bgnet/html/split/what-is-a-socket.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.net.ip-addresses-and-routing",
+   "name": "IP addresses and routing",
+   "kind": "atom",
+   "definition": "Every machine on the internet has a numeric address; routers pass each packet one hop closer to its destination using tables keyed by address prefix.",
+   "necessity": "cs.systems.networking: DNS returns an IP address and TCP connects to one; the trace has no destination without it.",
+   "used_in": [
+    {
+     "claim": "Llama 3: '24K GPUs connected by a three-layer Clos network', 400 Gbps RoCE links -> sys.interconnect-topology",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Claude Code sandbox: 'internet access through a unix domain socket connected to a proxy server running outside the sandbox', which 'enforces restrictions on the domains that a process can connect to' -> agents.sandboxing-and-permissions",
+     "title": "Beyond permission prompts: making Claude Code more secure and autonomous (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can read an IPv4 address and a prefix such as 10.2.0.0/16, say whether an address is inside it, and follow a packet through a three-router table.",
+   "learn_from": [
+    {
+     "title": "Kurose & Ross, video lectures ch. 4 (network layer: data plane)",
+     "url": "https://gaia.cs.umass.edu/kurose_ross/videos/4/"
+    },
+    {
+     "title": "Beej's Guide to Network Programming: IP Addresses",
+     "url": "https://beej.us/guide/bgnet/html/split/ip-addresses-structs-and-data-munging.html"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.net.tcp-reliable-stream-ports",
+   "name": "TCP: ports, connections and reliable delivery",
+   "kind": "atom",
+   "definition": "TCP turns unreliable packets into an ordered stream of bytes between two port numbers: it sets up a connection with a handshake, numbers the bytes, acknowledges them and resends what is lost.",
+   "necessity": "cs.systems.networking: HTTP and TLS run on a TCP connection; the trace's second step is the TCP handshake.",
+   "used_in": [
+    {
+     "claim": "MCP Streamable HTTP: every client message 'MUST be a new HTTP POST request to the MCP endpoint'; sessions via the Mcp-Session-Id header; 400/404/405 status codes carry meaning -> agents.tool-protocols-mcp",
+     "title": "Model Context Protocol specification 2025-06-18, Transports",
+     "year": 2025,
+     "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-V3 decode: all-to-all dispatch and combine 'via direct point-to-point transfers over IB'; 64-way expert parallelism over 8 nodes -> sys.expert-parallelism, sys.collective-communication",
+     "title": "DeepSeek-V3 Technical Report, sec. 3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can draw the three-way handshake and show what TCP does when the second of three segments is lost.",
+   "learn_from": [
+    {
+     "title": "Kurose & Ross, video lectures ch. 3 (transport layer)",
+     "url": "https://gaia.cs.umass.edu/kurose_ross/videos/3/"
+    }
+   ],
+   "hours": 3,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.net.sockets-client-server",
+   "name": "Sockets and the client-server pattern",
+   "kind": "atom",
+   "definition": "A socket is a program's handle on one end of a connection: a server binds a port, listens and accepts; a client connects; both then send and receive bytes.",
+   "necessity": "cs.systems.networking: the check asks for a minimal client and server to be written.",
+   "used_in": [
+    {
+     "claim": "MCP Streamable HTTP: every client message 'MUST be a new HTTP POST request to the MCP endpoint'; sessions via the Mcp-Session-Id header; 400/404/405 status codes carry meaning -> agents.tool-protocols-mcp",
+     "title": "Model Context Protocol specification 2025-06-18, Transports",
+     "year": 2025,
+     "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Claude Code sandbox: 'internet access through a unix domain socket connected to a proxy server running outside the sandbox', which 'enforces restrictions on the domains that a process can connect to' -> agents.sandboxing-and-permissions",
+     "title": "Beyond permission prompts: making Claude Code more secure and autonomous (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a TCP echo server and client in Python and run them in two terminals.",
+   "learn_from": [
+    {
+     "title": "Python docs: Socket Programming HOWTO",
+     "url": "https://docs.python.org/3/howto/sockets.html"
+    },
+    {
+     "title": "Beej's Guide to Network Programming: Client-Server Background",
+     "url": "https://beej.us/guide/bgnet/html/split/client-server-background.html"
+    }
+   ],
+   "hours": 3,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.net.dns-name-resolution",
+   "name": "DNS: turning names into addresses",
+   "kind": "atom",
+   "definition": "A resolver asks a chain of name servers (root, top-level domain, authoritative) for the address behind a name and caches the answer for a stated time.",
+   "necessity": "cs.systems.networking: the check's trace starts 'from DNS lookup'.",
+   "used_in": [
+    {
+     "claim": "Claude Code sandbox: 'internet access through a unix domain socket connected to a proxy server running outside the sandbox', which 'enforces restrictions on the domains that a process can connect to' -> agents.sandboxing-and-permissions",
+     "title": "Beyond permission prompts: making Claude Code more secure and autonomous (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MCP: 'Servers MUST validate the Origin header on all incoming connections to prevent DNS rebinding attacks' and should bind to 127.0.0.1 -> agents.tool-protocols-mcp",
+     "title": "Model Context Protocol specification 2025-06-18, Transports",
+     "year": 2025,
+     "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can list the queries made to resolve www.example.org from a cold cache and read the output of a lookup tool.",
+   "learn_from": [
+    {
+     "title": "How DNS works (comic), episode 1 onward",
+     "url": "https://howdns.works/ep1/"
+    },
+    {
+     "title": "Kurose & Ross, video lectures ch. 2 (2.4 DNS)",
+     "url": "https://gaia.cs.umass.edu/kurose_ross/videos/2/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.net.http-request-response",
+   "name": "HTTP requests and responses",
+   "kind": "atom",
+   "definition": "A client sends a method, a path, headers and an optional body; the server answers with a status code, headers and a body. Each exchange stands alone unless a header links it to a session.",
+   "necessity": "cs.systems.networking: the thing being traced in the check is an HTTP request, and a JSON-RPC call over HTTP is a POST.",
+   "used_in": [
+    {
+     "claim": "MCP Streamable HTTP: every client message 'MUST be a new HTTP POST request to the MCP endpoint'; sessions via the Mcp-Session-Id header; 400/404/405 status codes carry meaning -> agents.tool-protocols-mcp",
+     "title": "Model Context Protocol specification 2025-06-18, Transports",
+     "year": 2025,
+     "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+     "tag": "fetched"
+    },
+    {
+     "claim": "FineWeb: 'WARC (Web ARChive format) files contain the raw data from the crawl, including the full page HTML and request metadata' -> data.acquisition-text-extraction",
+     "title": "The FineWeb Datasets (Penedo et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2406.17557v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Llama 3: 'a custom parser that extracts the HTML content' of crawled pages -> data.acquisition-text-extraction",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a GET and a POST request by hand, read the response headers, and say what 200, 301, 404 and 429 ask the client to do.",
+   "learn_from": [
+    {
+     "title": "MDN: Overview of HTTP",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+    },
+    {
+     "title": "MDN: HTTP messages",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages"
+    },
+    {
+     "title": "MDN: HTTP response status codes",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.net.encryption-keys-certificates",
+   "name": "Encryption keys and certificates",
+   "kind": "atom",
+   "definition": "A shared secret key scrambles and unscrambles messages; a public/private key pair lets anyone encrypt to, or check a signature from, the holder of the private key; a certificate is a name and public key signed by an authority the client already trusts.",
+   "necessity": "cs.systems.networking: the S in the check's HTTPS; TLS is a recipe built from these parts.",
+   "used_in": [
+    {
+     "claim": "Claude Code sandbox: 'internet access through a unix domain socket connected to a proxy server running outside the sandbox', which 'enforces restrictions on the domains that a process can connect to' -> agents.sandboxing-and-permissions",
+     "title": "Beyond permission prompts: making Claude Code more secure and autonomous (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MCP: 'Servers MUST validate the Origin header on all incoming connections to prevent DNS rebinding attacks' and should bind to 127.0.0.1 -> agents.tool-protocols-mcp",
+     "title": "Model Context Protocol specification 2025-06-18, Transports",
+     "year": 2025,
+     "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can explain, with two people and an eavesdropper, how a key pair lets them agree on a shared key, and what a certificate proves and does not prove.",
+   "learn_from": [
+    {
+     "title": "How HTTPS works (comic): The keys",
+     "url": "https://howhttps.works/the-keys/"
+    },
+    {
+     "title": "How HTTPS works (comic): Certificate Authorities",
+     "url": "https://howhttps.works/certificate-authorities/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.net.tls-https",
+   "name": "TLS and HTTPS",
+   "kind": "atom",
+   "definition": "Before any HTTP is sent, client and server run a handshake: the server proves its name with a certificate and both derive shared keys; everything after is encrypted and tamper-evident. Outsiders still see the address and, usually, the server name.",
+   "necessity": "cs.systems.networking: the check traces an HTTPS request; the handshake is one of its steps.",
+   "used_in": [
+    {
+     "claim": "Claude Code sandbox: 'internet access through a unix domain socket connected to a proxy server running outside the sandbox', which 'enforces restrictions on the domains that a process can connect to' -> agents.sandboxing-and-permissions",
+     "title": "Beyond permission prompts: making Claude Code more secure and autonomous (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MCP Streamable HTTP: every client message 'MUST be a new HTTP POST request to the MCP endpoint'; sessions via the Mcp-Session-Id header; 400/404/405 status codes carry meaning -> agents.tool-protocols-mcp",
+     "title": "Model Context Protocol specification 2025-06-18, Transports",
+     "year": 2025,
+     "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can list the steps of a TLS handshake in order and say what a network observer can still learn about the request.",
+   "learn_from": [
+    {
+     "title": "How HTTPS works (comic): The handshake",
+     "url": "https://howhttps.works/the-handshake/"
+    },
+    {
+     "title": "MDN: Transport Layer Security",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.net.json-serialisation",
+   "name": "JSON: writing structured data as text",
+   "kind": "atom",
+   "definition": "JSON writes nested data as text using objects (name-value pairs), arrays, strings, numbers, true/false and null, so two programs can exchange it.",
+   "necessity": "cs.systems.networking: the check's JSON-RPC messages are JSON text.",
+   "used_in": [
+    {
+     "claim": "MCP: 'MCP uses JSON-RPC to encode messages. JSON-RPC messages MUST be UTF-8 encoded' -> agents.tool-protocols-mcp",
+     "title": "Model Context Protocol specification 2025-06-18, Transports",
+     "year": 2025,
+     "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write by hand the JSON for a record with a list inside it, and parse and re-emit it with Python's json module.",
+   "learn_from": [
+    {
+     "title": "json.org: Introducing JSON",
+     "url": "https://www.json.org/json-en.html"
+    },
+    {
+     "title": "MDN: Working with JSON",
+     "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON"
+    },
+    {
+     "title": "Python docs: json",
+     "url": "https://docs.python.org/3/library/json.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.net.json-rpc",
+   "name": "Remote procedure calls with JSON-RPC",
+   "kind": "atom",
+   "definition": "A call to a function in another program is sent as a message {method, params, id}; the reply carries the same id with a result or an error. The messages can travel over HTTP or over a pipe.",
+   "necessity": "cs.systems.networking: the check asks for a minimal JSON-RPC client and server.",
+   "used_in": [
+    {
+     "claim": "MCP: 'MCP uses JSON-RPC to encode messages. JSON-RPC messages MUST be UTF-8 encoded' -> agents.tool-protocols-mcp",
+     "title": "Model Context Protocol specification 2025-06-18, Transports",
+     "year": 2025,
+     "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MCP stdio transport: 'The client launches the MCP server as a subprocess'; it reads JSON-RPC from stdin and writes to stdout, newline-delimited, logs on stderr -> agents.tool-protocols-mcp",
+     "title": "Model Context Protocol specification 2025-06-18, Transports",
+     "year": 2025,
+     "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MCP Streamable HTTP: every client message 'MUST be a new HTTP POST request to the MCP endpoint'; sessions via the Mcp-Session-Id header; 400/404/405 status codes carry meaning -> agents.tool-protocols-mcp",
+     "title": "Model Context Protocol specification 2025-06-18, Transports",
+     "year": 2025,
+     "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a JSON-RPC 2.0 server exposing add(a, b) and a client that calls it, including the error reply for an unknown method.",
+   "learn_from": [
+    {
+     "title": "JSON-RPC 2.0 Specification",
+     "url": "https://www.jsonrpc.org/specification"
+    },
+    {
+     "title": "Model Context Protocol specification: Transports",
+     "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports"
+    }
+   ],
+   "hours": 2.5,
+   "status": "current",
+   "status_note": "JSON-RPC 2.0 (2010) is stable; its use as the agent tool wire format dates from 2024."
+  },
+  {
+   "id": "cs.systems.net.proxies-and-egress-filtering",
+   "name": "Proxies and egress filtering",
+   "kind": "atom",
+   "definition": "A proxy is a machine in the middle that makes requests on a client's behalf; forcing all outgoing traffic through one lets an operator allow or deny destinations by name.",
+   "necessity": "cs.systems.networking: proxies are in the node's definition; a traced HTTPS request from a sandbox passes through one. Kept because two dependants (agents.sandboxing-and-permissions, cs.systems.containers-sandboxing) rest on it; the check itself can be done on a direct connection.",
+   "used_in": [
+    {
+     "claim": "Claude Code sandbox: 'internet access through a unix domain socket connected to a proxy server running outside the sandbox', which 'enforces restrictions on the domains that a process can connect to' -> agents.sandboxing-and-permissions",
+     "title": "Beyond permission prompts: making Claude Code more secure and autonomous (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Mythos Preview scaffold runs the project in 'a container (isolated from the Internet and other systems)' -> agents.sandboxing-and-permissions",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can trace an HTTPS request through a forward proxy with an allow-list and say what the proxy can and cannot see.",
+   "learn_from": [
+    {
+     "title": "MDN: Proxy servers and tunneling",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling"
+    }
+   ],
+   "hours": 1.5,
+   "status": "current",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.os.files-directories-paths",
+   "name": "Files, directories and paths",
+   "kind": "atom",
+   "definition": "Files are named byte sequences kept in a tree of directories; a path names one by listing directories from the root (absolute) or from the current directory (relative).",
+   "necessity": "cs.systems.operating-systems-processes: the shell finds the program to run by path, and the 'cd' in the check changes what relative paths mean.",
+   "used_in": [
+    {
+     "claim": "Claude Code sandbox: 'read and write access to the current working directory, but blocking the modification of any files outside of it', built on 'Linux bubblewrap and MacOS seatbelt' -> agents.sandboxing-and-permissions",
+     "title": "Beyond permission prompts: making Claude Code more secure and autonomous (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+     "tag": "fetched"
+    },
+    {
+     "claim": "mini-swe-agent 'does not have any tools other than bash'; sandboxing is 'literally just switch out subprocess.run with docker exec' -> agents.tool-loop, agents.agent-computer-interface",
+     "title": "mini-swe-agent README (SWE-agent team)",
+     "year": 2026,
+     "url": "https://github.com/SWE-agent/mini-swe-agent",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can resolve ../data/a.txt from a given current directory and draw the tree it walks.",
+   "learn_from": [
+    {
+     "title": "LinuxCommand.org: Learning the Shell - Navigation",
+     "url": "https://linuxcommand.org/lc3_lts0020.php"
+    },
+    {
+     "title": "MIT Missing Semester: Course overview + the shell",
+     "url": "https://missing.csail.mit.edu/2020/course-shell/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.os.file-permissions-users",
+   "name": "Users and file permissions",
+   "kind": "atom",
+   "definition": "Every file has an owner, a group and read/write/execute bits for owner, group and others; every process runs as a user, and the system checks the bits on each access. The root user bypasses them.",
+   "necessity": "cs.systems.operating-systems-processes: 'file systems and permissions' is in the node's definition, and whether a typed command may run at all is the execute bit.",
+   "used_in": [
+    {
+     "claim": "Claude Code sandbox: 'read and write access to the current working directory, but blocking the modification of any files outside of it', built on 'Linux bubblewrap and MacOS seatbelt' -> agents.sandboxing-and-permissions",
+     "title": "Beyond permission prompts: making Claude Code more secure and autonomous (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Mythos Preview scaffold runs the project in 'a container (isolated from the Internet and other systems)' -> agents.sandboxing-and-permissions",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can read rwxr-x--- and say which of three users can read, change or run the file.",
+   "learn_from": [
+    {
+     "title": "LinuxCommand.org: Learning the Shell - Permissions",
+     "url": "https://linuxcommand.org/lc3_lts0090.php"
+    },
+    {
+     "title": "Dive into Systems Appendix 2: File Permissions",
+     "url": "https://diveintosystems.org/book/Appendix2/chmod.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.os.process-abstraction",
+   "name": "The process: a running program",
+   "kind": "atom",
+   "definition": "A process is a program in execution with its own memory, registers, open files, current directory, environment and process id; the same program file can run as many processes.",
+   "necessity": "cs.systems.operating-systems-processes: every term in the check (fork, exec, file descriptors, exit status, subprocess) is a property of a process.",
+   "used_in": [
+    {
+     "claim": "mini-swe-agent 'executes actions with subprocess.run'; every action is 'completely independent (as opposed to keeping a stateful shell session running)' -> agents.tool-loop",
+     "title": "mini-swe-agent README (SWE-agent team)",
+     "year": 2026,
+     "url": "https://github.com/SWE-agent/mini-swe-agent",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MCP stdio transport: 'The client launches the MCP server as a subprocess'; it reads JSON-RPC from stdin and writes to stdout, newline-delimited, logs on stderr -> agents.tool-protocols-mcp",
+     "title": "Model Context Protocol specification 2025-06-18, Transports",
+     "year": 2025,
+     "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Cursor Composer: training 'requires running hundreds of thousands of concurrent sandboxed coding environments in the cloud', with a rewritten virtual machine scheduler -> agents.rollout-infrastructure, pt.rl-environments",
+     "title": "Composer: Building a fast frontier model with RL (Cursor)",
+     "year": 2025,
+     "url": "https://cursor.com/blog/composer",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can list the processes on a machine, pick one, and name six pieces of state it owns.",
+   "learn_from": [
+    {
+     "title": "OSTEP ch. 4: The Abstraction: The Process",
+     "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf"
+    },
+    {
+     "title": "Dive into Systems 13.2 Processes",
+     "url": "https://diveintosystems.org/book/C13-OS/processes.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.os.kernel-and-system-calls",
+   "name": "The kernel and system calls",
+   "kind": "atom",
+   "definition": "The kernel is the one program allowed to touch hardware and other processes' state; ordinary programs ask it for services (open, read, write, fork, exit) through system calls, and it can refuse.",
+   "necessity": "cs.systems.operating-systems-processes: fork, exec, read and write in the check are system calls; isolation exists because only the kernel can cross process boundaries.",
+   "used_in": [
+    {
+     "claim": "Claude Code sandbox: 'read and write access to the current working directory, but blocking the modification of any files outside of it', built on 'Linux bubblewrap and MacOS seatbelt' -> agents.sandboxing-and-permissions",
+     "title": "Beyond permission prompts: making Claude Code more secure and autonomous (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Claude Code sandbox restrictions also cover 'any scripts, programs, or subprocesses that are spawned by the command' -> agents.sandboxing-and-permissions, cs.systems.containers-sandboxing",
+     "title": "Beyond permission prompts: making Claude Code more secure and autonomous (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can run a command under a system-call tracer and identify the calls that open a file and write output.",
+   "learn_from": [
+    {
+     "title": "OSTEP ch. 6: Mechanism: Limited Direct Execution",
+     "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.os.fork-exec-wait",
+   "name": "Creating processes: fork, exec, wait",
+   "kind": "atom",
+   "definition": "fork makes a child that is a copy of the parent; exec replaces the calling process's program with a new one, keeping its open files; wait lets the parent collect the child's exit status.",
+   "necessity": "cs.systems.operating-systems-processes: named in the check.",
+   "used_in": [
+    {
+     "claim": "mini-swe-agent 'executes actions with subprocess.run'; every action is 'completely independent (as opposed to keeping a stateful shell session running)' -> agents.tool-loop",
+     "title": "mini-swe-agent README (SWE-agent team)",
+     "year": 2026,
+     "url": "https://github.com/SWE-agent/mini-swe-agent",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MCP stdio transport: 'The client launches the MCP server as a subprocess'; it reads JSON-RPC from stdin and writes to stdout, newline-delimited, logs on stderr -> agents.tool-protocols-mcp",
+     "title": "Model Context Protocol specification 2025-06-18, Transports",
+     "year": 2025,
+     "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Claude Code sandbox restrictions also cover 'any scripts, programs, or subprocesses that are spawned by the command' -> agents.sandboxing-and-permissions, cs.systems.containers-sandboxing",
+     "title": "Beyond permission prompts: making Claude Code more secure and autonomous (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a short program that forks, execs ls in the child and prints the child's exit status in the parent.",
+   "learn_from": [
+    {
+     "title": "OSTEP ch. 5: Interlude: Process API",
+     "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-api.pdf"
+    },
+    {
+     "title": "Julia Evans: What happens when you start a process on Linux?",
+     "url": "https://jvns.ca/blog/2016/10/04/exec-will-eat-your-brain/"
+    },
+    {
+     "title": "Beej's Guide to IPC: A fork() Primer",
+     "url": "https://beej.us/guide/bgipc/html/split/fork.html"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.os.file-descriptors-redirection",
+   "name": "File descriptors and redirection",
+   "kind": "atom",
+   "definition": "A process refers to each open file, pipe or socket by a small number; 0, 1 and 2 are standard input, output and error. Children inherit them, so pointing 1 at a file before exec redirects a program's output without its knowledge.",
+   "necessity": "cs.systems.operating-systems-processes: 'seeing its output' in the check is descriptor 1; named in the check.",
+   "used_in": [
+    {
+     "claim": "MCP stdio transport: 'The client launches the MCP server as a subprocess'; it reads JSON-RPC from stdin and writes to stdout, newline-delimited, logs on stderr -> agents.tool-protocols-mcp",
+     "title": "Model Context Protocol specification 2025-06-18, Transports",
+     "year": 2025,
+     "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+     "tag": "fetched"
+    },
+    {
+     "claim": "mini-swe-agent 'executes actions with subprocess.run'; every action is 'completely independent (as opposed to keeping a stateful shell session running)' -> agents.tool-loop",
+     "title": "mini-swe-agent README (SWE-agent team)",
+     "year": 2026,
+     "url": "https://github.com/SWE-agent/mini-swe-agent",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can explain what 'cmd > out.txt 2>&1' does in terms of descriptors 1 and 2, and capture a subprocess's output from Python.",
+   "learn_from": [
+    {
+     "title": "OSTEP ch. 39: Interlude: Files and Directories",
+     "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf"
+    },
+    {
+     "title": "Dive into Systems Appendix 2: I/O Redirection",
+     "url": "https://diveintosystems.org/book/Appendix2/ioredirect.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.os.pipes",
+   "name": "Pipes",
+   "kind": "atom",
+   "definition": "A pipe is a one-way byte channel in the kernel with a write end and a read end; a shell pipeline connects one process's standard output to the next one's standard input.",
+   "necessity": "cs.systems.operating-systems-processes: pipes are in the node's definition, and a terminal or tool harness receives a command's output through one.",
+   "used_in": [
+    {
+     "claim": "MCP stdio transport: 'The client launches the MCP server as a subprocess'; it reads JSON-RPC from stdin and writes to stdout, newline-delimited, logs on stderr -> agents.tool-protocols-mcp",
+     "title": "Model Context Protocol specification 2025-06-18, Transports",
+     "year": 2025,
+     "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+     "tag": "fetched"
+    },
+    {
+     "claim": "mini-swe-agent 'does not have any tools other than bash'; sandboxing is 'literally just switch out subprocess.run with docker exec' -> agents.tool-loop, agents.agent-computer-interface",
+     "title": "mini-swe-agent README (SWE-agent team)",
+     "year": 2026,
+     "url": "https://github.com/SWE-agent/mini-swe-agent",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can explain how 'grep x file | wc -l' is set up with one pipe and two children, and what the reader sees when the writer exits.",
+   "learn_from": [
+    {
+     "title": "Beej's Guide to IPC: Pipes",
+     "url": "https://beej.us/guide/bgipc/html/split/pipes.html"
+    },
+    {
+     "title": "Dive into Systems Appendix 2: Pipes",
+     "url": "https://diveintosystems.org/book/Appendix2/pipe.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.os.shell-command-line",
+   "name": "The shell: from a typed line to a running program",
+   "kind": "atom",
+   "definition": "A shell reads a line, splits it into a command and arguments, expands variables, finds the program on the PATH, and starts it as a child process; a few commands such as cd are built in and change the shell itself.",
+   "necessity": "cs.systems.operating-systems-processes: the check begins 'between typing a command'.",
+   "used_in": [
+    {
+     "claim": "mini-swe-agent 'does not have any tools other than bash'; sandboxing is 'literally just switch out subprocess.run with docker exec' -> agents.tool-loop, agents.agent-computer-interface",
+     "title": "mini-swe-agent README (SWE-agent team)",
+     "year": 2026,
+     "url": "https://github.com/SWE-agent/mini-swe-agent",
+     "tag": "fetched"
+    },
+    {
+     "claim": "mini-swe-agent 'executes actions with subprocess.run'; every action is 'completely independent (as opposed to keeping a stateful shell session running)' -> agents.tool-loop",
+     "title": "mini-swe-agent README (SWE-agent team)",
+     "year": 2026,
+     "url": "https://github.com/SWE-agent/mini-swe-agent",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can say how the shell splits and expands a given line, which file it will execute, and whether each word is a builtin.",
+   "learn_from": [
+    {
+     "title": "MIT Missing Semester: Course overview + the shell",
+     "url": "https://missing.csail.mit.edu/2020/course-shell/"
+    },
+    {
+     "title": "Dive into Systems Appendix 2: Unix Command Line and File System",
+     "url": "https://diveintosystems.org/book/Appendix2/cmdln_basics.html"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.os.environment-and-cwd-inheritance",
+   "name": "Per-process state: environment variables and current directory",
+   "kind": "atom",
+   "definition": "Each process has its own environment variables and current directory, copied from its parent at creation; changes a child makes never flow back to the parent or to siblings.",
+   "necessity": "cs.systems.operating-systems-processes: the check asks why a cd in one subprocess does not affect the next.",
+   "used_in": [
+    {
+     "claim": "mini-swe-agent 'executes actions with subprocess.run'; every action is 'completely independent (as opposed to keeping a stateful shell session running)' -> agents.tool-loop",
+     "title": "mini-swe-agent README (SWE-agent team)",
+     "year": 2026,
+     "url": "https://github.com/SWE-agent/mini-swe-agent",
+     "tag": "fetched"
+    },
+    {
+     "claim": "SWE-bench builds base, ~60 environment and per-instance Docker images -> cs.systems.containers-sandboxing, se.build-ci-reproducibility",
+     "title": "SWE-bench Docker setup guide",
+     "year": 2026,
+     "url": "https://www.swebench.com/SWE-bench/guides/docker_setup/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can predict the output of two successive subprocess calls 'cd /tmp' then 'pwd', and fix it in two different ways.",
+   "learn_from": [
+    {
+     "title": "GNU Bash manual: Environment",
+     "url": "https://www.gnu.org/software/bash/manual/html_node/Environment.html"
+    },
+    {
+     "title": "Python docs: subprocess (cwd and env arguments)",
+     "url": "https://docs.python.org/3/library/subprocess.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.os.signals-exit-codes-timeouts",
+   "name": "Exit codes, signals and timeouts",
+   "kind": "atom",
+   "definition": "A process ends with a number (0 for success); other processes can send it signals to interrupt (INT), ask it to stop (TERM) or kill it (KILL); a timeout is a parent that waits a set time and then signals.",
+   "necessity": "cs.systems.operating-systems-processes: exit status is named in the check; signals are in the node's definition.",
+   "used_in": [
+    {
+     "claim": "mini-swe-agent 'executes actions with subprocess.run'; every action is 'completely independent (as opposed to keeping a stateful shell session running)' -> agents.tool-loop",
+     "title": "mini-swe-agent README (SWE-agent team)",
+     "year": 2026,
+     "url": "https://github.com/SWE-agent/mini-swe-agent",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Llama 3 405B: 'up to 16K H100 GPUs, each running at 700W TDP with 80GB HBM3'; a 54-day snapshot saw 466 job interruptions -> sys.power-energy-cooling",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can run a command with a 5-second timeout from Python, tell a timeout from a failure from a success by the result, and make sure no child is left running.",
+   "learn_from": [
+    {
+     "title": "MIT Missing Semester: Command-line Environment (job control, signals)",
+     "url": "https://missing.csail.mit.edu/2020/command-line/"
+    },
+    {
+     "title": "Beej's Guide to IPC: Signals",
+     "url": "https://beej.us/guide/bgipc/html/split/signals.html"
+    },
+    {
+     "title": "Python docs: subprocess",
+     "url": "https://docs.python.org/3/library/subprocess.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.os.virtual-memory-paging",
+   "name": "Virtual memory and paging",
+   "kind": "atom",
+   "definition": "Each process sees its own private range of addresses; the kernel maps fixed-size pages of it onto physical memory through a table, hands out pages on demand, and never maps one process's pages into another.",
+   "necessity": "cs.systems.operating-systems-processes: 'processes and their isolation' in the definition is this mechanism. Kept also because sys.batching-serving-scheduling reuses paging; the check's fork/exec story can be told without the page table.",
+   "used_in": [
+    {
+     "claim": "vLLM's PagedAttention is 'inspired by the classical virtual memory and paging techniques in operating systems' and gives 2-4x throughput -> sys.batching-serving-scheduling",
+     "title": "Kwon et al., Efficient Memory Management for LLM Serving with PagedAttention (abstract)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2309.06180",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can translate a virtual address to a physical one with a given four-entry page table and say what happens on an unmapped page.",
+   "learn_from": [
+    {
+     "title": "OSTEP ch. 18: Paging: Introduction",
+     "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf"
+    },
+    {
+     "title": "Dive into Systems 13.3 Virtual Memory",
+     "url": "https://diveintosystems.org/book/C13-OS/vm.html"
+    }
+   ],
+   "hours": 3,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.os.cpu-scheduling-time-slicing",
+   "name": "CPU scheduling and time slicing",
+   "kind": "atom",
+   "definition": "With more runnable processes than processors, the kernel runs each for a short slice, saves its registers and switches to another; a scheduling policy picks who is next.",
+   "necessity": "cs.systems.operating-systems-processes: needed to say how the shell, the command and everything else appear to run at once. Kept also because sys.batching-serving-scheduling reuses scheduling and admission control; weakest link to the check among the OS atoms.",
+   "used_in": [
+    {
+     "claim": "Erdil: 'responses are generated one token at a time'; beyond the optimal batch size requests should go to more instances -> sys.roofline-model, sys.batching-serving-scheduling",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Cursor Composer: training 'requires running hundreds of thousands of concurrent sandboxed coding environments in the cloud', with a rewritten virtual machine scheduler -> agents.rollout-infrastructure, pt.rl-environments",
+     "title": "Composer: Building a fast frontier model with RL (Cursor)",
+     "year": 2025,
+     "url": "https://cursor.com/blog/composer",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can draw the timeline of three jobs under round-robin with a given slice and compute each job's finish time.",
+   "learn_from": [
+    {
+     "title": "OSTEP ch. 7: Scheduling: Introduction",
+     "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.par.threads-vs-processes",
+   "name": "Threads, processes and cores",
+   "kind": "atom",
+   "definition": "Work runs at the same time as separate processes (private memory) or as threads inside one process (shared memory); true simultaneity needs several cores, otherwise the tasks take turns.",
+   "necessity": "cs.systems.parallel-computing: a worker pool is made of threads or processes; the choice decides what the workers share.",
+   "used_in": [
+    {
+     "claim": "SWE-bench harness: 'Use fewer than min(0.75 * os.cpu_count(), 24) workers'; at least 120 GB of disk -> se.build-ci-reproducibility, pt.rl-environments",
+     "title": "SWE-bench Docker setup guide",
+     "year": 2026,
+     "url": "https://www.swebench.com/SWE-bench/guides/docker_setup/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Anthropic research system: 'the lead agent spins up 3-5 subagents in parallel rather than serially'; parallelism 'cut research time by up to 90%' -> agents.multi-agent-orchestration",
+     "title": "How we built our multi-agent research system (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can say, for a CPU-bound and for a waiting-bound job in Python, whether threads or processes speed it up and why.",
+   "learn_from": [
+    {
+     "title": "OSTEP ch. 26: Concurrency: An Introduction",
+     "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf"
+    },
+    {
+     "title": "Dive into Systems 14.1 Programming Multicore Systems",
+     "url": "https://diveintosystems.org/book/C14-SharedMemory/multicore.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.par.data-parallel-map-partition",
+   "name": "Data parallelism: split, map, combine",
+   "kind": "atom",
+   "definition": "When the same operation applies independently to many items, split the items into parts, apply the operation to each part on a different worker, and combine the results.",
+   "necessity": "cs.systems.parallel-computing: '50 independent jobs' in the check is this pattern; recognising independence is what allows a pool to be used.",
+   "used_in": [
+    {
+     "claim": "FineWeb: text extracted from Common Crawl WARC files with trafilatura; MinHash deduplication 'scales efficiently to many CPU nodes'; classifying 15T tokens took 6,000 H100 GPU hours -> data.distributed-processing",
+     "title": "The FineWeb Datasets (Penedo et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2406.17557v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Mythos Preview: 'invoke many copies of Claude in parallel', 'each agent to focus on a different file in the project' -> agents.multi-agent-orchestration",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-V3 decode: all-to-all dispatch and combine 'via direct point-to-point transfers over IB'; 64-way expert parallelism over 8 nodes -> sys.expert-parallelism, sys.collective-communication",
+     "title": "DeepSeek-V3 Technical Report, sec. 3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can take a loop over 1,000 files, say whether its iterations are independent, and rewrite it as split, map and combine.",
+   "learn_from": [
+    {
+     "title": "Dean & Ghemawat, MapReduce: Simplified Data Processing on Large Clusters, sec. 2-3",
+     "url": "https://pdos.csail.mit.edu/6.824/papers/mapreduce.pdf"
+    },
+    {
+     "title": "Dive into Systems 15.1 Heterogeneous Computing: GPUs",
+     "url": "https://diveintosystems.org/book/C15-Parallel/gpu.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.par.worker-pool-task-queue",
+   "name": "Worker pools and task queues (fan-out, join)",
+   "kind": "atom",
+   "definition": "Tasks wait in a queue; a fixed number of workers each take one, run it and report back; the caller submits all tasks (fan-out) and waits for all results (join). The pool size bounds how much runs at once.",
+   "necessity": "cs.systems.parallel-computing: the check asks for 50 jobs on a bounded worker pool.",
+   "used_in": [
+    {
+     "claim": "SWE-bench harness: 'Use fewer than min(0.75 * os.cpu_count(), 24) workers'; at least 120 GB of disk -> se.build-ci-reproducibility, pt.rl-environments",
+     "title": "SWE-bench Docker setup guide",
+     "year": 2026,
+     "url": "https://www.swebench.com/SWE-bench/guides/docker_setup/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Anthropic research system: lead agents 'execute subagents synchronously, waiting for each set of subagents to complete before proceeding' (fan-out, join) -> agents.multi-agent-orchestration",
+     "title": "How we built our multi-agent research system (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Cursor Composer: training 'requires running hundreds of thousands of concurrent sandboxed coding environments in the cloud', with a rewritten virtual machine scheduler -> agents.rollout-infrastructure, pt.rl-environments",
+     "title": "Composer: Building a fast frontier model with RL (Cursor)",
+     "year": 2025,
+     "url": "https://cursor.com/blog/composer",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can run 50 jobs on 8 workers with concurrent.futures, collect results in order, and explain what happens with 500 workers.",
+   "learn_from": [
+    {
+     "title": "Python docs: concurrent.futures",
+     "url": "https://docs.python.org/3/library/concurrent.futures.html"
+    },
+    {
+     "title": "Python docs: queue",
+     "url": "https://docs.python.org/3/library/queue.html"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.par.race-conditions",
+   "name": "Race conditions on shared state",
+   "kind": "atom",
+   "definition": "When two workers read, change and write the same thing, their steps can interleave so that one update is lost; the result depends on timing and may differ from run to run.",
+   "necessity": "cs.systems.parallel-computing: the check asks why two workers editing the same file need coordination.",
+   "used_in": [
+    {
+     "claim": "Claude Code: 'Each subagent runs in its own context window'; 'isolation: worktree' gives a subagent 'an isolated copy of the repository' -> agents.multi-agent-orchestration",
+     "title": "Claude Code docs: Create custom subagents",
+     "year": 2026,
+     "url": "https://code.claude.com/docs/en/sub-agents",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Mythos Preview: 'invoke many copies of Claude in parallel', 'each agent to focus on a different file in the project' -> agents.multi-agent-orchestration",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write out the interleaving of two 'read, add 1, write' sequences that loses an update, and the same for two edits to one file.",
+   "learn_from": [
+    {
+     "title": "MIT 6.031 Reading 20: Concurrency",
+     "url": "https://web.mit.edu/6.031/www/sp21/classes/20-concurrency/"
+    },
+    {
+     "title": "Dive into Systems 14.3 Synchronizing Threads",
+     "url": "https://diveintosystems.org/book/C14-SharedMemory/synchronization.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.par.locks-mutual-exclusion",
+   "name": "Locks and other ways to coordinate",
+   "kind": "atom",
+   "definition": "A lock lets one worker at a time into a section of code; alternatives are to give each worker its own copy and merge afterwards, or to let one owner apply all changes. Two locks taken in opposite orders can deadlock.",
+   "necessity": "cs.systems.parallel-computing: 'need coordination' in the check is answered by naming a coordination method and its cost.",
+   "used_in": [
+    {
+     "claim": "Claude Code: 'Each subagent runs in its own context window'; 'isolation: worktree' gives a subagent 'an isolated copy of the repository' -> agents.multi-agent-orchestration",
+     "title": "Claude Code docs: Create custom subagents",
+     "year": 2026,
+     "url": "https://code.claude.com/docs/en/sub-agents",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Anthropic research system: lead agents 'execute subagents synchronously, waiting for each set of subagents to complete before proceeding' (fan-out, join) -> agents.multi-agent-orchestration",
+     "title": "How we built our multi-agent research system (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fix a lost-update race with a lock, and separately by giving each worker a private copy, and say what each costs.",
+   "learn_from": [
+    {
+     "title": "OSTEP ch. 28: Locks",
+     "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf"
+    },
+    {
+     "title": "Dive into Systems 14.3.1 Mutual Exclusion",
+     "url": "https://diveintosystems.org/book/C14-SharedMemory/mutex.html"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.par.failures-timeouts-retries",
+   "name": "Partial failure: timeouts, retries and idempotence",
+   "kind": "atom",
+   "definition": "With many workers some will fail or hang while others finish; a timeout turns a hang into a failure, a retry repeats it (with growing waits), and retrying is only safe if doing the job twice gives the same result.",
+   "necessity": "cs.systems.parallel-computing: the check asks for failures and timeouts to be handled.",
+   "used_in": [
+    {
+     "claim": "Llama 3 405B: 'up to 16K H100 GPUs, each running at 700W TDP with 80GB HBM3'; a 54-day snapshot saw 466 job interruptions -> sys.power-energy-cooling",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Meta (Kokolis et al.): 'large jobs are most vulnerable to failures'; a fitted model projects mean time to failure by GPU scale -> sys.checkpoint-restart, agents.rollout-infrastructure",
+     "title": "Kokolis et al. (Meta), Revisiting Reliability in Large-Scale Machine Learning Research Clusters (abstract)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2410.21680",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Anthropic research system built 'systems that can resume from where the agent was when the errors occurred' -> agents.multi-agent-orchestration",
+     "title": "How we built our multi-agent research system (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can add per-job timeouts and up to three retries with backoff to a 50-job pool, report which jobs failed for good, and say which jobs are unsafe to retry.",
+   "learn_from": [
+    {
+     "title": "AWS Builders' Library: Timeouts, retries, and backoff with jitter",
+     "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.par.speedup-amdahl",
+   "name": "Speed-up and Amdahl's law",
+   "kind": "atom",
+   "definition": "Speed-up is time on one worker divided by time on p workers; if a fraction s of the work cannot be parallelised, speed-up can never exceed 1/s however many workers are added.",
+   "necessity": "cs.systems.parallel-computing: choosing the bound of the 'bounded worker pool' and predicting the 50-job run time needs it.",
+   "used_in": [
+    {
+     "claim": "Erdil: 'responses are generated one token at a time'; beyond the optimal batch size requests should go to more instances -> sys.roofline-model, sys.batching-serving-scheduling",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Anthropic research system: 'the lead agent spins up 3-5 subagents in parallel rather than serially'; parallelism 'cut research time by up to 90%' -> agents.multi-agent-orchestration",
+     "title": "How we built our multi-agent research system (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the speed-up of a job that is 10% serial on 8 and on 1,000 workers.",
+   "learn_from": [
+    {
+     "title": "Dive into Systems 14.4 Measuring the Performance of Parallel Programs",
+     "url": "https://diveintosystems.org/book/C14-SharedMemory/performance.html"
+    },
+    {
+     "title": "Wikipedia: Amdahl's law",
+     "url": "https://en.wikipedia.org/wiki/Amdahl%27s_law"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "cs.systems.par.message-passing",
+   "name": "Message passing between workers",
+   "kind": "atom",
+   "definition": "Workers that share no memory coordinate by sending and receiving messages; each worker has a number (rank), and a send must be matched by a receive or the program waits forever.",
+   "necessity": "cs.systems.parallel-computing: the other answer to 'need coordination' when workers are on different machines; four dependants (collectives, sharding, expert parallelism, rollouts) are message-passing systems.",
+   "used_in": [
+    {
+     "claim": "DeepSeek-V3 decode: all-to-all dispatch and combine 'via direct point-to-point transfers over IB'; 64-way expert parallelism over 8 nodes -> sys.expert-parallelism, sys.collective-communication",
+     "title": "DeepSeek-V3 Technical Report, sec. 3",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Erdil: 'the base latency for launching GPU collectives in NCCL is around 6.8 us'; latency is the main bottleneck for short-context decoding -> sys.collective-communication",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a two-worker program in which one sends a list and the other returns its sum, and say what happens if both wait to receive first.",
+   "learn_from": [
+    {
+     "title": "MPI Tutorial: MPI Send and Receive",
+     "url": "https://mpitutorial.com/tutorials/mpi-send-and-receive/"
+    },
+    {
+     "title": "Dive into Systems 15.2 Distributed Memory Systems, Message Passing, and MPI",
+     "url": "https://diveintosystems.org/book/C15-Parallel/distrmem.html"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.addition-subtraction",
+   "name": "Addition and subtraction",
+   "kind": "elementary",
+   "definition": "Combining and taking away amounts, with carrying and borrowing.",
+   "necessity": "Bottom layer: directly required by cs.systems.org.binary-addition-carry, phys.energy-and-conservation.",
+   "used_in": [
+    {
+     "claim": "Chain to parents: cs.systems.org.binary-addition-carry; phys.energy-and-conservation",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can add and subtract multi-digit numbers on paper.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun: Addition",
+     "url": "https://www.mathsisfun.com/numbers/addition.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.averages",
+   "name": "Averages",
+   "kind": "elementary",
+   "definition": "One number standing for a group of numbers.",
+   "necessity": "Bottom layer: directly required by cs.systems.mem.cache-lines-hits-misses, cs.systems.os.cpu-scheduling-time-slicing.",
+   "used_in": [
+    {
+     "claim": "Chain to parents: cs.systems.mem.cache-lines-hits-misses; cs.systems.os.cpu-scheduling-time-slicing",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can find the mean of a short list.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun: How to Find the Mean",
+     "url": "https://www.mathsisfun.com/mean.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.binary-numbers",
+   "name": "Binary numbers",
+   "kind": "elementary",
+   "definition": "Writing numbers with only the digits 0 and 1.",
+   "necessity": "Bottom layer: directly required by cs.systems.bytes-and-hex, cs.systems.net.ip-addresses-and-routing, cs.systems.org.binary-addition-carry, cs.systems.org.logic-gates.",
+   "used_in": [
+    {
+     "claim": "Chain to parents: cs.systems.bytes-and-hex; cs.systems.net.ip-addresses-and-routing; cs.systems.org.binary-addition-carry; cs.systems.org.logic-gates",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can write 13 in binary and read 10110 back in decimal.",
+   "learn_from": [
+    {
+     "title": "CS Unplugged: Binary numbers",
+     "url": "https://www.csunplugged.org/en/topics/binary-numbers/"
+    },
+    {
+     "title": "Maths Is Fun: Binary Number System",
+     "url": "https://www.mathsisfun.com/binary-number-system.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.chance-and-likelihood",
+   "name": "Chance and likelihood",
+   "kind": "elementary",
+   "definition": "How likely something is, as a number from 0 to 1.",
+   "necessity": "Bottom layer: directly required by cs.systems.par.failures-timeouts-retries.",
+   "used_in": [
+    {
+     "claim": "Chain to parents: cs.systems.par.failures-timeouts-retries",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can give the chance of a dice roll and say which of two events is likelier.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun: Probability",
+     "url": "https://www.mathsisfun.com/data/probability.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.coordinate-plane",
+   "name": "The coordinate plane",
+   "kind": "elementary",
+   "definition": "Naming a position by two numbers.",
+   "necessity": "Bottom layer: directly required by cs.systems.mem.array-layout-row-major.",
+   "used_in": [
+    {
+     "claim": "Chain to parents: cs.systems.mem.array-layout-row-major",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can plot and read points given as (x, y).",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun: Cartesian Coordinates",
+     "url": "https://www.mathsisfun.com/data/cartesian-coordinates.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.counting-and-place-value",
+   "name": "Counting and place value",
+   "kind": "elementary",
+   "definition": "Counting things and writing numbers with digits whose position gives their worth.",
+   "necessity": "Bottom layer: directly required by cs.systems.bytes-and-hex, cs.systems.mlp.memory-addresses, cs.systems.net.tcp-reliable-stream-ports.",
+   "used_in": [
+    {
+     "claim": "Chain to parents: cs.systems.bytes-and-hex; cs.systems.mlp.memory-addresses; cs.systems.net.tcp-reliable-stream-ports",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can count objects and say what each digit of 4,307 is worth.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun: Place Value",
+     "url": "https://www.mathsisfun.com/place-value.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.estimation-and-orders-of-magnitude",
+   "name": "Estimation and orders of magnitude",
+   "kind": "elementary",
+   "definition": "Getting a rough answer and knowing whether it is about ten, a thousand or a million.",
+   "necessity": "Bottom layer: directly required by cs.systems.mem.storage-tiers, phys.units-prefixes-and-rates.",
+   "used_in": [
+    {
+     "claim": "Chain to parents: cs.systems.mem.storage-tiers; phys.units-prefixes-and-rates",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can estimate a product to the nearest power of ten.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun: Estimation",
+     "url": "https://www.mathsisfun.com/numbers/estimation.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.fractions-ratios-percentages",
+   "name": "Fractions, ratios and percentages",
+   "kind": "elementary",
+   "definition": "Parts of a whole and comparisons of two amounts.",
+   "necessity": "Bottom layer: directly required by cs.systems.mem.cache-lines-hits-misses, cs.systems.par.speedup-amdahl, phys.facility-overhead-pue, phys.frequency-and-period, phys.units-prefixes-and-rates.",
+   "used_in": [
+    {
+     "claim": "Chain to parents: cs.systems.mem.cache-lines-hits-misses; cs.systems.par.speedup-amdahl; phys.facility-overhead-pue; phys.frequency-and-period",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can turn 3 out of 8 into a fraction, a ratio and a percentage.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun: Fractions",
+     "url": "https://www.mathsisfun.com/fractions.html"
+    },
+    {
+     "title": "Maths Is Fun: Ratios",
+     "url": "https://www.mathsisfun.com/numbers/ratio.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.functions-as-rules",
+   "name": "Functions as rules",
+   "kind": "elementary",
+   "definition": "A rule giving exactly one output for each input.",
+   "necessity": "Bottom layer: directly required by cs.systems.mlp.c-functions-and-control-flow, cs.systems.net.json-rpc, cs.systems.par.data-parallel-map-partition.",
+   "used_in": [
+    {
+     "claim": "Chain to parents: cs.systems.mlp.c-functions-and-control-flow; cs.systems.net.json-rpc; cs.systems.par.data-parallel-map-partition",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can fill in an input-output table for a rule and spot the rule from a table.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun: What is a Function",
+     "url": "https://www.mathsisfun.com/sets/function.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.if-then-logic",
+   "name": "If-then rules",
+   "kind": "elementary",
+   "definition": "Rules of the form 'if this is true, then do that', and combining conditions with and, or, not.",
+   "necessity": "Bottom layer: directly required by cs.systems.mlp.c-functions-and-control-flow, cs.systems.net.encryption-keys-certificates, cs.systems.org.logic-gates, cs.systems.os.file-permissions-users, cs.systems.os.kernel-and-system-calls.",
+   "used_in": [
+    {
+     "claim": "Chain to parents: cs.systems.mlp.c-functions-and-control-flow; cs.systems.net.encryption-keys-certificates; cs.systems.org.logic-gates; cs.systems.os.file-permissions-users",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can follow and write rules such as 'if it rains and I am outside, open the umbrella'.",
+   "learn_from": [
+    {
+     "title": "BBC Bitesize: Computing science (2nd level) - selection and logic",
+     "url": "https://www.bbc.co.uk/bitesize/topics/zkcqn39"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.measuring-with-units",
+   "name": "Measuring with units",
+   "kind": "elementary",
+   "definition": "A measurement is a number together with a unit (metres, seconds, kilograms); the same amount can be written in different units.",
+   "necessity": "Bottom layer: directly required by phys.energy-and-conservation, phys.units-prefixes-and-rates.",
+   "used_in": [
+    {
+     "claim": "Chain to parents: phys.energy-and-conservation; phys.units-prefixes-and-rates",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can measure a length and a time, and change minutes to seconds and metres to centimetres.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun: Metric System of Measurement",
+     "url": "https://www.mathsisfun.com/measure/metric-system.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "new elementary id; no shared id fitted"
+  },
+  {
+   "id": "elem.multiplication-division",
+   "name": "Multiplication and division",
+   "kind": "elementary",
+   "definition": "Repeated addition and sharing equally.",
+   "necessity": "Bottom layer: directly required by cs.systems.mem.array-layout-row-major, cs.systems.mlp.arrays-and-pointer-arithmetic, cs.systems.org.shift-and-add-multiplication, phys.electric-power-vi, phys.energy-power-time, phys.facility-overhead-pue.",
+   "used_in": [
+    {
+     "claim": "Chain to parents: cs.systems.mem.array-layout-row-major; cs.systems.mlp.arrays-and-pointer-arithmetic; cs.systems.org.shift-and-add-multiplication; phys.electric-power-vi",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can multiply and divide multi-digit numbers and say what the remainder means.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun: Multiplication",
+     "url": "https://www.mathsisfun.com/numbers/multiplication.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.patterns-and-sequences",
+   "name": "Patterns and sequences",
+   "kind": "elementary",
+   "definition": "Spotting and continuing a rule in a list.",
+   "necessity": "Bottom layer: directly required by cs.systems.mem.locality-of-reference, cs.systems.net.encryption-keys-certificates.",
+   "used_in": [
+    {
+     "claim": "Chain to parents: cs.systems.mem.locality-of-reference; cs.systems.net.encryption-keys-certificates",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can continue a number pattern and state its rule.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun: Sequences",
+     "url": "https://www.mathsisfun.com/algebra/sequences-series.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.powers-and-roots",
+   "name": "Powers and roots",
+   "kind": "elementary",
+   "definition": "Multiplying a number by itself several times, and undoing it.",
+   "necessity": "Bottom layer: directly required by cs.systems.bytes-and-hex, phys.capacitor-energy, phys.units-prefixes-and-rates.",
+   "used_in": [
+    {
+     "claim": "Chain to parents: cs.systems.bytes-and-hex; phys.capacitor-energy; phys.units-prefixes-and-rates",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can work out 2^10 and 10^6 and the square root of 49.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun: Exponents",
+     "url": "https://www.mathsisfun.com/exponent.html"
+    },
+    {
+     "title": "Maths Is Fun: Powers of 10",
+     "url": "https://www.mathsisfun.com/index-notation-powers.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.reading-graphs-and-tables",
+   "name": "Reading graphs and tables",
+   "kind": "elementary",
+   "definition": "Finding values and comparisons in a table or chart.",
+   "necessity": "Bottom layer: directly required by cs.systems.mem.storage-tiers, cs.systems.net.http-request-response, cs.systems.net.ip-addresses-and-routing, cs.systems.net.json-serialisation, cs.systems.org.logic-gates, cs.systems.os.virtual-memory-paging.",
+   "used_in": [
+    {
+     "claim": "Chain to parents: cs.systems.mem.storage-tiers; cs.systems.net.http-request-response; cs.systems.net.ip-addresses-and-routing; cs.systems.net.json-serialisation",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can look up a value by row and column and read a bar chart.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun: Bar Graphs",
+     "url": "https://www.mathsisfun.com/data/bar-graphs.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.simple-electric-circuit",
+   "name": "A simple electric circuit",
+   "kind": "elementary",
+   "definition": "Electricity flows only around a closed loop from a battery through wires and a bulb and back; a switch opens the loop.",
+   "necessity": "Bottom layer: directly required by phys.voltage-current-resistance.",
+   "used_in": [
+    {
+     "claim": "Chain to parents: phys.voltage-current-resistance",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can wire a battery, switch and bulb so the bulb lights, and say why it goes out when the loop is broken.",
+   "learn_from": [
+    {
+     "title": "BBC Bitesize KS2: Electricity",
+     "url": "https://www.bbc.co.uk/bitesize/topics/zj44jxs"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "new elementary id; no shared id fitted"
+  },
+  {
+   "id": "elem.solving-simple-equations",
+   "name": "Solving simple equations",
+   "kind": "elementary",
+   "definition": "Finding the unknown that makes an equation true.",
+   "necessity": "Bottom layer: directly required by cs.systems.bandwidth-latency-transfer-time, phys.heat-removal-by-coolant-flow, phys.voltage-current-resistance.",
+   "used_in": [
+    {
+     "claim": "Chain to parents: cs.systems.bandwidth-latency-transfer-time; phys.heat-removal-by-coolant-flow; phys.voltage-current-resistance",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can solve 3x + 2 = 20 and rearrange d = s x t for t.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun: Solving Equations",
+     "url": "https://www.mathsisfun.com/algebra/equations-solving.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.sorting-and-grouping",
+   "name": "Sorting and grouping",
+   "kind": "elementary",
+   "definition": "Putting things in order and into groups by a property.",
+   "necessity": "Bottom layer: directly required by cs.systems.net.json-serialisation, cs.systems.net.packets-and-layering, cs.systems.os.files-directories-paths, cs.systems.par.data-parallel-map-partition.",
+   "used_in": [
+    {
+     "claim": "Chain to parents: cs.systems.net.json-serialisation; cs.systems.net.packets-and-layering; cs.systems.os.files-directories-paths; cs.systems.par.data-parallel-map-partition",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can sort cards by a rule and split them into groups, including groups within groups.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun: Introduction to Sets",
+     "url": "https://www.mathsisfun.com/sets/sets-introduction.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.step-by-step-instructions",
+   "name": "Step-by-step instructions",
+   "kind": "elementary",
+   "definition": "A precise ordered list of steps that anyone can follow to the same result.",
+   "necessity": "Bottom layer: directly required by cs.systems.mlp.c-variables-types-sizes, cs.systems.net.encryption-keys-certificates, cs.systems.net.packets-and-layering, cs.systems.org.fetch-decode-execute, cs.systems.os.files-directories-paths, cs.systems.par.race-conditions.",
+   "used_in": [
+    {
+     "claim": "Chain to parents: cs.systems.mlp.c-variables-types-sizes; cs.systems.net.encryption-keys-certificates; cs.systems.net.packets-and-layering; cs.systems.org.fetch-decode-execute",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can write instructions exact enough for someone else to follow without asking questions.",
+   "learn_from": [
+    {
+     "title": "BBC Bitesize: What is an algorithm?",
+     "url": "https://www.bbc.co.uk/bitesize/articles/z3whpv4"
+    },
+    {
+     "title": "CS Unplugged: Kidbots",
+     "url": "https://www.csunplugged.org/en/topics/kidbots/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.temperature-and-heat",
+   "name": "Temperature and heat",
+   "kind": "elementary",
+   "definition": "Temperature says how hot something is; heat moves from hotter things to colder ones until they match.",
+   "necessity": "Bottom layer: directly required by phys.temperature-and-specific-heat.",
+   "used_in": [
+    {
+     "claim": "Chain to parents: phys.temperature-and-specific-heat",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can read a thermometer and predict what happens when a hot and a cold object touch.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun: Interactive Thermometer",
+     "url": "https://www.mathsisfun.com/measure/thermometer.html"
+    },
+    {
+     "title": "OpenStax University Physics vol. 2, 1.1 Temperature and Thermal Equilibrium",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/1-1-temperature-and-thermal-equilibrium"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "new elementary id; no shared id fitted"
+  },
+  {
+   "id": "elem.variables-and-expressions",
+   "name": "Variables and expressions",
+   "kind": "elementary",
+   "definition": "Letters standing for numbers in a formula.",
+   "necessity": "Bottom layer: directly required by cs.systems.mlp.c-variables-types-sizes, cs.systems.org.dynamic-switching-power, cs.systems.par.speedup-amdahl, phys.temperature-and-specific-heat.",
+   "used_in": [
+    {
+     "claim": "Chain to parents: cs.systems.mlp.c-variables-types-sizes; cs.systems.org.dynamic-switching-power; cs.systems.par.speedup-amdahl; phys.temperature-and-specific-heat",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can work out 3a + b^2 for given a and b.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun: Introduction to Algebra",
+     "url": "https://www.mathsisfun.com/algebra/introduction.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  }
+ ],
+ "edges": [
+  [
+   "elem.binary-numbers",
+   "cs.systems.bytes-and-hex",
+   "a byte is eight binary digits"
+  ],
+  [
+   "elem.powers-and-roots",
+   "cs.systems.bytes-and-hex",
+   "2^8 values per byte; 16^k place values; 10^9 bytes per GB"
+  ],
+  [
+   "elem.counting-and-place-value",
+   "cs.systems.bytes-and-hex",
+   "hexadecimal is place value in base 16"
+  ],
+  [
+   "elem.measuring-with-units",
+   "phys.units-prefixes-and-rates",
+   "a rate has a unit made of two units"
+  ],
+  [
+   "elem.fractions-ratios-percentages",
+   "phys.units-prefixes-and-rates",
+   "a rate is a ratio; conversion factors are ratios equal to one"
+  ],
+  [
+   "elem.powers-and-roots",
+   "phys.units-prefixes-and-rates",
+   "prefixes are powers of ten"
+  ],
+  [
+   "elem.estimation-and-orders-of-magnitude",
+   "phys.units-prefixes-and-rates",
+   "checking a conversion by size"
+  ],
+  [
+   "phys.units-prefixes-and-rates",
+   "cs.systems.bandwidth-latency-transfer-time",
+   "bandwidth is a rate; latency is in micro- or milliseconds"
+  ],
+  [
+   "cs.systems.bytes-and-hex",
+   "cs.systems.bandwidth-latency-transfer-time",
+   "sizes in bytes and GB"
+  ],
+  [
+   "elem.solving-simple-equations",
+   "cs.systems.bandwidth-latency-transfer-time",
+   "time = latency + size / bandwidth, solved for any one term"
+  ],
+  [
+   "cs.systems.bandwidth-latency-transfer-time",
+   "cs.systems.memory-hierarchy",
+   "the check's time-to-read estimate is size / bandwidth"
+  ],
+  [
+   "cs.systems.bandwidth-latency-transfer-time",
+   "cs.systems.networking",
+   "a link's cost is latency plus bytes over bandwidth"
+  ],
+  [
+   "cs.systems.bytes-and-hex",
+   "cs.systems.memory-hierarchy",
+   "tier sizes are stated in bytes"
+  ],
+  [
+   "elem.if-then-logic",
+   "cs.systems.org.logic-gates",
+   "a gate is an if-then rule on two inputs"
+  ],
+  [
+   "elem.binary-numbers",
+   "cs.systems.org.logic-gates",
+   "inputs and outputs are 0 or 1"
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "cs.systems.org.logic-gates",
+   "a truth table is a table"
+  ],
+  [
+   "phys.voltage-current-resistance",
+   "cs.systems.org.transistor-as-switch",
+   "the switch is opened by a voltage and passes a current"
+  ],
+  [
+   "cs.systems.org.logic-gates",
+   "cs.systems.org.transistor-as-switch",
+   "gates are what the switches implement"
+  ],
+  [
+   "elem.binary-numbers",
+   "cs.systems.org.binary-addition-carry",
+   "the numbers being added"
+  ],
+  [
+   "elem.addition-subtraction",
+   "cs.systems.org.binary-addition-carry",
+   "column addition with carrying"
+  ],
+  [
+   "cs.systems.org.logic-gates",
+   "cs.systems.org.adder-circuit",
+   "the parts"
+  ],
+  [
+   "cs.systems.org.binary-addition-carry",
+   "cs.systems.org.adder-circuit",
+   "the procedure the circuit carries out"
+  ],
+  [
+   "cs.systems.org.binary-addition-carry",
+   "cs.systems.org.shift-and-add-multiplication",
+   "the partial products are added in binary"
+  ],
+  [
+   "elem.multiplication-division",
+   "cs.systems.org.shift-and-add-multiplication",
+   "long multiplication"
+  ],
+  [
+   "cs.systems.org.logic-gates",
+   "cs.systems.org.registers-and-clock",
+   "a latch is gates with feedback"
+  ],
+  [
+   "phys.frequency-and-period",
+   "cs.systems.org.registers-and-clock",
+   "clock frequency and cycle time"
+  ],
+  [
+   "cs.systems.org.adder-circuit",
+   "cs.systems.org.multiply-accumulate-unit",
+   "the accumulate step"
+  ],
+  [
+   "cs.systems.org.shift-and-add-multiplication",
+   "cs.systems.org.multiply-accumulate-unit",
+   "the multiply step"
+  ],
+  [
+   "cs.systems.org.registers-and-clock",
+   "cs.systems.org.multiply-accumulate-unit",
+   "the accumulator holds the running sum between ticks"
+  ],
+  [
+   "cs.systems.org.registers-and-clock",
+   "cs.systems.org.fetch-decode-execute",
+   "instructions read and write registers, one step per tick"
+  ],
+  [
+   "cs.systems.org.adder-circuit",
+   "cs.systems.org.fetch-decode-execute",
+   "the arithmetic unit that executes"
+  ],
+  [
+   "elem.step-by-step-instructions",
+   "cs.systems.org.fetch-decode-execute",
+   "a program is a list of steps"
+  ],
+  [
+   "cs.systems.org.fetch-decode-execute",
+   "cs.systems.org.simd-vector-lanes",
+   "a vector instruction is one instruction in the stream"
+  ],
+  [
+   "cs.systems.org.registers-and-clock",
+   "cs.systems.org.simd-vector-lanes",
+   "lanes are slices of a wide register"
+  ],
+  [
+   "phys.units-prefixes-and-rates",
+   "phys.frequency-and-period",
+   "hertz is a rate; giga and nano prefixes"
+  ],
+  [
+   "elem.fractions-ratios-percentages",
+   "phys.frequency-and-period",
+   "period = 1 / frequency"
+  ],
+  [
+   "phys.voltage-current-resistance",
+   "phys.capacitor-energy",
+   "charge, voltage and the current that charges"
+  ],
+  [
+   "phys.energy-and-conservation",
+   "phys.capacitor-energy",
+   "energy drawn = energy stored + heat"
+  ],
+  [
+   "elem.powers-and-roots",
+   "phys.capacitor-energy",
+   "the square in C V^2"
+  ],
+  [
+   "phys.capacitor-energy",
+   "cs.systems.org.dynamic-switching-power",
+   "energy per switching event"
+  ],
+  [
+   "cs.systems.org.transistor-as-switch",
+   "cs.systems.org.dynamic-switching-power",
+   "what is being charged and discharged"
+  ],
+  [
+   "phys.frequency-and-period",
+   "cs.systems.org.dynamic-switching-power",
+   "events per second"
+  ],
+  [
+   "phys.energy-power-time",
+   "cs.systems.org.dynamic-switching-power",
+   "power is energy per second"
+  ],
+  [
+   "elem.variables-and-expressions",
+   "cs.systems.org.dynamic-switching-power",
+   "reading a formula with four letters"
+  ],
+  [
+   "cs.systems.org.adder-circuit",
+   "cs.systems.computer-organisation",
+   "the check: how an adder is built"
+  ],
+  [
+   "cs.systems.org.multiply-accumulate-unit",
+   "cs.systems.computer-organisation",
+   "the check: how a MAC unit is built"
+  ],
+  [
+   "cs.systems.org.dynamic-switching-power",
+   "cs.systems.computer-organisation",
+   "the check: why power scales with V^2 f"
+  ],
+  [
+   "cs.systems.org.fetch-decode-execute",
+   "cs.systems.computer-organisation",
+   "how a processor executes instructions"
+  ],
+  [
+   "cs.systems.org.simd-vector-lanes",
+   "cs.systems.computer-organisation",
+   "SIMD is part of the node's definition"
+  ],
+  [
+   "cs.systems.org.registers-and-clock",
+   "cs.systems.computer-organisation",
+   "registers and clock frequency are part of the node's definition"
+  ],
+  [
+   "elem.simple-electric-circuit",
+   "phys.voltage-current-resistance",
+   "the loop in which current flows"
+  ],
+  [
+   "phys.units-prefixes-and-rates",
+   "phys.voltage-current-resistance",
+   "current is charge per second"
+  ],
+  [
+   "elem.solving-simple-equations",
+   "phys.voltage-current-resistance",
+   "V = I R solved for any one of the three"
+  ],
+  [
+   "elem.measuring-with-units",
+   "phys.energy-and-conservation",
+   "the joule is a unit"
+  ],
+  [
+   "elem.addition-subtraction",
+   "phys.energy-and-conservation",
+   "the forms add up to the total"
+  ],
+  [
+   "phys.energy-and-conservation",
+   "phys.energy-power-time",
+   "what is being counted"
+  ],
+  [
+   "phys.units-prefixes-and-rates",
+   "phys.energy-power-time",
+   "watts are a rate; hours and days to seconds; kilo and mega"
+  ],
+  [
+   "elem.multiplication-division",
+   "phys.energy-power-time",
+   "energy = power x time"
+  ],
+  [
+   "phys.voltage-current-resistance",
+   "phys.electric-power-vi",
+   "V and I"
+  ],
+  [
+   "phys.energy-power-time",
+   "phys.electric-power-vi",
+   "what a watt is"
+  ],
+  [
+   "elem.multiplication-division",
+   "phys.electric-power-vi",
+   "P = V x I"
+  ],
+  [
+   "phys.energy-and-conservation",
+   "phys.joule-heating",
+   "energy in equals heat out"
+  ],
+  [
+   "phys.electric-power-vi",
+   "phys.joule-heating",
+   "the power going in"
+  ],
+  [
+   "elem.temperature-and-heat",
+   "phys.temperature-and-specific-heat",
+   "temperature and heat flow"
+  ],
+  [
+   "phys.energy-and-conservation",
+   "phys.temperature-and-specific-heat",
+   "heat is energy"
+  ],
+  [
+   "elem.variables-and-expressions",
+   "phys.temperature-and-specific-heat",
+   "Q = m c dT"
+  ],
+  [
+   "phys.temperature-and-specific-heat",
+   "phys.heat-removal-by-coolant-flow",
+   "energy per kilogram per degree"
+  ],
+  [
+   "phys.joule-heating",
+   "phys.heat-removal-by-coolant-flow",
+   "the heat load"
+  ],
+  [
+   "phys.units-prefixes-and-rates",
+   "phys.heat-removal-by-coolant-flow",
+   "flow is kilograms per second"
+  ],
+  [
+   "elem.solving-simple-equations",
+   "phys.heat-removal-by-coolant-flow",
+   "solving power = flow x c x dT for flow"
+  ],
+  [
+   "phys.energy-power-time",
+   "phys.facility-overhead-pue",
+   "watts and megawatts"
+  ],
+  [
+   "elem.fractions-ratios-percentages",
+   "phys.facility-overhead-pue",
+   "PUE is a ratio"
+  ],
+  [
+   "elem.multiplication-division",
+   "phys.facility-overhead-pue",
+   "chips x watts x factors"
+  ],
+  [
+   "phys.electric-power-vi",
+   "phys.electric-power-heat",
+   "P = V x I"
+  ],
+  [
+   "phys.energy-power-time",
+   "phys.electric-power-heat",
+   "energy = power x time, in MWh"
+  ],
+  [
+   "phys.joule-heating",
+   "phys.electric-power-heat",
+   "all electrical power becomes heat"
+  ],
+  [
+   "phys.heat-removal-by-coolant-flow",
+   "phys.electric-power-heat",
+   "the heat must be carried away"
+  ],
+  [
+   "phys.facility-overhead-pue",
+   "phys.electric-power-heat",
+   "per-chip TDP and the overhead factor in the check"
+  ],
+  [
+   "cs.systems.bytes-and-hex",
+   "cs.systems.mlp.memory-addresses",
+   "addresses and contents are written in hex bytes"
+  ],
+  [
+   "elem.counting-and-place-value",
+   "cs.systems.mlp.memory-addresses",
+   "an address is a position in a row"
+  ],
+  [
+   "cs.systems.mlp.memory-addresses",
+   "cs.systems.mlp.c-variables-types-sizes",
+   "a variable is bytes at an address"
+  ],
+  [
+   "elem.variables-and-expressions",
+   "cs.systems.mlp.c-variables-types-sizes",
+   "named values and expressions"
+  ],
+  [
+   "elem.step-by-step-instructions",
+   "cs.systems.mlp.c-variables-types-sizes",
+   "statements run in order"
+  ],
+  [
+   "cs.systems.mlp.c-variables-types-sizes",
+   "cs.systems.mlp.c-functions-and-control-flow",
+   "parameters and locals are variables"
+  ],
+  [
+   "elem.if-then-logic",
+   "cs.systems.mlp.c-functions-and-control-flow",
+   "if and loop conditions"
+  ],
+  [
+   "elem.functions-as-rules",
+   "cs.systems.mlp.c-functions-and-control-flow",
+   "a function maps inputs to an output"
+  ],
+  [
+   "cs.systems.mlp.memory-addresses",
+   "cs.systems.mlp.pointers",
+   "what a pointer's value is"
+  ],
+  [
+   "cs.systems.mlp.c-variables-types-sizes",
+   "cs.systems.mlp.pointers",
+   "a pointer is a variable with a size and a pointed-to type"
+  ],
+  [
+   "cs.systems.mlp.pointers",
+   "cs.systems.mlp.arrays-and-pointer-arithmetic",
+   "an array name acts as a pointer to its first element"
+  ],
+  [
+   "elem.multiplication-division",
+   "cs.systems.mlp.arrays-and-pointer-arithmetic",
+   "index times element size"
+  ],
+  [
+   "cs.systems.org.fetch-decode-execute",
+   "cs.systems.mlp.machine-call-and-return",
+   "call and return are instructions changing the program counter"
+  ],
+  [
+   "cs.systems.mlp.memory-addresses",
+   "cs.systems.mlp.machine-call-and-return",
+   "the stack is a region of memory"
+  ],
+  [
+   "cs.systems.mlp.c-functions-and-control-flow",
+   "cs.systems.mlp.machine-call-and-return",
+   "what is being called"
+  ],
+  [
+   "cs.systems.mlp.machine-call-and-return",
+   "cs.systems.mlp.call-stack-frames",
+   "push on call, pop on return"
+  ],
+  [
+   "cs.systems.mlp.c-functions-and-control-flow",
+   "cs.systems.mlp.call-stack-frames",
+   "locals and parameters live in the frame"
+  ],
+  [
+   "cs.systems.mlp.pointers",
+   "cs.systems.mlp.heap-malloc-free",
+   "malloc returns a pointer"
+  ],
+  [
+   "cs.systems.mlp.arrays-and-pointer-arithmetic",
+   "cs.systems.mlp.heap-malloc-free",
+   "heap blocks are used as arrays"
+  ],
+  [
+   "cs.systems.mlp.heap-malloc-free",
+   "cs.systems.mlp.object-lifetime-dangling-pointers",
+   "lifetime of a heap block"
+  ],
+  [
+   "cs.systems.mlp.call-stack-frames",
+   "cs.systems.mlp.object-lifetime-dangling-pointers",
+   "lifetime of a local variable"
+  ],
+  [
+   "cs.systems.mlp.arrays-and-pointer-arithmetic",
+   "cs.systems.mlp.out-of-bounds-access",
+   "how an index becomes an address"
+  ],
+  [
+   "cs.systems.mlp.call-stack-frames",
+   "cs.systems.mlp.out-of-bounds-access",
+   "what lies next to a local array"
+  ],
+  [
+   "cs.systems.mlp.heap-malloc-free",
+   "cs.systems.mlp.out-of-bounds-access",
+   "what lies next to a heap block"
+  ],
+  [
+   "cs.systems.mlp.out-of-bounds-access",
+   "cs.systems.mlp.undefined-behaviour",
+   "a main instance"
+  ],
+  [
+   "cs.systems.mlp.object-lifetime-dangling-pointers",
+   "cs.systems.mlp.undefined-behaviour",
+   "a main instance"
+  ],
+  [
+   "cs.systems.mlp.call-stack-frames",
+   "cs.systems.machine-level-programming",
+   "the stack half of the drawing"
+  ],
+  [
+   "cs.systems.mlp.heap-malloc-free",
+   "cs.systems.machine-level-programming",
+   "the heap half of the drawing"
+  ],
+  [
+   "cs.systems.mlp.pointers",
+   "cs.systems.machine-level-programming",
+   "the arrows in the drawing"
+  ],
+  [
+   "cs.systems.mlp.out-of-bounds-access",
+   "cs.systems.machine-level-programming",
+   "the check: what an out-of-bounds write does"
+  ],
+  [
+   "cs.systems.mlp.object-lifetime-dangling-pointers",
+   "cs.systems.machine-level-programming",
+   "the check: what a use-after-free does"
+  ],
+  [
+   "cs.systems.mlp.undefined-behaviour",
+   "cs.systems.machine-level-programming",
+   "part of the node's definition"
+  ],
+  [
+   "cs.systems.mlp.machine-call-and-return",
+   "cs.systems.machine-level-programming",
+   "how C maps to machine code"
+  ],
+  [
+   "cs.systems.bytes-and-hex",
+   "cs.systems.mem.storage-tiers",
+   "tier sizes"
+  ],
+  [
+   "phys.units-prefixes-and-rates",
+   "cs.systems.mem.storage-tiers",
+   "nanoseconds to milliseconds"
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "cs.systems.mem.storage-tiers",
+   "the tiers are read from a table"
+  ],
+  [
+   "elem.estimation-and-orders-of-magnitude",
+   "cs.systems.mem.storage-tiers",
+   "each tier differs by powers of ten"
+  ],
+  [
+   "cs.systems.mlp.memory-addresses",
+   "cs.systems.mem.locality-of-reference",
+   "'next to' means neighbouring addresses"
+  ],
+  [
+   "elem.patterns-and-sequences",
+   "cs.systems.mem.locality-of-reference",
+   "an access pattern is a sequence of addresses"
+  ],
+  [
+   "cs.systems.mlp.arrays-and-pointer-arithmetic",
+   "cs.systems.mem.array-layout-row-major",
+   "index to address"
+  ],
+  [
+   "elem.coordinate-plane",
+   "cs.systems.mem.array-layout-row-major",
+   "(row, column) pairs"
+  ],
+  [
+   "elem.multiplication-division",
+   "cs.systems.mem.array-layout-row-major",
+   "i x columns + j"
+  ],
+  [
+   "cs.systems.mem.storage-tiers",
+   "cs.systems.mem.cache-lines-hits-misses",
+   "a cache is a small fast tier in front of a large slow one"
+  ],
+  [
+   "cs.systems.mem.locality-of-reference",
+   "cs.systems.mem.cache-lines-hits-misses",
+   "why keeping recent lines pays"
+  ],
+  [
+   "elem.averages",
+   "cs.systems.mem.cache-lines-hits-misses",
+   "average access time weights hit and miss times"
+  ],
+  [
+   "elem.fractions-ratios-percentages",
+   "cs.systems.mem.cache-lines-hits-misses",
+   "miss rate"
+  ],
+  [
+   "cs.systems.mem.cache-lines-hits-misses",
+   "cs.systems.mem.loop-order-cache-misses",
+   "what a miss is"
+  ],
+  [
+   "cs.systems.mem.array-layout-row-major",
+   "cs.systems.mem.loop-order-cache-misses",
+   "rows are contiguous, columns are not"
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "cs.systems.mem.loop-order-cache-misses",
+   "the three-loop algorithm being analysed"
+  ],
+  [
+   "cs.systems.mem.loop-order-cache-misses",
+   "cs.systems.mem.cache-blocking-tiling",
+   "the cost being reduced"
+  ],
+  [
+   "cs.systems.mem.storage-tiers",
+   "cs.systems.mem.cache-blocking-tiling",
+   "the block must fit the fast tier"
+  ],
+  [
+   "cs.systems.mem.cache-blocking-tiling",
+   "cs.systems.memory-hierarchy",
+   "the check: why blocked multiply is faster"
+  ],
+  [
+   "cs.systems.mem.storage-tiers",
+   "cs.systems.memory-hierarchy",
+   "the node's definition: tiers of size, latency, bandwidth"
+  ],
+  [
+   "cs.systems.mem.cache-lines-hits-misses",
+   "cs.systems.memory-hierarchy",
+   "caching"
+  ],
+  [
+   "cs.systems.mem.locality-of-reference",
+   "cs.systems.memory-hierarchy",
+   "locality"
+  ],
+  [
+   "cs.systems.bytes-and-hex",
+   "cs.systems.net.packets-and-layering",
+   "packets and headers are bytes"
+  ],
+  [
+   "elem.step-by-step-instructions",
+   "cs.systems.net.packets-and-layering",
+   "a protocol is an agreed sequence of steps"
+  ],
+  [
+   "elem.sorting-and-grouping",
+   "cs.systems.net.packets-and-layering",
+   "splitting a message into numbered pieces"
+  ],
+  [
+   "cs.systems.net.packets-and-layering",
+   "cs.systems.net.ip-addresses-and-routing",
+   "the IP header carries the addresses"
+  ],
+  [
+   "elem.binary-numbers",
+   "cs.systems.net.ip-addresses-and-routing",
+   "an address is 32 or 128 bits and a prefix is its first bits"
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "cs.systems.net.ip-addresses-and-routing",
+   "a routing table is a lookup table"
+  ],
+  [
+   "cs.systems.net.ip-addresses-and-routing",
+   "cs.systems.net.tcp-reliable-stream-ports",
+   "TCP segments travel in IP packets between addresses"
+  ],
+  [
+   "cs.systems.net.packets-and-layering",
+   "cs.systems.net.tcp-reliable-stream-ports",
+   "TCP is the transport layer"
+  ],
+  [
+   "elem.counting-and-place-value",
+   "cs.systems.net.tcp-reliable-stream-ports",
+   "sequence numbers count bytes"
+  ],
+  [
+   "cs.systems.net.tcp-reliable-stream-ports",
+   "cs.systems.net.sockets-client-server",
+   "what a socket gives access to"
+  ],
+  [
+   "cs.systems.os.file-descriptors-redirection",
+   "cs.systems.net.sockets-client-server",
+   "a socket is a file descriptor read and written like a file"
+  ],
+  [
+   "cs.programming.python",
+   "cs.systems.net.sockets-client-server",
+   "the language the client and server are written in"
+  ],
+  [
+   "cs.systems.net.ip-addresses-and-routing",
+   "cs.systems.net.dns-name-resolution",
+   "what the lookup returns"
+  ],
+  [
+   "cs.systems.net.packets-and-layering",
+   "cs.systems.net.dns-name-resolution",
+   "a query is a small message to a server"
+  ],
+  [
+   "cs.systems.net.tcp-reliable-stream-ports",
+   "cs.systems.net.http-request-response",
+   "HTTP is text sent over a TCP connection"
+  ],
+  [
+   "cs.systems.net.dns-name-resolution",
+   "cs.systems.net.http-request-response",
+   "the host in a URL is a name"
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "cs.systems.net.http-request-response",
+   "headers are name-value pairs and status codes a lookup table"
+  ],
+  [
+   "elem.step-by-step-instructions",
+   "cs.systems.net.encryption-keys-certificates",
+   "encrypting and decrypting are recipes with a key"
+  ],
+  [
+   "elem.patterns-and-sequences",
+   "cs.systems.net.encryption-keys-certificates",
+   "a cipher replaces symbols by rule"
+  ],
+  [
+   "elem.if-then-logic",
+   "cs.systems.net.encryption-keys-certificates",
+   "accept the name only if the signature chain checks out"
+  ],
+  [
+   "cs.systems.net.encryption-keys-certificates",
+   "cs.systems.net.tls-https",
+   "the parts of the handshake"
+  ],
+  [
+   "cs.systems.net.tcp-reliable-stream-ports",
+   "cs.systems.net.tls-https",
+   "TLS runs inside a TCP connection"
+  ],
+  [
+   "cs.systems.net.http-request-response",
+   "cs.systems.net.tls-https",
+   "what is being protected"
+  ],
+  [
+   "elem.sorting-and-grouping",
+   "cs.systems.net.json-serialisation",
+   "data grouped into named fields and lists"
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "cs.systems.net.json-serialisation",
+   "an object is a small table of names and values"
+  ],
+  [
+   "cs.systems.net.json-serialisation",
+   "cs.systems.net.json-rpc",
+   "the message format"
+  ],
+  [
+   "cs.systems.net.http-request-response",
+   "cs.systems.net.json-rpc",
+   "one transport: a POST per message"
+  ],
+  [
+   "cs.systems.net.sockets-client-server",
+   "cs.systems.net.json-rpc",
+   "the server listens and the client connects"
+  ],
+  [
+   "cs.systems.os.pipes",
+   "cs.systems.net.json-rpc",
+   "the other transport: standard input and output of a subprocess"
+  ],
+  [
+   "elem.functions-as-rules",
+   "cs.systems.net.json-rpc",
+   "a remote call is a function call by message"
+  ],
+  [
+   "cs.systems.net.http-request-response",
+   "cs.systems.net.proxies-and-egress-filtering",
+   "the proxy speaks HTTP (CONNECT)"
+  ],
+  [
+   "cs.systems.net.tls-https",
+   "cs.systems.net.proxies-and-egress-filtering",
+   "what stays hidden from the proxy"
+  ],
+  [
+   "cs.systems.net.dns-name-resolution",
+   "cs.systems.net.proxies-and-egress-filtering",
+   "filtering is by domain name"
+  ],
+  [
+   "cs.systems.net.dns-name-resolution",
+   "cs.systems.networking",
+   "the trace starts at DNS"
+  ],
+  [
+   "cs.systems.net.tcp-reliable-stream-ports",
+   "cs.systems.networking",
+   "TCP/IP"
+  ],
+  [
+   "cs.systems.net.tls-https",
+   "cs.systems.networking",
+   "the trace is of an HTTPS request"
+  ],
+  [
+   "cs.systems.net.http-request-response",
+   "cs.systems.networking",
+   "the request and response"
+  ],
+  [
+   "cs.systems.net.json-rpc",
+   "cs.systems.networking",
+   "the check: a JSON-RPC client and server"
+  ],
+  [
+   "cs.systems.net.sockets-client-server",
+   "cs.systems.networking",
+   "sockets"
+  ],
+  [
+   "cs.systems.net.proxies-and-egress-filtering",
+   "cs.systems.networking",
+   "proxies are in the node's definition"
+  ],
+  [
+   "elem.sorting-and-grouping",
+   "cs.systems.os.files-directories-paths",
+   "folders inside folders form a tree"
+  ],
+  [
+   "elem.step-by-step-instructions",
+   "cs.systems.os.files-directories-paths",
+   "a path is followed one step at a time"
+  ],
+  [
+   "cs.systems.os.files-directories-paths",
+   "cs.systems.os.file-permissions-users",
+   "what is being protected"
+  ],
+  [
+   "elem.if-then-logic",
+   "cs.systems.os.file-permissions-users",
+   "allow if the matching bit is set"
+  ],
+  [
+   "cs.systems.org.fetch-decode-execute",
+   "cs.systems.os.process-abstraction",
+   "a process is a program counter and registers working through instructions"
+  ],
+  [
+   "cs.systems.mlp.memory-addresses",
+   "cs.systems.os.process-abstraction",
+   "each process has its own memory"
+  ],
+  [
+   "cs.systems.os.files-directories-paths",
+   "cs.systems.os.process-abstraction",
+   "a program is a file; a process has a current directory"
+  ],
+  [
+   "cs.systems.os.process-abstraction",
+   "cs.systems.os.kernel-and-system-calls",
+   "who makes the calls"
+  ],
+  [
+   "elem.if-then-logic",
+   "cs.systems.os.kernel-and-system-calls",
+   "the kernel checks each request against rules"
+  ],
+  [
+   "cs.systems.os.process-abstraction",
+   "cs.systems.os.fork-exec-wait",
+   "what is copied and replaced"
+  ],
+  [
+   "cs.systems.os.kernel-and-system-calls",
+   "cs.systems.os.fork-exec-wait",
+   "fork, exec and wait are system calls"
+  ],
+  [
+   "cs.systems.os.files-directories-paths",
+   "cs.systems.os.file-descriptors-redirection",
+   "what a descriptor usually refers to"
+  ],
+  [
+   "cs.systems.os.kernel-and-system-calls",
+   "cs.systems.os.file-descriptors-redirection",
+   "open, read, write, close"
+  ],
+  [
+   "cs.systems.os.fork-exec-wait",
+   "cs.systems.os.file-descriptors-redirection",
+   "descriptors survive fork and exec"
+  ],
+  [
+   "cs.systems.os.file-descriptors-redirection",
+   "cs.systems.os.pipes",
+   "a pipe is two descriptors"
+  ],
+  [
+   "cs.systems.os.fork-exec-wait",
+   "cs.systems.os.pipes",
+   "the two ends are held by two processes"
+  ],
+  [
+   "cs.systems.os.files-directories-paths",
+   "cs.systems.os.shell-command-line",
+   "commands are found by path"
+  ],
+  [
+   "cs.systems.os.fork-exec-wait",
+   "cs.systems.os.shell-command-line",
+   "how the shell runs a command"
+  ],
+  [
+   "cs.systems.os.file-descriptors-redirection",
+   "cs.systems.os.shell-command-line",
+   "redirection syntax"
+  ],
+  [
+   "cs.systems.os.fork-exec-wait",
+   "cs.systems.os.environment-and-cwd-inheritance",
+   "the child gets a copy at fork"
+  ],
+  [
+   "cs.systems.os.shell-command-line",
+   "cs.systems.os.environment-and-cwd-inheritance",
+   "cd is a builtin for this reason"
+  ],
+  [
+   "cs.systems.os.fork-exec-wait",
+   "cs.systems.os.signals-exit-codes-timeouts",
+   "wait returns the exit status"
+  ],
+  [
+   "cs.systems.os.kernel-and-system-calls",
+   "cs.systems.os.signals-exit-codes-timeouts",
+   "signals are delivered by the kernel"
+  ],
+  [
+   "cs.systems.os.process-abstraction",
+   "cs.systems.os.virtual-memory-paging",
+   "each process has its own address space"
+  ],
+  [
+   "cs.systems.mlp.memory-addresses",
+   "cs.systems.os.virtual-memory-paging",
+   "addresses are what get translated"
+  ],
+  [
+   "cs.systems.bytes-and-hex",
+   "cs.systems.os.virtual-memory-paging",
+   "page number and offset are bit fields of an address"
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "cs.systems.os.virtual-memory-paging",
+   "the page table is a lookup table"
+  ],
+  [
+   "cs.systems.os.process-abstraction",
+   "cs.systems.os.cpu-scheduling-time-slicing",
+   "what is scheduled"
+  ],
+  [
+   "cs.systems.org.registers-and-clock",
+   "cs.systems.os.cpu-scheduling-time-slicing",
+   "a switch saves and restores registers"
+  ],
+  [
+   "elem.averages",
+   "cs.systems.os.cpu-scheduling-time-slicing",
+   "average turnaround and response time"
+  ],
+  [
+   "cs.systems.os.shell-command-line",
+   "cs.systems.operating-systems-processes",
+   "the check starts at the typed command"
+  ],
+  [
+   "cs.systems.os.fork-exec-wait",
+   "cs.systems.operating-systems-processes",
+   "fork and exec"
+  ],
+  [
+   "cs.systems.os.file-descriptors-redirection",
+   "cs.systems.operating-systems-processes",
+   "file descriptors"
+  ],
+  [
+   "cs.systems.os.signals-exit-codes-timeouts",
+   "cs.systems.operating-systems-processes",
+   "exit status and signals"
+  ],
+  [
+   "cs.systems.os.environment-and-cwd-inheritance",
+   "cs.systems.operating-systems-processes",
+   "why cd does not persist"
+  ],
+  [
+   "cs.systems.os.pipes",
+   "cs.systems.operating-systems-processes",
+   "pipes"
+  ],
+  [
+   "cs.systems.os.file-permissions-users",
+   "cs.systems.operating-systems-processes",
+   "file systems and permissions"
+  ],
+  [
+   "cs.systems.os.virtual-memory-paging",
+   "cs.systems.operating-systems-processes",
+   "process isolation"
+  ],
+  [
+   "cs.systems.os.cpu-scheduling-time-slicing",
+   "cs.systems.operating-systems-processes",
+   "processes sharing processors"
+  ],
+  [
+   "cs.systems.os.process-abstraction",
+   "cs.systems.par.threads-vs-processes",
+   "a thread is a second flow of control inside a process"
+  ],
+  [
+   "cs.systems.os.cpu-scheduling-time-slicing",
+   "cs.systems.par.threads-vs-processes",
+   "tasks take turns on a core"
+  ],
+  [
+   "elem.sorting-and-grouping",
+   "cs.systems.par.data-parallel-map-partition",
+   "splitting items into groups and merging results"
+  ],
+  [
+   "elem.functions-as-rules",
+   "cs.systems.par.data-parallel-map-partition",
+   "the same rule applied to every item"
+  ],
+  [
+   "cs.systems.par.threads-vs-processes",
+   "cs.systems.par.worker-pool-task-queue",
+   "what the workers are"
+  ],
+  [
+   "cs.systems.par.data-parallel-map-partition",
+   "cs.systems.par.worker-pool-task-queue",
+   "the jobs must be independent"
+  ],
+  [
+   "cs.programming.python",
+   "cs.systems.par.worker-pool-task-queue",
+   "the language the pool is written in"
+  ],
+  [
+   "cs.systems.par.threads-vs-processes",
+   "cs.systems.par.race-conditions",
+   "what is shared and what is not"
+  ],
+  [
+   "elem.step-by-step-instructions",
+   "cs.systems.par.race-conditions",
+   "two step lists interleaved in different orders"
+  ],
+  [
+   "cs.systems.par.race-conditions",
+   "cs.systems.par.locks-mutual-exclusion",
+   "the problem being solved"
+  ],
+  [
+   "cs.systems.par.worker-pool-task-queue",
+   "cs.systems.par.failures-timeouts-retries",
+   "where the failing jobs run"
+  ],
+  [
+   "cs.systems.os.signals-exit-codes-timeouts",
+   "cs.systems.par.failures-timeouts-retries",
+   "how failure and timeout are detected for a process"
+  ],
+  [
+   "elem.chance-and-likelihood",
+   "cs.systems.par.failures-timeouts-retries",
+   "with many workers a rare failure becomes likely"
+  ],
+  [
+   "elem.fractions-ratios-percentages",
+   "cs.systems.par.speedup-amdahl",
+   "serial fraction and the ratio of times"
+  ],
+  [
+   "elem.variables-and-expressions",
+   "cs.systems.par.speedup-amdahl",
+   "1 / (s + (1 - s) / p)"
+  ],
+  [
+   "cs.systems.par.worker-pool-task-queue",
+   "cs.systems.par.speedup-amdahl",
+   "p is the pool size"
+  ],
+  [
+   "cs.systems.par.threads-vs-processes",
+   "cs.systems.par.message-passing",
+   "processes share no memory"
+  ],
+  [
+   "cs.systems.par.race-conditions",
+   "cs.systems.par.message-passing",
+   "what message passing avoids"
+  ],
+  [
+   "cs.systems.bandwidth-latency-transfer-time",
+   "cs.systems.par.message-passing",
+   "every message costs latency plus size over bandwidth"
+  ],
+  [
+   "cs.systems.par.worker-pool-task-queue",
+   "cs.systems.parallel-computing",
+   "the check: a bounded worker pool"
+  ],
+  [
+   "cs.systems.par.failures-timeouts-retries",
+   "cs.systems.parallel-computing",
+   "the check: failures and timeouts"
+  ],
+  [
+   "cs.systems.par.locks-mutual-exclusion",
+   "cs.systems.parallel-computing",
+   "the check: coordination"
+  ],
+  [
+   "cs.systems.par.race-conditions",
+   "cs.systems.parallel-computing",
+   "the check: why two workers on one file conflict"
+  ],
+  [
+   "cs.systems.par.speedup-amdahl",
+   "cs.systems.parallel-computing",
+   "sizing the pool"
+  ],
+  [
+   "cs.systems.par.message-passing",
+   "cs.systems.parallel-computing",
+   "coordination without shared memory"
+  ],
+  [
+   "cs.systems.par.data-parallel-map-partition",
+   "cs.systems.parallel-computing",
+   "independent jobs"
+  ]
+ ],
+ "excluded": [
+  {
+   "name": "Two's complement, signed integers and integer overflow",
+   "reason": "Not needed for any of the seven checks (adders are described on unsigned numbers; the C check is about stack, heap and pointers). Belongs under math.numerics.floating-point or sec.vulnerability-classes if wanted."
+  },
+  {
+   "name": "Floating-point formats (FP8, FP4, bf16)",
+   "reason": "Owned by math.numerics.floating-point (another area). The MAC atom only states that accumulator width limits precision."
+  },
+  {
+   "name": "Pipelining, branch prediction, out-of-order execution",
+   "reason": "The computer-organisation check and both dependants (GPU architecture, power) can be done without them."
+  },
+  {
+   "name": "Carry-lookahead and Wallace-tree circuits",
+   "reason": "Faster adders and multipliers; ripple-carry and shift-and-add are enough to 'describe how it is built'."
+  },
+  {
+   "name": "Semiconductor physics (doping, band gaps), leakage power",
+   "reason": "The transistor is used only as a switch; the check asks about dynamic power, not static leakage."
+  },
+  {
+   "name": "x86-64 or ARM assembly syntax",
+   "reason": "Only call/return and the stack pointer are needed for the stack-frame drawing; instruction syntax is not."
+  },
+  {
+   "name": "Exploitation techniques for memory errors",
+   "reason": "The leaf and its dependants work at detection and taxonomy level; how an error is turned into an attack is outside 'draw the picture and say what the error does to it'."
+  },
+  {
+   "name": "Memory allocator internals (free lists, arenas)",
+   "reason": "malloc/free are used as a contract; the check does not need the implementation."
+  },
+  {
+   "name": "Cache associativity, TLBs, prefetchers, cache coherence",
+   "reason": "Refinements of the hit/miss model that do not change the blocked-multiply argument."
+  },
+  {
+   "name": "SSD and disk internals, file-system implementation, journaling",
+   "reason": "Storage appears only as a tier with a size and a bandwidth."
+  },
+  {
+   "name": "Link layer (Ethernet, Wi-Fi, ARP), congestion control details, IPv6 specifics, BGP",
+   "reason": "Not needed to trace one HTTPS request or write a JSON-RPC pair."
+  },
+  {
+   "name": "RDMA, InfiniBand, Clos topologies, bisection bandwidth",
+   "reason": "Already the content of sys.interconnect-topology; not a prerequisite of basic networking."
+  },
+  {
+   "name": "HTTP/2, HTTP/3 and QUIC, WebSockets, Server-Sent Events",
+   "reason": "The request-response model is unchanged; SSE is a detail of the MCP transport, learned there."
+  },
+  {
+   "name": "Cryptographic mathematics (modular arithmetic, RSA, elliptic curves, hash internals)",
+   "reason": "Keys and certificates are used as black boxes with stated properties; no check needs the mathematics."
+  },
+  {
+   "name": "Namespaces, cgroups, seccomp, virtual machines",
+   "reason": "Already the content of cs.systems.containers-sandboxing, which depends on the OS leaf."
+  },
+  {
+   "name": "Scheduling policies beyond round-robin (MLFQ, lottery, CFS)",
+   "reason": "Only the idea of time slicing and a queue with a policy is reused by serving schedulers."
+  },
+  {
+   "name": "Condition variables, semaphores, lock-free structures, memory models",
+   "reason": "The check needs a pool, a lock and the lost-update argument, not the full toolkit."
+  },
+  {
+   "name": "Consensus, replication, consistency models (Raft, Paxos)",
+   "reason": "The parallel-computing check and its dependants use fan-out, retries and message passing, not replicated state machines."
+  },
+  {
+   "name": "MPI collectives, GPU kernels, SIMT scheduling",
+   "reason": "Already nodes in the graph (sys.collective-communication, sys.gpu-kernel-programming, sys.gpu-architecture)."
+  },
+  {
+   "name": "Thermodynamic cycles, chillers, heat-exchanger design, convection coefficients",
+   "reason": "The check needs heat load and coolant flow only."
+  },
+  {
+   "name": "AC power, three-phase distribution, power factor, grid frequency",
+   "reason": "The check is an energy and heat budget; grid coupling is the content of sys.power-energy-cooling."
+  },
+  {
+   "name": "General programming basics (variables, loops, functions) as separate atoms",
+   "reason": "Owned by the area expanding cs.programming.python. The two C atoms rest on elementary nodes here; they should be re-pointed at that area's atoms when it lands."
+  }
+ ]
+}

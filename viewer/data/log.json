@@ -86,5 +86,9 @@
  {
   "t": 1796524606701,
   "text": "Probability atoms done: 47 atoms + 19 elementary ideas, 195 edges, chains up to 12 steps deep; hot spots: expected value (10 dependents), variance (7), random variable and categorical distribution (6 each)."
+ },
+ {
+  "t": 1796524828144,
+  "text": "Computing atoms done: 76 atoms + 20 elementary ideas, 263 edges; hot spots: functions (13 dependents), list indexing (11), strings and dictionaries (9), loops (8); bits-and-bytes shared by text, hashing and floats."
  }
 ]
