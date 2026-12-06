@@ -1,0 +1,2808 @@
+{
+ "branch": "B7",
+ "nodes": [
+  {
+   "id": "B7",
+   "name": "Systems and hardware",
+   "kind": "topic",
+   "depth": 1,
+   "definition": "The physical substrate of frontier LLMs and its bounds: accelerators, memory, interconnect, number formats, kernels, failures and serving cost.",
+   "why_needed": "ROOT needs it because visible model properties (MoE, GQA/MLA, context price, output-token price, which layers stay high precision, serving-induced behaviour changes) are explained by hardware bounds, not by learning theory.",
+   "status": "contested",
+   "status_note": "Disputed: whether this is science needed for understanding or engineering below it. The branch note found no source arguing the 'engineering only' side; CS336 (Spring 2026) keeps systems as one of five assignments. Split used here: explanatory material is in the graph, purely operational material is in `excluded`.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3 405B puts 'Infrastructure, Scaling, and Efficiency' inside its pre-training section: 16K H100, 4D parallelism, 38-43% BF16 MFU, 466 interruptions in 54 days.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek frames V3 as hardware-aware co-design: MLA for memory, MoE for the computation/communication balance, FP8 for compute, a multi-plane network for the cluster.",
+     "title": "Insights into DeepSeek-V3: Scaling Challenges and Reflections on Hardware for AI Architectures (ISCA 2025 industry track; abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2505.09343",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CS336 Spring 2026 Assignment 2 is 'Systems': profile the model, write FlashAttention-2 in Triton, build memory-efficient distributed training.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 course page",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can take a public model card (parameters, layers, attention variant, precision) and a chip datasheet and derive, with stated assumptions, whether it fits, its tokens/s ceiling, its KV-cache cost per context token and a plausible training parallelism plan.",
+   "learn_from": [
+    {
+     "title": "Stanford CS336 Language Modeling from Scratch (Spring 2026): lectures 2, 5-8, 10 and Assignment 2 (systems)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/"
+    },
+    {
+     "title": "How to Scale Your Model (Google DeepMind JAX scaling book): rooflines, TPUs/GPUs, parallelism, inference",
+     "year": 2025,
+     "url": "https://jax-ml.github.io/scaling-book/"
+    }
+   ]
+  },
+  {
+   "id": "sys.accelerators-compute-budget",
+   "name": "Accelerators and the compute budget",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "What a GPU/TPU delivers (FLOP/s, HBM GB, TB/s, watts) and how a training or serving budget is built from it: GPU-hours = model FLOPs / (peak FLOP/s x utilisation), then power and money.",
+   "why_needed": "B7 needs it to read any scale claim: 'trained on N GPUs', 'X GPU-hours', 'Y MW' are only comparable once converted through peak FLOP/s, utilisation and power.",
+   "status": "current",
+   "status_note": "Chip generations change yearly (H100 -> Blackwell -> Rubin; TPU Ironwood; Trainium2); the accounting method is stable. Headline cost figures are contested: DeepSeek-V3's $5.576M is final-run rental only, by its own caveat.",
+   "in_the_world": [
+    {
+     "claim": "DeepSeek-V3 reports 2,788K H800 GPU-hours ($5.576M at $2/GPU-hour), about 180K GPU-hours per trillion tokens, on 2,048 H800s.",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Epoch AI: frontier training compute grew about 5x/year since 2020 while chip price-performance grew about 49%/year since 2023; the largest known data centre is estimated at 1.5M H100-equivalents.",
+     "title": "Epoch AI, Trends in AI compute (page updated 5 Nov 2026)",
+     "year": 2026,
+     "url": "https://epoch.ai/trends/compute",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Google's Ironwood TPU: 192 GB HBM and 7.37 TB/s per chip, pods of up to 9,216 chips drawing nearly 10 MW, liquid cooled.",
+     "title": "Google, Ironwood: The first Google TPU for the age of inference",
+     "year": 2025,
+     "url": "https://blog.google/products/google-cloud/ironwood-tpu-age-of-inference/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can reproduce DeepSeek-V3's 180K GPU-hours per trillion tokens to within a factor of two from parameter count, active parameters, H800 peak FLOP/s and an assumed MFU, and say what the $5.576M excludes.",
+   "learn_from": [
+    {
+     "title": "Stanford CS336 Language Modeling from Scratch (Spring 2026): lectures 2, 5-8, 10 and Assignment 2 (systems)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/"
+    },
+    {
+     "title": "How to Scale Your Model (Google DeepMind JAX scaling book): rooflines, TPUs/GPUs, parallelism, inference",
+     "year": 2025,
+     "url": "https://jax-ml.github.io/scaling-book/"
+    }
+   ]
+  },
+  {
+   "id": "sys.distributed-training-parallelism",
+   "name": "Distributed training: composing parallelism dimensions",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Splitting one training step across thousands of accelerators along data, tensor, pipeline, context and expert dimensions, and ordering those dimensions to match the network.",
+   "why_needed": "B7 needs it to explain why MoE is a systems choice (expert parallelism replaces tensor parallelism), why long-context training is a separate late stage, and why utilisation is about 40% rather than 100%.",
+   "status": "current",
+   "status_note": "The dimensions are stable since Megatron/ZeRO (2019-2021); the active work is MoE communication (DualPipe, MegaScale-MoE, Megatron Core MoE 2026).",
+   "in_the_world": [
+    {
+     "claim": "Llama 3 405B: TP8/CP1/PP16/DP64 on 8,192 GPUs at 43% MFU; the 131,072-token stage switches to CP16/DP8 on 16,384 GPUs at 38%. Dimensions are ordered [TP, CP, PP, DP] by network sensitivity.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-V3: 16-way pipeline, 64-way expert parallelism over 8 nodes, ZeRO-1 data parallelism, explicitly without tensor parallelism.",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MegaScale-MoE (EuroSys 2026) reports up to 1.88x higher MFU than Megatron-LM for production MoE training.",
+     "title": "MegaScale-MoE: Large-Scale Communication-Efficient Training of Mixture-of-Experts Models in Production (EuroSys 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2505.11432v3",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can propose a (TP, CP, PP, DP, EP) plan for a given model, sequence length and cluster topology, estimate per-GPU memory, and explain why Llama 3 and DeepSeek-V3 chose opposite plans.",
+   "learn_from": [
+    {
+     "title": "Stanford CS336 Language Modeling from Scratch (Spring 2026): lectures 2, 5-8, 10 and Assignment 2 (systems)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/"
+    },
+    {
+     "title": "Narayanan et al., Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM",
+     "year": 2021,
+     "url": "https://arxiv.org/abs/2104.04473"
+    }
+   ]
+  },
+  {
+   "id": "sys.fault-tolerance-at-scale",
+   "name": "Fault tolerance at scale",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Keeping a synchronous job on 10^4-10^5 accelerators productive when something fails every few hours, and keeping served outputs correct when infrastructure changes.",
+   "why_needed": "B7 needs it because effective training time (not chip count) sets how much model a cluster yields, and because observed model quality can change for reasons that are not in the weights.",
+   "status": "current",
+   "status_note": "Failure automation is standard; online silent-data-corruption detection is a 2025-2026 research and production topic.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3 405B: 466 interruptions in 54 days, 419 unexpected, about 78% hardware; manual intervention only three times; power swings of tens of megawatts when all GPUs pause.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Anthropic, Aug-Sep 2025: three infrastructure bugs degraded Claude; a routing error hit 16% of Sonnet 4 requests at the worst hour.",
+     "title": "Anthropic, A postmortem of three recent issues",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Meta analysed 11 months, about 4M jobs and 150M A100 GPU-hours; large jobs are the most failure-prone and an Effective Training Time Ratio estimator is proposed.",
+     "title": "Kokolis et al. (Meta), Revisiting Reliability in Large-Scale Machine Learning Research Clusters (abstract)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2410.21680",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can estimate, from a per-GPU failure rate, the mean time between interruptions of a 16K-GPU job, choose a checkpoint interval, and compute the expected effective training time ratio.",
+   "learn_from": [
+    {
+     "title": "Kokolis et al., Revisiting Reliability in Large-Scale Machine Learning Research Clusters",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2410.21680"
+    },
+    {
+     "title": "The Llama 3 Herd of Models, sec. 3.3 Infrastructure, Scaling, and Efficiency",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783"
+    }
+   ]
+  },
+  {
+   "id": "sys.inference-mechanics-economics",
+   "name": "Inference mechanics and economics",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "A quantitative model of serving: tokens/s and dollars per million tokens as functions of model size, precision, context length, batch size and hardware.",
+   "why_needed": "B7 needs it to explain prices users see: output about 3x input, cached input at 0.025-0.1x, long context surcharges, and why reasoning/agent workloads dominate cost.",
+   "status": "contested",
+   "status_note": "Disputed: (1) Erdil's figures are theoretical upper bounds from a simplified model; (2) Epoch reports the price of a fixed capability falling fast, MIT FutureTech reports the cost of running frontier-level models rising; (3) 2026 benchmarks find prefill/decode disaggregation benefits are load-dependent, not guaranteed.",
+   "in_the_world": [
+    {
+     "claim": "Erdil: decode utilisation is about 17% for Llama 3 70B at 16 bit versus 50%+ in prefill, so input tokens should cost about a third of output tokens; dense-model speed scales about 1/sqrt(N_param).",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Claude API prompt caching: cache reads cost 0.025x-0.1x of base input, 5-minute cache writes 1.25x, 1-hour writes 2x.",
+     "title": "Claude API docs, Prompt caching (pricing multipliers)",
+     "year": 2026,
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-V3 serves prefill and decode as separate systems: 32 GPUs minimum for prefill, 320 GPUs for decode with one expert per GPU.",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MIT FutureTech: per-token prices fell, but the cost of running frontier-level models rose roughly exponentially.",
+     "title": "The Price of Progress: Algorithmic Efficiency and the Falling Cost of AI Inference (MIT FutureTech); taken from the branch research note, not re-read",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2511.23455",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can predict within a factor of two the tokens/s and $/M tokens of a named open model on a named GPU at short and at 100K context, and explain each price ratio on a provider's price list.",
+   "learn_from": [
+    {
+     "title": "Erdil, Inference economics of language models",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2506.04645"
+    },
+    {
+     "title": "CMU 11-868 Large Language Model Systems (Spring 2026) syllabus and slides",
+     "year": 2026,
+     "url": "https://llmsystem.github.io/llmsystem2026spring/docs/Syllabus/"
+    }
+   ]
+  },
+  {
+   "id": "sys.kernels-utilisation",
+   "name": "Kernels and utilisation",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "How an operation is written for the chip (tiling, fusion, asynchrony, precision) and how close it gets to peak FLOP/s.",
+   "why_needed": "B7 needs it because attention's real cost is an IO problem solved in the kernel, and because the same model on the same chip can run 2x faster with a better kernel.",
+   "status": "current",
+   "status_note": "Kernels are rewritten per chip generation (FlashAttention-3 targets Hopper; Splash Attention targets TPUs).",
+   "in_the_world": [
+    {
+     "claim": "FlashAttention-2 reaches only 35% utilisation on H100; FlashAttention-3 reaches 740 TFLOP/s in FP16 (75%) and about 1.2 PFLOP/s in FP8.",
+     "title": "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision (abstract)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.08608",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-V3 hand-writes cross-node all-to-all kernels; about 20 of the H800's 132 SMs are spent on communication.",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CS336 Spring 2026 has a lecture on kernels and Triton and an assignment implementing FlashAttention-2 in Triton.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 course page",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can profile a transformer forward/backward pass, find the operator furthest from its roofline bound, and write a fused Triton kernel that measurably closes the gap.",
+   "learn_from": [
+    {
+     "title": "CS336 Assignment 2 (systems): profiling, Triton FlashAttention-2, distributed training",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment2-systems"
+    },
+    {
+     "title": "Shah et al., FlashAttention-3",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.08608"
+    }
+   ]
+  },
+  {
+   "id": "sys.low-precision-numerics",
+   "name": "Low-precision numerics (BF16, FP8, FP4)",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Running training and inference in 16-, 8- and 4-bit formats while keeping selected tensors and accumulations in higher precision.",
+   "why_needed": "B7 needs it because precision sets memory, bandwidth and FLOP/s at once, and because which layers must stay high precision (attention, gating, embeddings, normalisation, last layers) is a fact about the model.",
+   "status": "current",
+   "status_note": "BF16 and FP8 are in production reports. FP4 training is contested as production practice: demonstrated at 7-12B parameters (2025-2026), no frontier lab report claims it; NVFP4 loses about 3 points on a code average in NVIDIA's own run.",
+   "in_the_world": [
+    {
+     "claim": "DeepSeek-V3 runs the three GEMMs of every Linear (Fprop, Dgrad, Wgrad) in FP8 E4M3 with 1x128 activation tiles and 128x128 weight blocks; relative loss error versus BF16 stays below 0.25%.",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NVIDIA trained a 12B hybrid Mamba-Transformer on 10T tokens in NVFP4 with validation loss within about 1-1.5% of FP8; roughly 15% of linear layers stay in higher precision.",
+     "title": "NVIDIA, Pretraining Large Language Models with NVFP4 (v2)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2509.25149v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Llama 3 trains in BF16 but accumulates gradients across micro-batches and reduce-scatters them in FP32; inference uses FP8 for feed-forward matmuls only.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can state, for a given format, which transformer tensors may be quantised and which must not, and predict the memory, speed and loss effect, citing the Llama 3 and DeepSeek-V3 choices.",
+   "learn_from": [
+    {
+     "title": "MIT 6.5940 TinyML and Efficient Deep Learning Computing (quantisation, LLM deployment lectures)",
+     "year": 2024,
+     "url": "https://hanlab.mit.edu/courses/2024-fall-65940"
+    },
+    {
+     "title": "NVIDIA, Pretraining Large Language Models with NVFP4",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2509.25149"
+    }
+   ]
+  },
+  {
+   "id": "sys.memory-capacity-bandwidth",
+   "name": "Memory capacity and bandwidth as the binding constraint",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Two separate limits of accelerator memory: capacity (do weights, optimiser state, activations and KV cache fit?) and bandwidth (how fast can they be read per token?).",
+   "why_needed": "B7 needs it because capacity explains MoE, sharding and quantisation, and bandwidth explains the tokens/s ceiling, the output/input price gap and the size-versus-speed trade-off.",
+   "status": "current",
+   "status_note": "HBM per chip moved 80 GB (H100) -> 192 GB (B200, Ironwood) -> 288 GB; the reasoning is unchanged. Erdil argues network latency, not bandwidth, is the tighter bound when many GPUs serve one model.",
+   "in_the_world": [
+    {
+     "claim": "Erdil: per-token latency is at least precision x N_param / bandwidth; reading 80 GB at 3.3 TB/s takes about 24 ms, capping one H100 near 41 tokens/s.",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Llama 3 states 4D parallelism exists so each GPU's parameters, optimiser states, gradients and activations fit in its HBM; a memory-consumption estimator was built to choose configurations.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek names memory capacity as the first of three hardware constraints and MLA as the memory answer.",
+     "title": "Insights into DeepSeek-V3: Scaling Challenges and Reflections on Hardware for AI Architectures (ISCA 2025 industry track; abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2505.09343",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute, for a given model and chip, the bytes of weights, optimiser state and KV cache per sequence, decide whether it fits, and give the bandwidth-bound tokens/s for batch 1 and for the optimal batch.",
+   "learn_from": [
+    {
+     "title": "Erdil, Inference economics of language models",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2506.04645"
+    },
+    {
+     "title": "How to Scale Your Model (Google DeepMind JAX scaling book): rooflines, TPUs/GPUs, parallelism, inference",
+     "year": 2025,
+     "url": "https://jax-ml.github.io/scaling-book/"
+    }
+   ]
+  },
+  {
+   "id": "math.numerics.rounding-error-accumulation",
+   "name": "Rounding, accumulation error and stochastic rounding",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "How rounding error behaves under long sums and products: absorption of small addends, overflow/underflow, error growth with length, and unbiased (stochastic) rounding.",
+   "why_needed": "sys.low-precision-numerics, sys.mixed-precision-training and sys.quantisation-block-scaling need it: gradient accumulation and GEMM inner products are long sums, which is exactly where BF16/FP8 fail first.",
+   "status": "stable-foundation",
+   "status_note": "Classical numerical analysis (Wilkinson, Higham); stochastic rounding for training is current practice.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3 found numerical issues by comparing loss across parallelism setups and fixed them with FP32 gradient accumulation over micro-batches.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Hopper FP8 GEMM keeps about 14 bits in accumulation, so DeepSeek-V3 promotes partial sums to FP32 every 128 elements.",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "FP4 All the Way uses stochastic rounding in the backward and update passes and finds training degrades once the gradient norm falls below about sqrt(3) times the quantisation noise.",
+     "title": "Chmiel, Fishman, Banner, Soudry, FP4 All the Way: Fully Quantized Training of LLMs (abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2505.19115",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can show numerically that summing 10^6 small gradients in BF16 loses mass that FP32 keeps, and prove stochastic rounding is unbiased.",
+   "learn_from": [
+    {
+     "title": "Goldberg, What Every Computer Scientist Should Know About Floating-Point Arithmetic",
+     "year": 1991,
+     "url": "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html"
+    },
+    {
+     "title": "NVIDIA, Train With Mixed Precision (user guide)",
+     "year": 2023,
+     "url": "https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html"
+    }
+   ]
+  },
+  {
+   "id": "sys.batching-serving-scheduling",
+   "name": "Batching and serving scheduling (continuous batching, paged KV memory)",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Sharing one weight read among many requests: continuous batching admits and retires sequences every step; KV memory is allocated in pages; prefill and decode may run on separate pools.",
+   "why_needed": "sys.inference-mechanics-economics needs it: batch size is the main lever between latency and cost per token.",
+   "status": "current",
+   "status_note": "vLLM/PagedAttention (2023) is standard; 2026 work is on scheduling and KV transfer across pools.",
+   "in_the_world": [
+    {
+     "claim": "Erdil: there is a cost-versus-speed Pareto frontier; beyond the optimal batch, extra demand is better served by more instances.",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Llama 3 uses micro-batching with pipeline parallelism at inference to raise throughput in both prefill and decode.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "vLLM's PagedAttention stores KV cache in non-contiguous pages, like OS virtual memory.",
+     "title": "Kwon et al., Efficient Memory Management for LLM Serving with PagedAttention (vLLM)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2309.06180",
+     "tag": "memory"
+    },
+    {
+     "claim": "NVIDIA Dynamo moves KV cache GPU-to-GPU between prefill and decode workers and warns the transfer becomes the bottleneck without RDMA.",
+     "title": "NVIDIA Dynamo docs, Disaggregated serving",
+     "year": 2026,
+     "url": "https://docs.nvidia.com/dynamo/latest/design-docs/disaggregated-serving",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can implement continuous batching over a KV-cached decoder and plot throughput and latency versus batch size, locating the knee predicted by the roofline.",
+   "learn_from": [
+    {
+     "title": "Kwon et al., Efficient Memory Management for LLM Serving with PagedAttention",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2309.06180"
+    },
+    {
+     "title": "CMU 11-868 Large Language Model Systems (Spring 2026) syllabus and slides",
+     "year": 2026,
+     "url": "https://llmsystem.github.io/llmsystem2026spring/docs/Syllabus/"
+    }
+   ]
+  },
+  {
+   "id": "sys.checkpoint-restart",
+   "name": "Checkpoint/restart and the optimal interval",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Periodically saving model and optimiser state so a failed job resumes; the interval balances checkpoint cost against expected lost work (Young/Daly: about sqrt(2 x checkpoint time x MTTF)).",
+   "why_needed": "sys.fault-tolerance-at-scale needs it: with synchronous training one GPU failure can restart the whole job, so checkpoint and startup time decide effective training time.",
+   "status": "stable-foundation",
+   "status_note": "Young (1974) and Daly (2006) are standard HPC results; in use unchanged.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3 checkpoints 1 MB-4 GB per GPU to a 240 PB storage fabric (2 TB/s sustained, 7 TB/s peak); bursty checkpoint writes saturate it, and Meta shortens pauses to checkpoint more often; effective training time stayed above 90% per the paper.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Meta's ETTR estimator is used to gauge software mitigations at scale.",
+     "title": "Kokolis et al. (Meta), Revisiting Reliability in Large-Scale Machine Learning Research Clusters (abstract)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2410.21680",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the Young/Daly interval by minimising expected wasted time and apply it to Llama 3's failure rate.",
+   "learn_from": [
+    {
+     "title": "Daly, A higher order estimate of the optimum checkpoint interval for restart dumps (FGCS)",
+     "year": 2006,
+     "url": "https://doi.org/10.1016/j.future.2004.11.016"
+    },
+    {
+     "title": "Kokolis et al., Revisiting Reliability in Large-Scale Machine Learning Research Clusters",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2410.21680"
+    }
+   ]
+  },
+  {
+   "id": "sys.collective-communication",
+   "name": "Collective communication (all-reduce, all-gather, reduce-scatter, all-to-all)",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Group operations among ranks that every parallel training scheme reduces to, with known message counts and latency/bandwidth costs.",
+   "why_needed": "sys.data-parallel-sharding, sys.model-parallelism and sys.distributed-training-parallelism need it: FSDP is all-gather + reduce-scatter, tensor parallelism is all-reduce per layer, expert parallelism is all-to-all.",
+   "status": "stable-foundation",
+   "status_note": "MPI collectives date from the 1990s; NCCL and its forks are the current implementations.",
+   "in_the_world": [
+    {
+     "claim": "Meta forked NCCL into NCCLX; FSDP uses all-gather and reduce-scatter, and context parallelism all-gathers K and V tensors, whose O(S) cost is negligible against O(S^2) attention.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Megatron Core MoE: expert parallelism requires all-to-all collectives to dispatch tokens to experts and collect results.",
+     "title": "NVIDIA, Megatron Core MoE report",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2603.07685v2",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can write the collectives issued in one training step for a given (TP, PP, DP, EP) plan and estimate bytes sent per step for each.",
+   "learn_from": [
+    {
+     "title": "NVIDIA NCCL user guide: collective operations",
+     "year": 2025,
+     "url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html"
+    },
+    {
+     "title": "Stanford CS336 Language Modeling from Scratch (Spring 2026): lectures 2, 5-8, 10 and Assignment 2 (systems)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/"
+    }
+   ]
+  },
+  {
+   "id": "sys.data-parallel-sharding",
+   "name": "Data parallelism with sharded state (DDP, ZeRO, FSDP)",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Replicas process different batches and average gradients; ZeRO stages 1-3 additionally shard optimiser state, gradients and parameters across replicas to cut per-GPU memory.",
+   "why_needed": "sys.distributed-training-parallelism needs it: it is the outermost dimension in both reference reports, and the shard level chosen is a memory-versus-communication decision.",
+   "status": "current",
+   "status_note": "ZeRO (2019) and PyTorch FSDP (2023) are the standard; both frontier reports use a variant.",
+   "in_the_world": [
+    {
+     "claim": "DeepSeek-V3 uses ZeRO-1 data parallelism (optimiser state sharded).",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Llama 3's FSDP shards optimiser states and gradients but does not re-shard weights after the forward pass, avoiding an extra all-gather; gradients are reduce-scattered in FP32.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement distributed data-parallel training with optimiser-state sharding for a small transformer and show per-GPU memory falls as predicted.",
+   "learn_from": [
+    {
+     "title": "Rajbhandari et al., ZeRO: Memory Optimizations Toward Training Trillion Parameter Models",
+     "year": 2019,
+     "url": "https://arxiv.org/abs/1910.02054"
+    },
+    {
+     "title": "PyTorch tutorial: Getting Started with Fully Sharded Data Parallel (FSDP2)",
+     "year": 2025,
+     "url": "https://docs.pytorch.org/tutorials/intermediate/FSDP_tutorial.html"
+    }
+   ]
+  },
+  {
+   "id": "sys.expert-parallelism",
+   "name": "Expert parallelism for mixture-of-experts",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Placing different experts of an MoE layer on different devices and routing each token's activations to its selected experts and back with all-to-all exchanges.",
+   "why_needed": "sys.distributed-training-parallelism needs it: it is why a 671B-parameter model with 37B active parameters trains without tensor parallelism, and its roughly 1:1 computation-to-communication ratio is MoE's hardware price.",
+   "status": "current",
+   "status_note": "Active: DualPipe (2024), MegaScale-MoE (EuroSys 2026), Megatron Core MoE (2026). The MoE-versus-dense choice itself was contested in 2024 (Llama 3 chose dense for stability); see B2.",
+   "in_the_world": [
+    {
+     "claim": "DeepSeek-V3 uses 64-way expert parallelism over 8 nodes; cross-node routing gives about 1:1 computation to communication; decode serving uses EP320 with one expert per GPU plus 64 GPUs of redundant and shared experts.",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MegaScale-MoE: sparse computation needs two extra all-to-all exchanges in each of the forward and backward passes.",
+     "title": "MegaScale-MoE: Large-Scale Communication-Efficient Training of Mixture-of-Experts Models in Production (EuroSys 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2505.11432v3",
+     "tag": "snippet"
+    },
+    {
+     "claim": "DeepSeek presents MoE as the way to balance computation against communication under limited interconnect bandwidth.",
+     "title": "Insights into DeepSeek-V3: Scaling Challenges and Reflections on Hardware for AI Architectures (ISCA 2025 industry track; abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2505.09343",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the all-to-all traffic per step of an MoE layer given tokens, hidden size, top-k and expert placement, and show how capping nodes-per-token changes it.",
+   "learn_from": [
+    {
+     "title": "NVIDIA, Megatron Core MoE report (expert parallelism and all-to-all)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.07685"
+    },
+    {
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2412.19437"
+    }
+   ]
+  },
+  {
+   "id": "sys.failure-statistics-mttf",
+   "name": "Failure statistics: MTTF and its scaling",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Modelling component failures as random events (exponential/Weibull lifetimes, Poisson counts); a job using N components fails at about N times the per-component rate.",
+   "why_needed": "sys.fault-tolerance-at-scale, sys.checkpoint-restart and sys.silent-data-corruption need it: it turns 'one GPU fails every few years' into 'a 16K-GPU job is interrupted every few hours'.",
+   "status": "stable-foundation",
+   "status_note": "Reliability theory is classical; ML-cluster measurements are 2024-2025.",
+   "in_the_world": [
+    {
+     "claim": "419 unexpected interruptions in 54 days on up to 16K GPUs is about one every 3 hours; Table 5 counts 148 faulty-GPU, 72 GPU-HBM3-memory and 35 switch/cable interruptions.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Meta fits a failure model to project MTTF across GPU scales and estimate the Effective Training Time Ratio from job parameters.",
+     "title": "Kokolis et al. (Meta), Revisiting Reliability in Large-Scale Machine Learning Research Clusters (abstract)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2410.21680",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fit a failure rate with a confidence interval from an interruption log and project the MTTF of a job 4x larger.",
+   "learn_from": [
+    {
+     "title": "Kokolis et al., Revisiting Reliability in Large-Scale Machine Learning Research Clusters",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2410.21680"
+    },
+    {
+     "title": "Blitzstein and Hwang, Introduction to Probability, 2nd ed. (free online; Harvard Stat 110)",
+     "year": 2019,
+     "url": "https://probabilitybook.net/"
+    }
+   ]
+  },
+  {
+   "id": "sys.gpu-architecture",
+   "name": "Accelerator architecture (GPU, TPU)",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "How a GPU/TPU executes matrix products: thousands of SIMT threads grouped in streaming multiprocessors, tensor cores for GEMM at fixed precisions, on-package HBM, and fast links to neighbours.",
+   "why_needed": "sys.accelerators-compute-budget, sys.gpu-kernel-programming and sys.profiling-mfu need it: peak FLOP/s exists only for tensor-core GEMM at a given precision, so everything else (softmax, gating, communication) lowers utilisation.",
+   "status": "current",
+   "status_note": "Design principles stable since about 2017 (tensor cores); every generation changes formats and memory.",
+   "in_the_world": [
+    {
+     "claim": "On Hopper, FP8 GEMM in tensor cores accumulates at about 14 bits, so DeepSeek promotes partial sums to CUDA cores every 128 elements; 20 of 132 SMs are reserved for communication.",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Blackwell tensor cores natively support NVFP4; NVIDIA lists FP4 math throughput 2x (GB200) and 3x (GB300) over FP8.",
+     "title": "NVIDIA, Pretraining Large Language Models with NVFP4 (v2)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2509.25149v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "FlashAttention-3 gains come from Hopper's asynchronous tensor cores and TMA, used via warp specialisation.",
+     "title": "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision (abstract)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.08608",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can explain why a softmax or a top-k runs far below the chip's advertised FLOP/s while a GEMM approaches it, and read a datasheet for peak FLOP/s per precision, HBM GB and TB/s.",
+   "learn_from": [
+    {
+     "title": "Stanford CS336 Language Modeling from Scratch (Spring 2026): lectures 2, 5-8, 10 and Assignment 2 (systems)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/"
+    },
+    {
+     "title": "Stanford CS149 Parallel Computing (Fall 2025)",
+     "year": 2025,
+     "url": "https://gfxcourses.stanford.edu/cs149/fall25"
+    }
+   ]
+  },
+  {
+   "id": "sys.gpu-kernel-programming",
+   "name": "GPU kernel programming and ML compilers (CUDA, Triton, XLA)",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Writing or generating the code that runs on the accelerator: tiling to fit fast memory, fusing operators to avoid round trips to HBM, and compiler passes that rewrite precision and operators.",
+   "why_needed": "sys.kernels-utilisation, sys.io-aware-attention-kernels and sys.serving-correctness need it: kernels set utilisation, and compiler rewrites can silently change numerical results.",
+   "status": "current",
+   "status_note": "Triton is the teaching and research vehicle (CS336, CMU 11-868); CUDA remains for peak performance; XLA/Pallas on TPUs.",
+   "in_the_world": [
+    {
+     "claim": "A latent XLA:TPU compiler bug made approximate top-k occasionally drop the most probable token when operations ran at mixed bf16/fp32 precision.",
+     "title": "Anthropic, A postmortem of three recent issues",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CMU 11-868 Spring 2026 teaches GPU programming, accelerating transformers on GPU, Pallas/Splash Attention and Triton for kernel optimisation.",
+     "title": "CMU 11-868 Large Language Model Systems, Spring 2026 syllabus",
+     "year": 2026,
+     "url": "https://llmsystem.github.io/llmsystem2026spring/docs/Syllabus/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Meta released its FP8 GEMM kernels in FBGEMM; NVLink transfers are load/store operations issued by CUDA kernels.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a Triton kernel for a fused operation (e.g. scaled-dot-product attention block), verify it against the PyTorch reference and benchmark it.",
+   "learn_from": [
+    {
+     "title": "Triton language tutorials (vector add to fused attention)",
+     "year": 2025,
+     "url": "https://triton-lang.org/main/getting-started/tutorials/index.html"
+    },
+    {
+     "title": "CS336 Assignment 2 (systems): profiling, Triton FlashAttention-2, distributed training",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment2-systems"
+    }
+   ]
+  },
+  {
+   "id": "sys.interconnect-topology",
+   "name": "Interconnect and cluster topology",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "The links between accelerators (NVLink/ICI inside a node or pod; InfiniBand or RoCE between nodes) and the switch graph (Clos/fat-tree, bisection bandwidth, oversubscription).",
+   "why_needed": "sys.distributed-training-parallelism, sys.expert-parallelism and sys.inference-mechanics-economics need it: parallelism dimensions are assigned to link tiers by bandwidth and latency, and per-collective latency times depth bounds serving speed.",
+   "status": "current",
+   "status_note": "Clos theory is old; scale-up versus scale-out convergence and multi-plane fat-trees are current (DeepSeek ISCA 2025).",
+   "in_the_world": [
+    {
+     "claim": "Llama 3: 24K GPUs in a three-layer Clos on 400 Gbps RoCE; pods of 3,072 GPUs have full bisection bandwidth, the aggregation layer is oversubscribed 1:7, so parallelism and scheduling are topology-aware.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-V3: NVLink 160 GB/s versus InfiniBand 50 GB/s (3.2x), so each token is routed to experts on at most 4 nodes.",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Erdil: the bigger constraint on inference at scale is intra-node and network latency, about 6.8 microseconds base per all-reduce plus per-rank terms.",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the bisection bandwidth and oversubscription of a described Clos network and decide which parallelism dimension may cross each tier.",
+   "learn_from": [
+    {
+     "title": "The Llama 3 Herd of Models, sec. 3.3 Infrastructure, Scaling, and Efficiency",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783"
+    },
+    {
+     "title": "Kurose and Ross, Computer Networking: A Top-Down Approach, 8th ed. (author site with lectures)",
+     "year": 2021,
+     "url": "https://gaia.cs.umass.edu/kurose_ross/index.php"
+    }
+   ]
+  },
+  {
+   "id": "sys.io-aware-attention-kernels",
+   "name": "IO-aware exact attention (FlashAttention)",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Computing exact attention block by block with an online softmax so the N x N score matrix never reaches HBM, and recomputing it in the backward pass instead of storing it.",
+   "why_needed": "sys.kernels-utilisation needs it: it is why exact attention stayed the default as context grew and approximate attention was dropped.",
+   "status": "current",
+   "status_note": "FlashAttention-1/2 (2022-2023) are standard; FlashAttention-3 (2024) is Hopper-specific; TPU analogues exist.",
+   "in_the_world": [
+    {
+     "claim": "FlashAttention-3: 1.5-2.0x over FlashAttention-2 on H100; FP8 version has 2.6x lower numerical error than a baseline FP8 attention.",
+     "title": "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision (abstract)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.08608",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CS336 Spring 2026 Assignment 2 asks students to write FlashAttention-2 in Triton.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 course page",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the online-softmax recurrence, implement tiled attention forward and backward, and show memory is O(N) rather than O(N^2).",
+   "learn_from": [
+    {
+     "title": "Dao et al., FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2205.14135"
+    },
+    {
+     "title": "CS336 Assignment 2 (systems): profiling, Triton FlashAttention-2, distributed training",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment2-systems"
+    }
+   ]
+  },
+  {
+   "id": "sys.kv-cache-attention-memory",
+   "name": "KV cache and attention memory (GQA, MLA, prompt caching)",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Per-token keys and values stored for every layer so that decoding does not recompute the prefix; its size is layers x KV heads x head dim x 2 x precision per token, which GQA and MLA shrink.",
+   "why_needed": "sys.memory-capacity-bandwidth, sys.inference-mechanics-economics and sys.prefill-decode need it: context price, prompt-cache price and the choice of GQA/MLA are all statements about KV-cache bytes.",
+   "status": "current",
+   "status_note": "GQA is the default since 2023-2024; MLA (DeepSeek) is the newer compression; KV-cache transport between prefill and decode clusters is 2026 research.",
+   "in_the_world": [
+    {
+     "claim": "Mistral Large 2 stores about 360 KB of KV cache per token, so 100K context needs about 36 GB read per generated token; DeepSeek-V3's MLA stores about 60 KB per token.",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Llama 3 uses grouped-query attention with 8 key-value heads to improve inference speed and reduce KV-cache size.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Providers sell the stored KV cache: Claude cache reads are priced at 0.025x-0.1x of base input tokens with 5-minute or 1-hour lifetimes.",
+     "title": "Claude API docs, Prompt caching (pricing multipliers)",
+     "year": 2026,
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "tag": "fetched"
+    },
+    {
+     "claim": "2026 work ships KV caches from compute-dense prefill clusters to decode clusters over Ethernet (reported +54% throughput).",
+     "title": "Prefill-as-a-Service: KVCache of Next-Generation Models Could Go Cross-Datacenter",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2604.15039",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can compute KV-cache bytes per token for MHA, GQA and MLA variants of a model, find the context length at which KV reads exceed weight reads, and explain a provider's cache-read discount.",
+   "learn_from": [
+    {
+     "title": "Erdil, Inference economics of language models",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2506.04645"
+    },
+    {
+     "title": "CMU 11-868 Large Language Model Systems (Spring 2026) syllabus and slides",
+     "year": 2026,
+     "url": "https://llmsystem.github.io/llmsystem2026spring/docs/Syllabus/"
+    }
+   ]
+  },
+  {
+   "id": "sys.mixed-precision-training",
+   "name": "Mixed-precision training",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Computing forward and backward passes in a low-precision format while master weights, optimiser moments and accumulations stay higher precision.",
+   "why_needed": "sys.low-precision-numerics needs it: it is the training half, and the list of exemptions is where numerics meets optimisation stability (edge B7 -> B3).",
+   "status": "current",
+   "status_note": "BF16 is the default; FP8 GEMMs are in a production report (2024); FP16 with loss scaling is declining.",
+   "in_the_world": [
+    {
+     "claim": "DeepSeek-V3 keeps embedding, output head, MoE gating, normalisation and attention above FP8; master weights and gradients stay higher, optimiser moments in BF16, cached activations in FP8.",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NVIDIA's NVFP4 recipe keeps attention, embeddings, normalisation, optimiser state and about 15% of linear layers (mostly the last) in higher precision, and switching to BF16 in the decay phase narrows the loss gap.",
+     "title": "NVIDIA, Pretraining Large Language Models with NVFP4 (v2)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2509.25149v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Llama 3 reduce-scatters gradients across data-parallel workers in FP32.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can convert a BF16 training loop so Linear GEMMs run in FP8 with high-precision master weights, and reproduce a loss gap under 1% on a small model.",
+   "learn_from": [
+    {
+     "title": "NVIDIA, Train With Mixed Precision (user guide)",
+     "year": 2023,
+     "url": "https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html"
+    },
+    {
+     "title": "NVIDIA, Pretraining Large Language Models with NVFP4",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2509.25149"
+    }
+   ]
+  },
+  {
+   "id": "sys.model-parallelism",
+   "name": "Model parallelism: tensor, pipeline and context",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Splitting one model replica across devices: weight matrices by column/row (tensor), layers into stages (pipeline, with schedules that limit idle 'bubbles'), and the sequence dimension (context).",
+   "why_needed": "sys.distributed-training-parallelism and sys.expert-parallelism need it: a dense 405B model fits only with TP and PP, and 128K-token training needs context parallelism.",
+   "status": "current",
+   "status_note": "Megatron-LM (2019-2021) defined TP and PP; context parallelism and new pipeline schedules (DualPipe) are 2024.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3 uses TP8 and PP16, modifies the pipeline schedule to balance memory, and adds all-gather-based context parallelism for the 131,072-token stage.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-V3's DualPipe overlaps forward/backward computation with communication, at the cost of two parameter copies and P+1 peak activation memory.",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "At serving time DeepSeek-V3 runs attention with TP4 plus sequence parallelism.",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the communication and memory cost of TP-k and PP-k for one transformer layer and draw a 1F1B pipeline schedule showing its bubbles.",
+   "learn_from": [
+    {
+     "title": "Narayanan et al., Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM",
+     "year": 2021,
+     "url": "https://arxiv.org/abs/2104.04473"
+    },
+    {
+     "title": "CMU 11-868 Large Language Model Systems (Spring 2026) syllabus and slides",
+     "year": 2026,
+     "url": "https://llmsystem.github.io/llmsystem2026spring/docs/Syllabus/"
+    }
+   ]
+  },
+  {
+   "id": "sys.power-energy-cooling",
+   "name": "Power, energy and cooling of clusters",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Watts per chip times chips, plus cooling overhead, as the ceiling on cluster size; dynamic voltage/frequency scaling and synchronised load swings as coupling between the grid, the weather and throughput.",
+   "why_needed": "sys.accelerators-compute-budget needs it: the largest runs are sized in megawatts, and power, not chip supply, is argued to be the binding limit to 2030.",
+   "status": "current",
+   "status_note": "Fast-moving: largest runs exceed 100 MW; 2030 projections of 4-16 GW are uncertain by Epoch's own statement.",
+   "in_the_world": [
+    {
+     "claim": "Epoch AI: power for the largest training runs grew about 2.2x/year; largest runs exceed 100 MW; 2030 runs likely draw 4-16 GW.",
+     "title": "Epoch AI, Power demands of frontier AI training",
+     "year": 2025,
+     "url": "https://epoch.ai/publications/power-demands-of-frontier-ai-training",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Llama 3: 700 W TDP per H100; a diurnal 1-2% throughput variation from mid-day heat affecting GPU voltage/frequency scaling; synchronous pauses swing data-centre power by tens of megawatts.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "A 9,216-chip Ironwood pod spans nearly 10 MW and is liquid cooled.",
+     "title": "Google, Ironwood: The first Google TPU for the age of inference",
+     "year": 2025,
+     "url": "https://blog.google/products/google-cloud/ironwood-tpu-age-of-inference/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can convert a cluster description (chips, TDP, overhead factor) to MW and MWh for a run, and explain why 16K GPUs pausing for a checkpoint is a grid event.",
+   "learn_from": [
+    {
+     "title": "Epoch AI, Power demands of frontier AI training",
+     "year": 2025,
+     "url": "https://epoch.ai/publications/power-demands-of-frontier-ai-training"
+    },
+    {
+     "title": "Barroso, Hoelzle, Ranganathan, The Datacenter as a Computer, 3rd ed. (open access)",
+     "year": 2018,
+     "url": "https://link.springer.com/book/10.1007/978-3-031-01761-2"
+    }
+   ]
+  },
+  {
+   "id": "sys.prefill-decode",
+   "name": "Autoregressive serving: prefill and decode",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Prefill processes the whole prompt in one parallel pass and writes the KV cache; decode then emits one token per pass, each pass reading all weights and the KV cache.",
+   "why_needed": "sys.inference-mechanics-economics, sys.batching-serving-scheduling and sys.speculative-decoding need it: the two phases have different utilisation, so they are priced and even deployed separately.",
+   "status": "current",
+   "status_note": "Disaggregated prefill/decode is standard in 2026 stacks (Dynamo, vLLM, SGLang); its benefit is load-dependent.",
+   "in_the_world": [
+    {
+     "claim": "DeepSeek-V3 deploys prefill (4 nodes) and decode (40 nodes) as separate units.",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Erdil: prefill utilisation 50%+, decode about 17% for Llama 3 70B, hence input at about one third of output price.",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "A 2026 benchmark finds disaggregation's benefit depends on request load and KV transfer medium.",
+     "title": "Benchmark of performance and energy of prefill/decode disaggregation (arXiv 2601.08833)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2601.08833",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can implement greedy and sampled decoding with a KV cache, measure prefill and decode tokens/s separately, and explain the gap.",
+   "learn_from": [
+    {
+     "title": "CMU 11-868 Large Language Model Systems (Spring 2026) syllabus and slides",
+     "year": 2026,
+     "url": "https://llmsystem.github.io/llmsystem2026spring/docs/Syllabus/"
+    },
+    {
+     "title": "Erdil, Inference economics of language models",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2506.04645"
+    }
+   ]
+  },
+  {
+   "id": "sys.profiling-mfu",
+   "name": "Profiling, benchmarking and model FLOPs utilisation",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Measuring where time and memory go (per-operator timing with correct GPU synchronisation, memory peaks, communication time) and summarising as MFU = achieved model FLOP/s over peak FLOP/s.",
+   "why_needed": "sys.accelerators-compute-budget and sys.kernels-utilisation need it: MFU converts chip counts into training throughput and locates the operator to fix.",
+   "status": "current",
+   "status_note": "MFU was defined in the PaLM paper (2022) and is the reporting standard in 2024-2026 systems papers.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3: 38-43% BF16 MFU; Meta built a performance-projection tool and uses PyTorch's NCCL flight recorder to find stragglers.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MoE training papers of 2026 compete on MFU (MegaScale-MoE up to 1.88x Megatron-LM).",
+     "title": "MegaScale-MoE: Large-Scale Communication-Efficient Training of Mixture-of-Experts Models in Production (EuroSys 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2505.11432v3",
+     "tag": "snippet"
+    },
+    {
+     "claim": "CS336 Assignment 2 begins with profiling and benchmarking the student's own model.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 course page",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can benchmark a training step correctly (warm-up, synchronisation), attribute time to operators, and compute MFU against the chip's peak for the precision used.",
+   "learn_from": [
+    {
+     "title": "CS336 Assignment 2 (systems): profiling, Triton FlashAttention-2, distributed training",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment2-systems"
+    },
+    {
+     "title": "How to Scale Your Model (Google DeepMind JAX scaling book): rooflines, TPUs/GPUs, parallelism, inference",
+     "year": 2025,
+     "url": "https://jax-ml.github.io/scaling-book/"
+    }
+   ]
+  },
+  {
+   "id": "sys.quantisation-block-scaling",
+   "name": "Quantisation with fine-grained scaling (FP8, MXFP4/NVFP4, post-training)",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Mapping tensors to few-bit values using scale factors per tensor, row, tile or block, plus transforms (e.g. Hadamard) that spread outliers; applied in training or after it.",
+   "why_needed": "sys.low-precision-numerics and sys.serving-correctness need it: scale granularity decides whether outliers destroy a block, and unbounded scale factors are what corrupted Llama 3's FP8 outputs.",
+   "status": "current",
+   "status_note": "Block-scaled float formats (NVFP4: 16 E2M1 values + E4M3 scale) are the 2025-2026 direction; integer post-training methods (GPTQ, AWQ) remain for open-weight deployment.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3 FP8 inference uses row-wise scaling and caps dynamic scale factors at 1200; uncapped, the model occasionally produced corrupted responses that benchmarks did not reveal.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NVFP4: blocks of 16 E2M1 elements with an E4M3 scale and a per-tensor FP32 scale; MXFP4 (blocks of 32, power-of-two scales) needed about 36% more tokens to match its loss.",
+     "title": "NVIDIA, Pretraining Large Language Models with NVFP4 (v2)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2509.25149v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Erdil's model: halving weight precision raises maximum tokens/s by about 26%; Llama 3 70B modelled at 83, 99 and 122 tokens/s for 16, 8 and 4 bits.",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement tensor-wise, row-wise and block-wise quantisation of a weight matrix, measure the error of each on a matrix with outliers, and explain the Llama 3 scale-cap bug.",
+   "learn_from": [
+    {
+     "title": "MIT 6.5940 TinyML and Efficient Deep Learning Computing (quantisation, LLM deployment lectures)",
+     "year": 2024,
+     "url": "https://hanlab.mit.edu/courses/2024-fall-65940"
+    },
+    {
+     "title": "NVIDIA, Pretraining Large Language Models with NVFP4",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2509.25149"
+    }
+   ]
+  },
+  {
+   "id": "sys.resource-accounting",
+   "name": "Resource accounting of a transformer (FLOPs, bytes, arithmetic intensity)",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Counting, from the architecture alone, parameters, FLOPs per token (about 2 x active parameters forward, about 3x that for forward+backward), bytes of weights/activations/optimiser state, and FLOPs per byte moved.",
+   "why_needed": "sys.accelerators-compute-budget, sys.memory-capacity-bandwidth, sys.roofline-model and sys.profiling-mfu need it: every bound in this branch is a ratio whose numerator is one of these counts.",
+   "status": "current",
+   "status_note": "Taught as lecture 2 of CS336 Spring 2026 ('resource accounting: FLOPs, memory, arithmetic intensity').",
+   "in_the_world": [
+    {
+     "claim": "Llama 3 reports 430 TFLOPs/GPU and 43% BF16 MFU, a figure defined by model FLOPs per token times tokens/s over peak FLOP/s.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Erdil derives optimal batch b* = p x C / (B x 2 FLOP) from 2 FLOP per parameter per token and p bytes per parameter.",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CS336 lecture 2 (1 Apr 2026): PyTorch and resource accounting (FLOPs, memory, arithmetic intensity).",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 course page",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute by hand parameters, forward FLOPs per token, and training memory (weights + AdamW state + activations) for a specified transformer and check them against a PyTorch profiler.",
+   "learn_from": [
+    {
+     "title": "Stanford CS336 Language Modeling from Scratch (Spring 2026): lectures 2, 5-8, 10 and Assignment 2 (systems)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/"
+    },
+    {
+     "title": "How to Scale Your Model (Google DeepMind JAX scaling book): rooflines, TPUs/GPUs, parallelism, inference",
+     "year": 2025,
+     "url": "https://jax-ml.github.io/scaling-book/"
+    }
+   ]
+  },
+  {
+   "id": "sys.roofline-model",
+   "name": "Roofline model: arithmetic intensity versus memory bandwidth",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "A two-line bound on throughput: min(peak FLOP/s, bandwidth x FLOPs-per-byte). Work with low arithmetic intensity is bandwidth-bound, high intensity is compute-bound.",
+   "why_needed": "sys.memory-capacity-bandwidth, sys.kernels-utilisation, sys.inference-mechanics-economics, sys.io-aware-attention-kernels and sys.batching-serving-scheduling need it: it is why batch-1 decoding wastes the chip and why GQA matters at long context.",
+   "status": "stable-foundation",
+   "status_note": "Roofline (Williams, Waterman, Patterson 2009) is standard HPC teaching and is the first chapter of the 2025 DeepMind scaling book.",
+   "in_the_world": [
+    {
+     "claim": "Erdil: below the optimal batch, cost is wasted without latency gain; above it latency rises without cost gain. Attention's arithmetic intensity in decoding is at most 2g FLOP per byte-unit (g = GQA group size); without GQA long-context utilisation is below 1%.",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "FlashAttention-3 raises attention from 35% to 75% of H100 peak by overlapping data movement with compute.",
+     "title": "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision (abstract)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.08608",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can draw the roofline of a given GPU, place batch-1 decoding, optimal-batch decoding and prefill on it, and compute the optimal batch size.",
+   "learn_from": [
+    {
+     "title": "How to Scale Your Model (Google DeepMind JAX scaling book): rooflines, TPUs/GPUs, parallelism, inference",
+     "year": 2025,
+     "url": "https://jax-ml.github.io/scaling-book/"
+    },
+    {
+     "title": "Williams, Waterman, Patterson, Roofline: an insightful visual performance model for multicore architectures (CACM)",
+     "year": 2009,
+     "url": "https://doi.org/10.1145/1498765.1498785"
+    }
+   ]
+  },
+  {
+   "id": "sys.serving-correctness",
+   "name": "Serving correctness and deployment variance",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Why 'the same model' can behave differently across deployments: precision conversions, compiler rewrites, approximate operators, routing to differently configured servers; and how to detect it statistically.",
+   "why_needed": "sys.fault-tolerance-at-scale needs it: these faults change observed model behaviour while standard benchmarks stay flat, which also matters to evaluation (B10).",
+   "status": "current",
+   "status_note": "First detailed public account is Anthropic's 2025 postmortem; continuous production evals are the stated remedy.",
+   "in_the_world": [
+    {
+     "claim": "Approximate top-k on TPUs dropped the top token under mixed bf16/fp32; a misconfiguration gave high probability to rare tokens (Thai/Chinese characters in English replies); evals missed all three bugs.",
+     "title": "Anthropic, A postmortem of three recent issues",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Llama 3: benchmarks said FP8 matched BF16, yet uncapped scale factors corrupted some responses; Meta compared reward-model score distributions over 100,000 responses instead.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can design a production check that distinguishes a broken sampler or quantiser from a working one with a stated false-alarm rate, where a benchmark average would not.",
+   "learn_from": [
+    {
+     "title": "Anthropic, A postmortem of three recent issues",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues"
+    },
+    {
+     "title": "The Llama 3 Herd of Models, sec. 3.3 Infrastructure, Scaling, and Efficiency",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783"
+    }
+   ]
+  },
+  {
+   "id": "sys.silent-data-corruption",
+   "name": "Silent data corruption",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Hardware faults that return wrong numbers without an error; in training they perturb gradients and weights, in serving they perturb outputs.",
+   "why_needed": "sys.fault-tolerance-at-scale needs it: it is the failure class that checkpoint/restart cannot see, so it needs detection by redundancy or invariants.",
+   "status": "current",
+   "status_note": "Open research: 2025 characterisation, 2026 online detection systems.",
+   "in_the_world": [
+    {
+     "claim": "Ma et al. used production nodes removed for SDC: per-step perturbations are mostly small, but SDCs can drive convergence to different optima and cause loss spikes.",
+     "title": "Ma, Pei, Lausen, Karypis, Understanding Silent Data Corruption in LLM Training (abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.12340",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Llama 3 logged 6 silent-data-corruption interruptions (1.4%) in 54 days.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "AEGIS (OSDI 2026) is reported as an online SDC detector deployed over about 3.5x10^7 GPU-hours.",
+     "title": "AEGIS, OSDI 2026 (online SDC detection); taken from the branch research note, not re-read",
+     "year": 2026,
+     "url": "https://www.usenix.org/system/files/osdi26-lei.pdf",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can design a check (recompute on a second device, checksum a GEMM, compare loss across replicas) that detects an injected bit flip in a training step and estimate its overhead.",
+   "learn_from": [
+    {
+     "title": "Ma et al., Understanding Silent Data Corruption in LLM Training",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.12340"
+    },
+    {
+     "title": "Kokolis et al., Revisiting Reliability in Large-Scale Machine Learning Research Clusters",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2410.21680"
+    }
+   ]
+  },
+  {
+   "id": "sys.speculative-decoding",
+   "name": "Speculative decoding",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "A cheap draft model proposes several tokens; the target model checks them in one parallel pass and accepts a prefix by a rejection rule that leaves the output distribution unchanged.",
+   "why_needed": "sys.inference-mechanics-economics needs it: it is the clearest case of amortising the fixed per-pass cost (weight read, network round trip) over several tokens.",
+   "status": "current",
+   "status_note": "Introduced 2022-2023; in provider stacks and taught in CMU 11-868 (2026). Gains depend on the acceptance rate, which is workload-dependent.",
+   "in_the_world": [
+    {
+     "claim": "Erdil: at 0.8 acceptance, +66% throughput for Llama 3 70B and about 2x for Llama 3.1 405B at fixed cost; expected tokens per pass (1 - a^gamma)/(1 - a); observed acceptance 0.7-0.9 in the Llama family.",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Leviathan et al. report 2-3x on T5-XXL with identical output distribution.",
+     "title": "Leviathan, Kalman, Matias, Fast Inference from Transformers via Speculative Decoding",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2211.17192",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can implement speculative sampling, verify empirically that outputs match the target distribution, and derive expected accepted tokens per pass.",
+   "learn_from": [
+    {
+     "title": "Leviathan et al., Fast Inference from Transformers via Speculative Decoding",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2211.17192"
+    },
+    {
+     "title": "Erdil, Inference economics of language models",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2506.04645"
+    }
+   ]
+  },
+  {
+   "id": "cs.systems.memory-hierarchy",
+   "name": "Memory hierarchy and caching",
+   "kind": "foundation",
+   "depth": 3,
+   "definition": "Tiers of storage with different size, latency and bandwidth; locality; caching.",
+   "why_needed": "sys.memory-capacity-bandwidth, sys.gpu-architecture, sys.roofline-model, sys.kv-cache-attention-memory and sys.gpu-kernel-programming need it: HBM capacity/bandwidth, tiling and the KV cache are all hierarchy arguments.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "CS336 names 'basic concepts like the memory hierarchy' among its prerequisites.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 course page",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-V3 keeps the parameter EMA in CPU memory rather than GPU memory.",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can explain why a blocked matrix multiply is faster than the naive loop and estimate time to read N GB at a given bandwidth.",
+   "learn_from": [
+    {
+     "title": "CMU 15-213 Introduction to Computer Systems (Bryant and O'Hallaron, CS:APP 3e)",
+     "year": 2025,
+     "url": "https://www.cs.cmu.edu/~213/"
+    },
+    {
+     "title": "Dive into Deep Learning, ch. 13.4 Hardware",
+     "year": 2023,
+     "url": "https://d2l.ai/chapter_computational-performance/hardware.html"
+    }
+   ]
+  },
+  {
+   "id": "arch.transformer-block",
+   "name": "Transformer block (attention + MLP, as a computation)",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "The repeated unit: self-attention softmax(QK^T/sqrt(d))V over the sequence, then a per-token MLP, with residuals and normalisation. Here only its shapes and costs are needed.",
+   "why_needed": "sys.resource-accounting, sys.kv-cache-attention-memory, sys.model-parallelism, sys.expert-parallelism, sys.io-aware-attention-kernels and sys.prefill-decode all count, split or cache pieces of this block. Owned by B2; this is the 'transformer basics' node the report says feeds systems (the id is this branch's guess and may need renaming at merge).",
+   "status": "current",
+   "status_note": "Decoder-only block with RMSNorm, SwiGLU, RoPE, GQA is the 2024-2026 default.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3 uses a standard dense decoder-only transformer with GQA (8 KV heads).",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-V3 exempts attention, normalisation and gating from FP8 and recomputes RMSNorm in backprop to save memory.",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement a decoder block in PyTorch and state the shape, parameter count and FLOPs of each matrix product in it.",
+   "learn_from": [
+    {
+     "title": "Karpathy, Neural Networks: Zero to Hero (micrograd, GPT from scratch)",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    },
+    {
+     "title": "Jurafsky and Martin, Speech and Language Processing, 3rd ed. draft (transformer chapter)",
+     "year": 2025,
+     "url": "https://web.stanford.edu/~jurafsky/slp3/"
+    }
+   ]
+  },
+  {
+   "id": "cs.programming.pytorch-autodiff",
+   "name": "PyTorch and automatic differentiation",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Tensor programming with a recorded computation graph and reverse-mode differentiation; dtype and device control.",
+   "why_needed": "sys.mixed-precision-training needs it: precision casts, custom FP8 GEMMs and recomputation are edits to the autodiff graph.",
+   "status": "current",
+   "status_note": "PyTorch is the framework of both reference reports; JAX/XLA on TPUs.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3's NCCLX is co-designed with PyTorch, which reads the communication library's internal state to detect stalls.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CS336 lists PyTorch experience as a prerequisite and has students write the model, optimiser and distributed training in it.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 course page",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a custom autograd Function with a hand-derived backward, control dtypes per tensor, and check it with gradcheck.",
+   "learn_from": [
+    {
+     "title": "PyTorch tutorial: A Gentle Introduction to torch.autograd",
+     "year": 2025,
+     "url": "https://pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html"
+    },
+    {
+     "title": "Karpathy, Neural Networks: Zero to Hero (micrograd, GPT from scratch)",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    }
+   ]
+  },
+  {
+   "id": "ml.neural-nets-backprop",
+   "name": "Neural networks and backpropagation",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Layered differentiable functions trained by propagating gradients backward; the backward pass needs forward activations stored or recomputed.",
+   "why_needed": "sys.data-parallel-sharding and arch.transformer-block need it: training memory is dominated by stored activations and gradients, which is what sharding, recomputation and pipeline schedules manage.",
+   "status": "stable-foundation",
+   "status_note": "Settled since the 1980s; shared with B2/B3.",
+   "in_the_world": [
+    {
+     "claim": "DeepSeek-V3 recomputes RMSNorm and MLA up-projections during backprop instead of caching their outputs, to save memory.",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Llama 3 accumulates backward gradients in FP32 for tensors used several times in the forward pass.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement backprop for a two-layer network without autograd and say which activations must be kept for the backward pass.",
+   "learn_from": [
+    {
+     "title": "Karpathy, Neural Networks: Zero to Hero (micrograd, GPT from scratch)",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    },
+    {
+     "title": "PyTorch tutorial: A Gentle Introduction to torch.autograd",
+     "year": 2025,
+     "url": "https://pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html"
+    }
+   ]
+  },
+  {
+   "id": "cs.algorithms-complexity",
+   "name": "Algorithms and complexity",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Asymptotic cost of algorithms in time and space.",
+   "why_needed": "sys.resource-accounting needs it: attention's O(S^2) compute against O(S) communication and memory terms decides which cost dominates as context grows.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3 justifies all-gather context parallelism because communication is O(S) while attention computation is O(S^2) in sequence length.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can give time and memory complexity of attention with and without a KV cache as functions of sequence length.",
+   "learn_from": [
+    {
+     "title": "Erickson, Algorithms (free textbook)",
+     "year": 2019,
+     "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/"
+    }
+   ]
+  },
+  {
+   "id": "cs.programming.python",
+   "name": "Python programming",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "General programming in Python, including numerical arrays.",
+   "why_needed": "sys.gpu-kernel-programming and cs.programming.pytorch-autodiff need it: Triton kernels, profilers and training loops are written in it.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "CS336 requires Python proficiency and has students write tokenizer, model, kernels and distributed training with minimal scaffolding.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 course page",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write and time a vectorised numerical routine and a small test for it.",
+   "learn_from": [
+    {
+     "title": "The Python Tutorial (python.org)",
+     "year": 2026,
+     "url": "https://docs.python.org/3/tutorial/"
+    }
+   ]
+  },
+  {
+   "id": "cs.systems.computer-organisation",
+   "name": "Computer organisation (digital logic to instruction execution)",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "How a processor executes instructions: registers, arithmetic units, SIMD, clock frequency, and the power cost of switching.",
+   "why_needed": "sys.gpu-architecture and sys.power-energy-cooling need it: an accelerator is many simple processors plus fixed-function GEMM units, and its power follows voltage and frequency. New id: none of the shared ids covers it.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "Higher mid-day temperatures change GPU dynamic voltage and frequency scaling, giving a 1-2% diurnal throughput variation.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek asks chip designers for higher accumulation precision in tensor cores and a communication co-processor.",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can describe how an adder and a multiply-accumulate unit are built and why dynamic power scales with V^2 f.",
+   "learn_from": [
+    {
+     "title": "CMU 15-213 Introduction to Computer Systems (Bryant and O'Hallaron, CS:APP 3e)",
+     "year": 2025,
+     "url": "https://www.cs.cmu.edu/~213/"
+    },
+    {
+     "title": "Dive into Deep Learning, ch. 13.4 Hardware",
+     "year": 2023,
+     "url": "https://d2l.ai/chapter_computational-performance/hardware.html"
+    }
+   ]
+  },
+  {
+   "id": "cs.systems.networking",
+   "name": "Computer networking",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Links, switching, routing, flows, latency versus bandwidth, RDMA basics.",
+   "why_needed": "sys.interconnect-topology and sys.collective-communication need it: collective cost is hops times latency plus bytes over bandwidth, and load balancing depends on flows.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "LLM training produces fat flows that defeat ECMP; Meta opens 16 flows per GPU pair over 400 Gbps RoCE.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute transfer time for a message over a multi-hop path and explain why few large flows balance badly under ECMP hashing.",
+   "learn_from": [
+    {
+     "title": "Kurose and Ross, Computer Networking: A Top-Down Approach, 8th ed. (author site with lectures)",
+     "year": 2021,
+     "url": "https://gaia.cs.umass.edu/kurose_ross/index.php"
+    }
+   ]
+  },
+  {
+   "id": "cs.systems.operating-systems-processes",
+   "name": "Operating systems: processes, virtual memory, scheduling, files",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Process state, paging, scheduling policies, file IO.",
+   "why_needed": "sys.checkpoint-restart and sys.batching-serving-scheduling need it: checkpointing saves process state to storage, and KV-cache paging and request scheduling reuse OS designs.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "vLLM's PagedAttention manages KV cache in pages borrowed from OS virtual memory.",
+     "title": "Kwon et al., Efficient Memory Management for LLM Serving with PagedAttention (vLLM)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2309.06180",
+     "tag": "memory"
+    },
+    {
+     "claim": "Llama 3 training jobs are placed by a scheduler (MAST) and checkpoint to a distributed file system (Tectonic).",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can explain paging and fragmentation and implement a simple block allocator with a free list.",
+   "learn_from": [
+    {
+     "title": "Arpaci-Dusseau, Operating Systems: Three Easy Pieces",
+     "year": 2023,
+     "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+    }
+   ]
+  },
+  {
+   "id": "cs.systems.parallel-computing",
+   "name": "Parallel computing",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Data and task parallelism, SIMD/SIMT, message passing, synchronisation, speed-up limits.",
+   "why_needed": "sys.gpu-architecture and sys.collective-communication need it: GPUs are data-parallel machines and training is a synchronous message-passing program.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "Meta: the synchronous nature of training means a single GPU failure may restart the whole job and one straggler slows thousands of GPUs.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can apply Amdahl's law to a step with a serial communication fraction and write a parallel reduction.",
+   "learn_from": [
+    {
+     "title": "Stanford CS149 Parallel Computing (Fall 2025)",
+     "year": 2025,
+     "url": "https://gfxcourses.stanford.edu/cs149/fall25"
+    }
+   ]
+  },
+  {
+   "id": "math.calculus.derivatives",
+   "name": "Derivatives and one-variable optimisation",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Rates of change; finding a minimum by setting the derivative to zero.",
+   "why_needed": "sys.checkpoint-restart needs it: the optimal checkpoint interval and the optimal batch size are one-variable minimisations.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "Meta trades checkpoint pause time against lost work after recovery, raising checkpoint frequency as pauses shrink.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Erdil's optimal batch size and minimum-latency GPU count are found by balancing terms of a cost function.",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can minimise f(t) = c/t + t/(2M) and interpret the result as a checkpoint interval.",
+   "learn_from": [
+    {
+     "title": "MIT 18.01SC Single Variable Calculus",
+     "year": 2010,
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
+    }
+   ]
+  },
+  {
+   "id": "math.discrete.graphs",
+   "name": "Graphs",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Nodes, edges, paths, cuts, trees and DAGs.",
+   "why_needed": "sys.interconnect-topology needs it: Clos/fat-tree networks, bisection and oversubscription are graph properties.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3's cluster is a three-layer Clos graph: 16 GPUs per rack, 192 racks per pod, 8 pods, with a 1:7 oversubscribed top layer.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the bisection width of a small fat-tree and the number of equal-cost paths between two leaves.",
+   "learn_from": [
+    {
+     "title": "MIT 6.042J Mathematics for Computer Science (graph theory unit)",
+     "year": 2010,
+     "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+    }
+   ]
+  },
+  {
+   "id": "math.linalg.matrix-multiplication",
+   "name": "Matrix multiplication",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Products of matrices, shapes, block partitioning, and operation counts.",
+   "why_needed": "sys.gpu-architecture, sys.resource-accounting, sys.model-parallelism, arch.transformer-block and ml.neural-nets-backprop need it: GEMM is the operation hardware is built for and the unit in which cost is counted.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "DeepSeek-V3's FP8 scheme is defined on the three GEMMs of each Linear operator (forward, activation gradient, weight gradient).",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can multiply block-partitioned matrices by hand and state the FLOP count of an m x n by n x p product.",
+   "learn_from": [
+    {
+     "title": "MIT 18.06SC Linear Algebra (Strang)",
+     "year": 2011,
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+    }
+   ]
+  },
+  {
+   "id": "math.linalg.norms-projections",
+   "name": "Norms, orthogonality and projections",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Vector and matrix norms, orthogonal matrices, projection.",
+   "why_needed": "sys.quantisation-block-scaling needs it: quantisation error is a norm, the usable threshold compares gradient norm to noise norm, and Hadamard transforms are orthogonal.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "FP4 All the Way: quantised training degrades once the gradient norm falls below about sqrt(3) times the quantisation noise.",
+     "title": "Chmiel, Fishman, Banner, Soudry, FP4 All the Way: Fully Quantized Training of LLMs (abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2505.19115",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NVIDIA's NVFP4 recipe applies 16x16 random Hadamard transforms to the inputs of weight-gradient GEMMs.",
+     "title": "NVIDIA, Pretraining Large Language Models with NVFP4 (v2)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2509.25149v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the relative Frobenius error of a quantised matrix and show an orthogonal transform preserves the product while spreading outliers.",
+   "learn_from": [
+    {
+     "title": "MIT 18.06SC Linear Algebra (Strang)",
+     "year": 2011,
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+    }
+   ]
+  },
+  {
+   "id": "math.numerics.floating-point",
+   "name": "Floating-point arithmetic",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Sign/exponent/mantissa formats (FP32, FP16, BF16, FP8 E4M3/E5M2, FP4 E2M1), range, precision, rounding modes.",
+   "why_needed": "math.numerics.rounding-error-accumulation, sys.mixed-precision-training, sys.quantisation-block-scaling and sys.silent-data-corruption need it: every precision decision is a statement about exponent and mantissa bits.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "DeepSeek-V3 uses E4M3 (4 exponent, 3 mantissa bits) for all FP8 tensors, made workable by fine-grained scaling.",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Claude computes next-token probabilities in bf16 while the TPU is fp32-native; mixing the two exposed the top-k bug.",
+     "title": "Anthropic, A postmortem of three recent issues",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can decode a BF16 and an E4M3 bit pattern by hand and give each format's largest value, smallest normal and relative precision.",
+   "learn_from": [
+    {
+     "title": "Goldberg, What Every Computer Scientist Should Know About Floating-Point Arithmetic",
+     "year": 1991,
+     "url": "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html"
+    }
+   ]
+  },
+  {
+   "id": "math.opt.gradient-descent-sgd",
+   "name": "Gradient descent and SGD",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Iterative minimisation by stepping against a (mini-batch) gradient; momentum-style state per parameter.",
+   "why_needed": "sys.data-parallel-sharding, sys.mixed-precision-training and ml.neural-nets-backprop need it: averaged replica gradients form the mini-batch, optimiser moments are the state ZeRO shards, and small updates set the precision floor.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3 accumulates gradients over multiple micro-batches and data-parallel workers before each update, in FP32.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-V3 stores optimiser moments in BF16 and shards optimiser state with ZeRO-1.",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement mini-batch SGD with momentum and show that averaging gradients from k workers equals one k-times-larger batch.",
+   "learn_from": [
+    {
+     "title": "Karpathy, Neural Networks: Zero to Hero (micrograd, GPT from scratch)",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.distributions",
+   "name": "Probability distributions and sampling",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Discrete and continuous distributions (categorical, geometric, exponential, Poisson) and sampling from them.",
+   "why_needed": "sys.failure-statistics-mttf, sys.prefill-decode and sys.speculative-decoding need it: failures are exponential/Poisson, each decoded token is a sample from a categorical distribution, and speculative decoding is rejection sampling.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "Anthropic's top-k bug is a sampling fault: the most probable token sometimes dropped out of the candidate set.",
+     "title": "Anthropic, A postmortem of three recent issues",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
+     "tag": "fetched"
+    },
+    {
+     "claim": "419 unexpected interruptions in 54 days is the kind of count a Poisson model describes.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can sample from a categorical distribution with temperature and top-k, and show the minimum of N exponential lifetimes has rate N times larger.",
+   "learn_from": [
+    {
+     "title": "Blitzstein and Hwang, Introduction to Probability, 2nd ed. (free online; Harvard Stat 110)",
+     "year": 2019,
+     "url": "https://probabilitybook.net/"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.random-variables-expectation",
+   "name": "Random variables and expectation",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Random variables, expectation, variance, linearity of expectation.",
+   "why_needed": "math.numerics.rounding-error-accumulation and sys.speculative-decoding need it: stochastic rounding is defined by an expectation, and speculative speed-up is an expected count.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "NVFP4 training applies stochastic rounding to gradients so rounding error is zero in expectation.",
+     "title": "NVIDIA, Pretraining Large Language Models with NVFP4 (v2)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2509.25149v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Erdil's speculative-decoding gain uses the expected number of accepted tokens per pass.",
+     "title": "Erdil, Inference economics of language models (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the mean and variance of a stochastically rounded value and of a truncated geometric count.",
+   "learn_from": [
+    {
+     "title": "Blitzstein and Hwang, Introduction to Probability, 2nd ed. (free online; Harvard Stat 110)",
+     "year": 2019,
+     "url": "https://probabilitybook.net/"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.estimation-mle",
+   "name": "Estimation and maximum likelihood",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Estimating parameters from data, with uncertainty.",
+   "why_needed": "sys.failure-statistics-mttf needs it: failure rates are estimated from interruption logs before being projected to larger jobs.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "Meta fits a failure model to 11 months of cluster data to project MTTF at larger GPU scales.",
+     "title": "Kokolis et al. (Meta), Revisiting Reliability in Large-Scale Machine Learning Research Clusters (abstract)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2410.21680",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the maximum-likelihood estimate of an exponential failure rate from observed uptimes and give its confidence interval.",
+   "learn_from": [
+    {
+     "title": "Blitzstein and Hwang, Introduction to Probability, 2nd ed. (free online; Harvard Stat 110)",
+     "year": 2019,
+     "url": "https://probabilitybook.net/"
+    },
+    {
+     "title": "OpenIntro Statistics, 4th ed. (free)",
+     "year": 2019,
+     "url": "https://www.openintro.org/book/os/"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.hypothesis-testing-ci",
+   "name": "Hypothesis testing and confidence intervals",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Deciding whether two samples differ beyond noise; interval estimates.",
+   "why_needed": "sys.serving-correctness needs it: detecting a broken deployment is a two-sample comparison with a chosen false-alarm rate.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "Meta compared reward-model score distributions over 100,000 FP8 and BF16 responses because benchmark averages hid FP8 corruption.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Anthropic says it relied too heavily on noisy evaluations and is building more sensitive ones that separate working from broken implementations.",
+     "title": "Anthropic, A postmortem of three recent issues",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can test whether two sets of response scores come from the same distribution and state the sample size needed to detect a given shift.",
+   "learn_from": [
+    {
+     "title": "OpenIntro Statistics, 4th ed. (free)",
+     "year": 2019,
+     "url": "https://www.openintro.org/book/os/"
+    }
+   ]
+  },
+  {
+   "id": "phys.electric-power-heat",
+   "name": "Electric power, energy and heat",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Power = voltage x current; energy = power x time; electrical power dissipated becomes heat that must be carried away.",
+   "why_needed": "sys.power-energy-cooling needs it: converting chips to megawatts, megawatt-hours and cooling load. New id: none of the shared ids covers physics.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "Largest training runs exceed 100 MW and are projected at 4-16 GW by 2030.",
+     "title": "Epoch AI, Power demands of frontier AI training",
+     "year": 2025,
+     "url": "https://epoch.ai/publications/power-demands-of-frontier-ai-training",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Ironwood pods (about 10 MW) are liquid cooled to sustain up to twice the performance of air cooling.",
+     "title": "Google, Ironwood: The first Google TPU for the age of inference",
+     "year": 2025,
+     "url": "https://blog.google/products/google-cloud/ironwood-tpu-age-of-inference/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the energy in MWh and the heat to remove for a 16K-GPU, 54-day run from per-chip TDP and an overhead factor.",
+   "learn_from": [
+    {
+     "title": "OpenStax University Physics vol. 2 (thermodynamics; current, resistance, electric power)",
+     "year": 2016,
+     "url": "https://openstax.org/details/books/university-physics-volume-2"
+    }
+   ]
+  },
+  {
+   "id": "se.testing-and-debugging",
+   "name": "Testing and debugging",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Reproducing failures, differential and regression testing, controlled measurement.",
+   "why_needed": "sys.profiling-mfu, sys.silent-data-corruption and sys.serving-correctness need it: numerical and deployment bugs are found by comparing against a reference under controlled conditions.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "Meta found numerical bugs by comparing training loss between different parallelism setups.",
+     "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Anthropic added deployment tests for unexpected character outputs after the corruption bug.",
+     "title": "Anthropic, A postmortem of three recent issues",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a differential test that compares an optimised kernel with a reference within a tolerance, and bisect a regression.",
+   "learn_from": [
+    {
+     "title": "CMU 15-213 Introduction to Computer Systems (Bryant and O'Hallaron, CS:APP 3e)",
+     "year": 2025,
+     "url": "https://www.cs.cmu.edu/~213/"
+    },
+    {
+     "title": "MIT 6.1800 Computer Systems Engineering",
+     "year": 2025,
+     "url": "https://web.mit.edu/6.1800/www/"
+    }
+   ]
+  },
+  {
+   "id": "math.calculus.chain-rule",
+   "name": "Chain rule",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Derivative of a composition as a product of derivatives.",
+   "why_needed": "ml.neural-nets-backprop and cs.programming.pytorch-autodiff need it: the backward pass is the chain rule, which fixes what must be stored or recomputed.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "DeepSeek-V3 recomputes RMSNorm outputs in the backward pass rather than storing them, a memory/compute trade inside the chain rule.",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can differentiate a three-function composition and list which intermediate values the backward pass needs.",
+   "learn_from": [
+    {
+     "title": "MIT 18.02SC Multivariable Calculus",
+     "year": 2010,
+     "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+    }
+   ]
+  },
+  {
+   "id": "math.linalg.vectors-dot-product",
+   "name": "Vectors and the dot product",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Vectors, inner products, and their geometric meaning.",
+   "why_needed": "arch.transformer-block needs it: attention scores are query-key dot products, and a GEMM is many dot products accumulated.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "DeepSeek-V3's accumulation-precision problem is about summing FP8 products inside a dot product (promoted every 128 elements).",
+     "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute a dot product, relate it to angle and length, and write a matrix product as dot products of rows and columns.",
+   "learn_from": [
+    {
+     "title": "MIT 18.06SC Linear Algebra (Strang)",
+     "year": 2011,
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "sys.accelerators-compute-budget",
+   "B7",
+   "scale claims (GPUs, GPU-hours, MW) must be converted to compute"
+  ],
+  [
+   "sys.memory-capacity-bandwidth",
+   "B7",
+   "capacity explains MoE and sharding; bandwidth explains token speed and price"
+  ],
+  [
+   "sys.distributed-training-parallelism",
+   "B7",
+   "explains how a trillion-parameter run is laid out on a cluster"
+  ],
+  [
+   "sys.low-precision-numerics",
+   "B7",
+   "explains which layers stay high precision and the B7 -> B3 stability link"
+  ],
+  [
+   "sys.kernels-utilisation",
+   "B7",
+   "explains why exact attention survived and why utilisation is far below peak"
+  ],
+  [
+   "sys.fault-tolerance-at-scale",
+   "B7",
+   "explains run length limits and serving-induced behaviour changes"
+  ],
+  [
+   "sys.inference-mechanics-economics",
+   "B7",
+   "explains input/output/cache/context prices"
+  ],
+  [
+   "sys.gpu-architecture",
+   "sys.accelerators-compute-budget",
+   "peak FLOP/s, HBM size and bandwidth come from the chip's design"
+  ],
+  [
+   "sys.power-energy-cooling",
+   "sys.accelerators-compute-budget",
+   "cluster size is capped by megawatts and heat removal, not by chip count alone"
+  ],
+  [
+   "sys.resource-accounting",
+   "sys.accelerators-compute-budget",
+   "the numerator of a GPU-hour estimate is the model's FLOPs per token times tokens"
+  ],
+  [
+   "sys.profiling-mfu",
+   "sys.accelerators-compute-budget",
+   "the denominator is peak FLOP/s times measured utilisation (38-43% for Llama 3)"
+  ],
+  [
+   "sys.roofline-model",
+   "sys.memory-capacity-bandwidth",
+   "bandwidth versus arithmetic is a roofline argument"
+  ],
+  [
+   "sys.kv-cache-attention-memory",
+   "sys.memory-capacity-bandwidth",
+   "at long context the KV cache, not the weights, dominates memory reads"
+  ],
+  [
+   "sys.resource-accounting",
+   "sys.memory-capacity-bandwidth",
+   "capacity needs a byte count of weights, activations and optimiser state"
+  ],
+  [
+   "cs.systems.memory-hierarchy",
+   "sys.memory-capacity-bandwidth",
+   "HBM, host RAM, SSD and network storage are tiers with different size and speed"
+  ],
+  [
+   "sys.data-parallel-sharding",
+   "sys.distributed-training-parallelism",
+   "the outermost dimension; shards optimiser state and gradients"
+  ],
+  [
+   "sys.model-parallelism",
+   "sys.distributed-training-parallelism",
+   "tensor, pipeline and context parallelism make one replica fit"
+  ],
+  [
+   "sys.expert-parallelism",
+   "sys.distributed-training-parallelism",
+   "MoE models shard by expert instead of by tensor"
+  ],
+  [
+   "sys.interconnect-topology",
+   "sys.distributed-training-parallelism",
+   "the ordering of dimensions follows link bandwidth and latency"
+  ],
+  [
+   "sys.collective-communication",
+   "sys.distributed-training-parallelism",
+   "every dimension is implemented as collectives (all-reduce, all-gather, all-to-all)"
+  ],
+  [
+   "sys.mixed-precision-training",
+   "sys.low-precision-numerics",
+   "training keeps master weights and accumulations in higher precision"
+  ],
+  [
+   "sys.quantisation-block-scaling",
+   "sys.low-precision-numerics",
+   "FP8/FP4 only work with per-row, per-tile or per-block scale factors"
+  ],
+  [
+   "math.numerics.rounding-error-accumulation",
+   "sys.low-precision-numerics",
+   "the failure modes are overflow, underflow and biased accumulation"
+  ],
+  [
+   "sys.io-aware-attention-kernels",
+   "sys.kernels-utilisation",
+   "the canonical case: exact attention without materialising the NxN matrix"
+  ],
+  [
+   "sys.gpu-kernel-programming",
+   "sys.kernels-utilisation",
+   "kernels are written in CUDA/Triton or generated by ML compilers"
+  ],
+  [
+   "sys.profiling-mfu",
+   "sys.kernels-utilisation",
+   "utilisation must be measured before and after"
+  ],
+  [
+   "sys.roofline-model",
+   "sys.kernels-utilisation",
+   "the bound a kernel is judged against"
+  ],
+  [
+   "sys.failure-statistics-mttf",
+   "sys.fault-tolerance-at-scale",
+   "job MTTF shrinks as 1/N with the number of components"
+  ],
+  [
+   "sys.checkpoint-restart",
+   "sys.fault-tolerance-at-scale",
+   "the recovery mechanism and its cost trade-off"
+  ],
+  [
+   "sys.silent-data-corruption",
+   "sys.fault-tolerance-at-scale",
+   "failures that do not crash the job"
+  ],
+  [
+   "sys.serving-correctness",
+   "sys.fault-tolerance-at-scale",
+   "the inference-side counterpart: bugs that change outputs"
+  ],
+  [
+   "sys.prefill-decode",
+   "sys.inference-mechanics-economics",
+   "the two phases have different utilisation, hence different prices"
+  ],
+  [
+   "sys.batching-serving-scheduling",
+   "sys.inference-mechanics-economics",
+   "batch size sets the cost/latency point"
+  ],
+  [
+   "sys.speculative-decoding",
+   "sys.inference-mechanics-economics",
+   "amortises the per-pass cost over several tokens"
+  ],
+  [
+   "sys.kv-cache-attention-memory",
+   "sys.inference-mechanics-economics",
+   "context cost and cache pricing are KV-cache bytes"
+  ],
+  [
+   "sys.roofline-model",
+   "sys.inference-mechanics-economics",
+   "optimal batch is where memory-read time equals arithmetic time"
+  ],
+  [
+   "sys.interconnect-topology",
+   "sys.inference-mechanics-economics",
+   "with many GPUs, collective latency times depth bounds token latency"
+  ],
+  [
+   "cs.systems.computer-organisation",
+   "sys.gpu-architecture",
+   "an SM is a processor: registers, instruction stream, SIMD lanes"
+  ],
+  [
+   "cs.systems.parallel-computing",
+   "sys.gpu-architecture",
+   "SIMT execution and the data-parallel model"
+  ],
+  [
+   "cs.systems.memory-hierarchy",
+   "sys.gpu-architecture",
+   "registers, shared memory, HBM and host memory are tiers"
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "sys.gpu-architecture",
+   "tensor cores implement exactly this operation"
+  ],
+  [
+   "phys.electric-power-heat",
+   "sys.power-energy-cooling",
+   "P = VI, energy = power x time, all electrical power becomes heat to remove"
+  ],
+  [
+   "cs.systems.computer-organisation",
+   "sys.power-energy-cooling",
+   "dynamic power scales with voltage squared times frequency, hence DVFS"
+  ],
+  [
+   "arch.transformer-block",
+   "sys.resource-accounting",
+   "the counts are sums over attention and MLP matrices of each block"
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "sys.resource-accounting",
+   "an m x n by n x p product costs 2mnp FLOPs"
+  ],
+  [
+   "cs.algorithms-complexity",
+   "sys.resource-accounting",
+   "attention is quadratic in sequence length, the MLP linear"
+  ],
+  [
+   "sys.resource-accounting",
+   "sys.roofline-model",
+   "arithmetic intensity is FLOPs divided by bytes read"
+  ],
+  [
+   "cs.systems.memory-hierarchy",
+   "sys.roofline-model",
+   "the sloped line is memory bandwidth"
+  ],
+  [
+   "sys.gpu-architecture",
+   "sys.roofline-model",
+   "the flat line is the tensor-core peak at the chosen precision"
+  ],
+  [
+   "arch.transformer-block",
+   "sys.kv-cache-attention-memory",
+   "keys and values are per-layer attention projections of each past token"
+  ],
+  [
+   "sys.resource-accounting",
+   "sys.kv-cache-attention-memory",
+   "the size is a byte count over layers, heads and precision"
+  ],
+  [
+   "cs.systems.memory-hierarchy",
+   "sys.kv-cache-attention-memory",
+   "caching trades memory for recomputation; eviction and tiers follow"
+  ],
+  [
+   "cs.systems.networking",
+   "sys.interconnect-topology",
+   "links, switching, RDMA, flows and load balancing"
+  ],
+  [
+   "math.discrete.graphs",
+   "sys.interconnect-topology",
+   "topology, cuts and bisection are graph properties"
+  ],
+  [
+   "cs.systems.parallel-computing",
+   "sys.collective-communication",
+   "ranks, message passing, synchronisation"
+  ],
+  [
+   "cs.systems.networking",
+   "sys.collective-communication",
+   "each collective's cost is latency per hop plus bytes over bandwidth"
+  ],
+  [
+   "sys.collective-communication",
+   "sys.data-parallel-sharding",
+   "gradient averaging is all-reduce or reduce-scatter; weight fetch is all-gather"
+  ],
+  [
+   "ml.neural-nets-backprop",
+   "sys.data-parallel-sharding",
+   "what is being split: activations forward, gradients backward"
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "sys.data-parallel-sharding",
+   "averaging per-replica gradients is a larger mini-batch; optimiser moments are the state being sharded"
+  ],
+  [
+   "sys.collective-communication",
+   "sys.model-parallelism",
+   "TP needs an all-reduce per layer; PP needs point-to-point sends"
+  ],
+  [
+   "arch.transformer-block",
+   "sys.model-parallelism",
+   "the split follows the block's matrices, layers and sequence axis"
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "sys.model-parallelism",
+   "block-partitioned matrix products justify the tensor split"
+  ],
+  [
+   "sys.model-parallelism",
+   "sys.expert-parallelism",
+   "EP replaces TP for the MLP half and composes with PP"
+  ],
+  [
+   "sys.interconnect-topology",
+   "sys.expert-parallelism",
+   "routing is restricted by the NVLink/InfiniBand bandwidth ratio"
+  ],
+  [
+   "arch.transformer-block",
+   "sys.expert-parallelism",
+   "an MoE layer is the block's MLP replaced by gated experts"
+  ],
+  [
+   "math.numerics.floating-point",
+   "math.numerics.rounding-error-accumulation",
+   "error per operation is set by the mantissa width"
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "math.numerics.rounding-error-accumulation",
+   "stochastic rounding is defined by E[round(x)] = x"
+  ],
+  [
+   "math.numerics.floating-point",
+   "sys.mixed-precision-training",
+   "the formats being mixed"
+  ],
+  [
+   "math.numerics.rounding-error-accumulation",
+   "sys.mixed-precision-training",
+   "why accumulations must stay wide"
+  ],
+  [
+   "cs.programming.pytorch-autodiff",
+   "sys.mixed-precision-training",
+   "casts and custom GEMMs must be placed in the autodiff graph"
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "sys.mixed-precision-training",
+   "tiny updates vanish when added to low-precision weights"
+  ],
+  [
+   "math.numerics.floating-point",
+   "sys.quantisation-block-scaling",
+   "E4M3 and E2M1 are tiny floating-point formats"
+  ],
+  [
+   "math.numerics.rounding-error-accumulation",
+   "sys.quantisation-block-scaling",
+   "quantisation noise and its accumulation through GEMM"
+  ],
+  [
+   "math.linalg.norms-projections",
+   "sys.quantisation-block-scaling",
+   "error is measured in norms; Hadamard transforms are orthogonal rotations"
+  ],
+  [
+   "sys.gpu-architecture",
+   "sys.gpu-kernel-programming",
+   "tiles are sized to SM shared memory and tensor-core shapes"
+  ],
+  [
+   "cs.systems.memory-hierarchy",
+   "sys.gpu-kernel-programming",
+   "fusion and tiling exist to avoid HBM round trips"
+  ],
+  [
+   "cs.programming.python",
+   "sys.gpu-kernel-programming",
+   "Triton and the profiling harness are Python"
+  ],
+  [
+   "sys.gpu-kernel-programming",
+   "sys.io-aware-attention-kernels",
+   "it is a fused, tiled kernel"
+  ],
+  [
+   "arch.transformer-block",
+   "sys.io-aware-attention-kernels",
+   "the operation being computed is softmax(QK^T)V"
+  ],
+  [
+   "sys.roofline-model",
+   "sys.io-aware-attention-kernels",
+   "the gain is from raising arithmetic intensity per byte of HBM traffic"
+  ],
+  [
+   "sys.resource-accounting",
+   "sys.profiling-mfu",
+   "MFU's numerator is model FLOPs per token times tokens/s"
+  ],
+  [
+   "sys.gpu-architecture",
+   "sys.profiling-mfu",
+   "the denominator is the peak for the precision used; asynchronous execution affects timing"
+  ],
+  [
+   "se.testing-and-debugging",
+   "sys.profiling-mfu",
+   "benchmarking is controlled measurement; regressions are caught by tests"
+  ],
+  [
+   "math.prob.distributions",
+   "sys.failure-statistics-mttf",
+   "exponential lifetimes, Poisson counts, minimum of N exponentials"
+  ],
+  [
+   "math.stats.estimation-mle",
+   "sys.failure-statistics-mttf",
+   "the rate is estimated from observed failures"
+  ],
+  [
+   "sys.failure-statistics-mttf",
+   "sys.checkpoint-restart",
+   "the interval depends on job MTTF"
+  ],
+  [
+   "cs.systems.operating-systems-processes",
+   "sys.checkpoint-restart",
+   "process state, file IO and restart"
+  ],
+  [
+   "math.calculus.derivatives",
+   "sys.checkpoint-restart",
+   "the optimum is found by setting a derivative to zero"
+  ],
+  [
+   "math.numerics.floating-point",
+   "sys.silent-data-corruption",
+   "a flipped exponent bit and a flipped mantissa bit differ by orders of magnitude"
+  ],
+  [
+   "sys.failure-statistics-mttf",
+   "sys.silent-data-corruption",
+   "rates per GPU-hour scale to fleet size"
+  ],
+  [
+   "se.testing-and-debugging",
+   "sys.silent-data-corruption",
+   "detection is differential testing under deterministic execution"
+  ],
+  [
+   "sys.quantisation-block-scaling",
+   "sys.serving-correctness",
+   "quantisation errors are one source of variance"
+  ],
+  [
+   "sys.gpu-kernel-programming",
+   "sys.serving-correctness",
+   "compilers and approximate kernels are another"
+  ],
+  [
+   "math.stats.hypothesis-testing-ci",
+   "sys.serving-correctness",
+   "detection is a two-sample comparison of output distributions"
+  ],
+  [
+   "se.testing-and-debugging",
+   "sys.serving-correctness",
+   "regression tests and canaries for deployments"
+  ],
+  [
+   "arch.transformer-block",
+   "sys.prefill-decode",
+   "causal attention lets the prefix be computed once"
+  ],
+  [
+   "sys.kv-cache-attention-memory",
+   "sys.prefill-decode",
+   "the state handed from prefill to decode"
+  ],
+  [
+   "math.prob.distributions",
+   "sys.prefill-decode",
+   "each decode step samples from the predicted token distribution (temperature, top-k)"
+  ],
+  [
+   "sys.prefill-decode",
+   "sys.batching-serving-scheduling",
+   "what is being batched"
+  ],
+  [
+   "cs.systems.operating-systems-processes",
+   "sys.batching-serving-scheduling",
+   "paging, scheduling and admission control are OS ideas reused"
+  ],
+  [
+   "sys.roofline-model",
+   "sys.batching-serving-scheduling",
+   "the optimal batch equalises memory-read and arithmetic time"
+  ],
+  [
+   "sys.prefill-decode",
+   "sys.speculative-decoding",
+   "verification is a prefill-like parallel pass inside decoding"
+  ],
+  [
+   "math.prob.distributions",
+   "sys.speculative-decoding",
+   "the accept/resample rule is rejection sampling on token distributions"
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "sys.speculative-decoding",
+   "speed-up is an expectation over a truncated geometric count"
+  ],
+  [
+   "ml.neural-nets-backprop",
+   "arch.transformer-block",
+   "the block is a differentiable layer trained by backprop"
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "arch.transformer-block",
+   "every sub-operation is a matrix product"
+  ],
+  [
+   "math.linalg.vectors-dot-product",
+   "arch.transformer-block",
+   "attention scores are dot products of queries and keys"
+  ],
+  [
+   "math.calculus.chain-rule",
+   "ml.neural-nets-backprop",
+   "backprop is the chain rule applied layer by layer"
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "ml.neural-nets-backprop",
+   "layers are matrix products"
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "ml.neural-nets-backprop",
+   "gradients are consumed by an SGD-family update"
+  ],
+  [
+   "cs.programming.python",
+   "cs.programming.pytorch-autodiff",
+   "PyTorch is a Python library"
+  ],
+  [
+   "math.calculus.chain-rule",
+   "cs.programming.pytorch-autodiff",
+   "reverse-mode autodiff mechanises the chain rule"
+  ]
+ ],
+ "excluded": [
+  {
+   "name": "Parameter servers and asynchronous SGD (DistBelief, Hogwild)",
+   "reason": "Replaced by synchronous collectives on GPU clusters; neither reference report uses them. Historical only."
+  },
+  {
+   "name": "Approximate / linear attention (Performer, Linformer, Reformer)",
+   "reason": "Exact attention with IO-aware kernels stayed the default; no 2024-2026 frontier report uses them."
+  },
+  {
+   "name": "FP16 training with loss scaling",
+   "reason": "Declining: BF16's wider exponent removed the need; mentioned inside mixed-precision training only."
+  },
+  {
+   "name": "INT8 quantisation-aware training for CNNs, binary/ternary networks",
+   "reason": "Pre-LLM line; frontier training uses block-scaled float formats. Integer post-training methods (GPTQ, AWQ) are folded into the quantisation node, not expanded."
+  },
+  {
+   "name": "Operational network and library tuning (ECMP hashing details, NCCLX internals, congestion control)",
+   "reason": "Operational ('how do I run it'), not explanatory; cited as in-the-world evidence only, per the branch note's split."
+  },
+  {
+   "name": "Cluster schedulers and storage fabrics (MAST, Tectonic) as separate nodes",
+   "reason": "Operational; folded into checkpoint/restart and operating-systems foundation."
+  },
+  {
+   "name": "Sandbox fleets for agent RL (edge B7 -> B8)",
+   "reason": "Belongs to B8's training-environment node; its prerequisite here is only cs.systems.operating-systems-processes. Not expanded to avoid duplication."
+  },
+  {
+   "name": "Semiconductor device physics, lithography, HBM packaging",
+   "reason": "Below the explanatory level of this goal: chip specifications are taken as given inputs. No current node depends on it."
+  },
+  {
+   "name": "Neuromorphic, analogue, optical and quantum accelerators",
+   "reason": "No current frontier system relies on them."
+  },
+  {
+   "name": "Hardware Lottery and Bitter Lesson essays as nodes",
+   "reason": "Framing arguments, not skills with a competence check; kept in the notes."
+  },
+  {
+   "name": "Inference price-trend series as a node",
+   "reason": "Contested measurement (Epoch versus MIT FutureTech), recorded under inference economics rather than as a prerequisite."
+  },
+  {
+   "name": "Queueing theory as a separate foundation",
+   "reason": "Serving sources reason with roofline and batch-size bounds; probability distributions suffice for this depth."
+  },
+  {
+   "name": "Pruning, LoRA/PEFT, distillation",
+   "reason": "Pruning is absent from frontier serving reports; PEFT and distillation belong to B6."
+  },
+  {
+   "name": "MapReduce / Spark",
+   "reason": "Data-processing substrate (B4), not part of training or serving a model; already excluded in iteration 1."
+  },
+  {
+   "name": "State-space / diffusion LM hardware fit",
+   "reason": "Not researched; alternatives are B2's node. Only NVFP4's 12B hybrid Mamba-Transformer run touches it."
+  }
+ ]
+}

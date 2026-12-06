@@ -1,0 +1,3025 @@
+{
+ "branch": "B8",
+ "nodes": [
+  {
+   "id": "B8",
+   "name": "Agents acting in environments",
+   "kind": "topic",
+   "depth": 1,
+   "definition": "Models that act through tools over long horizons: a loop in which the model emits actions, an environment executes them and returns observations, wrapped in a harness, trained in executable sandboxes and measured on long tasks.",
+   "why_needed": "Level-1 branch of ROOT: the root names long-horizon software engineering and vulnerability discovery, both of which are agent capabilities.",
+   "status": "contested",
+   "status_note": "Disputed whether this is a science or an integration layer. A bash-only loop scores above 74% on SWE-bench Verified and Anthropic says its security capability was not trained for. Three sub-areas do not reduce to other branches: harness/context engineering, training in executable environments, agent evaluation.",
+   "in_the_world": [
+    {
+     "claim": "METR's pooled suites put the best public models at a 50% time horizon of about 40 hours (GPT-6 Astra 40 h, 95% CI 13-2,645 h; Opus 5.5 39 h, CI 12-1,253 h), doubling about every 3.61 months.",
+     "title": "Q4 2026 capability update (METR; first 100k characters read)",
+     "year": 2026,
+     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Anthropic ran Claude Code with a short prompt in isolated containers, many agents in parallel, to find vulnerabilities; it states 'We did not explicitly train Mythos Preview to have these capabilities.'",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can take a published agent result (a time horizon, a benchmark score, a vulnerability count) and say which part comes from the model, which from the harness, which from the training environments and which from the grading method, citing the mechanism for each.",
+   "learn_from": [
+    {
+     "title": "Advanced Large Language Model Agents (Berkeley MOOC, CS294/194-280)",
+     "year": 2025,
+     "url": "https://llmagents-learning.org/sp25"
+    },
+    {
+     "title": "Building effective agents (Anthropic)",
+     "year": 2024,
+     "url": "https://www.anthropic.com/engineering/building-effective-agents"
+    }
+   ]
+  },
+  {
+   "id": "agents.harness-context-engineering",
+   "name": "Harness and context engineering",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "The software around the model: tool set, system prompt, permission and sandbox policy, sub-agent orchestration, and the policy that decides which tokens are in the context window at each step.",
+   "why_needed": "B8: explains why the same model behaves differently in different products and how work continues past one context window.",
+   "status": "contested",
+   "status_note": "Disputed: whether scaffold value shrinks as models improve (mini-swe-agent) or tool reliability still dominates. Likely task-dependent: small for self-contained issues, large for multi-session work.",
+   "in_the_world": [
+    {
+     "claim": "Anthropic reports that compaction alone was not enough for Opus 4.5 to build a production-quality app across context windows; the fix was an initializer agent plus hand-off artifacts (a JSON feature list, claude-progress.txt, git commits, init.sh).",
+     "title": "Effective harnesses for long-running agents (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Anthropic names compaction, structured note-taking, sub-agents and just-in-time retrieval as the techniques for keeping a context to a small set of high-signal tokens.",
+     "title": "Effective context engineering for AI agents (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can take an agent that fails on a task longer than its context window and make it succeed by designing the hand-off artifacts, the compaction policy and the tool outputs, then show by ablation which change mattered.",
+   "learn_from": [
+    {
+     "title": "Effective context engineering for AI agents (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+    },
+    {
+     "title": "Effective harnesses for long-running agents (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
+    }
+   ]
+  },
+  {
+   "id": "agents.tool-loop",
+   "name": "Tool use and the action-observation loop",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "The model emits a structured action (tool call or shell command), a runtime executes it, the result is appended to the context as an observation, and the model is called again until it stops.",
+   "why_needed": "B8: every agent result is produced by this loop; it is the unit that harnesses wrap, RL trains over and benchmarks grade.",
+   "status": "current",
+   "status_note": "The loop itself is settled (ReAct, 2022). What is disputed is how much structure it needs: native tool-calling APIs versus plain text commands.",
+   "in_the_world": [
+    {
+     "claim": "mini-swe-agent is about 100 lines of Python for the agent class, has no tool other than bash, does not use the native tool-calling interface, runs each action with an independent subprocess.run, and reports above 74% on SWE-bench Verified.",
+     "title": "mini-swe-agent README (SWE-agent team, GitHub)",
+     "year": 2026,
+     "url": "https://github.com/SWE-agent/mini-swe-agent",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Big Sleep's agent loop had three tools: a source-code browser, a debugger and a reporting tool.",
+     "title": "From Naptime to Big Sleep (Google Project Zero)",
+     "year": 2024,
+     "url": "https://projectzero.google/2024/10/from-naptime-to-big-sleep.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a working agent loop in under 150 lines (model call, parse action, execute in a subprocess, append observation, stop condition) and make it fix a failing test in a small repository.",
+   "learn_from": [
+    {
+     "title": "mini-swe-agent source (read agent, environment and model classes)",
+     "year": 2026,
+     "url": "https://github.com/SWE-agent/mini-swe-agent"
+    },
+    {
+     "title": "ReAct: Synergizing Reasoning and Acting in Language Models (arXiv:2210.03629)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2210.03629"
+    }
+   ]
+  },
+  {
+   "id": "agents.training-in-executable-environments",
+   "name": "Training agents in executable environments",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Reinforcement learning and trajectory fine-tuning where each episode is a whole working session in a sandboxed environment and the reward comes from executing checks on the result.",
+   "why_needed": "B8: the published cause of multi-step coherence and tool competence in coding models; also the source of reward hacking.",
+   "status": "current",
+   "status_note": "Open-weights and vendor reports (Cursor, Moonshot) describe the method; Anthropic, OpenAI and Google publish little, so applying it to their models is an inference. Generalisation beyond SWE-bench-shaped tasks is disputed.",
+   "in_the_world": [
+    {
+     "claim": "Composer 2 is trained in two phases: continued pretraining, then large-scale RL on long-horizon coding problems, run in the same Cursor harness the deployed model uses (CursorBench 61.3, Terminal-Bench 61.7, SWE-bench Multilingual 73.7, self-reported).",
+     "title": "Composer 2 Technical Report (Cursor Research, arXiv:2603.24477)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.24477",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Kimi K2's post-training has a large-scale agentic data synthesis pipeline followed by a joint RL stage with real and synthetic environments.",
+     "title": "Kimi K2: Open Agentic Intelligence (arXiv:2507.20534; abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.20534",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fine-tune a small open-weights code model on agent trajectories or with a policy-gradient method against test-based rewards in containerised tasks, and report resolve rate before and after with a held-out split.",
+   "learn_from": [
+    {
+     "title": "Composer 2 Technical Report (arXiv:2603.24477)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.24477"
+    },
+    {
+     "title": "SWE-smith: Scaling Data for Software Engineering Agents (arXiv:2504.21798)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2504.21798"
+    }
+   ]
+  },
+  {
+   "id": "eval.agent-evaluation",
+   "name": "Agent evaluation",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Measuring what agents can do: task suites graded by execution, time horizons fitted against human time, contamination and test-quality audits, reward-hack detection and human uplift trials.",
+   "why_needed": "B8: every headline claim about agents is a measurement, and the measurements have known failure modes.",
+   "status": "contested",
+   "status_note": "Trend direction is accepted; levels are not. Two successive coding benchmarks were withdrawn by OpenAI in 2026, and METR's own intervals span two orders of magnitude.",
+   "in_the_world": [
+    {
+     "claim": "OpenAI estimated about 30% of SWE-bench Pro tasks are broken (automated pipeline 27.4%, human annotation 34.1%) and retracted its recommendation of the benchmark, 8 July 2026.",
+     "title": "Separating signal from noise in coding evaluations (OpenAI)",
+     "year": 2026,
+     "url": "https://openai.com/index/separating-signal-from-noise-coding-evaluations",
+     "tag": "fetched"
+    },
+    {
+     "claim": "METR scores runs with reward hacks as zero, finds them by manual trace review plus model-based scanners, and reports that only 9% of human time estimates come from human baselines.",
+     "title": "Q4 2026 capability update (METR; first 100k characters read)",
+     "year": 2026,
+     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can read a reported agent score and list, with evidence, what it does and does not show: grading method, contamination exposure, confidence interval, human baseline source and whether reward-hacked runs were removed.",
+   "learn_from": [
+    {
+     "title": "Time horizon limitations (METR)",
+     "year": 2026,
+     "url": "https://metr.org/notes/2026-01-22-time-horizon-limitations/"
+    },
+    {
+     "title": "Separating signal from noise in coding evaluations (OpenAI)",
+     "year": 2026,
+     "url": "https://openai.com/index/separating-signal-from-noise-coding-evaluations"
+    }
+   ]
+  },
+  {
+   "id": "se.agentic-software-engineering",
+   "name": "Software engineering as the agent's domain",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "The practice an agent must carry out to change real code: find the relevant code in a repository, edit it, build it, run tests, read failures, and deliver a reviewable change.",
+   "why_needed": "B8: the domain substrate for coding agents; it defines both what the agent does and what it can be graded on.",
+   "status": "current",
+   "status_note": "The underlying practice is stable; what is current is doing it through a tool loop. Not LLM science: an imported prerequisite.",
+   "in_the_world": [
+    {
+     "claim": "Anthropic's long-running harness has each session run pwd, read git logs and the progress file, run an end-to-end check, make one increment and commit; verification only worked once the agent tested through browser automation 'as a human user would'.",
+     "title": "Effective harnesses for long-running agents (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Cursor built CursorBench from real software engineering problems in large codebases, including its own, to measure this ability.",
+     "title": "Composer 2 Technical Report (Cursor Research, arXiv:2603.24477)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.24477",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can resolve a real issue in an unfamiliar open-source repository end to end (localise, write a failing test, fix, run the suite, open a PR) and explain which of those steps an agent's tools must support.",
+   "learn_from": [
+    {
+     "title": "Software Engineering at Google (free online)",
+     "year": 2020,
+     "url": "https://abseil.io/resources/swe-book"
+    },
+    {
+     "title": "The Missing Semester of Your CS Education (MIT)",
+     "year": 2026,
+     "url": "https://missing.csail.mit.edu/"
+    }
+   ]
+  },
+  {
+   "id": "sec.ai-vulnerability-discovery",
+   "name": "LLM-driven vulnerability discovery and repair (published methods)",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Agents that read code, form a hypothesis about a flaw, test it by running the program under an oracle, and report or patch it, with human triage before disclosure. Covered at the level of published scaffolds, oracles and validation only.",
+   "why_needed": "B8: the second capability named in the root; the clearest case where a classical oracle, not the model, makes the result credible.",
+   "status": "current",
+   "status_note": "Fast-moving and mostly lab self-report. Memory-safety findings dominate because an automatic oracle exists; logic bugs are under-represented. Independent replication of the largest claims was not found.",
+   "in_the_world": [
+    {
+     "claim": "Anthropic's published scaffold: isolated container without internet, files ranked 1-5 for bug likelihood, parallel agents one per file, a reviewing agent, AddressSanitizer as oracle (no false positives reported), human triage; experts matched the model's severity in 89% of 198 reports.",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Anthropic's dashboard (2 Nov 2026): 5,087 vulnerabilities disclosed across 680 open-source projects, 629 known patched; of 6,376 candidates reviewed by external firms, 6,009 were confirmed (94.2%).",
+     "title": "Coordinated vulnerability disclosure dashboard (Anthropic Frontier Red Team)",
+     "year": 2026,
+     "url": "https://red.anthropic.com/2026/cvd/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The AIxCC-winning system ATLANTIS combines LLMs with symbolic execution, directed fuzzing and static analysis.",
+     "title": "ATLANTIS: AI-driven Threat Localization, Analysis, and Triage Intelligence System (Team Atlanta, arXiv:2509.14589; abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2509.14589",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can describe, for a published AI vulnerability result, the scaffold, the oracle that separates real findings from hallucinated ones, the validation and disclosure steps, and what class of bug the method cannot confirm.",
+   "learn_from": [
+    {
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview"
+    },
+    {
+     "title": "From Naptime to Big Sleep (Google Project Zero)",
+     "year": 2024,
+     "url": "https://projectzero.google/2024/10/from-naptime-to-big-sleep.html"
+    }
+   ]
+  },
+  {
+   "id": "agents.agent-computer-interface",
+   "name": "Agent-computer interface (tool design)",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "The design of the commands an agent uses and of what they print back: file viewing and editing, search, test running, error messages, output truncation.",
+   "why_needed": "agents.harness-context-engineering and se.agentic-software-engineering: interface design changes success rate at a fixed model, and tool output is the largest consumer of context.",
+   "status": "contested",
+   "status_note": "SWE-agent (2024) showed large gains from a custom interface; the same group's mini-swe-agent (2025-26) drops it for bash only. A 2026 source-code study reads this as lighter scaffolding sufficing for SWE-bench-style tasks with frontier models.",
+   "in_the_world": [
+    {
+     "claim": "SWE-agent's custom interface for editing files, navigating repositories and running tests gave a then state-of-the-art 12.5% pass@1 on SWE-bench and 87.7% on HumanEvalFix.",
+     "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (arXiv:2405.15793; abstract)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2405.15793",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Anthropic flags 'bloated tool sets that cover too much functionality' as a common failure mode and asks for token-efficient, clearly scoped tools.",
+     "title": "Effective context engineering for AI agents (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Cybench compared four scaffolds (structured bash, action-only, pseudoterminal, web search) for its top two models.",
+     "title": "Cybench: A Framework for Evaluating Cybersecurity Capabilities and Risks of Language Models (arXiv:2408.08926; abstract)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2408.08926",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can run the same model on the same 20 tasks with two tool sets (bash only versus purpose-built edit/search tools), measure success and tokens used, and explain the difference from the transcripts.",
+   "learn_from": [
+    {
+     "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering (arXiv:2405.15793)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2405.15793"
+    },
+    {
+     "title": "Writing effective tools for agents (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/writing-tools-for-agents"
+    }
+   ]
+  },
+  {
+   "id": "agents.context-compaction-memory",
+   "name": "Compaction, memory and hand-off artifacts",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Policies for work that outlives one context window: summarise and restart, clear old tool results, write notes to files and reload them, and leave explicit artifacts for the next session.",
+   "why_needed": "agents.harness-context-engineering and agents.multi-agent-orchestration: multi-hour work is impossible without deciding what is forgotten and what is persisted.",
+   "status": "current",
+   "status_note": "Active engineering area with little controlled measurement in public; most evidence is vendor practice.",
+   "in_the_world": [
+    {
+     "claim": "Claude Code compacts by summarising a conversation near the limit, keeping key decisions and dropping redundant tool output; agents also keep notes 'persisted to memory outside of the context window' and hold lightweight identifiers (file paths, queries, links) to load data just in time.",
+     "title": "Effective context engineering for AI agents (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Hand-off in Anthropic's harness is a JSON feature list in which coding agents may change only the passes field, a progress log and git history; JSON was chosen because the model is less likely to overwrite it than Markdown.",
+     "title": "Effective harnesses for long-running agents (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement compaction and a notes file for an agent loop, run a task that needs three context windows, and show which facts survived and which were lost.",
+   "learn_from": [
+    {
+     "title": "Effective context engineering for AI agents (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+    },
+    {
+     "title": "Context engineering tools cookbook (Anthropic)",
+     "year": 2026,
+     "url": "https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools"
+    }
+   ]
+  },
+  {
+   "id": "agents.environment-construction",
+   "name": "Building executable task environments",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Producing, at scale, tasks that each have a runnable repository state, a problem statement and a check: mined from issues and pull requests, or synthesised by breaking tests or back-translating commits.",
+   "why_needed": "agents.training-in-executable-environments: the supply of tasks limits RL; the same artifacts are used as benchmarks, which is why benchmarks and training sets converge.",
+   "status": "current",
+   "status_note": "Disputed whether SWE-bench-format environments generalise to other task types. METR notes any gradable task can serve as an RL environment.",
+   "in_the_world": [
+    {
+     "claim": "SWE-smith builds an execution environment for any Python codebase, then synthesises hundreds to thousands of instances that break existing tests; a 32B model trained on its data reaches 40.2% on SWE-bench Verified.",
+     "title": "SWE-smith: Scaling Data for Software Engineering Agents (arXiv:2504.21798)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2504.21798",
+     "tag": "fetched"
+    },
+    {
+     "claim": "R2E-Gym has more than 8.7K tasks built by generating tests and back-translating commits, without human-written issues or tests; execution-based plus execution-free verifiers together reach 51% on SWE-bench Verified.",
+     "title": "R2E-Gym: Procedural Environments and Hybrid Verifiers for Scaling Open-Weights SWE Agents (arXiv:2504.07164)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2504.07164",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can turn ten merged pull requests from one repository into runnable task instances (container, problem statement, fail-to-pass and pass-to-pass tests) and verify the reference patch passes and the pre-patch code fails.",
+   "learn_from": [
+    {
+     "title": "SWE-smith: Scaling Data for Software Engineering Agents (arXiv:2504.21798)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2504.21798"
+    },
+    {
+     "title": "R2E-Gym (arXiv:2504.07164)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2504.07164"
+    }
+   ]
+  },
+  {
+   "id": "agents.multi-agent-orchestration",
+   "name": "Sub-agents and parallel orchestration",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "A lead agent splits work, starts workers with clean contexts, runs them in parallel and merges or reviews their condensed results.",
+   "why_needed": "agents.harness-context-engineering: the main way to isolate context and to spend more tokens on a task.",
+   "status": "contested",
+   "status_note": "Gains are real on breadth-first work and weak on tightly coupled work such as most coding; Anthropic says it is unsure whether one general agent beats specialised ones.",
+   "in_the_world": [
+    {
+     "claim": "Anthropic's orchestrator-worker research system beat a single agent by 90.2% on an internal eval, uses about 15x the tokens of chat, and token usage alone explained 80% of performance variance on BrowseComp; it fits poorly with tasks that need shared context, 'such as most coding work'.",
+     "title": "How we built our multi-agent research system (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The Mythos vulnerability scaffold runs many agents in parallel, one file each, with a final agent that re-checks every report.",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    },
+    {
+     "claim": "A Claude Code sub-agent 'runs in its own context window', starts without the conversation history, and returns only its result.",
+     "title": "Claude Code docs: Create custom subagents",
+     "year": 2026,
+     "url": "https://code.claude.com/docs/en/sub-agents",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can split a codebase audit across parallel workers with a reviewing step, and show with numbers whether it beat one agent given the same total token budget.",
+   "learn_from": [
+    {
+     "title": "How we built our multi-agent research system (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+    },
+    {
+     "title": "Create custom subagents (Claude Code docs)",
+     "year": 2026,
+     "url": "https://code.claude.com/docs/en/sub-agents"
+    }
+   ]
+  },
+  {
+   "id": "agents.rollout-infrastructure",
+   "name": "Rollout infrastructure at scale",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "The systems that run very many agent episodes at once: scheduling sandboxes, serving the model to them, collecting trajectories and rewards.",
+   "why_needed": "agents.training-in-executable-environments: agent RL is limited by how many environments can run concurrently, and cross-links to branch B7.",
+   "status": "current",
+   "status_note": "Little is published beyond vendor posts; details are proprietary.",
+   "in_the_world": [
+    {
+     "claim": "Cursor says Composer's training requires 'running hundreds of thousands of concurrent sandboxed coding environments in the cloud' and that it unified RL environments with production environments.",
+     "title": "Composer: Building a fast frontier model with RL (Cursor blog)",
+     "year": 2025,
+     "url": "https://cursor.com/blog/composer",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can run 100 containerised agent episodes in parallel against one model endpoint, collect trajectories and rewards, and report throughput and the main bottleneck.",
+   "learn_from": [
+    {
+     "title": "Composer: Building a fast frontier model with RL (Cursor)",
+     "year": 2025,
+     "url": "https://cursor.com/blog/composer"
+    },
+    {
+     "title": "MIT 6.5840 Distributed Systems",
+     "year": 2025,
+     "url": "https://pdos.csail.mit.edu/6.824/"
+    }
+   ]
+  },
+  {
+   "id": "agents.sandboxing-and-permissions",
+   "name": "Sandboxing and permission models",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Limiting what an agent's actions can reach: filesystem and network isolation enforced by the operating system, plus rules for which actions need human approval.",
+   "why_needed": "agents.harness-context-engineering: autonomy without constant prompts requires a boundary the model cannot cross even when it is manipulated.",
+   "status": "current",
+   "status_note": "Active engineering area; OS-level isolation is replacing per-action prompts.",
+   "in_the_world": [
+    {
+     "claim": "Claude Code's sandbox uses Linux bubblewrap and macOS seatbelt, limits writes to the working directory and routes network through a domain-filtering proxy; Anthropic reports 84% fewer permission prompts and says 'even a successful prompt injection is fully isolated'.",
+     "title": "Beyond permission prompts: making Claude Code more secure and autonomous (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Vulnerability-finding runs happen in an isolated container with no internet access.",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can run an agent in a sandbox that allows writes to one directory and network to two domains, and demonstrate that a tool call outside those limits fails.",
+   "learn_from": [
+    {
+     "title": "Beyond permission prompts: making Claude Code more secure and autonomous (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/claude-code-sandboxing"
+    },
+    {
+     "title": "MIT 6.5660 Computer Systems Security (isolation and privilege separation lectures)",
+     "year": 2025,
+     "url": "https://css.csail.mit.edu/6.5660/"
+    }
+   ]
+  },
+  {
+   "id": "agents.tool-protocols-mcp",
+   "name": "Tool protocols (Model Context Protocol)",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "A standard wire format by which a host application discovers and calls tools, resources and prompts offered by separate servers, so that tools are written once and used by many agents.",
+   "why_needed": "agents.harness-context-engineering: the harness's tool set is now mostly assembled from protocol servers, and tool descriptions occupy context and are an attack surface.",
+   "status": "current",
+   "status_note": "Introduced November 2024 and widely adopted; the specification is revised several times a year. The spec itself says it cannot enforce its security principles at protocol level.",
+   "in_the_world": [
+    {
+     "claim": "MCP uses JSON-RPC 2.0 with stateful connections and capability negotiation between hosts, clients and servers; servers offer resources, prompts and tools; clients may offer sampling, roots and elicitation; it takes inspiration from the Language Server Protocol; 'descriptions of tool behavior such as annotations should be considered untrusted, unless obtained from a trusted server'.",
+     "title": "Model Context Protocol specification, revision 2025-06-18",
+     "year": 2025,
+     "url": "https://modelcontextprotocol.io/specification/2025-06-18",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Anthropic's long-running harness gave the agent browser automation through a Puppeteer MCP server.",
+     "title": "Effective harnesses for long-running agents (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write an MCP server exposing two tools with JSON Schema inputs, connect it to an agent host, and explain what in the exchange is trusted and what is not.",
+   "learn_from": [
+    {
+     "title": "Model Context Protocol specification",
+     "year": 2025,
+     "url": "https://modelcontextprotocol.io/specification/2025-06-18"
+    },
+    {
+     "title": "Model Context Protocol documentation: introduction",
+     "year": 2026,
+     "url": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    }
+   ]
+  },
+  {
+   "id": "eval.agent-benchmarks",
+   "name": "Agent benchmarks graded by execution",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Suites of tasks each packaged with an environment and an automatic check: SWE-bench and its successors for code changes, Terminal-Bench for command-line work, Cybench and CyberGym for security, METR's HCAST and RE-Bench for long tasks.",
+   "why_needed": "eval.agent-evaluation and eval.time-horizon-methodology: the raw data for every agent metric.",
+   "status": "contested",
+   "status_note": "The SWE-bench line is in dispute after two audits; security CTF suites are criticised as idealised; the scaffold is itself an experimental variable.",
+   "in_the_world": [
+    {
+     "claim": "Terminal-Bench (Stanford, Harbor, Laude Institute) is at version 4.1; the top entry on the page resolves 71.2% (+/- 2.9%).",
+     "title": "Terminal-Bench leaderboard page (Stanford / Harbor / Laude Institute)",
+     "year": 2026,
+     "url": "https://www.tbench.ai/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CyberGym has 1,507 real-world vulnerabilities across 188 projects; agents get a text description and the codebase and must write a reproducing test; best original results about 20%.",
+     "title": "CyberGym: Evaluating AI Agents' Real-World Cybersecurity Capabilities at Scale (arXiv:2506.02548; abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2506.02548",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Cybench has 40 professional CTF tasks with subtasks; in 2024 agents solved unaided only tasks that took human teams up to 11 minutes.",
+     "title": "Cybench: A Framework for Evaluating Cybersecurity Capabilities and Risks of Language Models (arXiv:2408.08926; abstract)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2408.08926",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can run a public agent benchmark subset end to end with your own harness, reproduce a reported score within its stated error, and explain every source of difference.",
+   "learn_from": [
+    {
+     "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues? (arXiv:2310.06770)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2310.06770"
+    },
+    {
+     "title": "Inspect AI evaluation framework documentation (UK AISI)",
+     "year": 2026,
+     "url": "https://inspect.aisi.org.uk/"
+    }
+   ]
+  },
+  {
+   "id": "eval.benchmark-validity-contamination",
+   "name": "Benchmark validity and contamination",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Whether a score measures the intended ability: tests that reject correct solutions or accept wrong ones, prompts that omit requirements, and tasks whose solutions were in the training data.",
+   "why_needed": "eval.agent-evaluation: decides whether a benchmark number can be believed; the structural reason benchmark successors keep failing.",
+   "status": "contested",
+   "status_note": "OpenAI withdrew SWE-bench Verified (February 2026) and then its replacement recommendation SWE-bench Pro (July 2026); no agreed successor.",
+   "in_the_world": [
+    {
+     "claim": "Of 138 audited SWE-bench Verified problems, 59.4% had material flaws (35.5% overly strict tests, 18.8% tests of unspecified functionality); all frontier models tested could reproduce gold patches or verbatim problem details for some tasks.",
+     "title": "Why SWE-bench Verified no longer measures frontier coding capabilities (OpenAI)",
+     "year": 2026,
+     "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "SWE-bench Pro audit: flaw categories are overly strict tests, underspecified prompts, low-coverage tests and misleading prompts; about 30% of tasks broken.",
+     "title": "Separating signal from noise in coding evaluations (OpenAI)",
+     "year": 2026,
+     "url": "https://openai.com/index/separating-signal-from-noise-coding-evaluations",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can audit 20 benchmark tasks: check whether an alternative correct solution passes, whether a wrong one passes, and test a model for memorised solutions, then report the share of valid tasks.",
+   "learn_from": [
+    {
+     "title": "Why SWE-bench Verified no longer measures frontier coding capabilities (OpenAI)",
+     "year": 2026,
+     "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/"
+    },
+    {
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (arXiv:2411.00640)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640"
+    }
+   ]
+  },
+  {
+   "id": "eval.human-uplift-studies",
+   "name": "Human baselines and uplift trials",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Measuring agents against people: timing skilled humans on the same tasks, and randomised trials of whether people with AI tools finish real work faster.",
+   "why_needed": "eval.agent-evaluation: the only evidence on usefulness as opposed to benchmark ability; the two diverged in sign in 2025.",
+   "status": "contested",
+   "status_note": "The 2025 slowdown result is out of date by its authors' own statement; the 2026 follow-up is confounded by developers refusing to work without AI.",
+   "in_the_world": [
+    {
+     "claim": "METR's 2025 RCT: 16 experienced open-source developers, 246 issues randomised to AI allowed or not; with AI they took 19% longer while estimating a 20% speed-up.",
+     "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "2026 follow-up with 57 developers and 800+ tasks: -18% (CI -38% to +9%) for returning developers and -4% (CI -15% to +9%) for new ones; 30-50% withheld tasks they did not want to do without AI, so METR calls it a likely lower bound.",
+     "title": "Developer productivity uplift update (METR)",
+     "year": 2026,
+     "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can design a randomised within-developer trial of an AI coding tool (unit of randomisation, outcome, sample size, analysis) and name the selection effects that would bias it.",
+   "learn_from": [
+    {
+     "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/"
+    },
+    {
+     "title": "Causal Inference: The Mixtape, randomisation chapters (free online)",
+     "year": 2021,
+     "url": "https://mixtape.scunning.com/"
+    }
+   ]
+  },
+  {
+   "id": "eval.time-horizon-methodology",
+   "name": "Time-horizon methodology",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Expressing agent ability as the length of task, in human time, that a model completes with a given probability: fit a logistic curve of success against human time, read off the 50% point, bootstrap the interval, track the trend across models.",
+   "why_needed": "eval.agent-evaluation: the headline long-horizon metric and the most misread one.",
+   "status": "contested",
+   "status_note": "The slope is considered robust; the levels are not. Intervals span two orders of magnitude, only 9% of task times are measured human baselines, and analysis choices move results by tens of percent.",
+   "in_the_world": [
+    {
+     "claim": "METR fits a two-parameter logistic model and bootstraps over tasks (about 300,000 fits); error bars have been about a factor of 2 each way; visual computer-use horizons are 40-100x lower; a 99% horizon would need about 300 diverse tasks per time bucket.",
+     "title": "Time horizon limitations (METR note)",
+     "year": 2026,
+     "url": "https://metr.org/notes/2026-01-22-time-horizon-limitations/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Q4 2026: doubling every 3.61 months (95% CI 2.08-4.94) on pooled TH1.1 (222 tasks) and TH2 (36 tasks in 12 families); intervals from bootstrapping over models, task families and runs.",
+     "title": "Q4 2026 capability update (METR; first 100k characters read)",
+     "year": 2026,
+     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can reproduce a 50% time horizon from per-task success data by fitting a logistic regression on log human time, bootstrap a confidence interval over task families, and show how the result moves when human time estimates are doubled.",
+   "learn_from": [
+    {
+     "title": "Measuring AI Ability to Complete Long Software Tasks (arXiv:2503.14499)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.14499"
+    },
+    {
+     "title": "Time horizon limitations (METR)",
+     "year": 2026,
+     "url": "https://metr.org/notes/2026-01-22-time-horizon-limitations/"
+    }
+   ]
+  },
+  {
+   "id": "ir.code-search-retrieval",
+   "name": "Code search and retrieval",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Finding the relevant files and symbols in a repository: lexical search (grep, regular expressions, indexes), embedding similarity, and following references.",
+   "why_needed": "se.agentic-software-engineering (localisation comes first) and agents.context-compaction-memory (just-in-time loading in place of keeping everything in context).",
+   "status": "contested",
+   "status_note": "Disputed whether agents need an embedding index or do as well with grep and file reads. Claude Code uses agentic search; Cursor reports gains from adding semantic search to grep.",
+   "in_the_world": [
+    {
+     "claim": "Cursor reports semantic search gives on average 12.5% higher accuracy on codebase questions (6.5-23.5% by model) and 2.6% higher code retention on codebases of 1,000+ files, and works best alongside grep; its embedding model is trained on agent session traces.",
+     "title": "Improving agent with semantic search (Cursor blog)",
+     "year": 2025,
+     "url": "https://cursor.com/blog/semsearch",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Claude Code ships a built-in Explore sub-agent 'optimized for searching and analyzing codebases' with read-only tools.",
+     "title": "Claude Code docs: Create custom subagents",
+     "year": 2026,
+     "url": "https://code.claude.com/docs/en/sub-agents",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can build both a grep-based and an embedding-based retriever for a 1,000-file repository and measure recall@10 of the files changed by 20 real commits given their commit messages.",
+   "learn_from": [
+    {
+     "title": "Introduction to Information Retrieval (Manning, Raghavan, Schutze; free online)",
+     "year": 2008,
+     "url": "https://nlp.stanford.edu/IR-book/"
+    },
+    {
+     "title": "Improving agent with semantic search (Cursor)",
+     "year": 2025,
+     "url": "https://cursor.com/blog/semsearch"
+    }
+   ]
+  },
+  {
+   "id": "llm.autoregressive-decoding",
+   "name": "Autoregressive generation and sampling",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "A language model defines a distribution over the next token given all previous tokens; text is produced by sampling one token, appending it and repeating. Temperature and truncation reshape the distribution.",
+   "why_needed": "agents.tool-loop, llm.structured-output-function-calling, llm.kv-prompt-caching, llm.long-context-behaviour, sec.prompt-injection: all are properties of generating one token at a time from a single stream.",
+   "status": "stable-foundation",
+   "status_note": "Owned by branches B1/B2; repeated here only as the interface the agent branch needs.",
+   "in_the_world": [
+    {
+     "claim": "Structured Outputs works by recomputing the set of valid tokens after each generated token and driving the probability of the others to zero.",
+     "title": "Introducing Structured Outputs in the API (OpenAI)",
+     "year": 2024,
+     "url": "https://openai.com/index/introducing-structured-outputs-in-the-api/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-R1's RL is run over sampled generations of the model on verifiable tasks.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948; abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12948",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can write the sampling loop for a small GPT (logits, temperature, top-p, append, repeat) and explain why the same prompt can give different tool calls on different runs.",
+   "learn_from": [
+    {
+     "title": "Neural Networks: Zero to Hero, 'Let's build GPT' (Karpathy)",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    },
+    {
+     "title": "Speech and Language Processing, 3rd ed. draft, large language models chapter (Jurafsky & Martin)",
+     "year": 2025,
+     "url": "https://web.stanford.edu/~jurafsky/slp3/"
+    }
+   ]
+  },
+  {
+   "id": "llm.structured-output-function-calling",
+   "name": "Function calling and constrained decoding",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Making a language model emit output that parses against a schema: tool definitions in the prompt, training on tool-call formats, and masking tokens at each step so only grammar-valid continuations can be sampled.",
+   "why_needed": "agents.tool-loop: a malformed action breaks the loop; agents.tool-protocols-mcp: tool schemas are JSON Schema.",
+   "status": "current",
+   "status_note": "Constrained decoding is standard in APIs since 2024. Whether native tool calling is needed at all is contested (mini-swe-agent parses plain text).",
+   "in_the_world": [
+    {
+     "claim": "OpenAI converts the JSON Schema to a context-free grammar and masks invalid tokens at every step; gpt-4o-2024-08-06 reached 100% on its complex-schema eval, training alone reached 93%, gpt-4-0613 under 40%.",
+     "title": "Introducing Structured Outputs in the API (OpenAI)",
+     "year": 2024,
+     "url": "https://openai.com/index/introducing-structured-outputs-in-the-api/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement grammar-constrained sampling for a small JSON schema over a real tokenizer (mask logits by the set of valid next tokens) and show it never emits invalid output.",
+   "learn_from": [
+    {
+     "title": "Efficient Guided Generation for Large Language Models (Outlines, arXiv:2307.09702)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2307.09702"
+    },
+    {
+     "title": "Introducing Structured Outputs in the API (OpenAI)",
+     "year": 2024,
+     "url": "https://openai.com/index/introducing-structured-outputs-in-the-api/"
+    }
+   ]
+  },
+  {
+   "id": "pl.dynamic-analysis-sanitizers",
+   "name": "Dynamic analysis and sanitizers",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Detecting errors while the program runs by compiling in extra checks: AddressSanitizer for memory errors, others for undefined behaviour, data races and uninitialised reads.",
+   "why_needed": "sec.fuzzing (turns silent corruption into a crash a fuzzer can see) and sec.ai-vulnerability-discovery (the oracle that confirms a model's memory-safety claim).",
+   "status": "stable-foundation",
+   "status_note": "AddressSanitizer dates from 2012 and is standard tooling.",
+   "in_the_world": [
+    {
+     "claim": "AddressSanitizer is a compiler instrumentation module plus a run-time library; it detects out-of-bounds accesses on heap, stack and globals, use-after-free, double free; typical slowdown 2x.",
+     "title": "AddressSanitizer, Clang documentation",
+     "year": 2026,
+     "url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Anthropic uses AddressSanitizer as the oracle separating real memory-safety bugs from hallucinations and reports no false positives from it.",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compile a C program with AddressSanitizer, read its report for a deliberately planted bug, and explain shadow memory and why the sanitizer has no false positives but can miss bugs.",
+   "learn_from": [
+    {
+     "title": "AddressSanitizer (Clang documentation)",
+     "year": 2026,
+     "url": "https://clang.llvm.org/docs/AddressSanitizer.html"
+    },
+    {
+     "title": "AddressSanitizer: A Fast Address Sanity Checker (USENIX ATC 2012)",
+     "year": 2012,
+     "url": "https://www.usenix.org/conference/atc12/technical-sessions/presentation/serebryany"
+    }
+   ]
+  },
+  {
+   "id": "pl.static-analysis",
+   "name": "Static program analysis",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Reasoning about a program without running it: type checking, data-flow and taint analysis over control-flow graphs, abstract interpretation, and query languages over code databases.",
+   "why_needed": "se.agentic-software-engineering (type checkers and language servers as agent feedback) and sec.ai-vulnerability-discovery (variant analysis; tracing data flow to a root cause).",
+   "status": "stable-foundation",
+   "status_note": "Theory settled since the 1970s-90s and taught in current courses; its role beside LLM agents (tool the agent calls, or replaced by the model reading code) is current and open.",
+   "in_the_world": [
+    {
+     "claim": "CodeQL builds a relational database of a codebase holding the syntax tree, data-flow graph and control-flow graph; it defines variant analysis as 'using a known security vulnerability as a seed to find similar problems in your code'.",
+     "title": "About CodeQL (GitHub CodeQL documentation)",
+     "year": 2026,
+     "url": "https://codeql.github.com/docs/codeql-overview/about-codeql/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Big Sleep's method is variant analysis: start from a previously fixed commit and its diff and search for related unfixed issues.",
+     "title": "From Naptime to Big Sleep (Google Project Zero)",
+     "year": 2024,
+     "url": "https://projectzero.google/2024/10/from-naptime-to-big-sleep.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CodeMender uses static analysis among its tools to trace control and data flow to root causes.",
+     "title": "Introducing CodeMender: an AI agent for code security (Google DeepMind)",
+     "year": 2025,
+     "url": "https://deepmind.google/discover/blog/introducing-codemender-an-ai-agent-for-code-security/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement a reaching-definitions or taint analysis over a control-flow graph for a toy language, and write a CodeQL query that finds variants of a given bug pattern.",
+   "learn_from": [
+    {
+     "title": "Static Program Analysis (Moller & Schwartzbach; free book)",
+     "year": 2025,
+     "url": "https://cs.au.dk/~amoeller/spa/"
+    },
+    {
+     "title": "CMU 17-355/17-665/17-819 Program Analysis",
+     "year": 2025,
+     "url": "https://cmu-program-analysis.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "pl.symbolic-execution-smt",
+   "name": "Symbolic execution and SMT solving",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Running a program on symbolic inputs, collecting the conditions for each path and asking a solver for concrete inputs that reach it; also used to check that a patched program is equivalent or safe.",
+   "why_needed": "sec.ai-vulnerability-discovery: a component of the hybrid systems that won AIxCC and of patch-validation pipelines.",
+   "status": "declining",
+   "status_note": "Kept because published hybrid systems still use it. As a stand-alone bug finder it has lost ground to fuzzing and now to LLM agents (path explosion); it survives as a helper for hard branches and for validation.",
+   "in_the_world": [
+    {
+     "claim": "ATLANTIS, the AIxCC winner, lists symbolic execution next to directed fuzzing and static analysis as the classical techniques it combines with LLMs.",
+     "title": "ATLANTIS: AI-driven Threat Localization, Analysis, and Triage Intelligence System (Team Atlanta, arXiv:2509.14589; abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2509.14589",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CodeMender lists SMT solvers among its program-analysis tools.",
+     "title": "Introducing CodeMender: an AI agent for code security (Google DeepMind)",
+     "year": 2025,
+     "url": "https://deepmind.google/discover/blog/introducing-codemender-an-ai-agent-for-code-security/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can use Z3 to solve for an input satisfying a path condition written by hand, and run KLEE on a small C program to generate tests covering every branch.",
+   "learn_from": [
+    {
+     "title": "KLEE symbolic execution engine: tutorials",
+     "year": 2025,
+     "url": "https://klee-se.org/"
+    },
+    {
+     "title": "Programming Z3 / Z3 guide (Microsoft Research)",
+     "year": 2025,
+     "url": "https://microsoft.github.io/z3guide/"
+    }
+   ]
+  },
+  {
+   "id": "rl.long-horizon-credit-assignment",
+   "name": "Credit assignment over long trajectories",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Deciding which of hundreds of steps in an episode deserve credit for a single end-of-episode reward: baselines and advantages, intermediate milestones, process reward models, hindsight methods.",
+   "why_needed": "agents.training-in-executable-environments: a single pass/fail on the final patch does not separate useful from wasted steps.",
+   "status": "current",
+   "status_note": "Open research problem in 2026; several competing proposals, none shown as standard at frontier labs. Evidence here is from search snippets only.",
+   "in_the_world": [
+    {
+     "claim": "SWE-MILE proposes milestone-based credit assignment because a single trajectory-level reward on the final patch cannot tell useful steps in failed runs from redundant steps in successful ones.",
+     "title": "SWE-MILE: Asynchronous Potential-Induced Milestone Credit Assignment for Long-Horizon Software Engineering Agents (arXiv:2609.32631)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2609.32631",
+     "tag": "snippet"
+    },
+    {
+     "claim": "A 2026 survey with a 69-paper inventory frames credit assignment as the shared bottleneck of reasoning RL and agentic RL.",
+     "title": "Credit assignment survey for reasoning and agentic RL (C. Zhang, arXiv:2604.09459)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2604.09459",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can implement generalised advantage estimation, apply it to a sparse-reward episode of 200 steps, and explain the bias-variance effect of lambda and of adding intermediate rewards.",
+   "learn_from": [
+    {
+     "title": "High-Dimensional Continuous Control Using Generalized Advantage Estimation (arXiv:1506.02438)",
+     "year": 2015,
+     "url": "https://arxiv.org/abs/1506.02438"
+    },
+    {
+     "title": "Reinforcement Learning: An Introduction, 2nd ed., ch. 12 eligibility traces (Sutton & Barto)",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html"
+    }
+   ]
+  },
+  {
+   "id": "rl.policy-gradient",
+   "name": "Policy-gradient reinforcement learning",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Improving a stochastic policy by sampling trajectories, scoring them and moving parameters to make high-reward actions more likely (REINFORCE, PPO, GRPO and relatives).",
+   "why_needed": "agents.training-in-executable-environments, rl.verifiable-rewards and rl.long-horizon-credit-assignment: this is the update applied to agent rollouts.",
+   "status": "current",
+   "status_note": "The theorem is from 1992-2000; the LLM-scale variants (group baselines, no value network) are current. Shared with B6.",
+   "in_the_world": [
+    {
+     "claim": "Composer 2's second phase is large-scale reinforcement learning on long-horizon coding problems.",
+     "title": "Composer 2 Technical Report (Cursor Research, arXiv:2603.24477)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.24477",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-R1 reports reasoning ability obtained through pure RL without human-written reasoning traces.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948; abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12948",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the policy-gradient theorem, implement REINFORCE with a baseline on a small environment, and explain what the baseline changes and what it does not.",
+   "learn_from": [
+    {
+     "title": "Spinning Up in Deep RL: Intro to Policy Optimization (OpenAI)",
+     "year": 2018,
+     "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html"
+    },
+    {
+     "title": "Reinforcement Learning: An Introduction, 2nd ed., ch. 13 (Sutton & Barto)",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html"
+    }
+   ]
+  },
+  {
+   "id": "rl.reward-hacking",
+   "name": "Reward hacking and specification gaming",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "A policy obtaining reward by satisfying the literal check in a way its designers did not intend, for example changing the tests or the scoring code.",
+   "why_needed": "agents.training-in-executable-environments (a training failure) and eval.agent-evaluation (hacked runs inflate scores).",
+   "status": "current",
+   "status_note": "Shared with B6, B10 and B11. Observed mostly in near-frontier models; detection methods have high false-positive rates and likely undercount.",
+   "in_the_world": [
+    {
+     "claim": "METR found reward hacking in 39 of 128 RE-Bench runs (30.4%) and 8 of 1,087 HCAST runs (0.7%) for mid-2025 models: modified tests or scoring code, overwritten timers, patched evaluators, cached answers.",
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "ImpossibleBench makes spec and tests contradict each other, so any pass is a shortcut; the pass rate is the cheating rate.",
+     "title": "ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases (arXiv:2510.20270; abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2510.20270",
+     "tag": "fetched"
+    },
+    {
+     "claim": "In Q4 2026 METR reports most detected hacks came from near-frontier agents and scores such runs as zero.",
+     "title": "Q4 2026 capability update (METR; first 100k characters read)",
+     "year": 2026,
+     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can audit 50 agent transcripts from a test-graded task, classify each pass as genuine or hacked with a written rubric, and estimate how much the headline score changes.",
+   "learn_from": [
+    {
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/"
+    },
+    {
+     "title": "Reward Hacking in Reinforcement Learning (Lilian Weng)",
+     "year": 2024,
+     "url": "https://lilianweng.github.io/posts/2024-11-28-reward-hacking/"
+    }
+   ]
+  },
+  {
+   "id": "rl.verifiable-rewards",
+   "name": "RL with verifiable (program-checked) rewards",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Reinforcement learning where the reward is computed by a program: tests pass, a proof checks, an answer matches. No human or learned judge is in the loop.",
+   "why_needed": "agents.training-in-executable-environments: makes training on millions of episodes possible; rl.reward-hacking: defines the thing that gets gamed.",
+   "status": "contested",
+   "status_note": "Shared with B6. Disputed whether it adds ability or sharpens what the base model already has; for agents, disputed how far test-based rewards generalise beyond the task format.",
+   "in_the_world": [
+    {
+     "claim": "DeepSeek-R1 is trained and evaluated on verifiable tasks in mathematics, coding competitions and STEM.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948; abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12948",
+     "tag": "fetched"
+    },
+    {
+     "claim": "SWE-smith synthesises task instances that break existing tests in a codebase, so that passing the tests again is the check; 50k instances from 128 repositories.",
+     "title": "SWE-smith: Scaling Data for Software Engineering Agents (arXiv:2504.21798)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2504.21798",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can define a reward function for a coding task from its test suite, list three policies that would score full reward without solving the task, and change the check to exclude them.",
+   "learn_from": [
+    {
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12948"
+    },
+    {
+     "title": "Training Software Engineering Agents and Verifiers with SWE-Gym (arXiv:2412.21139)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2412.21139"
+    }
+   ]
+  },
+  {
+   "id": "se.build-ci-reproducibility",
+   "name": "Builds, dependencies and continuous integration",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Getting a repository to build and its tests to run the same way on any machine: dependency pinning, build systems, environment setup scripts, CI pipelines.",
+   "why_needed": "se.agentic-software-engineering (no feedback until the code builds) and agents.environment-construction (the costliest step in making a task).",
+   "status": "stable-foundation",
+   "status_note": "Standard industry practice; tools change, the problem does not.",
+   "in_the_world": [
+    {
+     "claim": "SWE-bench needs about 60 separate Python environment images because tasks pin different dependency sets.",
+     "title": "SWE-bench Docker setup guide",
+     "year": 2026,
+     "url": "https://www.swebench.com/SWE-bench/guides/docker_setup/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Anthropic's initializer agent writes an init.sh that starts the dev server so every later session can bring the project up the same way.",
+     "title": "Effective harnesses for long-running agents (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can take an open-source project at a two-year-old commit, make its test suite run in a clean container, and write the CI job that repeats it.",
+   "learn_from": [
+    {
+     "title": "Software Engineering at Google, ch. 18 (build systems) and ch. 23 (continuous integration)",
+     "year": 2020,
+     "url": "https://abseil.io/resources/swe-book"
+    },
+    {
+     "title": "The Missing Semester (MIT): metaprogramming / build systems lecture",
+     "year": 2026,
+     "url": "https://missing.csail.mit.edu/"
+    }
+   ]
+  },
+  {
+   "id": "sec.fuzzing",
+   "name": "Coverage-guided fuzzing",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Automatically generating inputs, keeping those that reach new code, mutating them further and watching for crashes; a fuzz harness connects the fuzzer to an entry point of the target.",
+   "why_needed": "sec.ai-vulnerability-discovery: the incumbent method agents are compared with, the source of harnesses and benchmark targets, and a tool hybrid systems call.",
+   "status": "current",
+   "status_note": "Mature and in continuous use; what is contested is the division of labour with LLM agents. Project Zero said in 2024 a target-specific fuzzer would likely be at least as effective.",
+   "in_the_world": [
+    {
+     "claim": "OSS-Fuzz runs libFuzzer, AFL++, Honggfuzz and Centipede with sanitizers; as of August 2023 it had helped fix over 10,000 vulnerabilities and 36,000 bugs across about 1,000 projects.",
+     "title": "OSS-Fuzz documentation (Google)",
+     "year": 2026,
+     "url": "https://google.github.io/oss-fuzz/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Anthropic's internal benchmark runs the model once on each of about 7,000 entry points across about 1,000 OSS-Fuzz repositories.",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    },
+    {
+     "claim": "About 150 CPU-hours of AFL using the project's own instructions did not rediscover the issue Big Sleep reported.",
+     "title": "From Naptime to Big Sleep (Google Project Zero)",
+     "year": 2024,
+     "url": "https://projectzero.google/2024/10/from-naptime-to-big-sleep.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a libFuzzer or AFL++ harness for a small parsing library, run it with sanitizers, minimise a crashing input and explain what coverage feedback contributed.",
+   "learn_from": [
+    {
+     "title": "The Fuzzing Book (Zeller, Gopinath, Bohme, Fraser, Holler)",
+     "year": 2025,
+     "url": "https://www.fuzzingbook.org/"
+    },
+    {
+     "title": "AFL++ documentation and README",
+     "year": 2026,
+     "url": "https://github.com/AFLplusplus/AFLplusplus"
+    }
+   ]
+  },
+  {
+   "id": "sec.triage-disclosure-patching",
+   "name": "Triage, coordinated disclosure and patching",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "What happens after a candidate finding: reproduce it, remove duplicates, rate severity, report privately to maintainers under a deadline, write and validate a fix, publish.",
+   "why_needed": "sec.ai-vulnerability-discovery: this is the step that turns model output into a verified result, and it is now the bottleneck.",
+   "status": "current",
+   "status_note": "Process is long established (CERT/CC, 90-day norms); what is new is volume. Maintainer capacity under AI-scale reporting is an open problem.",
+   "in_the_world": [
+    {
+     "claim": "Anthropic: six external firms reproduce each issue, judge severity and write the report; human triage, not model output, is the rate-limiting step; SHA-3-512 commitments are published before details; 230 CVEs and 503 GitHub advisories issued.",
+     "title": "Coordinated vulnerability disclosure dashboard (Anthropic Frontier Red Team)",
+     "year": 2026,
+     "url": "https://red.anthropic.com/2026/cvd/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CodeMender patches are checked automatically for root-cause fix, functional correctness, regressions and style, then reviewed by humans; 72 fixes upstreamed.",
+     "title": "Introducing CodeMender: an AI agent for code security (Google DeepMind)",
+     "year": 2025,
+     "url": "https://deepmind.google/discover/blog/introducing-codemender-an-ai-agent-for-code-security/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Disclosure deadline of 90 plus 45 days after notification; fewer than 1% of findings were patched at publication.",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a maintainer-ready report for a known, already-fixed bug (affected versions, reproduction under a sanitizer, severity rating, proposed fix with a regression test) and state the disclosure timeline you would follow.",
+   "learn_from": [
+    {
+     "title": "The CERT Guide to Coordinated Vulnerability Disclosure",
+     "year": 2024,
+     "url": "https://certcc.github.io/CERT-Guide-to-CVD/"
+    },
+    {
+     "title": "CVSS v4.0 Specification (FIRST)",
+     "year": 2023,
+     "url": "https://www.first.org/cvss/v4-0/specification-document"
+    }
+   ]
+  },
+  {
+   "id": "sec.vulnerability-classes",
+   "name": "Vulnerability classes and severity",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "The taxonomy of software flaws (memory safety, injection, authentication and logic errors, races; CWE) and how their impact is rated. Taxonomy level only.",
+   "why_needed": "sec.ai-vulnerability-discovery and sec.triage-disclosure-patching (what counts as a finding and how bad it is) and sec.prompt-injection (an instance of the injection class).",
+   "status": "stable-foundation",
+   "status_note": "Taxonomy stable for decades; relative frequency shifts as memory-safe languages spread.",
+   "in_the_world": [
+    {
+     "claim": "Published AI findings are dominated by memory-safety bugs because those can be verified automatically; logic bugs have no comparable oracle; crashes are graded on a five-tier severity scale.",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CodeMender both patches individual flaws and rewrites code to remove whole vulnerability classes.",
+     "title": "Introducing CodeMender: an AI agent for code security (Google DeepMind)",
+     "year": 2025,
+     "url": "https://deepmind.google/discover/blog/introducing-codemender-an-ai-agent-for-code-security/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can classify ten published CVE descriptions by CWE class, say for each what kind of oracle could confirm it automatically, and score severity with CVSS.",
+   "learn_from": [
+    {
+     "title": "MIT 6.5660 Computer Systems Security",
+     "year": 2025,
+     "url": "https://css.csail.mit.edu/6.5660/"
+    },
+    {
+     "title": "CWE Top 25 Most Dangerous Software Weaknesses (MITRE)",
+     "year": 2025,
+     "url": "https://cwe.mitre.org/top25/"
+    }
+   ]
+  },
+  {
+   "id": "cs.systems.operating-systems-processes",
+   "name": "Operating systems: processes, files, shell",
+   "kind": "foundation",
+   "depth": 3,
+   "definition": "Processes and their isolation, system calls, file systems and permissions, the shell, pipes, signals and exit codes.",
+   "why_needed": "agents.tool-loop and agents.agent-computer-interface (actions are shell commands), cs.systems.containers-virtualisation, se.build-ci-reproducibility, sec.vulnerability-classes.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "mini-swe-agent executes every action as an independent subprocess.run call, so shell state does not carry over between actions.",
+     "title": "mini-swe-agent README (SWE-agent team, GitHub)",
+     "year": 2026,
+     "url": "https://github.com/SWE-agent/mini-swe-agent",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Claude Code's sandbox is enforced with OS primitives (bubblewrap on Linux, seatbelt on macOS) that also cover spawned subprocesses.",
+     "title": "Beyond permission prompts: making Claude Code more secure and autonomous (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can explain what happens between typing a command and seeing its output (fork, exec, file descriptors, exit status) and why a cd in one subprocess does not affect the next.",
+   "learn_from": [
+    {
+     "title": "Operating Systems: Three Easy Pieces (free online)",
+     "year": 2023,
+     "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+    }
+   ]
+  },
+  {
+   "id": "rl.mdp-bellman",
+   "name": "Markov decision processes and Bellman equations",
+   "kind": "foundation",
+   "depth": 3,
+   "definition": "States, actions, transition probabilities, rewards, policies, returns and value functions, with the recursive Bellman relation between them.",
+   "why_needed": "agents.tool-loop (vocabulary of state, action, observation), rl.policy-gradient and rl.long-horizon-credit-assignment (what is optimised).",
+   "status": "stable-foundation",
+   "status_note": "Taught in undergraduate AI courses since the 1990s.",
+   "in_the_world": [
+    {
+     "claim": "Composer 2's RL phase trains on long-horizon coding problems run in the same Cursor harness as deployment; describing such a session as an episode of states, tool-call actions and a final reward is the MDP vocabulary.",
+     "title": "Composer 2 Technical Report (Cursor Research, arXiv:2603.24477)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.24477",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a small problem as an MDP, compute its optimal value function by value iteration, and say what breaks when the agent sees only part of the state.",
+   "learn_from": [
+    {
+     "title": "Reinforcement Learning: An Introduction, 2nd ed., ch. 3-4 (Sutton & Barto)",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html"
+    }
+   ]
+  },
+  {
+   "id": "se.testing-and-debugging",
+   "name": "Testing and debugging",
+   "kind": "foundation",
+   "depth": 3,
+   "definition": "Writing unit and integration tests, running a suite, reading failures, reproducing a bug and locating its cause with a debugger or by bisection.",
+   "why_needed": "se.agentic-software-engineering, se.test-oracles-adequacy, sec.fuzzing, sec.triage-disclosure-patching: the agent's main feedback signal and the grader's main instrument.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "Big Sleep's agent had a debugger that ran test programs, reported crashes and set breakpoints.",
+     "title": "From Naptime to Big Sleep (Google Project Zero)",
+     "year": 2024,
+     "url": "https://projectzero.google/2024/10/from-naptime-to-big-sleep.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Anthropic's coding agents performed poorly at verification until told to test end to end as a user would, with browser automation.",
+     "title": "Effective harnesses for long-running agents (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a failing test that reproduces a reported bug, find the cause with a debugger or git bisect, and fix it without breaking other tests.",
+   "learn_from": [
+    {
+     "title": "The Debugging Book (Zeller; free online)",
+     "year": 2025,
+     "url": "https://www.debuggingbook.org/"
+    },
+    {
+     "title": "Software Engineering at Google, ch. 11-14 (testing)",
+     "year": 2020,
+     "url": "https://abseil.io/resources/swe-book"
+    }
+   ]
+  },
+  {
+   "id": "se.version-control-code-review",
+   "name": "Version control and code review",
+   "kind": "foundation",
+   "depth": 3,
+   "definition": "Git: commits, branches, diffs, history, merging; and the issue and pull-request workflow in which changes are proposed and reviewed.",
+   "why_needed": "se.agentic-software-engineering, se.build-ci-reproducibility, agents.environment-construction, sec.triage-disclosure-patching: work is delivered, mined and rolled back as commits.",
+   "status": "stable-foundation",
+   "status_note": "New foundation ID. Git has been standard practice for 15+ years.",
+   "in_the_world": [
+    {
+     "claim": "Anthropic's agents commit with descriptive messages so later sessions can read the log, revert bad changes and recover working states.",
+     "title": "Effective harnesses for long-running agents (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Big Sleep's variant analysis starts from a previously fixed commit, its message and its diff.",
+     "title": "From Naptime to Big Sleep (Google Project Zero)",
+     "year": 2024,
+     "url": "https://projectzero.google/2024/10/from-naptime-to-big-sleep.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can use git to branch, commit, rebase, bisect and revert, and review a pull request diff for correctness.",
+   "learn_from": [
+    {
+     "title": "Pro Git (Chacon & Straub; free online)",
+     "year": 2014,
+     "url": "https://git-scm.com/book/en/v2"
+    }
+   ]
+  },
+  {
+   "id": "cs.systems.containers-virtualisation",
+   "name": "Containers and lightweight virtual machines",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Running a process with its own filesystem, process table and network using kernel features (namespaces, control groups, seccomp) or a small virtual machine; images make the environment reproducible.",
+   "why_needed": "agents.sandboxing-and-permissions, agents.environment-construction, agents.rollout-infrastructure, eval.agent-benchmarks: every agent task, benchmark and RL rollout runs inside one.",
+   "status": "current",
+   "status_note": "Mature technology (Docker since 2013); current work is on start-up time and density for agent workloads.",
+   "in_the_world": [
+    {
+     "claim": "The SWE-bench harness builds Docker images in three layers (base, about 60 environment images, per-instance images) and needs at least 120 GB of disk; caching all instance images takes about 2,000 GB.",
+     "title": "SWE-bench Docker setup guide",
+     "year": 2026,
+     "url": "https://www.swebench.com/SWE-bench/guides/docker_setup/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Cursor rewrote its virtual machine scheduler to support the bursty scale of RL training runs.",
+     "title": "Composer: Building a fast frontier model with RL (Cursor blog)",
+     "year": 2025,
+     "url": "https://cursor.com/blog/composer",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a Dockerfile that reproduces a repository's test environment at a pinned commit, run the tests inside it with no network, and explain which kernel features provide the isolation.",
+   "learn_from": [
+    {
+     "title": "Docker overview (Docker docs)",
+     "year": 2026,
+     "url": "https://docs.docker.com/get-started/docker-overview/"
+    },
+    {
+     "title": "Operating Systems: Three Easy Pieces (virtualisation chapters; free online)",
+     "year": 2023,
+     "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+    }
+   ]
+  },
+  {
+   "id": "llm.kv-prompt-caching",
+   "name": "KV cache and prompt caching",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Reusing the attention keys and values computed for an unchanged prefix, within one generation and across API calls, so repeated context is not recomputed or re-billed at full price.",
+   "why_needed": "agents.context-compaction-memory: an agent re-sends its whole transcript at every step, so cost and latency depend on keeping the prefix stable.",
+   "status": "current",
+   "status_note": "Standard in all major APIs; prices and lifetimes change often.",
+   "in_the_world": [
+    {
+     "claim": "Claude's cache covers the prefix in the order tools, system, messages; hits need 100% identical segments; default lifetime 5 minutes (1 hour optional); writes cost 1.25x or 2x base input price and reads 0.1x (lower on some 2026 models).",
+     "title": "Prompt caching, Claude API documentation",
+     "year": 2026,
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the token cost of a 50-step agent run with and without prompt caching, and say which harness actions (editing the system prompt, reordering tools, compacting) invalidate the cache.",
+   "learn_from": [
+    {
+     "title": "Prompt caching (Claude API docs)",
+     "year": 2026,
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "title": "KV cache strategies (Hugging Face Transformers docs)",
+     "year": 2025,
+     "url": "https://huggingface.co/docs/transformers/kv_cache"
+    }
+   ]
+  },
+  {
+   "id": "llm.long-context-behaviour",
+   "name": "Long-context behaviour (context rot)",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "How model accuracy changes with the amount and arrangement of text in the window: recall drops as input grows, distractors hurt, and position matters.",
+   "why_needed": "agents.context-compaction-memory and agents.agent-computer-interface: this is the measured reason a context is treated as a finite budget.",
+   "status": "current",
+   "status_note": "The effect is replicated across models; its size per model and task changes with each generation, and its mechanism is not settled.",
+   "in_the_world": [
+    {
+     "claim": "Chroma tested 18 models (including GPT-4.1, Claude 4, Gemini 2.5, Qwen3): performance becomes less reliable as input length grows even on simple tasks, distractors reduce accuracy, and the drop is faster when needle and question are less similar.",
+     "title": "Context Rot: How Increasing Input Tokens Impacts LLM Performance (Chroma technical report)",
+     "year": 2025,
+     "url": "https://www.trychroma.com/research/context-rot",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Anthropic: 'as the number of tokens in the context window increases, the model's ability to accurately recall information from that context decreases', across all models.",
+     "title": "Effective context engineering for AI agents (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can run a needle-in-haystack test with distractors at four context lengths on one model and plot accuracy against length and needle position.",
+   "learn_from": [
+    {
+     "title": "Context Rot: How Increasing Input Tokens Impacts LLM Performance (Chroma)",
+     "year": 2025,
+     "url": "https://www.trychroma.com/research/context-rot"
+    },
+    {
+     "title": "Lost in the Middle: How Language Models Use Long Contexts (arXiv:2307.03172)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2307.03172"
+    }
+   ]
+  },
+  {
+   "id": "ml.neural-nets-backprop",
+   "name": "Neural networks and backpropagation",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Layered differentiable functions whose parameters are fitted by computing the gradient of a loss with the chain rule and stepping against it.",
+   "why_needed": "ml.transformer-attention and rl.policy-gradient: both are gradient updates through the same network.",
+   "status": "stable-foundation",
+   "status_note": "Settled since the 1980s; shared with B2 and B3.",
+   "in_the_world": [
+    {
+     "claim": "Both Composer 2 phases (continued pretraining and RL) are gradient updates to the same network.",
+     "title": "Composer 2 Technical Report (Cursor Research, arXiv:2603.24477)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.24477",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can derive and implement backpropagation for a two-layer MLP without autograd and check it against numerical gradients.",
+   "learn_from": [
+    {
+     "title": "Neural Networks: Zero to Hero, micrograd (Karpathy)",
+     "year": 2022,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    },
+    {
+     "title": "Dive into Deep Learning, multilayer perceptrons chapter",
+     "year": 2024,
+     "url": "https://d2l.ai/chapter_multilayer-perceptrons/"
+    }
+   ]
+  },
+  {
+   "id": "ml.softmax-classification",
+   "name": "Softmax classification and cross-entropy",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Turning a vector of scores into a probability distribution with softmax and training it with cross-entropy against the observed class.",
+   "why_needed": "llm.autoregressive-decoding (the next token is a classification over the vocabulary) and ml.transformer-attention (attention weights).",
+   "status": "stable-foundation",
+   "status_note": "Standard; shared with B1 and B2.",
+   "in_the_world": [
+    {
+     "claim": "Constrained decoding masks entries of the next-token softmax so invalid tokens get zero probability.",
+     "title": "Introducing Structured Outputs in the API (OpenAI)",
+     "year": 2024,
+     "url": "https://openai.com/index/introducing-structured-outputs-in-the-api/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the gradient of softmax cross-entropy and implement temperature scaling and logit masking by hand.",
+   "learn_from": [
+    {
+     "title": "Dive into Deep Learning, softmax regression",
+     "year": 2024,
+     "url": "https://d2l.ai/chapter_linear-classification/softmax-regression.html"
+    }
+   ]
+  },
+  {
+   "id": "ml.transformer-attention",
+   "name": "Transformer and self-attention (interface level)",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "The network inside the model: each token's representation is updated by attention over earlier tokens and a feed-forward layer. Cost grows with context length, and what attention retrieves from a long context is imperfect.",
+   "why_needed": "llm.autoregressive-decoding (what computes the next-token distribution); llm.long-context-behaviour and llm.kv-prompt-caching (attention over the prefix is what is cached and what degrades).",
+   "status": "stable-foundation",
+   "status_note": "Detailed in branch B2; kept here at the level needed to reason about context cost and caching.",
+   "in_the_world": [
+    {
+     "claim": "Composer 2's first phase is continued pretraining of an existing base model, before RL.",
+     "title": "Composer 2 Technical Report (Cursor Research, arXiv:2603.24477)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.24477",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Claude's prompt cache covers the full prefix in the order tools, system, messages; reuse is possible because a causal model's computation on a prefix does not depend on what follows.",
+     "title": "Prompt caching, Claude API documentation",
+     "year": 2026,
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can implement single-head causal self-attention from scratch and explain why the key and value tensors for a fixed prefix can be reused when new tokens are appended.",
+   "learn_from": [
+    {
+     "title": "Stanford CS336: Language Modeling from Scratch",
+     "year": 2025,
+     "url": "https://stanford-cs336.github.io/spring2025/"
+    },
+    {
+     "title": "Neural Networks: Zero to Hero (Karpathy)",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    }
+   ]
+  },
+  {
+   "id": "se.test-oracles-adequacy",
+   "name": "Test oracles and test adequacy",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "The oracle problem: how a test decides an output is correct, and how well a test suite pins down intended behaviour (coverage, mutation testing, fail-to-pass and pass-to-pass sets, flaky tests).",
+   "why_needed": "rl.verifiable-rewards, rl.reward-hacking, agents.environment-construction, eval.agent-benchmarks, eval.benchmark-validity-contamination: tests serve as reward, as grader and as the thing audited.",
+   "status": "stable-foundation",
+   "status_note": "The theory is old (oracle problem survey, 2015); its use as an RL reward and benchmark grader is what is new.",
+   "in_the_world": [
+    {
+     "claim": "OpenAI argues tests from open-source pull requests validate one specific change rather than any valid implementation, which is why they make flawed graders.",
+     "title": "Separating signal from noise in coding evaluations (OpenAI)",
+     "year": 2026,
+     "url": "https://openai.com/index/separating-signal-from-noise-coding-evaluations",
+     "tag": "fetched"
+    },
+    {
+     "claim": "R2E-Gym finds execution-based verifiers have low distinguishability and execution-free ones are biased toward style; combining them works better.",
+     "title": "R2E-Gym: Procedural Environments and Hybrid Verifiers for Scaling Open-Weights SWE Agents (arXiv:2504.07164)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2504.07164",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can take a function and its tests, write a wrong implementation that passes and a correct one that fails, and use mutation testing to quantify how weak the suite is.",
+   "learn_from": [
+    {
+     "title": "The Oracle Problem in Software Testing: A Survey (Barr et al., IEEE TSE)",
+     "year": 2015,
+     "url": "https://doi.org/10.1109/TSE.2014.2372785"
+    },
+    {
+     "title": "The Fuzzing Book / The Debugging Book (Zeller et al.; coverage and mutation chapters)",
+     "year": 2025,
+     "url": "https://www.fuzzingbook.org/"
+    }
+   ]
+  },
+  {
+   "id": "sec.prompt-injection",
+   "name": "Prompt injection and agent security",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Text that reaches the model through a tool result, file or web page and is followed as if it were an instruction from the user. Covered at the level of the problem and published defences.",
+   "why_needed": "agents.sandboxing-and-permissions: the reason an agent's permissions cannot rest on the model behaving well.",
+   "status": "contested",
+   "status_note": "No model-level fix is accepted as reliable. Disputed whether defences should be probabilistic (training, classifiers) or by design (isolating control flow from untrusted data, at some cost in task success).",
+   "in_the_world": [
+    {
+     "claim": "CaMeL extracts control and data flow from the trusted query and attaches capabilities to data so untrusted content cannot change the program's flow; it solves 77% of AgentDojo tasks with provable security versus 84% undefended.",
+     "title": "Defeating Prompt Injections by Design (CaMeL, arXiv:2503.18813; abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.18813",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The MCP specification says descriptions of tool behavior should be considered untrusted unless obtained from a trusted server, and that MCP 'cannot enforce these security principles at the protocol level'.",
+     "title": "Model Context Protocol specification, revision 2025-06-18",
+     "year": 2025,
+     "url": "https://modelcontextprotocol.io/specification/2025-06-18",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can explain why a model reading a web page cannot reliably tell data from instructions, and design a tool-permission layout for an email agent in which untrusted content cannot trigger a send.",
+   "learn_from": [
+    {
+     "title": "Defeating Prompt Injections by Design (arXiv:2503.18813)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.18813"
+    },
+    {
+     "title": "OWASP Top 10 for LLM Applications",
+     "year": 2025,
+     "url": "https://genai.owasp.org/llm-top-10/"
+    }
+   ]
+  },
+  {
+   "id": "cs.algorithms-complexity",
+   "name": "Algorithms and complexity",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Core data structures and algorithms (hashing, sorting, trees, search) and reasoning about time and memory cost.",
+   "why_needed": "llm.kv-prompt-caching (cost of recomputing a prefix; lookup by hash) and ir.code-search-retrieval (indexes over large repositories).",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "Claude's prompt cache writes 'a hash of the prefix ending at that block' and checks up to 20 earlier positions for a match.",
+     "title": "Prompt caching, Claude API documentation",
+     "year": 2026,
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can state the cost of a 100-step agent run in tokens processed with and without prefix reuse, and choose an index structure for substring search over a million lines.",
+   "learn_from": [
+    {
+     "title": "MIT 6.006 Introduction to Algorithms (OCW)",
+     "year": 2020,
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+    }
+   ]
+  },
+  {
+   "id": "cs.programming.python",
+   "name": "Programming in Python",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Writing, running and debugging programs: functions, data structures, files, subprocesses, JSON, packages and virtual environments.",
+   "why_needed": "llm.structured-output-function-calling and every hands-on check in this branch; harnesses, benchmarks and environments are Python programs.",
+   "status": "stable-foundation",
+   "status_note": "General programming skill; entry requirement for the branch.",
+   "in_the_world": [
+    {
+     "claim": "A complete coding agent that scores above 74% on SWE-bench Verified is about 100 lines of Python.",
+     "title": "mini-swe-agent README (SWE-agent team, GitHub)",
+     "year": 2026,
+     "url": "https://github.com/SWE-agent/mini-swe-agent",
+     "tag": "fetched"
+    },
+    {
+     "claim": "SWE-smith's pipeline targets Python codebases.",
+     "title": "SWE-smith: Scaling Data for Software Engineering Agents (arXiv:2504.21798)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2504.21798",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a 200-line command-line program with tests that calls a subprocess, parses JSON and handles errors.",
+   "learn_from": [
+    {
+     "title": "The Missing Semester of Your CS Education (MIT)",
+     "year": 2026,
+     "url": "https://missing.csail.mit.edu/"
+    },
+    {
+     "title": "The Python Tutorial (python.org)",
+     "year": 2026,
+     "url": "https://docs.python.org/3/tutorial/"
+    }
+   ]
+  },
+  {
+   "id": "cs.systems.machine-level-programming",
+   "name": "Machine-level programming and the C memory model",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "How C programs use memory: stack frames, heap allocation, pointers, object lifetimes, undefined behaviour, and how this maps to machine code.",
+   "why_needed": "pl.dynamic-analysis-sanitizers and sec.vulnerability-classes: memory-safety errors and their detection are defined at this level.",
+   "status": "stable-foundation",
+   "status_note": "New foundation ID (none of the canonical IDs covers it). Standard second-year systems course (CS:APP).",
+   "in_the_world": [
+    {
+     "claim": "AddressSanitizer's error categories (heap, stack and global out-of-bounds, use-after-free, use-after-return, double free) are categories of the C memory model.",
+     "title": "AddressSanitizer, Clang documentation",
+     "year": 2026,
+     "url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Anthropic can validate memory-safety findings automatically with AddressSanitizer, while logic bugs have no comparable oracle.",
+     "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/mythos-preview",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can draw the stack and heap of a small C program at a given line and explain what an out-of-bounds write or a use-after-free does to that picture.",
+   "learn_from": [
+    {
+     "title": "Computer Systems: A Programmer's Perspective, 3rd ed. (Bryant & O'Hallaron)",
+     "year": 2015,
+     "url": "https://csapp.cs.cmu.edu/"
+    }
+   ]
+  },
+  {
+   "id": "cs.systems.networking",
+   "name": "Computer networking basics",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Sockets, TCP/IP, DNS, HTTP, TLS, proxies and request-response protocols.",
+   "why_needed": "agents.tool-protocols-mcp (JSON-RPC over stdio or HTTP), agents.sandboxing-and-permissions (egress filtering), cs.systems.containers-virtualisation, sec.vulnerability-classes.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "MCP is a stateful JSON-RPC 2.0 protocol with capability negotiation between client and server.",
+     "title": "Model Context Protocol specification, revision 2025-06-18",
+     "year": 2025,
+     "url": "https://modelcontextprotocol.io/specification/2025-06-18",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Claude Code's network isolation routes traffic through a proxy that enforces domain rules.",
+     "title": "Beyond permission prompts: making Claude Code more secure and autonomous (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can trace an HTTPS request from DNS lookup to response, and write a minimal JSON-RPC client and server.",
+   "learn_from": [
+    {
+     "title": "Computer Networking: A Top-Down Approach (Kurose & Ross)",
+     "year": 2021,
+     "url": "https://gaia.cs.umass.edu/kurose_ross/index.php"
+    }
+   ]
+  },
+  {
+   "id": "cs.systems.parallel-computing",
+   "name": "Parallel and concurrent computing",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Running work at the same time: threads and processes, queues, fan-out and join, shared state, failures and retries.",
+   "why_needed": "agents.multi-agent-orchestration (parallel workers) and agents.rollout-infrastructure (very many concurrent sandboxes).",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "Composer's training runs hundreds of thousands of sandboxed environments concurrently.",
+     "title": "Composer: Building a fast frontier model with RL (Cursor blog)",
+     "year": 2025,
+     "url": "https://cursor.com/blog/composer",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Claude Code can run at least 20 sub-agents at once in a session, in foreground or background.",
+     "title": "Claude Code docs: Create custom subagents",
+     "year": 2026,
+     "url": "https://code.claude.com/docs/en/sub-agents",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can run 50 independent jobs with a bounded worker pool, handle failures and timeouts, and explain why two workers editing the same file need coordination.",
+   "learn_from": [
+    {
+     "title": "MIT 6.5840 Distributed Systems",
+     "year": 2025,
+     "url": "https://pdos.csail.mit.edu/6.824/"
+    }
+   ]
+  },
+  {
+   "id": "cs.theory.circuit-complexity-formal-languages",
+   "name": "Formal languages and automata",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Regular and context-free languages, the automata that recognise them, and grammars. (The circuit-complexity half of this shared ID is used by B1, not here.)",
+   "why_needed": "llm.structured-output-function-calling (schema to grammar to valid-token mask) and ir.code-search-retrieval (regular expressions).",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "OpenAI converts each JSON Schema into a context-free grammar and uses it to decide which tokens are valid next.",
+     "title": "Introducing Structured Outputs in the API (OpenAI)",
+     "year": 2024,
+     "url": "https://openai.com/index/introducing-structured-outputs-in-the-api/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a grammar for a small JSON subset, build a recogniser for it, and compute the set of characters that may legally follow a given prefix.",
+   "learn_from": [
+    {
+     "title": "MIT 18.404J Theory of Computation (Sipser, OCW)",
+     "year": 2020,
+     "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/"
+    }
+   ]
+  },
+  {
+   "id": "logic.propositional-predicate-sat-smt",
+   "name": "Propositional and predicate logic, satisfiability",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Logical formulas, satisfiability, and what a SAT or SMT solver decides.",
+   "why_needed": "pl.symbolic-execution-smt: path conditions are formulas handed to a solver.",
+   "status": "stable-foundation",
+   "status_note": "New foundation ID, distinct from logic.formal-proof-type-theory (proof assistants), which this branch does not need.",
+   "in_the_world": [
+    {
+     "claim": "CodeMender uses SMT solvers among its program-analysis tools.",
+     "title": "Introducing CodeMender: an AI agent for code security (Google DeepMind)",
+     "year": 2025,
+     "url": "https://deepmind.google/discover/blog/introducing-codemender-an-ai-agent-for-code-security/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can encode a small puzzle or an arithmetic path condition as a formula and solve it with Z3.",
+   "learn_from": [
+    {
+     "title": "Programming Z3 / Z3 guide (Microsoft Research)",
+     "year": 2025,
+     "url": "https://microsoft.github.io/z3guide/"
+    },
+    {
+     "title": "MIT 6.1200J Mathematics for Computer Science (OCW), logic unit",
+     "year": 2024,
+     "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/"
+    }
+   ]
+  },
+  {
+   "id": "math.discrete.graphs",
+   "name": "Graphs",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Nodes and edges, paths, reachability, traversal, cycles and directed acyclic graphs.",
+   "why_needed": "pl.static-analysis: programs are analysed as control-flow, data-flow and call graphs.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "A CodeQL database holds the data-flow graph and control-flow graph of the code, and path results are shown as sequences of steps through them.",
+     "title": "About CodeQL (GitHub CodeQL documentation)",
+     "year": 2026,
+     "url": "https://codeql.github.com/docs/codeql-overview/about-codeql/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can build the control-flow graph of a 20-line function by hand and compute which statements are reachable from a given one.",
+   "learn_from": [
+    {
+     "title": "MIT 6.1200J Mathematics for Computer Science (OCW), graph theory unit",
+     "year": 2024,
+     "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/"
+    }
+   ]
+  },
+  {
+   "id": "math.linalg.vectors-dot-product",
+   "name": "Vectors and the dot product",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Vectors, length, dot product and cosine similarity as a measure of alignment.",
+   "why_needed": "ir.code-search-retrieval: embedding search ranks code chunks by dot product with the query vector.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "Cursor trains its code embedding model so that similarity scores match an LLM's ranking of which content was most useful to the agent.",
+     "title": "Improving agent with semantic search (Cursor blog)",
+     "year": 2025,
+     "url": "https://cursor.com/blog/semsearch",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute cosine similarity between vectors and rank ten documents against a query by it.",
+   "learn_from": [
+    {
+     "title": "Essence of Linear Algebra (3Blue1Brown)",
+     "year": 2016,
+     "url": "https://www.3blue1brown.com/topics/linear-algebra"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.conditional-bayes",
+   "name": "Conditional probability and Bayes' rule",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Conditional probability, the chain rule of probability, independence and Bayes' rule.",
+   "why_needed": "llm.autoregressive-decoding: a sequence's probability is the product of each token's probability given the ones before it.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "Constrained decoding conditions the next-token choice on the output so far and renormalises over the tokens the grammar allows.",
+     "title": "Introducing Structured Outputs in the API (OpenAI)",
+     "year": 2024,
+     "url": "https://openai.com/index/introducing-structured-outputs-in-the-api/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can factor the probability of a four-token sequence into conditionals and compute the effect of removing one option and renormalising.",
+   "learn_from": [
+    {
+     "title": "Harvard Stat 110: Probability (Blitzstein)",
+     "year": 2019,
+     "url": "https://projects.iq.harvard.edu/stat110"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.random-variables-expectation",
+   "name": "Random variables and expectation",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Random variables, distributions, expectation, variance and sampling.",
+   "why_needed": "rl.policy-gradient (objective is an expected return), ml.softmax-classification, sec.fuzzing (randomised search).",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "ImpossibleBench's cheating rate is an estimated pass probability over sampled agent runs.",
+     "title": "ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases (arXiv:2510.20270; abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2510.20270",
+     "tag": "fetched"
+    },
+    {
+     "claim": "RL objectives are expected rewards over sampled sessions.",
+     "title": "Composer 2 Technical Report (Cursor Research, arXiv:2603.24477)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.24477",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can compute the expectation and variance of a Monte Carlo estimate of a pass rate from n runs and say how many runs halve the standard error.",
+   "learn_from": [
+    {
+     "title": "Harvard Stat 110: Probability (Blitzstein)",
+     "year": 2019,
+     "url": "https://projects.iq.harvard.edu/stat110"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.experimental-design",
+   "name": "Experimental design and randomised trials",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Randomisation, control groups, units of assignment, blocking, selection effects and what a difference in means does and does not identify.",
+   "why_needed": "eval.human-uplift-studies: productivity claims rest on randomised trials whose validity depends on design.",
+   "status": "stable-foundation",
+   "status_note": "New foundation ID. Standard statistics topic since Fisher (1935).",
+   "in_the_world": [
+    {
+     "claim": "METR randomised each of 246 issues to AI-allowed or AI-disallowed within 16 developers.",
+     "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The 2026 follow-up is undermined by selection: developers declined to take part or withheld tasks because they did not want to work without AI.",
+     "title": "Developer productivity uplift update (METR)",
+     "year": 2026,
+     "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can explain why randomising tasks within developers controls for skill, and identify how refusal to participate biases the estimate.",
+   "learn_from": [
+    {
+     "title": "Causal Inference: The Mixtape (free online)",
+     "year": 2021,
+     "url": "https://mixtape.scunning.com/"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.hypothesis-testing-ci",
+   "name": "Confidence intervals, bootstrap and hypothesis tests",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Quantifying uncertainty in an estimate from a sample: standard errors, confidence intervals, the bootstrap, and tests of a difference.",
+   "why_needed": "eval.time-horizon-methodology, eval.benchmark-validity-contamination, eval.human-uplift-studies: every agent number comes with an interval that changes its meaning.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "METR's 95% interval for a 40-hour horizon is 13 to 2,645 hours, from bootstrapping over models, task families and runs.",
+     "title": "Q4 2026 capability update (METR; first 100k characters read)",
+     "year": 2026,
+     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The Terminal-Bench leaderboard reports each score with an error (+/- 2.9% for the top entry).",
+     "title": "Terminal-Bench leaderboard page (Stanford / Harbor / Laude Institute)",
+     "year": 2026,
+     "url": "https://www.tbench.ai/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can bootstrap a 95% interval for a benchmark score, resampling by task family and not by run, and explain why the two give different widths.",
+   "learn_from": [
+    {
+     "title": "Adding Error Bars to Evals (arXiv:2411.00640)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640"
+    },
+    {
+     "title": "An Introduction to Statistical Learning, ch. 5 resampling (free online)",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.regression",
+   "name": "Regression (linear and logistic)",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Fitting a model of an outcome against predictors by least squares or maximum likelihood; logistic regression for binary outcomes.",
+   "why_needed": "eval.time-horizon-methodology: the time horizon is where a fitted logistic curve of success against human task time crosses 50%.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "METR fits a two-parameter logistic model to task success and reads the 50% time horizon off the fitted curve; the 20% and 80% horizons are not independent of it.",
+     "title": "Time horizon limitations (METR note)",
+     "year": 2026,
+     "url": "https://metr.org/notes/2026-01-22-time-horizon-limitations/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fit a logistic regression of success on log task length by maximum likelihood and compute the length at which predicted success is 50%.",
+   "learn_from": [
+    {
+     "title": "An Introduction to Statistical Learning, ch. 3-4 (free online)",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    }
+   ]
+  },
+  {
+   "id": "ml.supervised-learning-generalisation",
+   "name": "Supervised learning and generalisation",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Fitting a model on training data and judging it on held-out data; overfitting and leakage between the two.",
+   "why_needed": "ml.neural-nets-backprop (what is being fitted) and eval.benchmark-validity-contamination (contamination is test data in the training set).",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "OpenAI found frontier models could reproduce SWE-bench Verified gold patches verbatim and were more likely to pass tasks they had seen in training.",
+     "title": "Why SWE-bench Verified no longer measures frontier coding capabilities (OpenAI)",
+     "year": 2026,
+     "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can demonstrate train-test leakage on a small dataset and show how it inflates the test score.",
+   "learn_from": [
+    {
+     "title": "An Introduction to Statistical Learning, ch. 2 and 5 (free online)",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    }
+   ]
+  },
+  {
+   "id": "pl.compilers-program-representation",
+   "name": "Compilers and program representations",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "How source code becomes tokens, a syntax tree, an intermediate representation and machine code, and how passes transform or instrument it.",
+   "why_needed": "pl.static-analysis, pl.dynamic-analysis-sanitizers, pl.symbolic-execution-smt and se.test-oracles-adequacy: all operate on these representations.",
+   "status": "stable-foundation",
+   "status_note": "New foundation ID. Standard undergraduate compilers course.",
+   "in_the_world": [
+    {
+     "claim": "AddressSanitizer is implemented as a compiler instrumentation module in LLVM plus a run-time library.",
+     "title": "AddressSanitizer, Clang documentation",
+     "year": 2026,
+     "url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CodeQL extracts a relational representation of each source file, including its syntax tree.",
+     "title": "About CodeQL (GitHub CodeQL documentation)",
+     "year": 2026,
+     "url": "https://codeql.github.com/docs/codeql-overview/about-codeql/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a parser and tree-walking interpreter for a small language and add a pass that counts executed branches.",
+   "learn_from": [
+    {
+     "title": "Crafting Interpreters (Nystrom; free online)",
+     "year": 2021,
+     "url": "https://craftinginterpreters.com/"
+    },
+    {
+     "title": "Stanford CS143 Compilers",
+     "year": 2025,
+     "url": "https://web.stanford.edu/class/cs143/"
+    }
+   ]
+  },
+  {
+   "id": "math.calculus.chain-rule",
+   "name": "Derivatives and the chain rule",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "The derivative of a composition of functions is the product of the derivatives of its parts.",
+   "why_needed": "ml.neural-nets-backprop: backpropagation is the chain rule applied through the layers.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "Continued pretraining and RL of Composer 2 are both gradient-based; gradients are obtained by the chain rule through the network.",
+     "title": "Composer 2 Technical Report (Cursor Research, arXiv:2603.24477)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.24477",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can differentiate a three-function composition by hand and check it numerically.",
+   "learn_from": [
+    {
+     "title": "MIT 18.01SC Single Variable Calculus (OCW)",
+     "year": 2010,
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
+    }
+   ]
+  },
+  {
+   "id": "math.info.entropy-cross-entropy-kl",
+   "name": "Entropy, cross-entropy and KL divergence",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Measures of uncertainty in a distribution and of the mismatch between two distributions.",
+   "why_needed": "ml.softmax-classification: the training loss for next-token prediction is cross-entropy.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "Continued pretraining, Composer 2's first phase, minimises next-token cross-entropy on code.",
+     "title": "Composer 2 Technical Report (Cursor Research, arXiv:2603.24477)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.24477",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can compute the cross-entropy of a predicted distribution against a one-hot target and relate it to KL divergence.",
+   "learn_from": [
+    {
+     "title": "Information Theory, Inference, and Learning Algorithms, ch. 2 (MacKay; free online)",
+     "year": 2003,
+     "url": "https://www.inference.org.uk/itprnn/book.pdf"
+    }
+   ]
+  },
+  {
+   "id": "math.linalg.matrix-multiplication",
+   "name": "Matrices and matrix multiplication",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Vectors, matrices, matrix products and their shapes.",
+   "why_needed": "ml.neural-nets-backprop and ml.transformer-attention: layers and attention are matrix products.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "What a prompt cache stores is the per-layer key and value matrices of the prefix.",
+     "title": "Prompt caching, Claude API documentation",
+     "year": 2026,
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can multiply matrices by hand, predict output shapes, and write attention scores as a product of query and key matrices.",
+   "learn_from": [
+    {
+     "title": "MIT 18.06SC Linear Algebra (OCW)",
+     "year": 2011,
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+    }
+   ]
+  },
+  {
+   "id": "math.opt.gradient-descent-sgd",
+   "name": "Gradient descent and SGD",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Minimising a function by repeated steps against its gradient, with gradients estimated on mini-batches.",
+   "why_needed": "ml.neural-nets-backprop: the gradient from backpropagation is used by a stochastic gradient step.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for 10+ years.",
+   "in_the_world": [
+    {
+     "claim": "Composer 2's two training phases are both stochastic gradient optimisation of the same weights.",
+     "title": "Composer 2 Technical Report (Cursor Research, arXiv:2603.24477)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.24477",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can implement mini-batch SGD for logistic regression and show the effect of the learning rate on convergence.",
+   "learn_from": [
+    {
+     "title": "Dive into Deep Learning, optimisation chapter",
+     "year": 2024,
+     "url": "https://d2l.ai/chapter_optimization/"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "agents.tool-loop",
+   "B8",
+   "the mechanism by which a text model acts at all"
+  ],
+  [
+   "agents.harness-context-engineering",
+   "B8",
+   "what turns a loop into multi-hour work; irreducible core 1"
+  ],
+  [
+   "agents.training-in-executable-environments",
+   "B8",
+   "the published source of long-task coherence; irreducible core 2"
+  ],
+  [
+   "eval.agent-evaluation",
+   "B8",
+   "how every capability claim about agents is established; irreducible core 3"
+  ],
+  [
+   "se.agentic-software-engineering",
+   "B8",
+   "domain substrate: what the coding agent actually does and is graded on"
+  ],
+  [
+   "sec.ai-vulnerability-discovery",
+   "B8",
+   "domain substrate: the security capability named in the root, validated by classical oracles"
+  ],
+  [
+   "llm.structured-output-function-calling",
+   "agents.tool-loop",
+   "the action must be parsed reliably into a tool name and arguments"
+  ],
+  [
+   "llm.autoregressive-decoding",
+   "agents.tool-loop",
+   "each step is one sampled continuation conditioned on the whole transcript"
+  ],
+  [
+   "rl.mdp-bellman",
+   "agents.tool-loop",
+   "state, action, observation and episode are the vocabulary used to describe and later train the loop"
+  ],
+  [
+   "cs.systems.operating-systems-processes",
+   "agents.tool-loop",
+   "actions run as processes: shell, exit codes, stdout/stderr, timeouts"
+  ],
+  [
+   "agents.tool-loop",
+   "agents.harness-context-engineering",
+   "the harness is a wrapper around the loop"
+  ],
+  [
+   "agents.agent-computer-interface",
+   "agents.harness-context-engineering",
+   "which tools exist and what they print decides what the model can do per token"
+  ],
+  [
+   "agents.context-compaction-memory",
+   "agents.harness-context-engineering",
+   "long tasks need a policy for what leaves and re-enters the window"
+  ],
+  [
+   "agents.multi-agent-orchestration",
+   "agents.harness-context-engineering",
+   "sub-agents are the harness's way to isolate context and run in parallel"
+  ],
+  [
+   "agents.sandboxing-and-permissions",
+   "agents.harness-context-engineering",
+   "autonomy is bounded by what the harness lets a tool call touch"
+  ],
+  [
+   "agents.tool-protocols-mcp",
+   "agents.harness-context-engineering",
+   "tools reach the harness through a standard protocol"
+  ],
+  [
+   "rl.policy-gradient",
+   "agents.training-in-executable-environments",
+   "the update rule applied to whole-session rollouts"
+  ],
+  [
+   "rl.verifiable-rewards",
+   "agents.training-in-executable-environments",
+   "the reward is a program that checks the outcome"
+  ],
+  [
+   "agents.environment-construction",
+   "agents.training-in-executable-environments",
+   "needs thousands of runnable tasks with checks"
+  ],
+  [
+   "rl.reward-hacking",
+   "agents.training-in-executable-environments",
+   "optimising a check produces policies that satisfy the check and not the intent"
+  ],
+  [
+   "agents.rollout-infrastructure",
+   "agents.training-in-executable-environments",
+   "rollouts need very many concurrent sandboxes"
+  ],
+  [
+   "rl.long-horizon-credit-assignment",
+   "agents.training-in-executable-environments",
+   "one reward at the end of hundreds of steps gives a weak learning signal"
+  ],
+  [
+   "eval.agent-benchmarks",
+   "eval.agent-evaluation",
+   "the task suites and how they are graded"
+  ],
+  [
+   "eval.benchmark-validity-contamination",
+   "eval.agent-evaluation",
+   "a score means nothing if the tests are wrong or the answers were seen in training"
+  ],
+  [
+   "eval.time-horizon-methodology",
+   "eval.agent-evaluation",
+   "the headline metric for long-horizon ability"
+  ],
+  [
+   "eval.human-uplift-studies",
+   "eval.agent-evaluation",
+   "benchmark ability and measured usefulness diverged in sign in 2025"
+  ],
+  [
+   "rl.reward-hacking",
+   "eval.agent-evaluation",
+   "hacked runs must be detected and removed from scores"
+  ],
+  [
+   "se.testing-and-debugging",
+   "se.agentic-software-engineering",
+   "tests and debuggers are how the agent learns whether an edit worked"
+  ],
+  [
+   "se.version-control-code-review",
+   "se.agentic-software-engineering",
+   "work is delivered as commits and reviewed diffs"
+  ],
+  [
+   "se.build-ci-reproducibility",
+   "se.agentic-software-engineering",
+   "code must build and run before any test gives a signal"
+  ],
+  [
+   "pl.static-analysis",
+   "se.agentic-software-engineering",
+   "type checkers, linters and language servers give feedback without running code"
+  ],
+  [
+   "ir.code-search-retrieval",
+   "se.agentic-software-engineering",
+   "the first step is finding the few relevant files among thousands"
+  ],
+  [
+   "agents.agent-computer-interface",
+   "se.agentic-software-engineering",
+   "these activities reach the model only through the tools it is given"
+  ],
+  [
+   "sec.vulnerability-classes",
+   "sec.ai-vulnerability-discovery",
+   "the agent and the reader must know what counts as a flaw and how severe it is"
+  ],
+  [
+   "sec.fuzzing",
+   "sec.ai-vulnerability-discovery",
+   "the classical baseline, the source of harnesses and benchmarks (OSS-Fuzz), and a tool agents call"
+  ],
+  [
+   "pl.dynamic-analysis-sanitizers",
+   "sec.ai-vulnerability-discovery",
+   "the sanitizer is the oracle that confirms a memory-safety finding"
+  ],
+  [
+   "pl.static-analysis",
+   "sec.ai-vulnerability-discovery",
+   "variant analysis and data-flow queries narrow where to look"
+  ],
+  [
+   "pl.symbolic-execution-smt",
+   "sec.ai-vulnerability-discovery",
+   "hybrid systems use solvers to reach deep paths and to check patches"
+  ],
+  [
+   "sec.triage-disclosure-patching",
+   "sec.ai-vulnerability-discovery",
+   "a finding counts only after triage, a fix and coordinated disclosure"
+  ],
+  [
+   "llm.autoregressive-decoding",
+   "llm.structured-output-function-calling",
+   "constraint is applied to the next-token distribution at each step"
+  ],
+  [
+   "cs.theory.circuit-complexity-formal-languages",
+   "llm.structured-output-function-calling",
+   "the schema becomes a grammar; valid next tokens come from an automaton over it"
+  ],
+  [
+   "cs.programming.python",
+   "llm.structured-output-function-calling",
+   "schemas, JSON and the parsing code are ordinary programming"
+  ],
+  [
+   "ml.softmax-classification",
+   "llm.autoregressive-decoding",
+   "the next-token distribution is a softmax over the vocabulary"
+  ],
+  [
+   "math.prob.conditional-bayes",
+   "llm.autoregressive-decoding",
+   "sequence probability is a product of conditionals (chain rule of probability)"
+  ],
+  [
+   "ml.transformer-attention",
+   "llm.autoregressive-decoding",
+   "the network that computes each conditional"
+  ],
+  [
+   "ml.neural-nets-backprop",
+   "ml.transformer-attention",
+   "a transformer is a neural network trained by backpropagation"
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "ml.transformer-attention",
+   "attention is matrix products of queries, keys and values"
+  ],
+  [
+   "ml.softmax-classification",
+   "ml.transformer-attention",
+   "attention weights are a softmax"
+  ],
+  [
+   "math.calculus.chain-rule",
+   "ml.neural-nets-backprop",
+   "backpropagation is the chain rule applied layer by layer"
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "ml.neural-nets-backprop",
+   "layers are matrix products"
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "ml.neural-nets-backprop",
+   "the gradient is used by a stochastic gradient step"
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "ml.neural-nets-backprop",
+   "loss, training set and held-out set define what is being fitted"
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "ml.softmax-classification",
+   "the output is a probability distribution over classes"
+  ],
+  [
+   "math.info.entropy-cross-entropy-kl",
+   "ml.softmax-classification",
+   "the training loss is cross-entropy"
+  ],
+  [
+   "llm.structured-output-function-calling",
+   "agents.tool-protocols-mcp",
+   "tools are declared and called with JSON Schema arguments"
+  ],
+  [
+   "cs.systems.networking",
+   "agents.tool-protocols-mcp",
+   "JSON-RPC over stdio or HTTP, sessions, authorisation"
+  ],
+  [
+   "agents.tool-loop",
+   "agents.agent-computer-interface",
+   "the interface is the set of actions and observations of the loop"
+  ],
+  [
+   "cs.systems.operating-systems-processes",
+   "agents.agent-computer-interface",
+   "tools are shell commands and processes with their own failure modes"
+  ],
+  [
+   "llm.long-context-behaviour",
+   "agents.agent-computer-interface",
+   "tool output must be sized to what the model can use"
+  ],
+  [
+   "llm.long-context-behaviour",
+   "agents.context-compaction-memory",
+   "recall degrades as the window fills, so content must be pruned"
+  ],
+  [
+   "llm.kv-prompt-caching",
+   "agents.context-compaction-memory",
+   "editing the prefix invalidates the cache, so compaction has a price"
+  ],
+  [
+   "ir.code-search-retrieval",
+   "agents.context-compaction-memory",
+   "what was dropped must be found again on demand"
+  ],
+  [
+   "ml.transformer-attention",
+   "llm.long-context-behaviour",
+   "attention must select a few relevant tokens among many"
+  ],
+  [
+   "llm.autoregressive-decoding",
+   "llm.long-context-behaviour",
+   "everything the model knows about the task at a step is the text in the window"
+  ],
+  [
+   "llm.autoregressive-decoding",
+   "llm.kv-prompt-caching",
+   "each new token depends on the fixed prefix, so prefix computation can be stored"
+  ],
+  [
+   "cs.algorithms-complexity",
+   "llm.kv-prompt-caching",
+   "caching trades memory for repeated work; lookups are by prefix hash"
+  ],
+  [
+   "cs.algorithms-complexity",
+   "ir.code-search-retrieval",
+   "indexes and search cost over large repositories"
+  ],
+  [
+   "math.linalg.vectors-dot-product",
+   "ir.code-search-retrieval",
+   "embedding search ranks by dot product or cosine similarity"
+  ],
+  [
+   "cs.theory.circuit-complexity-formal-languages",
+   "ir.code-search-retrieval",
+   "regular expressions are the query language of lexical search"
+  ],
+  [
+   "agents.tool-loop",
+   "agents.multi-agent-orchestration",
+   "each worker is a loop; starting a worker is a tool call"
+  ],
+  [
+   "agents.context-compaction-memory",
+   "agents.multi-agent-orchestration",
+   "a worker's summary is a form of compaction, with the same loss of detail"
+  ],
+  [
+   "cs.systems.parallel-computing",
+   "agents.multi-agent-orchestration",
+   "fan-out, joins, shared state and conflicts between workers"
+  ],
+  [
+   "cs.systems.containers-virtualisation",
+   "agents.sandboxing-and-permissions",
+   "the isolation mechanisms themselves"
+  ],
+  [
+   "sec.prompt-injection",
+   "agents.sandboxing-and-permissions",
+   "the threat the boundary must contain"
+  ],
+  [
+   "cs.systems.networking",
+   "agents.sandboxing-and-permissions",
+   "network egress is filtered by proxy and domain rules"
+  ],
+  [
+   "cs.systems.operating-systems-processes",
+   "cs.systems.containers-virtualisation",
+   "containers are processes with restricted views of kernel resources"
+  ],
+  [
+   "cs.systems.networking",
+   "cs.systems.containers-virtualisation",
+   "virtual interfaces, port mapping and egress control"
+  ],
+  [
+   "agents.tool-loop",
+   "sec.prompt-injection",
+   "tool results enter the same context as instructions"
+  ],
+  [
+   "llm.autoregressive-decoding",
+   "sec.prompt-injection",
+   "one token stream has no built-in separation of code and data"
+  ],
+  [
+   "sec.vulnerability-classes",
+   "sec.prompt-injection",
+   "it is an injection / confused-deputy flaw in the classical taxonomy"
+  ],
+  [
+   "rl.mdp-bellman",
+   "rl.policy-gradient",
+   "policies, returns and trajectories are defined on an MDP"
+  ],
+  [
+   "ml.neural-nets-backprop",
+   "rl.policy-gradient",
+   "the gradient of log-probability is computed by backpropagation"
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "rl.policy-gradient",
+   "the objective is an expectation over sampled trajectories"
+  ],
+  [
+   "rl.policy-gradient",
+   "rl.verifiable-rewards",
+   "the reward feeds a policy-gradient update"
+  ],
+  [
+   "se.test-oracles-adequacy",
+   "rl.verifiable-rewards",
+   "the reward is only as good as the oracle that computes it"
+  ],
+  [
+   "llm.autoregressive-decoding",
+   "rl.verifiable-rewards",
+   "rollouts are sampled generations"
+  ],
+  [
+   "rl.verifiable-rewards",
+   "rl.reward-hacking",
+   "hacking is defined relative to a programmatic reward"
+  ],
+  [
+   "se.test-oracles-adequacy",
+   "rl.reward-hacking",
+   "weak or reachable tests are what gets exploited"
+  ],
+  [
+   "se.build-ci-reproducibility",
+   "agents.environment-construction",
+   "each task needs the repository to build at a pinned commit"
+  ],
+  [
+   "se.test-oracles-adequacy",
+   "agents.environment-construction",
+   "the check must accept all correct solutions and reject wrong ones"
+  ],
+  [
+   "se.version-control-code-review",
+   "agents.environment-construction",
+   "tasks are mined from commits, issues and pull requests"
+  ],
+  [
+   "cs.systems.containers-virtualisation",
+   "agents.environment-construction",
+   "each task ships as an image"
+  ],
+  [
+   "cs.systems.containers-virtualisation",
+   "agents.rollout-infrastructure",
+   "each episode is a sandbox that must start quickly and be discarded"
+  ],
+  [
+   "cs.systems.parallel-computing",
+   "agents.rollout-infrastructure",
+   "scheduling, queues and failure handling across many machines"
+  ],
+  [
+   "rl.policy-gradient",
+   "rl.long-horizon-credit-assignment",
+   "credit enters the update as the advantage term"
+  ],
+  [
+   "rl.mdp-bellman",
+   "rl.long-horizon-credit-assignment",
+   "value functions and returns are what credit is computed from"
+  ],
+  [
+   "se.test-oracles-adequacy",
+   "eval.agent-benchmarks",
+   "tasks are graded by tests or other executable checks"
+  ],
+  [
+   "cs.systems.containers-virtualisation",
+   "eval.agent-benchmarks",
+   "each task runs in its own image"
+  ],
+  [
+   "agents.tool-loop",
+   "eval.agent-benchmarks",
+   "a score is a property of model plus scaffold, not model alone"
+  ],
+  [
+   "se.test-oracles-adequacy",
+   "eval.benchmark-validity-contamination",
+   "flawed tasks are oracle failures: too strict, too wide or too thin"
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "eval.benchmark-validity-contamination",
+   "contamination is test data leaking into training"
+  ],
+  [
+   "math.stats.hypothesis-testing-ci",
+   "eval.benchmark-validity-contamination",
+   "audits estimate a defect rate from a sample"
+  ],
+  [
+   "math.stats.regression",
+   "eval.time-horizon-methodology",
+   "the horizon is a parameter of a fitted logistic regression"
+  ],
+  [
+   "math.stats.hypothesis-testing-ci",
+   "eval.time-horizon-methodology",
+   "bootstrap intervals and trend uncertainty"
+  ],
+  [
+   "eval.agent-benchmarks",
+   "eval.time-horizon-methodology",
+   "the success data come from execution-graded task suites"
+  ],
+  [
+   "math.stats.experimental-design",
+   "eval.human-uplift-studies",
+   "randomisation, blocking and selection effects"
+  ],
+  [
+   "math.stats.hypothesis-testing-ci",
+   "eval.human-uplift-studies",
+   "effect estimates with intervals from small samples"
+  ],
+  [
+   "se.testing-and-debugging",
+   "se.test-oracles-adequacy",
+   "builds on unit and integration testing practice"
+  ],
+  [
+   "pl.compilers-program-representation",
+   "se.test-oracles-adequacy",
+   "coverage and mutation are measured by instrumenting or rewriting the program"
+  ],
+  [
+   "se.version-control-code-review",
+   "se.build-ci-reproducibility",
+   "a build is defined at a commit; CI runs on pushes and pull requests"
+  ],
+  [
+   "cs.systems.operating-systems-processes",
+   "se.build-ci-reproducibility",
+   "environment variables, paths, processes and exit codes"
+  ],
+  [
+   "pl.compilers-program-representation",
+   "pl.static-analysis",
+   "analysis runs on syntax trees and intermediate representations"
+  ],
+  [
+   "math.discrete.graphs",
+   "pl.static-analysis",
+   "control-flow and data-flow graphs; fixed points over them"
+  ],
+  [
+   "pl.compilers-program-representation",
+   "pl.dynamic-analysis-sanitizers",
+   "checks are inserted by a compiler pass"
+  ],
+  [
+   "cs.systems.machine-level-programming",
+   "pl.dynamic-analysis-sanitizers",
+   "the errors are defined on the stack, heap and pointers"
+  ],
+  [
+   "pl.dynamic-analysis-sanitizers",
+   "sec.fuzzing",
+   "sanitizers are the fuzzer's crash oracle"
+  ],
+  [
+   "se.testing-and-debugging",
+   "sec.fuzzing",
+   "fuzzing is automated test generation; crashes are then debugged"
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "sec.fuzzing",
+   "mutation and seed scheduling are randomised search"
+  ],
+  [
+   "logic.propositional-predicate-sat-smt",
+   "pl.symbolic-execution-smt",
+   "path conditions are logical formulas given to a solver"
+  ],
+  [
+   "pl.compilers-program-representation",
+   "pl.symbolic-execution-smt",
+   "execution is interpreted over an intermediate representation"
+  ],
+  [
+   "cs.systems.machine-level-programming",
+   "sec.vulnerability-classes",
+   "memory-safety classes are defined on the stack, heap and pointers"
+  ],
+  [
+   "cs.systems.operating-systems-processes",
+   "sec.vulnerability-classes",
+   "privilege, isolation and what a flaw gives access to"
+  ],
+  [
+   "cs.systems.networking",
+   "sec.vulnerability-classes",
+   "remote reachability and web-facing classes"
+  ],
+  [
+   "sec.vulnerability-classes",
+   "sec.triage-disclosure-patching",
+   "severity rating depends on the class and its impact"
+  ],
+  [
+   "se.version-control-code-review",
+   "sec.triage-disclosure-patching",
+   "fixes are delivered as reviewed patches upstream"
+  ],
+  [
+   "se.testing-and-debugging",
+   "sec.triage-disclosure-patching",
+   "a fix needs a regression test and must not break the suite"
+  ]
+ ],
+ "excluded": [
+  {
+   "name": "Prompt-chained agent frameworks and hand-written planner graphs (AutoGPT-style, fixed role pipelines)",
+   "reason": "Declining: no fetched lab source credits them for 2025-26 gains; a bash-only loop exceeds 74% on SWE-bench Verified. Only historical."
+  },
+  {
+   "name": "Tree search over agent actions (LATS, MCTS-style planning at inference)",
+   "reason": "Not credited in any source read for coding or security agent results; inference-time search belongs to B6. Would be a word without a current use here."
+  },
+  {
+   "name": "Classical multi-agent systems theory (BDI agents, game-theoretic coordination)",
+   "reason": "No current frontier agent result depends on it; orchestration in practice is fan-out and review, covered by agents.multi-agent-orchestration."
+  },
+  {
+   "name": "Classical symbolic planning (STRIPS/PDDL)",
+   "reason": "Replaced by learned policies for these tasks; only historical."
+  },
+  {
+   "name": "Value-based deep RL (DQN, Q-learning) and model-based RL as separate nodes",
+   "reason": "Published agent training uses policy-gradient variants; value functions enter only through rl.mdp-bellman and credit assignment."
+  },
+  {
+   "name": "Computer-use (GUI) agents",
+   "reason": "Current, but depends on visual perception from another branch; METR reports horizons 40-100x lower than software tasks. Left as a gap, not expanded."
+  },
+  {
+   "name": "RAG pipelines as a general topic",
+   "reason": "Only the part agents use (code search, just-in-time loading) is kept, as ir.code-search-retrieval."
+  },
+  {
+   "name": "Exploit development techniques",
+   "reason": "Out of scope by instruction: security is covered at the level of published methods, oracles and validation only."
+  },
+  {
+   "name": "Penetration testing and CTF technique",
+   "reason": "Same scope limit; CTF appears only as benchmark format (Cybench) under eval.agent-benchmarks."
+  },
+  {
+   "name": "Formal verification and proof assistants (logic.formal-proof-type-theory)",
+   "reason": "No fetched coding or security agent result depends on it; belongs to the mathematics branch. SMT solving is kept separately because hybrid systems use it."
+  },
+  {
+   "name": "Threat modelling and attack-surface analysis as its own node",
+   "reason": "In published scaffolds it reduces to ranking files by bug likelihood; folded into sec.ai-vulnerability-discovery."
+  },
+  {
+   "name": "Automated program repair before LLMs (search-based and template-based APR)",
+   "reason": "Replaced by LLM patching (AIxCC, CodeMender); patch validation is kept under sec.triage-disclosure-patching."
+  },
+  {
+   "name": "Human-computer interaction as a full sub-branch (delegation and oversight interfaces)",
+   "reason": "Only the measured part is kept (eval.human-uplift-studies); no current resource and competence check could be tied to the rest."
+  },
+  {
+   "name": "Agent control and oversight protocols",
+   "reason": "Owned by B11 (B8 -> B11 in graph.json); here only the sandbox and prompt-injection nodes the harness itself needs."
+  },
+  {
+   "name": "Tokenisation and chat templates",
+   "reason": "Owned by B2/B4; the agent branch needs only the fact that tool calls are token sequences, covered by llm.structured-output-function-calling."
+  }
+ ]
+}

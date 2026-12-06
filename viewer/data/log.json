@@ -22,5 +22,9 @@
  {
   "t": 1796523081946,
   "text": "B10 evaluation researched: 44 nodes, 100 edges, 16 foundations; mostly statistics (psychometrics, item response theory, bootstrap, power)."
+ },
+ {
+  "t": 1796523202084,
+  "text": "B1 learning theory researched: 48 nodes, 110 edges, 15 foundations; new node on calibration and hallucination theorems; theory of computation and concentration inequalities as foundations outside LLM syllabi."
  }
 ]

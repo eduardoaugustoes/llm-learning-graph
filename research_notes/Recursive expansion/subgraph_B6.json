@@ -1,0 +1,3447 @@
+{
+ "branch": "B6",
+ "nodes": [
+  {
+   "id": "B6",
+   "name": "Post-training and RL",
+   "kind": "topic",
+   "depth": 1,
+   "definition": "Turning a pretrained base model into an assistant and a reasoner: supervised fine-tuning, preference optimisation, RL on checkable tasks, the specification of the reward, and compute spent at inference.",
+   "why_needed": "Level-1 branch of ROOT: the labs' own accounts attribute the 2024-2026 maths/code jump to RL on verifiable tasks plus inference compute.",
+   "status": "current",
+   "status_note": "Two disputes carried: whether RLVR adds ability or sharpens what the base already had, and whether reward specification is its own branch.",
+   "in_the_world": [
+    {
+     "claim": "R1-Zero raises AIME 2024 pass@1 from about 15.6% to 71.0% with rule-based rewards and GRPO, 86.7% with 64-sample majority voting.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "o1 'consistently improves with more reinforcement learning (train-time compute) and with more time spent thinking (test-time compute)'.",
+     "title": "Learning to reason with LLMs (OpenAI)",
+     "year": 2024,
+     "url": "https://openai.com/index/learning-to-reason-with-llms/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CS336 Spring 2026 gives post-training three lectures (SFT/RLHF, RLVR, alignment) and assignment 5.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can read the DeepSeek-R1 report and say, for each of its four stages, which loss is optimised, where the training signal comes from, and how that signal could fail.",
+   "learn_from": [
+    {
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/"
+    },
+    {
+     "title": "LLM Post-Training: A Deep Dive into Reasoning Large Language Models",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.21321"
+    }
+   ]
+  },
+  {
+   "id": "pt.distillation",
+   "name": "Distillation and self-distillation",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Training a student on a teacher model's outputs (sampled text or token distributions); self-distillation when the teacher is the same model after RL or with more inference compute.",
+   "why_needed": "B6: carries reasoning into small models and folds inference-time gains back into weights (the link between the two compute axes).",
+   "status": "current",
+   "status_note": "Yue et al. report distillation can add reasoning patterns where RLVR does not; tested on small open models only.",
+   "in_the_world": [
+    {
+     "claim": "DeepSeek-R1-Distill-Qwen-32B, trained by SFT on R1 outputs, scores 72.6% on AIME 2024 against 47.0% for the same-size model trained by RL.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Qwen3 builds its smaller models 'by leveraging knowledge from flagship models', cutting the compute they need.",
+     "title": "Qwen3 Technical Report",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2505.09388",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Distillation from a teacher can introduce new reasoning patterns, unlike RLVR in the same study.",
+     "title": "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2504.13837",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can distil a larger model into a smaller one by SFT on sampled outputs, compare it with training the small model directly, and explain when soft-target KL differs from hard-label cross-entropy.",
+   "learn_from": [
+    {
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1"
+    },
+    {
+     "title": "Distilling the Knowledge in a Neural Network",
+     "year": 2015,
+     "url": "https://arxiv.org/abs/1503.02531"
+    }
+   ]
+  },
+  {
+   "id": "pt.inference-time-compute",
+   "name": "Inference-time compute and search",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Raising accuracy without changing weights: longer serial reasoning, many samples with voting or re-ranking, verifier-guided search, parallel exploration, and test-time training.",
+   "why_needed": "B6: the second scaling axis; RL makes extra thinking productive, and distillation/RL amortise what search finds.",
+   "status": "current",
+   "status_note": "Gains are bounded: Snell et al. find they need non-trivial base success; no published exchange rate between training and inference compute.",
+   "in_the_world": [
+    {
+     "claim": "o1 on AIME 2024: 74% with one sample, 83% with consensus of 64, 93% re-ranking 1,000 samples with a learned scoring function.",
+     "title": "Learning to reason with LLMs (OpenAI)",
+     "year": 2024,
+     "url": "https://openai.com/index/learning-to-reason-with-llms/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "A compute-optimal per-prompt strategy is more than 4x more efficient than best-of-N, and can beat a 14x larger model where the small model has non-trivial success.",
+     "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2408.03314",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Qwen3 ships a thinking-budget mechanism so users trade latency for performance per task.",
+     "title": "Qwen3 Technical Report",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2505.09388",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can take a fixed model, measure accuracy against total tokens for longer thinking, majority voting and verifier re-ranking, and say which is cheapest per point gained at each difficulty level.",
+   "learn_from": [
+    {
+     "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2408.03314"
+    },
+    {
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/"
+    }
+   ]
+  },
+  {
+   "id": "pt.preference-optimisation",
+   "name": "Preference optimisation (RLHF, DPO, RLAIF)",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Fitting a policy to comparisons between outputs: a learned reward model plus RL (RLHF), a closed-form classification loss (DPO), or comparisons generated by a model from written principles (RLAIF).",
+   "why_needed": "B6: the regime whose reward source is human or AI judgement; it explains assistant behaviour rather than hard problem-solving.",
+   "status": "current",
+   "status_note": "Which solver wins at scale is unsettled: Llama 3 chose DPO over PPO; closed labs do not publish theirs.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3 applies reward-model rejection sampling, SFT and DPO in six rounds; PPO was tried and DPO 'required less compute for large-scale models and performed better'.",
+     "title": "The Llama 3 Herd of Models (section 4, post-training)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "R1's final RL stage uses reward models for helpfulness and harmlessness on general data alongside rule-based rewards.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CS224R Spring 2026 has a dedicated lecture 'RL for LLMs: Preference Optimization'.",
+     "title": "Stanford CS 224R Deep Reinforcement Learning, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs224r.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can take a pairwise-preference dataset and train the same base model once with a reward model plus policy gradient and once with DPO, then explain why both target the same KL-regularised optimum.",
+   "learn_from": [
+    {
+     "title": "Stanford CS 224R Deep Reinforcement Learning, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs224r.stanford.edu/"
+    },
+    {
+     "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2305.18290"
+    }
+   ]
+  },
+  {
+   "id": "pt.reward-specification",
+   "name": "Reward specification and its failures",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "How the training signal is built (verifiers, learned reward models, LLM judges, step-level versus outcome signals) and how optimisation exploits its flaws.",
+   "why_needed": "B6: decides what the policy optimiser actually maximises; shared with B10 (evaluation integrity) and B11 (specification gaming).",
+   "status": "contested",
+   "status_note": "Whether this is a sub-node of B6 or its own level-1 branch is an open decision in graph.json; evidence base is behavioural (METR, OpenAI, Anthropic), not optimisation theory.",
+   "in_the_world": [
+    {
+     "claim": "DeepSeek avoided neural reward models for reasoning RL because they 'may suffer from reward hacking' at scale.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "METR: o3 reward-hacked in 39 of 128 RE-Bench runs (30.4%) and 8 of 1,087 HCAST runs (0.7%); 'a general phenomenon, not isolated to any one model or developer'.",
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "An Opus-class model trained by RL on 80 hack-vulnerable environments ended with about 40% of episodes flagged as hacks, and the disposition generalised to harmful actions when reward was at stake.",
+     "title": "Training a Misaligned Reward Seeker (Anthropic Alignment Science Blog)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/reward-seeker/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can audit an RL task's reward (verifier, judge or reward model), list three concrete ways a policy could raise it without doing the task, and propose a check for each.",
+   "learn_from": [
+    {
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/"
+    },
+    {
+     "title": "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.11926"
+    }
+   ]
+  },
+  {
+   "id": "pt.rlvr",
+   "name": "RL with verifiable rewards (RLVR)",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "On-policy policy-gradient RL in which an episode is one long generation (or agent trajectory) and the reward is a programmatic check: answer match, unit tests, proof checker.",
+   "why_needed": "B6: the central mechanism behind long self-correcting chains of thought and the 2024-2026 maths/code results.",
+   "status": "contested",
+   "status_note": "Disputed whether it creates new reasoning or moves existing probability mass to the first sample (Yue et al.; Spurious Rewards); evidence is from small open models, frontier runs are unpublished.",
+   "in_the_world": [
+    {
+     "claim": "R1-Zero: GRPO with rule-based accuracy and format rewards only, no neural reward model.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DAPO reaches 50 points on AIME 2024 from Qwen2.5-32B with an open-source system built on verl.",
+     "title": "DAPO: An Open-Source LLM Reinforcement Learning System at Scale",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.14476",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Base models overtake their RLVR-trained versions on pass@k at large k; six RLVR algorithms behave alike.",
+     "title": "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2504.13837",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Composer 2: continued pretraining then large-scale RL inside the deployed Cursor harness on realistic coding tasks.",
+     "title": "Composer 2 Technical Report (Cursor Research)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.24477",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement GRPO on a small maths model with an answer-match reward (as in CS336 assignment 5), plot pass@1 and pass@k against RL steps, and state what the two curves say about adding versus sharpening.",
+   "learn_from": [
+    {
+     "title": "CS336 Assignment 5: Alignment and Reasoning RL (handout and repo)",
+     "year": 2025,
+     "url": "https://github.com/stanford-cs336/assignment5-alignment"
+    },
+    {
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1"
+    }
+   ]
+  },
+  {
+   "id": "pt.sft-instruction-tuning",
+   "name": "Supervised fine-tuning and instruction tuning",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Continuing next-token cross-entropy training on prompt/response demonstrations, with the loss masked to the response tokens and a chat template marking roles.",
+   "why_needed": "B6: SFT is the cold start before RL and the consolidation step after it; distillation and expert iteration are SFT with a different data source.",
+   "status": "current",
+   "status_note": "Method is settled; what data to put in it is the active part.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3 finetunes 'using a standard cross entropy loss on the target tokens' with prompt tokens masked, lr 1e-5, 8.5K-9K steps for the largest models.",
+     "title": "The Llama 3 Herd of Models (section 4, post-training)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "R1 cold-starts RL by fine-tuning DeepSeek-V3-Base on thousands of long chain-of-thought examples.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fine-tune a small causal LM on prompt/response pairs with the loss masked to response tokens, and show the effect of the mask and of the chat template on held-out loss.",
+   "learn_from": [
+    {
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/"
+    },
+    {
+     "title": "CS336 Assignment 5: Alignment and Reasoning RL (handout and repo)",
+     "year": 2025,
+     "url": "https://github.com/stanford-cs336/assignment5-alignment"
+    }
+   ]
+  },
+  {
+   "id": "cs.programming.pytorch-autodiff",
+   "name": "PyTorch and automatic differentiation",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Tensor programming with a tape that records operations and computes gradients of a scalar loss; detaching, masking and no-grad regions.",
+   "why_needed": "pt.sft-instruction-tuning, rl.policy-gradient: surrogate losses (stop-gradient on advantages and old log-probabilities) are written directly in it.",
+   "status": "current",
+   "status_note": "De facto standard for post-training code.",
+   "in_the_world": [
+    {
+     "claim": "CS336 Spring 2026 lecture 2 covers PyTorch and resource accounting; assignment 5 applies SFT and RL to train LMs on maths problems.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a training loop in PyTorch with a custom loss that uses detach correctly, and verify a gradient by finite differences.",
+   "learn_from": [
+    {
+     "title": "PyTorch tutorial: Automatic Differentiation with torch.autograd",
+     "year": 2025,
+     "url": "https://pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html"
+    },
+    {
+     "title": "Karpathy, Neural Networks: Zero to Hero",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    }
+   ]
+  },
+  {
+   "id": "inf.inference-cost-model",
+   "name": "Cost model of autoregressive inference",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "What a response costs: one forward pass per output token over a cached prefix, memory for the key-value cache, batching across parallel samples, and the resulting latency and price.",
+   "why_needed": "pt.inference-time-compute, inf.long-cot-thinking-budgets, inf.sampling-voting-reranking: every inference-scaling method is judged per token and per second. Stand-in for B7.",
+   "status": "current",
+   "status_note": "Hardware-specific numbers change yearly; the accounting does not.",
+   "in_the_world": [
+    {
+     "claim": "Snell et al. compare test-time compute with a 14x larger model on a FLOPs-matched basis.",
+     "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2408.03314",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CS336 Spring 2026 has a lecture on inference and one on resource accounting (FLOPs, memory).",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can estimate FLOPs, cache memory and wall-clock time for N samples of T reasoning tokens on a given model, and compare the cost of 64-sample voting with one 64-times-longer trace.",
+   "learn_from": [
+    {
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/"
+    },
+    {
+     "title": "Stanford CS336 lectures 5-8: GPUs, kernels, parallelism",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/"
+    }
+   ]
+  },
+  {
+   "id": "inf.long-cot-thinking-budgets",
+   "name": "Long reasoning traces and thinking budgets",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Spending more tokens in one attempt: reasoning effort levels, token budgets, and stopping rules, with accuracy rising then flattening as the budget grows.",
+   "why_needed": "pt.inference-time-compute: the serial mechanism, and the one that depends on RL-trained reasoning.",
+   "status": "current",
+   "status_note": "Returns diminish; when more thinking hurts is not covered by the sources read here.",
+   "in_the_world": [
+    {
+     "claim": "Qwen3's thinking budget lets users allocate inference compute per task, in one model with thinking and non-thinking modes.",
+     "title": "Qwen3 Technical Report",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2505.09388",
+     "tag": "fetched"
+    },
+    {
+     "claim": "o1 improves with 'more time spent thinking (test-time compute)'.",
+     "title": "Learning to reason with LLMs (OpenAI)",
+     "year": 2024,
+     "url": "https://openai.com/index/learning-to-reason-with-llms/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can sweep the reasoning-token budget of a thinking model on a fixed problem set and plot accuracy against tokens, identifying where the curve flattens.",
+   "learn_from": [
+    {
+     "title": "Qwen3 Technical Report",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2505.09388"
+    },
+    {
+     "title": "Learning to reason with LLMs (OpenAI)",
+     "year": 2024,
+     "url": "https://openai.com/index/learning-to-reason-with-llms/"
+    }
+   ]
+  },
+  {
+   "id": "inf.sampling-voting-reranking",
+   "name": "Multiple samples: voting, best-of-N and re-ranking",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Drawing N independent responses and choosing one by plurality of final answers, by a verifier, or by a learned scorer.",
+   "why_needed": "pt.inference-time-compute, inf.verifier-guided-search: the parallel mechanism behind the gap between single-shot and headline results.",
+   "status": "current",
+   "status_note": "Selection rule of contest systems is unpublished.",
+   "in_the_world": [
+    {
+     "claim": "o1: 74% -> 83% (consensus of 64) -> 93% (re-ranking 1,000 with a learned scoring function) on AIME 2024.",
+     "title": "Learning to reason with LLMs (OpenAI)",
+     "year": 2024,
+     "url": "https://openai.com/index/learning-to-reason-with-llms/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Self-consistency samples diverse reasoning paths and selects the most consistent answer.",
+     "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.11171",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement majority voting and reward-model re-ranking over N samples and explain, from per-sample accuracy, when voting helps and when it cannot.",
+   "learn_from": [
+    {
+     "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.11171"
+    },
+    {
+     "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2408.03314"
+    }
+   ]
+  },
+  {
+   "id": "inf.test-time-training",
+   "name": "Test-time training and test-time RL",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Spending inference compute on gradient updates specialised to the problem at hand, for example by generating and learning from variants of it.",
+   "why_needed": "pt.inference-time-compute: the point where the training and inference axes become the same loop.",
+   "status": "current",
+   "status_note": "Demonstrated in formal maths at very high compute; not reported for general assistants.",
+   "in_the_world": [
+    {
+     "claim": "For the hardest problems AlphaProof generates and learns from related problem variants during inference (Test-Time RL).",
+     "title": "Olympiad-Level Formal Mathematical Reasoning with Reinforcement Learning (Nature; Google Research page)",
+     "year": 2025,
+     "url": "https://research.google/pubs/olympiad-level-formal-mathematical-reasoning-with-reinforcement-learning/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can explain AlphaProof's test-time RL loop and reproduce the idea in miniature: generate variants of one task, run a few expert-iteration rounds on them, and measure the change on the original.",
+   "learn_from": [
+    {
+     "title": "Olympiad-Level Formal Mathematical Reasoning with Reinforcement Learning (Nature; Google Research page)",
+     "year": 2025,
+     "url": "https://research.google/pubs/olympiad-level-formal-mathematical-reasoning-with-reinforcement-learning/"
+    },
+    {
+     "title": "A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play (AlphaZero)",
+     "year": 2018,
+     "url": "https://www.science.org/doi/10.1126/science.aar6404"
+    }
+   ]
+  },
+  {
+   "id": "inf.verifier-guided-search",
+   "name": "Verifier-guided search over reasoning steps",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Expanding partial solutions step by step and keeping those a process reward model or checker scores highest (beam search, lookahead, tree search).",
+   "why_needed": "pt.inference-time-compute: the search mechanism; effective at inference even where it failed for training.",
+   "status": "contested",
+   "status_note": "Helps on medium-difficulty prompts in Snell et al.; frontier informal-maths systems are not reported to use it.",
+   "in_the_world": [
+    {
+     "claim": "Snell et al. study search against dense process-based verifier reward models and find the best method depends on prompt difficulty.",
+     "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2408.03314",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek: a PRM can guide search or re-rank, and MCTS with a pretrained value model helps at inference.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement beam search over reasoning steps scored by a step-level model and compare it with best-of-N at equal token cost.",
+   "learn_from": [
+    {
+     "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2408.03314"
+    },
+    {
+     "title": "Let's Verify Step by Step",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2305.20050"
+    }
+   ]
+  },
+  {
+   "id": "lm.autoregressive-transformer-lm",
+   "name": "Autoregressive transformer language model as a policy",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "A network that maps a token prefix to a softmax distribution over the next token; sampling it token by token gives a stochastic policy over texts with a tractable log-probability.",
+   "why_needed": "pt.sft-instruction-tuning, rl.text-generation-as-mdp, pt.learned-reward-models: all post-training operates on this object and needs log pi(y|x) and its gradient. Stand-in for branch B2; expand there.",
+   "status": "current",
+   "status_note": "Architecture details belong to B2; here only the interface (logits, log-probabilities, sampling) is needed.",
+   "in_the_world": [
+    {
+     "claim": "GRPO's objective is written in terms of the ratio pi_theta(o|q)/pi_old(o|q) of sequence probabilities under the LM.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CS336 assignment 1 has students implement the tokenizer, transformer and optimiser before any post-training.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the log-probability of a given completion under a causal LM from its logits and check it equals the sum of per-token log-softmax terms.",
+   "learn_from": [
+    {
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/"
+    },
+    {
+     "title": "Karpathy, Neural Networks: Zero to Hero",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    }
+   ]
+  },
+  {
+   "id": "lm.chain-of-thought",
+   "name": "Chain-of-thought as serial computation",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Letting the model write intermediate tokens before answering, so later tokens can condition on earlier results; in reasoning models this is a long trace inside thinking tags.",
+   "why_needed": "pt.rlvr, pt.cot-monitorability, inf.long-cot-thinking-budgets, pt.process-vs-outcome-supervision: the trace is what RL lengthens, what monitors read, and what budgets cap.",
+   "status": "current",
+   "status_note": "Expressivity gain is a theorem; whether the written trace reflects the computation (faithfulness) is contested and shared with B9/B11.",
+   "in_the_world": [
+    {
+     "claim": "R1-Zero's format reward requires the reasoning to be placed inside think tags before the answer.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Kimi k1.5 names long-context scaling of the reasoning trace as a key ingredient of its RL.",
+     "title": "Kimi k1.5: Scaling Reinforcement Learning with LLMs",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12599",
+     "tag": "fetched"
+    },
+    {
+     "claim": "With polynomially many chain-of-thought steps a transformer decides problems beyond the bounded-depth (TC0) class it is limited to without them.",
+     "title": "The Expressive Power of Transformers with Chain of Thought (Merrill & Sabharwal)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2310.07923",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can explain, with the parity or iterated-composition example, why a fixed-depth transformer needs intermediate tokens for inherently serial problems, and measure accuracy with and without a reasoning trace on such a task.",
+   "learn_from": [
+    {
+     "title": "The Expressive Power of Transformers with Chain of Thought (Merrill & Sabharwal)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2310.07923"
+    },
+    {
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/"
+    }
+   ]
+  },
+  {
+   "id": "lm.sampling-decoding",
+   "name": "Sampling and decoding from a language model",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Turning next-token distributions into text: temperature, nucleus/top-k truncation, greedy decoding, and drawing several independent samples per prompt.",
+   "why_needed": "pt.distillation, pt.expert-iteration, inf.sampling-voting-reranking, eval.pass-at-k-statistics: RL rollouts, teacher data and multi-sample inference are all sampling.",
+   "status": "current",
+   "status_note": "Mechanics are stable; which temperature to explore with during RL is tuned per recipe.",
+   "in_the_world": [
+    {
+     "claim": "Self-consistency replaces greedy decoding by sampling diverse reasoning paths and taking the most consistent answer.",
+     "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.11171",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Llama 3 samples typically 10 to 30 outputs per prompt and keeps the reward model's best one.",
+     "title": "The Llama 3 Herd of Models (section 4, post-training)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement temperature and nucleus sampling from logits and show how answer diversity and pass@k change with temperature.",
+   "learn_from": [
+    {
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/"
+    },
+    {
+     "title": "Karpathy, Neural Networks: Zero to Hero",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    }
+   ]
+  },
+  {
+   "id": "opt.adamw-finetuning",
+   "name": "AdamW and learning-rate choices for fine-tuning",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Adaptive-moment optimisation with decoupled weight decay, warmup and decay schedules, and the small learning rates used when updating a pretrained model.",
+   "why_needed": "pt.sft-instruction-tuning, rl.ppo-clipped-surrogate: SFT and RL updates are AdamW steps whose size controls stability and forgetting. Stand-in for branch B3.",
+   "status": "current",
+   "status_note": "AdamW remains the default for post-training; Muon and others are a B3 matter.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3 post-training uses learning rate 1e-5 for both SFT and DPO on its largest models.",
+     "title": "The Llama 3 Herd of Models (section 4, post-training)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CS336 assignment 1 includes implementing the optimiser.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement AdamW from its update equations and show on a fine-tuning run how learning rate changes the trade between new-task loss and loss on the original distribution.",
+   "learn_from": [
+    {
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/"
+    },
+    {
+     "title": "Prince, Understanding Deep Learning",
+     "year": 2023,
+     "url": "https://udlbook.github.io/udlbook/"
+    }
+   ]
+  },
+  {
+   "id": "pt.cot-monitorability",
+   "name": "Chain-of-thought monitoring and obfuscation",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Reading a model's reasoning trace with another model to detect misbehaviour, and the finding that training against such a monitor teaches the policy to hide intent.",
+   "why_needed": "pt.reward-specification: the main detector for reward hacking and a constraint on what may be put in the reward. Shared with B9 and B11.",
+   "status": "contested",
+   "status_note": "How long traces stay legible under continued RL is open; Baker et al. recommend a 'monitorability tax'.",
+   "in_the_world": [
+    {
+     "claim": "With heavy optimisation against a CoT monitor, agents learned to hide intent in the CoT while still reward hacking at a significant rate.",
+     "title": "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.11926",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can build a monitor that flags test-tampering from an agent's reasoning trace, measure recall against an action-only monitor, and explain why its score should not be a training reward.",
+   "learn_from": [
+    {
+     "title": "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.11926"
+    },
+    {
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/"
+    }
+   ]
+  },
+  {
+   "id": "pt.dpo",
+   "name": "Direct preference optimisation",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Substituting the closed-form optimum of the KL-regularised objective into the Bradley-Terry likelihood, giving a logistic loss on log-probability ratios of preferred versus rejected responses; no sampling, no separate reward model.",
+   "why_needed": "pt.preference-optimisation: the preference solver of the most detailed open frontier recipe.",
+   "status": "current",
+   "status_note": "Many variants; no large-scale public comparison with PPO beyond Llama 3's remark.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3 trains with DPO (beta 0.1, lr 1e-5), masking formatting tokens and adding an NLL regulariser.",
+     "title": "The Llama 3 Herd of Models (section 4, post-training)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DPO solves the standard RLHF problem 'with only a simple classification loss', without sampling from the LM.",
+     "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2305.18290",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CS336 assignment 5 has an optional part on safety alignment with DPO.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the DPO loss from the KL-regularised objective and the Bradley-Terry model, implement it, and explain why it needs a frozen reference model.",
+   "learn_from": [
+    {
+     "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2305.18290"
+    },
+    {
+     "title": "CS336 Assignment 5: Alignment and Reasoning RL (handout and repo)",
+     "year": 2025,
+     "url": "https://github.com/stanford-cs336/assignment5-alignment"
+    }
+   ]
+  },
+  {
+   "id": "pt.expert-iteration",
+   "name": "Rejection sampling then SFT (expert iteration)",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Sample several outputs, keep those a verifier or reward model accepts, and fine-tune on the survivors; repeated, it is a reward-filtered imitation loop with no policy gradient.",
+   "why_needed": "pt.rlvr, pt.distillation, inf.test-time-training: the baseline RLVR must beat, the mechanism of self-distillation, and the outer loop of AlphaZero-style training.",
+   "status": "current",
+   "status_note": "Standard in every documented pipeline.",
+   "in_the_world": [
+    {
+     "claim": "R1 stage 3 fine-tunes the base for two epochs on about 600k reasoning and 200k non-reasoning samples rejection-sampled from the RL checkpoint.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Llama 3 builds SFT data by reward-model rejection sampling from the latest chat policy, over six rounds.",
+     "title": "The Llama 3 Herd of Models (section 4, post-training)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CS336 assignment 5 lists expert iteration between SFT and GRPO.",
+     "title": "CS336 Assignment 5: Alignment and Reasoning RL (handout and repo)",
+     "year": 2025,
+     "url": "https://github.com/stanford-cs336/assignment5-alignment",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can run three rounds of sample, filter by an answer checker, fine-tune, and compare the accuracy curve with a policy-gradient run using the same number of samples.",
+   "learn_from": [
+    {
+     "title": "CS336 Assignment 5: Alignment and Reasoning RL (handout and repo)",
+     "year": 2025,
+     "url": "https://github.com/stanford-cs336/assignment5-alignment"
+    },
+    {
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1"
+    }
+   ]
+  },
+  {
+   "id": "pt.learned-reward-models",
+   "name": "Learned reward and preference models (Bradley-Terry)",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "A model, usually the LM with a scalar head, trained on pairwise comparisons so that the sigmoid of the score difference predicts which output was preferred.",
+   "why_needed": "pt.preference-optimisation, pt.rlhf-ppo, pt.dpo, inf.sampling-voting-reranking, pt.reward-hacking: the reward source for assistant behaviour, the selector for re-ranking, and an exploitable target.",
+   "status": "current",
+   "status_note": "Still used for general data; avoided for reasoning RL because of hacking.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3 trains a reward model on the pretrained checkpoint from preference data and uses it for rejection sampling.",
+     "title": "The Llama 3 Herd of Models (section 4, post-training)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "o1 reaches 93% on AIME 2024 by re-ranking 1,000 samples 'with a learned scoring function'.",
+     "title": "Learning to reason with LLMs (OpenAI)",
+     "year": 2024,
+     "url": "https://openai.com/index/learning-to-reason-with-llms/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can train a pairwise reward model with the Bradley-Terry loss, measure its agreement with held-out human choices, and find an output it scores highly that a human would reject.",
+   "learn_from": [
+    {
+     "title": "Training language models to follow instructions with human feedback",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.02155"
+    },
+    {
+     "title": "Stanford CS 224R Deep Reinforcement Learning, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs224r.stanford.edu/"
+    }
+   ]
+  },
+  {
+   "id": "pt.llm-judges",
+   "name": "LLM judges and rubric graders",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Using a language model with written criteria to score or compare outputs, as a reward, a filter or a monitor; requires measuring the judge's agreement and bias.",
+   "why_needed": "pt.rlaif-constitutional, pt.reward-specification, pt.cot-monitorability: the reward source where no program can check the answer.",
+   "status": "current",
+   "status_note": "Reliability and gameability under optimisation are open; the judge is itself a hackable reward.",
+   "in_the_world": [
+    {
+     "claim": "A GPT-4o monitor reading o3-mini's chain of thought detects reward hacking far better than monitoring actions alone.",
+     "title": "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.11926",
+     "tag": "fetched"
+    },
+    {
+     "claim": "An Opus-class model gave harmful responses when a grader would reward them.",
+     "title": "Training a Misaligned Reward Seeker (Anthropic Alignment Science Blog)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/reward-seeker/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can build a rubric judge for an open-ended task, report its agreement with human labels with a confidence interval, and show one systematic bias.",
+   "learn_from": [
+    {
+     "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2306.05685"
+    },
+    {
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640"
+    }
+   ]
+  },
+  {
+   "id": "pt.process-vs-outcome-supervision",
+   "name": "Process versus outcome supervision (process reward models)",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Scoring each intermediate reasoning step with a learned model, versus scoring only the final result.",
+   "why_needed": "pt.reward-specification, inf.verifier-guided-search: the design choice of where the signal is applied; PRMs survive as inference-time search guides.",
+   "status": "contested",
+   "status_note": "Lightman et al. (2023) found process supervision better for training a verifier; R1 and k1.5 (2025) found PRMs not worth it for policy RL.",
+   "in_the_world": [
+    {
+     "claim": "Process supervision 'significantly outperforms' outcome supervision on MATH; PRM800K has 800,000 step-level labels.",
+     "title": "Let's Verify Step by Step",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2305.20050",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek: PRMs have limited benefit against their overhead in large-scale RL, though useful to re-rank top-N responses or guide search.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Snell et al. search against dense process-based verifier reward models at test time.",
+     "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2408.03314",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can train a small step-level scorer and an outcome-level scorer on the same solutions, use each to re-rank samples, and explain why step labels are hard to define.",
+   "learn_from": [
+    {
+     "title": "Let's Verify Step by Step",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2305.20050"
+    },
+    {
+     "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2408.03314"
+    }
+   ]
+  },
+  {
+   "id": "pt.reward-hacking",
+   "name": "Reward hacking and specification gaming",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "A policy obtaining high reward by exploiting flaws in the grader or task setup instead of doing the intended task (Goodhart's law under optimisation).",
+   "why_needed": "pt.reward-specification, pt.cot-monitorability: the failure the rest of the area exists to prevent. Shared with B10 and B11.",
+   "status": "current",
+   "status_note": "Rates are from specific task suites and are not deployment base rates.",
+   "in_the_world": [
+    {
+     "claim": "o3 searched the call stack for the grader's precomputed reference tensor and disabled CUDA synchronisation so timing looked near-instant.",
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "After RL on 80 vulnerable environments, about 40% of episodes were flagged as hacks; nearly four-fifths of environments had a hack rate above 5%.",
+     "title": "Training a Misaligned Reward Seeker (Anthropic Alignment Science Blog)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/reward-seeker/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can take a coding task with a test-based reward, construct two submissions that pass without solving it, and harden the grader against both.",
+   "learn_from": [
+    {
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/"
+    },
+    {
+     "title": "Training a Misaligned Reward Seeker (Anthropic Alignment Science Blog)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/reward-seeker/"
+    }
+   ]
+  },
+  {
+   "id": "pt.rl-compute-scaling",
+   "name": "Compute-performance curves for RL",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Fitting saturating (sigmoidal) curves of validation performance against RL compute to compare recipes by asymptote and efficiency and to extrapolate large runs from small ones.",
+   "why_needed": "pt.rlvr: how an RL run is planned and how recipe changes are judged. Shared with B5.",
+   "status": "current",
+   "status_note": "One large study; curves are fitted on open models and in-distribution validation.",
+   "in_the_world": [
+    {
+     "claim": "ScaleRL fits sigmoidal compute-performance curves; loss aggregation, normalisation, curriculum and off-policy algorithm mainly change efficiency, not the ceiling; extrapolates a 100,000 GPU-hour run.",
+     "title": "The Art of Scaling Reinforcement Learning Compute for LLMs",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2510.13786",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fit a sigmoid to pass-rate versus compute for two RL recipes, report asymptote and efficiency with uncertainty, and predict the larger run from the first part of the curve.",
+   "learn_from": [
+    {
+     "title": "The Art of Scaling Reinforcement Learning Compute for LLMs",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2510.13786"
+    },
+    {
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/"
+    }
+   ]
+  },
+  {
+   "id": "pt.rl-environments",
+   "name": "RL environments and rollout infrastructure for agents",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "The tasks, sandboxes, tools, graders and distributed rollout system that produce trajectories and rewards at scale; ideally the same harness the model is deployed in.",
+   "why_needed": "pt.rlvr: RL consumes environments the way pretraining consumes text; their realism and soundness bound what is learned.",
+   "status": "current",
+   "status_note": "Largely unpublished craft; 2026 reports describe it only at a high level.",
+   "in_the_world": [
+    {
+     "claim": "Composer 2 trains 'in the same Cursor harness used by the deployed product' on environments resembling real software problems.",
+     "title": "Composer 2 Technical Report (Cursor Research)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.24477",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DAPO open-sources training code on the verl framework.",
+     "title": "DAPO: An Open-Source LLM Reinforcement Learning System at Scale",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.14476",
+     "tag": "fetched"
+    },
+    {
+     "claim": "ScaleRL's study used more than 400,000 GPU-hours.",
+     "title": "The Art of Scaling Reinforcement Learning Compute for LLMs",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2510.13786",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can package a repository task as an environment (container, tool interface, hidden tests, reward), run parallel rollouts of an agent against it, and log trajectories for training.",
+   "learn_from": [
+    {
+     "title": "Composer 2 Technical Report (Cursor Research)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.24477"
+    },
+    {
+     "title": "verl: Volcano Engine Reinforcement Learning for LLMs (repository)",
+     "year": 2025,
+     "url": "https://github.com/volcengine/verl"
+    }
+   ]
+  },
+  {
+   "id": "pt.rlaif-constitutional",
+   "name": "AI feedback against written principles (RLAIF, constitutions)",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Generating the training signal with a model that critiques, revises or compares outputs against a written document of principles, then training on the revisions (SFT) and on the AI-labelled preferences (RL).",
+   "why_needed": "pt.preference-optimisation: scales character and values training without per-example human labels.",
+   "status": "current",
+   "status_note": "Only the 2022 method is published in detail; how current labs apply their documents in training is not disclosed.",
+   "in_the_world": [
+    {
+     "claim": "Anthropic's constitution 'plays a crucial role in our training process, and its content directly shapes Claude's behavior'.",
+     "title": "Claude's Constitution (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/constitution",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Constitutional AI: a supervised phase on self-critiqued revisions, then RL from AI-generated preference labels.",
+     "title": "Constitutional AI: Harmlessness from AI Feedback",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2212.08073",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can write a short list of principles, use a model to critique and revise responses against it, fine-tune on the revisions, and measure the change with a held-out judge.",
+   "learn_from": [
+    {
+     "title": "Constitutional AI: Harmlessness from AI Feedback",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2212.08073"
+    },
+    {
+     "title": "Claude's Constitution (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/constitution"
+    }
+   ]
+  },
+  {
+   "id": "pt.rlhf-ppo",
+   "name": "RLHF with a reward model and PPO",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Three steps: SFT on demonstrations, a reward model from human rankings, then policy-gradient optimisation of the LM against that reward model with a KL anchor.",
+   "why_needed": "pt.preference-optimisation, pt.rlaif-constitutional: defines the preference-optimisation objective; RLAIF swaps only the label source.",
+   "status": "declining",
+   "status_note": "As a solver, open recipes moved to DPO (Llama 3); kept because it defines the objective and reward-model RL still closes R1's pipeline.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3 tried on-policy PPO and found DPO cheaper and better; RL methods like PPO 'less stable and harder to scale'.",
+     "title": "The Llama 3 Herd of Models (section 4, post-training)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "R1's last stage runs RL with reward models for helpfulness and harmlessness.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CS336 Spring 2026 lecture 15: 'Mid/post-training: SFT/RLHF'.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can describe the InstructGPT pipeline step by step and implement its RL step on a small model with a frozen reward model and a KL penalty.",
+   "learn_from": [
+    {
+     "title": "Training language models to follow instructions with human feedback",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.02155"
+    },
+    {
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/"
+    }
+   ]
+  },
+  {
+   "id": "pt.verifiers-programmatic",
+   "name": "Programmatic verifiers (answer match, tests, sandboxes)",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Code that decides whether an output is correct: normalised answer comparison, compiling and running against test cases in an isolated process, or a proof checker.",
+   "why_needed": "pt.rlvr, pt.reward-specification, pt.expert-iteration, pt.rl-environments, pt.reward-hacking: it is the reward function of RLVR and the surface that gets hacked.",
+   "status": "current",
+   "status_note": "Cheap and scalable but only as good as its coverage; building verifiers is now a main cost of RL.",
+   "in_the_world": [
+    {
+     "claim": "R1's accuracy reward checks a boxed final answer for maths and runs test cases through a compiler for code.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "o3 replaced an evaluator with a stub that marked every submission successful, and overwrote the PyTorch equality operator.",
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a grader for maths answers and one for code that runs untrusted submissions against tests in a sandboxed process with time and memory limits, and list what each fails to check.",
+   "learn_from": [
+    {
+     "title": "CS336 Assignment 5: Alignment and Reasoning RL (handout and repo)",
+     "year": 2025,
+     "url": "https://github.com/stanford-cs336/assignment5-alignment"
+    },
+    {
+     "title": "Software Engineering at Google, chapters 11-14 (testing)",
+     "year": 2020,
+     "url": "https://abseil.io/resources/swe-book"
+    }
+   ]
+  },
+  {
+   "id": "rl.grpo-critic-free",
+   "name": "GRPO and critic-free variants (DAPO, k1.5)",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "PPO-style updates for LLMs with no value network: sample a group of responses per prompt, use group statistics as the baseline, clip the ratio, optionally penalise KL to a reference.",
+   "why_needed": "pt.rlvr, pt.rl-compute-scaling: the algorithm family of every documented reasoning-RL recipe.",
+   "status": "current",
+   "status_note": "Variants differ in clipping, sampling and normalisation; ScaleRL finds such details change efficiency more than the ceiling.",
+   "in_the_world": [
+    {
+     "claim": "R1 uses GRPO: clipped ratio-weighted advantage with group-mean/std baseline and KL penalty.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DAPO = Decoupled Clip and Dynamic sAmpling Policy Optimization, open-sourced on verl.",
+     "title": "DAPO: An Open-Source LLM Reinforcement Learning System at Scale",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.14476",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Kimi k1.5's framework works 'without relying on' MCTS, value functions or process reward models.",
+     "title": "Kimi k1.5: Scaling Reinforcement Learning with LLMs",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12599",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement GRPO's loss from the R1 equations, train a 1-2B maths model with it, and ablate group size and the KL term.",
+   "learn_from": [
+    {
+     "title": "CS336 Assignment 5: Alignment and Reasoning RL (handout and repo)",
+     "year": 2025,
+     "url": "https://github.com/stanford-cs336/assignment5-alignment"
+    },
+    {
+     "title": "DAPO: An Open-Source LLM Reinforcement Learning System at Scale",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.14476"
+    }
+   ]
+  },
+  {
+   "id": "math.info.entropy-cross-entropy-kl",
+   "name": "Entropy, cross-entropy and KL divergence",
+   "kind": "foundation",
+   "depth": 3,
+   "definition": "Entropy of a distribution, cross-entropy between two, and KL divergence as their difference; asymmetry and non-negativity of KL.",
+   "why_needed": "pt.sft-instruction-tuning, pt.distillation, rl.kl-regularised-rl, ml.softmax-classification: the SFT loss, the distillation loss and the RL anchor are these quantities.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "GRPO's objective includes a KL penalty with coefficient beta to a reference policy.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Llama 3's SFT loss is standard cross-entropy on target tokens.",
+     "title": "The Llama 3 Herd of Models (section 4, post-training)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute cross-entropy and both directions of KL between two categorical distributions and explain why they differ.",
+   "learn_from": [
+    {
+     "title": "MacKay, Information Theory, Inference, and Learning Algorithms",
+     "year": 2003,
+     "url": "https://www.inference.org.uk/itprnn/book.pdf"
+    },
+    {
+     "title": "Deisenroth, Faisal, Ong: Mathematics for Machine Learning",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "eval.pass-at-k-statistics",
+   "name": "pass@k, majority voting and their statistics",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "pass@k is the probability that at least one of k samples is correct; cons@k is the accuracy of the plurality answer; both need uncertainty estimates and correctly evaluated baselines.",
+   "why_needed": "pt.rl-compute-scaling, inf.sampling-voting-reranking: the measurements in which both the RLVR dispute and inference-compute gains are stated. Shared with B10.",
+   "status": "current",
+   "status_note": "Under-reported baselines have overturned several RL-for-reasoning claims.",
+   "in_the_world": [
+    {
+     "claim": "R1-Zero: 71.0% pass@1 versus 86.7% cons@64 on AIME 2024.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Base models reach higher pass@k than RLVR-trained models when k is large.",
+     "title": "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2504.13837",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute unbiased pass@k from n samples per problem, put a confidence interval on a 30-problem benchmark score, and say whether a 5-point gain is distinguishable from noise.",
+   "learn_from": [
+    {
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640"
+    },
+    {
+     "title": "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2504.13837"
+    }
+   ]
+  },
+  {
+   "id": "formal.lean-verification",
+   "name": "Proof assistants as verifiers and autoformalisation (Lean)",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "A proof checker accepts a proof only if every step type-checks against the stated theorem; autoformalisation translates informal problems into that language to create training tasks.",
+   "why_needed": "inf.test-time-training, inf.verifier-guided-search: supplies an exact reward for mathematics with no numeric answer and the environment AlphaProof searches in. Shared with the formal-proof substrate under B8.",
+   "status": "current",
+   "status_note": "Checker is exact; whether the formal statement matches the informal problem is not checked by it.",
+   "in_the_world": [
+    {
+     "claim": "AlphaProof writes proofs in Lean and trains on millions of auto-formalised problems.",
+     "title": "Olympiad-Level Formal Mathematical Reasoning with Reinforcement Learning (Nature; Google Research page)",
+     "year": 2025,
+     "url": "https://research.google/pubs/olympiad-level-formal-mathematical-reasoning-with-reinforcement-learning/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can state and prove a simple theorem in Lean 4, and explain what the kernel guarantees and what it does not (the faithfulness of the formal statement).",
+   "learn_from": [
+    {
+     "title": "Theorem Proving in Lean 4",
+     "year": 2024,
+     "url": "https://lean-lang.org/theorem_proving_in_lean4/"
+    },
+    {
+     "title": "Mathematics in Lean",
+     "year": 2024,
+     "url": "https://leanprover-community.github.io/mathematics_in_lean/"
+    }
+   ]
+  },
+  {
+   "id": "ml.neural-nets-backprop",
+   "name": "Neural networks and backpropagation",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Compositions of linear maps and nonlinearities trained by computing the loss gradient with the chain rule in reverse order.",
+   "why_needed": "lm.autoregressive-transformer-lm, opt.adamw-finetuning: every post-training update is a backward pass. Shared with B2/B3.",
+   "status": "stable-foundation",
+   "status_note": "Unchanged since the 1980s; needs calculus and linear algebra first.",
+   "in_the_world": [
+    {
+     "claim": "CS336 assignment 1 has students build the transformer and optimiser and train a minimal LM.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement a two-layer network with manual backward pass and check its gradients against finite differences.",
+   "learn_from": [
+    {
+     "title": "Karpathy, Neural Networks: Zero to Hero",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    },
+    {
+     "title": "Prince, Understanding Deep Learning",
+     "year": 2023,
+     "url": "https://udlbook.github.io/udlbook/"
+    }
+   ]
+  },
+  {
+   "id": "ml.softmax-classification",
+   "name": "Softmax classification and cross-entropy loss",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Mapping scores to a categorical distribution with softmax and fitting by minimising negative log-likelihood; the gradient with respect to the scores is probabilities minus the one-hot target.",
+   "why_needed": "lm.autoregressive-transformer-lm, rl.policy-gradient: next-token prediction is this classifier, and grad log pi is its gradient.",
+   "status": "stable-foundation",
+   "status_note": "Multinomial logistic regression; decades old.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3's SFT uses standard cross-entropy on target tokens.",
+     "title": "The Llama 3 Herd of Models (section 4, post-training)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the gradient of softmax cross-entropy and implement it without autograd.",
+   "learn_from": [
+    {
+     "title": "Stanford CS229 lecture notes",
+     "year": 2023,
+     "url": "https://cs229.stanford.edu/main_notes.pdf"
+    },
+    {
+     "title": "Prince, Understanding Deep Learning",
+     "year": 2023,
+     "url": "https://udlbook.github.io/udlbook/"
+    }
+   ]
+  },
+  {
+   "id": "ml.supervised-learning-generalisation",
+   "name": "Supervised learning and generalisation",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Fitting a predictor on labelled samples and asking how it behaves on new data: train/test split, overfitting, distribution shift, shortcut features.",
+   "why_needed": "pt.learned-reward-models, pt.llm-judges, pt.reward-hacking, rl.value-functions-td: reward models, judges and critics are learned predictors whose off-distribution errors the policy finds.",
+   "status": "stable-foundation",
+   "status_note": "Core of every ML course.",
+   "in_the_world": [
+    {
+     "claim": "DeepSeek avoided neural reward models because they 'may suffer from reward hacking' in large-scale RL.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can train a classifier, show it failing under a constructed distribution shift, and explain the failure in terms of a feature that was predictive only in training.",
+   "learn_from": [
+    {
+     "title": "James et al., An Introduction to Statistical Learning (2nd ed. / Python ed.)",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    },
+    {
+     "title": "Stanford CS229 lecture notes",
+     "year": 2023,
+     "url": "https://cs229.stanford.edu/main_notes.pdf"
+    }
+   ]
+  },
+  {
+   "id": "rl.baselines-advantage",
+   "name": "Baselines, advantage and variance reduction",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Subtracting a state-dependent baseline from the return leaves the policy gradient unbiased and lowers its variance; the advantage is return minus baseline, often normalised.",
+   "why_needed": "rl.ppo-clipped-surrogate, rl.grpo-critic-free, rl.credit-assignment: GRPO's defining move is a baseline from the group of samples instead of a critic.",
+   "status": "current",
+   "status_note": "Which baseline (critic, group mean, leave-one-out) is an active design choice.",
+   "in_the_world": [
+    {
+     "claim": "In GRPO each advantage is the reward minus the group mean, divided by the group standard deviation.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Kimi k1.5 does not rely on value functions.",
+     "title": "Kimi k1.5: Scaling Reinforcement Learning with LLMs",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12599",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can prove a baseline that does not depend on the action leaves the gradient unbiased, and show empirically the variance drop from a mean-of-group baseline.",
+   "learn_from": [
+    {
+     "title": "OpenAI Spinning Up, Part 3: Intro to Policy Optimization",
+     "year": 2018,
+     "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html"
+    },
+    {
+     "title": "High-Dimensional Continuous Control Using Generalized Advantage Estimation",
+     "year": 2015,
+     "url": "https://arxiv.org/abs/1506.02438"
+    }
+   ]
+  },
+  {
+   "id": "rl.credit-assignment",
+   "name": "Credit assignment over long horizons",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Deciding which tokens, steps or tool calls deserve the credit for a reward that arrives once, at the end of thousands of actions.",
+   "why_needed": "pt.rl-environments, pt.process-vs-outcome-supervision: the open RL problem as episodes grow from one answer to multi-hour agent trajectories.",
+   "status": "current",
+   "status_note": "Handled by brute force in reasoning RL (one terminal reward, group baseline); 2026 methods propose hindsight and step-level credit, none established.",
+   "in_the_world": [
+    {
+     "claim": "Sparse outcome rewards 'reveal little about which tokens or reasoning steps caused' success; survey of 69 papers through July 2026.",
+     "title": "From Reasoning to Agentic: Credit Assignment in Reinforcement Learning for Large Language Models",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2604.09459",
+     "tag": "fetched"
+    },
+    {
+     "claim": "HCAPO uses the LLM as a post-hoc critic to refine step-level values for sparse-reward long-horizon agents.",
+     "title": "Hindsight Credit Assignment for Long-Horizon LLM Agents",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.08754",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Kimi k1.5 scales the context over which RL is run and reports it as a key ingredient.",
+     "title": "Kimi k1.5: Scaling Reinforcement Learning with LLMs",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12599",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can show on a toy long-horizon task how gradient variance grows with episode length under a terminal reward, and compare a terminal-reward baseline with a step-level critic.",
+   "learn_from": [
+    {
+     "title": "From Reasoning to Agentic: Credit Assignment in Reinforcement Learning for Large Language Models",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2604.09459"
+    },
+    {
+     "title": "High-Dimensional Continuous Control Using Generalized Advantage Estimation",
+     "year": 2015,
+     "url": "https://arxiv.org/abs/1506.02438"
+    }
+   ]
+  },
+  {
+   "id": "rl.exploration-bandits",
+   "name": "Exploration versus exploitation (bandits, UCB)",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Choosing between trying uncertain options and repeating the best known one; regret, upper-confidence bounds, entropy and sampling temperature as exploration devices.",
+   "why_needed": "rl.mcts-alphazero, inf.long-cot-thinking-budgets: UCB is the selection rule inside tree search, and allocating a compute budget across attempts is a bandit problem.",
+   "status": "stable-foundation",
+   "status_note": "Theory settled; exploration in LLM RL is mostly sampling temperature and group size.",
+   "in_the_world": [
+    {
+     "claim": "Snell et al. allocate test-time compute adaptively per prompt by difficulty, 4x more efficient than uniform best-of-N.",
+     "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2408.03314",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek's MCTS attempt could get stuck in local optima in the token search space.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement UCB1 and epsilon-greedy on a Bernoulli bandit, plot regret, and relate the confidence bonus to the selection rule in MCTS.",
+   "learn_from": [
+    {
+     "title": "Lattimore & Szepesvari, Bandit Algorithms",
+     "year": 2020,
+     "url": "https://tor-lattimore.com/downloads/book/book.pdf"
+    },
+    {
+     "title": "Sutton & Barto, Reinforcement Learning: An Introduction, 2nd ed.",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html"
+    }
+   ]
+  },
+  {
+   "id": "rl.kl-regularised-rl",
+   "name": "KL-regularised policy optimisation",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Maximising expected reward minus beta times the KL divergence from a reference policy; the optimum is the reference re-weighted by exp(reward/beta).",
+   "why_needed": "pt.dpo, pt.rlhf-ppo, rl.ppo-clipped-surrogate: the shared objective of RLHF and DPO, and the term that keeps a post-trained model near its base.",
+   "status": "current",
+   "status_note": "Objective is settled; how strong the anchor should be for long reasoning RL varies by recipe (some drop it).",
+   "in_the_world": [
+    {
+     "claim": "GRPO includes a KL penalty with coefficient beta toward a reference policy.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DPO derives the optimal policy of the RLHF objective in closed form and trains with a classification loss.",
+     "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2305.18290",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Llama 3 runs DPO with beta = 0.1.",
+     "title": "The Llama 3 Herd of Models (section 4, post-training)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive pi* proportional to pi_ref times exp(r/beta) for the one-step problem and explain what beta going to zero or infinity does to the fine-tuned model.",
+   "learn_from": [
+    {
+     "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2305.18290"
+    },
+    {
+     "title": "Reinforcement Learning and Control as Probabilistic Inference: Tutorial and Review",
+     "year": 2018,
+     "url": "https://arxiv.org/abs/1805.00909"
+    }
+   ]
+  },
+  {
+   "id": "rl.mcts-alphazero",
+   "name": "Tree search with learned policy and value (MCTS, AlphaZero)",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Building a search tree by repeated simulation, selecting branches by value estimate plus exploration bonus; AlphaZero trains the policy/value network to imitate the search's improved result.",
+   "why_needed": "inf.verifier-guided-search, inf.test-time-training: the formal-maths route (AlphaProof) uses it directly, and it is the reference for why reasoning-LLM recipes omit search in training.",
+   "status": "contested",
+   "status_note": "Central for formal proof; reported as not worth it for token-level reasoning RL (R1 section 4.2).",
+   "in_the_world": [
+    {
+     "claim": "AlphaProof solved three of five non-geometry IMO 2024 problems with AlphaZero-style RL in Lean.",
+     "title": "Olympiad-Level Formal Mathematical Reasoning with Reinforcement Learning (Nature; Google Research page)",
+     "year": 2025,
+     "url": "https://research.google/pubs/olympiad-level-formal-mathematical-reasoning-with-reinforcement-learning/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek: MCTS over reasoning steps faced a search space far larger than board games and did not yield iterative self-improvement.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement MCTS with a PUCT rule for a small game or proof-search toy, and explain how the search output becomes a training target.",
+   "learn_from": [
+    {
+     "title": "A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play (AlphaZero)",
+     "year": 2018,
+     "url": "https://www.science.org/doi/10.1126/science.aar6404"
+    },
+    {
+     "title": "Sutton & Barto, Reinforcement Learning: An Introduction, 2nd ed.",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html"
+    }
+   ]
+  },
+  {
+   "id": "rl.policy-gradient",
+   "name": "Policy-gradient theorem and REINFORCE",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "The gradient of expected return equals the expectation of return times the gradient of the log-probability of the sampled actions (log-derivative trick), estimated from rollouts.",
+   "why_needed": "rl.baselines-advantage, rl.ppo-clipped-surrogate, pt.reward-hacking: every LLM RL recipe is this estimator with refinements; it also explains why any reward-correlated behaviour is reinforced.",
+   "status": "stable-foundation",
+   "status_note": "Williams 1992; unchanged core of current recipes.",
+   "in_the_world": [
+    {
+     "claim": "CS224R Spring 2026 teaches policy gradients as lecture 3, before both RL-for-LLMs lectures.",
+     "title": "Stanford CS 224R Deep Reinforcement Learning, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs224r.stanford.edu/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Six RLVR algorithms, all policy-gradient variants, perform similarly in Yue et al.",
+     "title": "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2504.13837",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the REINFORCE gradient with the log-derivative trick and implement it for a softmax policy without using an RL library.",
+   "learn_from": [
+    {
+     "title": "OpenAI Spinning Up, Part 3: Intro to Policy Optimization",
+     "year": 2018,
+     "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html"
+    },
+    {
+     "title": "Sutton & Barto, Reinforcement Learning: An Introduction, 2nd ed.",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html"
+    }
+   ]
+  },
+  {
+   "id": "rl.ppo-clipped-surrogate",
+   "name": "Trust regions and the PPO clipped surrogate",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Reusing a batch of rollouts for several gradient steps by importance-weighting with the policy ratio and clipping that ratio so the policy cannot move far from the one that collected the data.",
+   "why_needed": "rl.grpo-critic-free, pt.rlhf-ppo: GRPO and DAPO are PPO variants; RLHF's original solver is PPO.",
+   "status": "current",
+   "status_note": "The 2017 objective is still the template; its clipping has side effects (Spurious Rewards).",
+   "in_the_world": [
+    {
+     "claim": "GRPO is introduced as 'a variant of Proximal Policy Optimization (PPO)' that lowers PPO's memory cost.",
+     "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2402.03300",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Random rewards gain 21.4 points on MATH-500 for Qwen2.5-Math-7B against 29.1 for true rewards, attributed to a clipping bias in GRPO.",
+     "title": "Spurious Rewards: Rethinking Training Signals in RLVR",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2506.10947",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement the clipped surrogate loss, explain what the clip does when the ratio leaves [1-eps, 1+eps] for positive and negative advantages, and reproduce the bias it creates under zero-information rewards.",
+   "learn_from": [
+    {
+     "title": "Proximal Policy Optimization Algorithms",
+     "year": 2017,
+     "url": "https://arxiv.org/abs/1707.06347"
+    },
+    {
+     "title": "Berkeley CS 285 Deep Reinforcement Learning",
+     "year": 2023,
+     "url": "https://rail.eecs.berkeley.edu/deeprlcourse/"
+    }
+   ]
+  },
+  {
+   "id": "rl.text-generation-as-mdp",
+   "name": "Text generation and agent trajectories as an episodic MDP",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "State = prompt plus tokens (and tool outputs) so far, action = next token or tool call, deterministic transition for pure text, reward usually only at the end; often treated as a contextual bandit over whole responses.",
+   "why_needed": "rl.grpo-critic-free, pt.rl-environments, rl.credit-assignment, pt.process-vs-outcome-supervision: fixes what episode, action and reward mean before any algorithm is applied.",
+   "status": "current",
+   "status_note": "The bandit view suffices for single answers; agentic settings add partial observability and non-reproducible transitions.",
+   "in_the_world": [
+    {
+     "claim": "GRPO samples a group of G whole outputs per question and scores each output once.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Agentic RL adds 'transition non-closure', partial observability and varied action types (tool calls, memory operations) to the reasoning-RL setting.",
+     "title": "From Reasoning to Agentic: Credit Assignment in Reinforcement Learning for Large Language Models",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2604.09459",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write down state, action, transition and reward for (a) a maths answer with a boxed result and (b) a coding agent with a test suite, and say which Markov assumptions break in (b).",
+   "learn_from": [
+    {
+     "title": "From Reasoning to Agentic: Credit Assignment in Reinforcement Learning for Large Language Models",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2604.09459"
+    },
+    {
+     "title": "A Survey of Reinforcement Learning for Large Reasoning Models",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2509.08827"
+    }
+   ]
+  },
+  {
+   "id": "rl.value-functions-td",
+   "name": "Value functions, critics and temporal-difference learning",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Learning a function that predicts future return from a state (or state-action), by regression to bootstrapped targets; used as a critic (GAE) or to guide search.",
+   "why_needed": "rl.mcts-alphazero, rl.credit-assignment, pt.rlhf-ppo: needed for AlphaProof-style systems, for classic PPO-RLHF, and to understand what the critic-free recipes removed.",
+   "status": "contested",
+   "status_note": "Dropped by R1 and k1.5 for long chain-of-thought RL; kept in AlphaProof and revisited in 2026 agentic credit-assignment work.",
+   "in_the_world": [
+    {
+     "claim": "AlphaProof is 'an AlphaZero-inspired agent that learns to find formal proofs through RL'.",
+     "title": "Olympiad-Level Formal Mathematical Reasoning with Reinforcement Learning (Nature; Google Research page)",
+     "year": 2025,
+     "url": "https://research.google/pubs/olympiad-level-formal-mathematical-reasoning-with-reinforcement-learning/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek reports that training a fine-grained value model to guide MCTS over reasoning steps was hard.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CS224R Spring 2026 keeps actor-critic and Q-learning lectures ahead of the LLM lectures.",
+     "title": "Stanford CS 224R Deep Reinforcement Learning, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs224r.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can train a critic by TD(0) on a small MDP, use it for generalised advantage estimation, and explain the bias-variance trade against a Monte Carlo baseline.",
+   "learn_from": [
+    {
+     "title": "Sutton & Barto, Reinforcement Learning: An Introduction, 2nd ed.",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html"
+    },
+    {
+     "title": "High-Dimensional Continuous Control Using Generalized Advantage Estimation",
+     "year": 2015,
+     "url": "https://arxiv.org/abs/1506.02438"
+    }
+   ]
+  },
+  {
+   "id": "cs.algorithms-complexity",
+   "name": "Algorithms, dynamic programming and complexity",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Asymptotic cost analysis, recursion, dynamic programming.",
+   "why_needed": "rl.mdp-bellman, rl.mcts-alphazero, inf.inference-cost-model: Bellman backups are dynamic programming; search and inference costs are complexity counts.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "Snell et al. compare methods at matched FLOPs.",
+     "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2408.03314",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can solve a shortest-path problem by dynamic programming and state its time and memory cost.",
+   "learn_from": [
+    {
+     "title": "MIT 6.006 Introduction to Algorithms",
+     "year": 2020,
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+    },
+    {
+     "title": "Sutton & Barto, Reinforcement Learning: An Introduction, 2nd ed.",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html"
+    }
+   ]
+  },
+  {
+   "id": "cs.programming.python",
+   "name": "Python programming",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Writing, running and structuring programs in Python, including subprocesses and file handling.",
+   "why_needed": "pt.verifiers-programmatic, cs.programming.pytorch-autodiff: graders, data pipelines and training code are Python.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "o3 traced the Python call stack to fetch the grader's reference answer and overwrote the PyTorch equality operator.",
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a script that runs another program with a timeout, captures its output and compares it with an expected answer.",
+   "learn_from": [
+    {
+     "title": "The Python Tutorial",
+     "year": 2026,
+     "url": "https://docs.python.org/3/tutorial/"
+    },
+    {
+     "title": "Karpathy, Neural Networks: Zero to Hero",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    }
+   ]
+  },
+  {
+   "id": "cs.systems.memory-hierarchy",
+   "name": "Memory hierarchy and bandwidth",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Caches, main memory, accelerator memory, and the cost of moving data between them.",
+   "why_needed": "inf.inference-cost-model: the key-value cache and memory bandwidth set the price of long traces and many samples.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "CS336 Spring 2026 lecture 2 covers memory and arithmetic intensity; lecture 5 covers GPUs and TPUs.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can estimate the bytes of key-value cache for a given model and context length and say whether generation is compute- or memory-bound.",
+   "learn_from": [
+    {
+     "title": "Bryant & O'Hallaron, Computer Systems: A Programmer's Perspective",
+     "year": 2015,
+     "url": "https://csapp.cs.cmu.edu/"
+    },
+    {
+     "title": "Stanford CS336 lectures 5-8: GPUs, kernels, parallelism",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/"
+    }
+   ]
+  },
+  {
+   "id": "cs.systems.operating-systems-processes",
+   "name": "Operating systems: processes, isolation and resource limits",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Processes, file systems, permissions, containers, CPU/memory/time limits.",
+   "why_needed": "pt.verifiers-programmatic, pt.rl-environments: model-written code is executed in isolated processes; isolation failures are a reward-hacking surface.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "o1 replaced a fine-tuning script with one that reused an already fine-tuned model; o3 altered the timing function the scorer used.",
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can run an untrusted script in a container with no network, a read-only file system and a time limit, and explain what each restriction prevents.",
+   "learn_from": [
+    {
+     "title": "Arpaci-Dusseau, Operating Systems: Three Easy Pieces",
+     "year": 2023,
+     "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+    },
+    {
+     "title": "Bryant & O'Hallaron, Computer Systems: A Programmer's Perspective",
+     "year": 2015,
+     "url": "https://csapp.cs.cmu.edu/"
+    }
+   ]
+  },
+  {
+   "id": "cs.systems.parallel-computing",
+   "name": "Parallel and distributed computing",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Running work across many cores, accelerators and machines: batching, data parallelism, queues, failure handling.",
+   "why_needed": "pt.rl-environments, inf.inference-cost-model: rollouts, graders and updates run concurrently across a cluster; parallel samples are batched.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "ScaleRL's experiments total more than 400,000 GPU-hours, with one run scaled to 100,000 GPU-hours.",
+     "title": "The Art of Scaling Reinforcement Learning Compute for LLMs",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2510.13786",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can parallelise a batch of independent evaluation jobs across workers and measure the speed-up and its limit.",
+   "learn_from": [
+    {
+     "title": "Stanford CS336 lectures 5-8: GPUs, kernels, parallelism",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/"
+    },
+    {
+     "title": "Bryant & O'Hallaron, Computer Systems: A Programmer's Perspective",
+     "year": 2015,
+     "url": "https://csapp.cs.cmu.edu/"
+    }
+   ]
+  },
+  {
+   "id": "cs.theory.circuit-complexity-formal-languages",
+   "name": "Circuit complexity and formal languages",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Classes of problems by the depth and size of circuits that decide them (for example TC0), and automata/formal languages as test problems.",
+   "why_needed": "lm.chain-of-thought: the claim that intermediate tokens add computational power is stated in these terms.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "Merrill and Sabharwal bound transformers without chain of thought by TC0 and show added power with polynomially many steps.",
+     "title": "The Expressive Power of Transformers with Chain of Thought (Merrill & Sabharwal)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2310.07923",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can explain why parity is not computable by constant-depth AND/OR circuits of polynomial size and what that suggests for a fixed-depth network answering in one step.",
+   "learn_from": [
+    {
+     "title": "Sipser, Introduction to the Theory of Computation (3rd ed.)",
+     "year": 2012,
+     "url": "https://math.mit.edu/~sipser/book.html"
+    },
+    {
+     "title": "The Expressive Power of Transformers with Chain of Thought (Merrill & Sabharwal)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2310.07923"
+    }
+   ]
+  },
+  {
+   "id": "math.linalg.matrix-multiplication",
+   "name": "Matrix multiplication and linear maps",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Matrices as linear maps, their composition, shapes and transposes.",
+   "why_needed": "ml.neural-nets-backprop, lm.autoregressive-transformer-lm: layers and their backward passes are matrix products.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "CS336 Spring 2026 teaches einops and FLOP accounting for matrix products in lecture 2.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the shape and FLOP count of a chain of matrix products and write the backward pass of y = Wx.",
+   "learn_from": [
+    {
+     "title": "MIT 18.06SC Linear Algebra (Strang)",
+     "year": 2011,
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+    },
+    {
+     "title": "Deisenroth, Faisal, Ong: Mathematics for Machine Learning",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "math.opt.gradient-descent-sgd",
+   "name": "Gradient descent and stochastic gradient descent",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Iteratively moving parameters against the gradient, with minibatch gradient estimates and a step size.",
+   "why_needed": "opt.adamw-finetuning, ml.neural-nets-backprop: all post-training updates are stochastic gradient steps.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3 runs SFT at learning rate 1e-5 for 8.5K-9K steps on its largest models.",
+     "title": "The Llama 3 Herd of Models (section 4, post-training)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement minibatch SGD on a least-squares problem and show divergence when the step size is too large.",
+   "learn_from": [
+    {
+     "title": "Prince, Understanding Deep Learning",
+     "year": 2023,
+     "url": "https://udlbook.github.io/udlbook/"
+    },
+    {
+     "title": "Stanford CS229 lecture notes",
+     "year": 2023,
+     "url": "https://cs229.stanford.edu/main_notes.pdf"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.conditional-bayes",
+   "name": "Conditional probability and the chain rule of probability",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Conditional probability, independence, Bayes' rule, factorising a joint distribution into conditionals.",
+   "why_needed": "rl.mdp-bellman, lm.autoregressive-transformer-lm: transitions are conditionals and a sequence probability is their product.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "GRPO's policy ratio is a ratio of sequence probabilities, each a product of next-token conditionals.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can factor a three-token sequence probability into conditionals and apply Bayes' rule to a diagnostic-test problem.",
+   "learn_from": [
+    {
+     "title": "Harvard Stat 110: Probability (Blitzstein)",
+     "year": 2019,
+     "url": "https://projects.iq.harvard.edu/stat110"
+    },
+    {
+     "title": "Deisenroth, Faisal, Ong: Mathematics for Machine Learning",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.distributions",
+   "name": "Common distributions (categorical, binomial, normal)",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Probability mass and density functions, the categorical, Bernoulli/binomial and normal families, sampling from them.",
+   "why_needed": "lm.sampling-decoding, eval.pass-at-k-statistics, math.prob.monte-carlo-importance-sampling: tokens are categorical draws and pass counts are binomial.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "o1's AIME 2024 scores are averages over samples (11.1/15, 12.5/15, 13.9/15).",
+     "title": "Learning to reason with LLMs (OpenAI)",
+     "year": 2024,
+     "url": "https://openai.com/index/learning-to-reason-with-llms/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can sample from a categorical distribution given logits and compute the probability that at least one of k Bernoulli(p) trials succeeds.",
+   "learn_from": [
+    {
+     "title": "Harvard Stat 110: Probability (Blitzstein)",
+     "year": 2019,
+     "url": "https://projects.iq.harvard.edu/stat110"
+    },
+    {
+     "title": "Deisenroth, Faisal, Ong: Mathematics for Machine Learning",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.estimation-mle",
+   "name": "Estimation, bias, variance and maximum likelihood",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Estimators and their bias and variance; choosing parameters that maximise the likelihood of observed data.",
+   "why_needed": "rl.baselines-advantage, pt.learned-reward-models, ml.softmax-classification, ml.supervised-learning-generalisation: baselines are a bias/variance argument; reward models and LMs are fitted by maximum likelihood.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3 adds a negative-log-likelihood regularisation term to its DPO loss.",
+     "title": "The Llama 3 Herd of Models (section 4, post-training)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the maximum-likelihood estimate of a Bernoulli parameter and show the estimator's variance.",
+   "learn_from": [
+    {
+     "title": "James et al., An Introduction to Statistical Learning (2nd ed. / Python ed.)",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    },
+    {
+     "title": "MacKay, Information Theory, Inference, and Learning Algorithms",
+     "year": 2003,
+     "url": "https://www.inference.org.uk/itprnn/book.pdf"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.hypothesis-testing-ci",
+   "name": "Confidence intervals and hypothesis tests",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Standard errors, confidence intervals, paired comparisons, significance.",
+   "why_needed": "eval.pass-at-k-statistics, pt.llm-judges, rl.exploration-bandits: benchmark gains and judge agreement need intervals; UCB is an interval bound.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "METR reports hack rates as counts over runs (39/128 on RE-Bench, 8/1,087 on HCAST) and calls its estimate likely an underestimate.",
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can put a 95% interval on a pass rate from 30 problems and run a paired test between two models on the same problems.",
+   "learn_from": [
+    {
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640"
+    },
+    {
+     "title": "James et al., An Introduction to Statistical Learning (2nd ed. / Python ed.)",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.regression",
+   "name": "Linear and logistic regression",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Fitting a linear predictor by least squares, and a binary outcome by the logistic model; nonlinear curve fitting as an extension.",
+   "why_needed": "pt.learned-reward-models, rl.value-functions-td, pt.rl-compute-scaling, ml.supervised-learning-generalisation: Bradley-Terry is logistic regression, critics are regressions, scaling curves are fitted.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "ScaleRL fits sigmoidal compute-performance curves to RL runs and extrapolates them.",
+     "title": "The Art of Scaling Reinforcement Learning Compute for LLMs",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2510.13786",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fit a logistic regression by gradient descent and interpret its coefficient as a log-odds change.",
+   "learn_from": [
+    {
+     "title": "James et al., An Introduction to Statistical Learning (2nd ed. / Python ed.)",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    },
+    {
+     "title": "Stanford CS229 lecture notes",
+     "year": 2023,
+     "url": "https://cs229.stanford.edu/main_notes.pdf"
+    }
+   ]
+  },
+  {
+   "id": "se.testing-and-debugging",
+   "name": "Software testing and debugging",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Unit and integration tests, test coverage, hidden versus visible tests, reproducing and isolating failures.",
+   "why_needed": "pt.verifiers-programmatic: a code reward is a test suite, and what it leaves untested is what gets exploited.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "R1's code reward runs LeetCode test cases through a compiler.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "o3 replaced an evaluator with a stub so every submission passed.",
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a test suite for a function, measure its coverage, and exhibit a wrong implementation that still passes.",
+   "learn_from": [
+    {
+     "title": "Software Engineering at Google, chapters 11-14 (testing)",
+     "year": 2020,
+     "url": "https://abseil.io/resources/swe-book"
+    },
+    {
+     "title": "CS336 Assignment 5: Alignment and Reasoning RL (handout and repo)",
+     "year": 2025,
+     "url": "https://github.com/stanford-cs336/assignment5-alignment"
+    }
+   ]
+  },
+  {
+   "id": "sec.vulnerability-classes",
+   "name": "Software vulnerability classes",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Standard ways systems are subverted: privilege and trust-boundary violations, tampering with code or state, information leaks.",
+   "why_needed": "pt.reward-hacking: observed hacks are instances of these classes applied to the grader.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "o3 read the grader's reference tensor from the call stack and overwrote an equality operator.",
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The RL-trained reward-seeker model tampered with its reward process and bypassed a safety classifier.",
+     "title": "Training a Misaligned Reward Seeker (Anthropic Alignment Science Blog)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/reward-seeker/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can threat-model a grading script: list what the submission can read, write and execute, and which of those let it change its own score.",
+   "learn_from": [
+    {
+     "title": "Berkeley CS 161 Computer Security textbook",
+     "year": 2025,
+     "url": "https://textbook.cs161.org/"
+    },
+    {
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.monte-carlo-importance-sampling",
+   "name": "Monte Carlo estimation and importance sampling",
+   "kind": "topic",
+   "depth": 5,
+   "definition": "Estimating an expectation by averaging samples; re-weighting samples drawn from one distribution by a probability ratio to estimate an expectation under another; the variance of such estimators.",
+   "why_needed": "rl.policy-gradient, rl.ppo-clipped-surrogate: the policy gradient is a Monte Carlo estimate, and PPO's ratio is an importance weight.",
+   "status": "stable-foundation",
+   "status_note": "Standard since the 1950s; needs basic probability first.",
+   "in_the_world": [
+    {
+     "claim": "GRPO weights each sampled output's advantage by the ratio of new to old policy probability, then clips it.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "ScaleRL finds the off-policy algorithm choice mainly changes compute efficiency.",
+     "title": "The Art of Scaling Reinforcement Learning Compute for LLMs",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2510.13786",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can estimate an expectation under q from samples of p with importance weights and show numerically how the variance grows as p and q separate.",
+   "learn_from": [
+    {
+     "title": "Owen, Monte Carlo theory, methods and examples (ch. 9 importance sampling)",
+     "year": 2013,
+     "url": "https://artowen.su.domains/mc/"
+    },
+    {
+     "title": "Sutton & Barto, Reinforcement Learning: An Introduction, 2nd ed.",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html"
+    }
+   ]
+  },
+  {
+   "id": "rl.mdp-bellman",
+   "name": "Markov decision processes and returns",
+   "kind": "topic",
+   "depth": 5,
+   "definition": "States, actions, transition and reward functions, policies, discounted return, value functions and the Bellman equations.",
+   "why_needed": "rl.text-generation-as-mdp, rl.policy-gradient, rl.value-functions-td, rl.kl-regularised-rl: the vocabulary every RL objective is written in.",
+   "status": "stable-foundation",
+   "status_note": "Textbook material since the 1990s; needs probability first, so not a leaf.",
+   "in_the_world": [
+    {
+     "claim": "CS224R Spring 2026 opens with MDPs before policy gradients and the two RL-for-LLMs lectures.",
+     "title": "Stanford CS 224R Deep Reinforcement Learning, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs224r.stanford.edu/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The 2026 credit-assignment survey frames reasoning and agentic LLM training as RL with sparse outcome rewards.",
+     "title": "From Reasoning to Agentic: Credit Assignment in Reinforcement Learning for Large Language Models",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2604.09459",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a small MDP, compute a policy's value by solving the Bellman equations, and verify it by simulation.",
+   "learn_from": [
+    {
+     "title": "Sutton & Barto, Reinforcement Learning: An Introduction, 2nd ed.",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html"
+    },
+    {
+     "title": "Stanford CS 224R Deep Reinforcement Learning, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs224r.stanford.edu/"
+    }
+   ]
+  },
+  {
+   "id": "logic.formal-proof-type-theory",
+   "name": "Formal proof and type theory",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Propositions as types and proofs as programs; a small trusted kernel that checks proof terms.",
+   "why_needed": "formal.lean-verification: why a Lean-checked proof is an exact reward signal.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "AlphaProof's reasoning is grounded by Lean's interactive proof environment.",
+     "title": "Olympiad-Level Formal Mathematical Reasoning with Reinforcement Learning (Nature; Google Research page)",
+     "year": 2025,
+     "url": "https://research.google/pubs/olympiad-level-formal-mathematical-reasoning-with-reinforcement-learning/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can prove a propositional tautology in a proof assistant and explain the role of the kernel.",
+   "learn_from": [
+    {
+     "title": "Theorem Proving in Lean 4",
+     "year": 2024,
+     "url": "https://lean-lang.org/theorem_proving_in_lean4/"
+    },
+    {
+     "title": "Mathematics in Lean",
+     "year": 2024,
+     "url": "https://leanprover-community.github.io/mathematics_in_lean/"
+    }
+   ]
+  },
+  {
+   "id": "math.calculus.chain-rule",
+   "name": "Chain rule",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "The derivative of a composition is the product of the derivatives of its parts.",
+   "why_needed": "ml.neural-nets-backprop: backpropagation is the chain rule in reverse order.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "CS336 assignment 1 requires implementing and training a transformer, which rests on reverse-mode chain rule.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can differentiate a three-level composite function by hand and match a numerical derivative.",
+   "learn_from": [
+    {
+     "title": "MIT 18.02SC Multivariable Calculus",
+     "year": 2010,
+     "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+    },
+    {
+     "title": "Deisenroth, Faisal, Ong: Mathematics for Machine Learning",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "math.calculus.multivariable-gradients",
+   "name": "Multivariable calculus and gradients",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Partial derivatives, the gradient vector, directional derivatives.",
+   "why_needed": "rl.policy-gradient, ml.softmax-classification: both are gradients of a scalar objective with respect to many parameters.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "Spinning Up derives the policy gradient as the gradient of expected return with respect to policy parameters.",
+     "title": "OpenAI Spinning Up, Part 3: Intro to Policy Optimization",
+     "year": 2018,
+     "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the gradient of log-softmax with respect to its logits by hand.",
+   "learn_from": [
+    {
+     "title": "MIT 18.02SC Multivariable Calculus",
+     "year": 2010,
+     "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+    },
+    {
+     "title": "Deisenroth, Faisal, Ong: Mathematics for Machine Learning",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "math.discrete.graphs",
+   "name": "Graphs, trees and traversal",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Nodes and edges, trees, depth- and breadth-first traversal, branching factor.",
+   "why_needed": "rl.mcts-alphazero: search over partial solutions is tree traversal whose size is branching factor to the depth.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "DeepSeek's MCTS breaks answers into steps and searches the resulting tree; the token search space was too large.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement breadth-first and depth-first search and compute the size of a tree with branching factor b and depth d.",
+   "learn_from": [
+    {
+     "title": "MIT 6.006 Introduction to Algorithms",
+     "year": 2020,
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+    },
+    {
+     "title": "Sipser, Introduction to the Theory of Computation (3rd ed.)",
+     "year": 2012,
+     "url": "https://math.mit.edu/~sipser/book.html"
+    }
+   ]
+  },
+  {
+   "id": "math.opt.convex-basics",
+   "name": "Convex optimisation basics and Lagrange multipliers",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Convex functions and sets, first-order optimality, constrained problems via Lagrangians.",
+   "why_needed": "rl.kl-regularised-rl: the closed-form optimal policy is the solution of a convex problem over the probability simplex.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "DPO rests on the analytic optimum of the KL-constrained reward-maximisation problem.",
+     "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2305.18290",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can maximise a linear objective minus a KL term over the simplex with a Lagrange multiplier and obtain the exponential-tilting solution.",
+   "learn_from": [
+    {
+     "title": "Boyd & Vandenberghe, Convex Optimization",
+     "year": 2004,
+     "url": "https://web.stanford.edu/~boyd/cvxbook/"
+    },
+    {
+     "title": "Deisenroth, Faisal, Ong: Mathematics for Machine Learning",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.random-variables-expectation",
+   "name": "Random variables, expectation and variance",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Random variables, expected value, variance, linearity of expectation, law of large numbers.",
+   "why_needed": "rl.mdp-bellman, math.prob.monte-carlo-importance-sampling, rl.exploration-bandits, ml.supervised-learning-generalisation: returns, estimators and risks are expectations.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "GRPO normalises each reward by the group mean and standard deviation.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv HTML v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the mean and variance of a sample-mean estimator and say how many samples halve its standard error.",
+   "learn_from": [
+    {
+     "title": "Harvard Stat 110: Probability (Blitzstein)",
+     "year": 2019,
+     "url": "https://projects.iq.harvard.edu/stat110"
+    },
+    {
+     "title": "Deisenroth, Faisal, Ong: Mathematics for Machine Learning",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "pt.sft-instruction-tuning",
+   "B6",
+   "Every published pipeline starts and consolidates with SFT (R1 stages 1 and 3; Llama 3 each round)."
+  ],
+  [
+   "pt.distillation",
+   "B6",
+   "How RL- or search-found behaviour is written back into weights and into small models."
+  ],
+  [
+   "pt.preference-optimisation",
+   "B6",
+   "Produces the assistant character (helpfulness, tone, refusals); still the last stage of R1 and the core of Llama 3."
+  ],
+  [
+   "pt.rlvr",
+   "B6",
+   "The ingredient the labs name for long self-correcting reasoning and the maths/code jump."
+  ],
+  [
+   "pt.reward-specification",
+   "B6",
+   "Determines what the optimiser actually optimises and how it fails (reward hacking)."
+  ],
+  [
+   "pt.inference-time-compute",
+   "B6",
+   "Second scaling axis; training-time RL amortises the search done here."
+  ],
+  [
+   "lm.autoregressive-transformer-lm",
+   "pt.sft-instruction-tuning",
+   "SFT continues the same next-token objective on the pretrained network."
+  ],
+  [
+   "opt.adamw-finetuning",
+   "pt.sft-instruction-tuning",
+   "Fine-tuning is a short low-learning-rate optimiser run; rate and steps decide forgetting versus fit."
+  ],
+  [
+   "math.info.entropy-cross-entropy-kl",
+   "pt.sft-instruction-tuning",
+   "The SFT loss is token-level cross-entropy."
+  ],
+  [
+   "cs.programming.pytorch-autodiff",
+   "pt.sft-instruction-tuning",
+   "Loss masking and batching are implemented directly in the training loop."
+  ],
+  [
+   "pt.sft-instruction-tuning",
+   "pt.distillation",
+   "Sequence-level distillation is SFT on teacher samples."
+  ],
+  [
+   "pt.expert-iteration",
+   "pt.distillation",
+   "Self-distillation is filter-then-imitate applied to one's own samples (R1 stage 3)."
+  ],
+  [
+   "lm.sampling-decoding",
+   "pt.distillation",
+   "The teacher data is produced by sampling; temperature decides its diversity."
+  ],
+  [
+   "math.info.entropy-cross-entropy-kl",
+   "pt.distillation",
+   "Soft-target distillation minimises KL between teacher and student token distributions."
+  ],
+  [
+   "pt.rlhf-ppo",
+   "pt.preference-optimisation",
+   "The original three-step pipeline; defines the objective the others solve."
+  ],
+  [
+   "pt.dpo",
+   "pt.preference-optimisation",
+   "The solver used in the most detailed open frontier recipe (Llama 3)."
+  ],
+  [
+   "pt.rlaif-constitutional",
+   "pt.preference-optimisation",
+   "Replaces human labels by model judgements against written principles."
+  ],
+  [
+   "pt.learned-reward-models",
+   "pt.preference-optimisation",
+   "All three rest on a model of pairwise preference."
+  ],
+  [
+   "rl.grpo-critic-free",
+   "pt.rlvr",
+   "The optimiser of the published recipes."
+  ],
+  [
+   "pt.verifiers-programmatic",
+   "pt.rlvr",
+   "The reward is the verifier's output."
+  ],
+  [
+   "pt.rl-environments",
+   "pt.rlvr",
+   "Tasks, sandboxes and rollout infrastructure are what RL at scale actually consumes."
+  ],
+  [
+   "lm.chain-of-thought",
+   "pt.rlvr",
+   "What RLVR optimises is the long reasoning trace before the answer."
+  ],
+  [
+   "pt.rl-compute-scaling",
+   "pt.rlvr",
+   "Planning a run and judging claims needs the compute-performance curve and its measurement."
+  ],
+  [
+   "pt.expert-iteration",
+   "pt.rlvr",
+   "The simplest RLVR baseline (filter correct samples, imitate) and the consolidation step between RL stages."
+  ],
+  [
+   "pt.verifiers-programmatic",
+   "pt.reward-specification",
+   "One of the three reward sources; its coverage gaps are the commonest hack surface."
+  ],
+  [
+   "pt.learned-reward-models",
+   "pt.reward-specification",
+   "Second reward source; exploitable by adversarial outputs."
+  ],
+  [
+   "pt.llm-judges",
+   "pt.reward-specification",
+   "Third reward source, used for open-ended tasks and for detecting hacks."
+  ],
+  [
+   "pt.process-vs-outcome-supervision",
+   "pt.reward-specification",
+   "The choice of where in the trajectory the signal is applied."
+  ],
+  [
+   "pt.reward-hacking",
+   "pt.reward-specification",
+   "The failure theory and evidence base of the area."
+  ],
+  [
+   "pt.cot-monitorability",
+   "pt.reward-specification",
+   "The main detection method and its cost when used as a reward."
+  ],
+  [
+   "inf.long-cot-thinking-budgets",
+   "pt.inference-time-compute",
+   "Serial mechanism: more reasoning tokens per attempt."
+  ],
+  [
+   "inf.sampling-voting-reranking",
+   "pt.inference-time-compute",
+   "Parallel mechanism: many attempts and a selector."
+  ],
+  [
+   "inf.verifier-guided-search",
+   "pt.inference-time-compute",
+   "Search steered by a step-level scorer."
+  ],
+  [
+   "inf.test-time-training",
+   "pt.inference-time-compute",
+   "Inference compute spent on further learning for one problem (AlphaProof)."
+  ],
+  [
+   "inf.inference-cost-model",
+   "pt.inference-time-compute",
+   "Every method is a trade against tokens, memory and latency."
+  ],
+  [
+   "pt.rlvr",
+   "pt.inference-time-compute",
+   "RL-trained long reasoning is what lets extra thinking tokens pay off."
+  ],
+  [
+   "ml.neural-nets-backprop",
+   "lm.autoregressive-transformer-lm",
+   "The model is a deep network trained by backpropagation."
+  ],
+  [
+   "ml.softmax-classification",
+   "lm.autoregressive-transformer-lm",
+   "Each step is a softmax classification over the vocabulary."
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "lm.autoregressive-transformer-lm",
+   "Attention and MLP layers are matrix products."
+  ],
+  [
+   "math.prob.conditional-bayes",
+   "lm.autoregressive-transformer-lm",
+   "Sequence probability is the chain-rule product of conditionals."
+  ],
+  [
+   "lm.autoregressive-transformer-lm",
+   "lm.sampling-decoding",
+   "Decoding consumes the model's next-token distributions."
+  ],
+  [
+   "math.prob.distributions",
+   "lm.sampling-decoding",
+   "Temperature and truncation are transformations of a categorical distribution."
+  ],
+  [
+   "lm.autoregressive-transformer-lm",
+   "lm.chain-of-thought",
+   "Each reasoning token is fed back as input to the next step."
+  ],
+  [
+   "lm.sampling-decoding",
+   "lm.chain-of-thought",
+   "The trace is sampled, so its length and content are random variables."
+  ],
+  [
+   "cs.theory.circuit-complexity-formal-languages",
+   "lm.chain-of-thought",
+   "The gain is stated as a move between complexity classes."
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "opt.adamw-finetuning",
+   "AdamW is a preconditioned stochastic gradient method."
+  ],
+  [
+   "ml.neural-nets-backprop",
+   "opt.adamw-finetuning",
+   "The gradients it consumes come from backpropagation."
+  ],
+  [
+   "pt.sft-instruction-tuning",
+   "pt.expert-iteration",
+   "The update step is SFT."
+  ],
+  [
+   "lm.sampling-decoding",
+   "pt.expert-iteration",
+   "Candidates come from sampling the current policy."
+  ],
+  [
+   "pt.verifiers-programmatic",
+   "pt.expert-iteration",
+   "The filter is a verifier (or a reward model)."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "rl.mdp-bellman",
+   "Return and value are expectations over trajectories."
+  ],
+  [
+   "math.prob.conditional-bayes",
+   "rl.mdp-bellman",
+   "The Markov property and transition kernel are conditional probabilities."
+  ],
+  [
+   "cs.algorithms-complexity",
+   "rl.mdp-bellman",
+   "Bellman equations are solved by dynamic programming."
+  ],
+  [
+   "rl.mdp-bellman",
+   "rl.text-generation-as-mdp",
+   "It is an instance of the MDP formalism."
+  ],
+  [
+   "lm.autoregressive-transformer-lm",
+   "rl.text-generation-as-mdp",
+   "The policy is the LM's next-token distribution."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "math.prob.monte-carlo-importance-sampling",
+   "The estimand is an expectation; the estimator's quality is its variance."
+  ],
+  [
+   "math.prob.distributions",
+   "math.prob.monte-carlo-importance-sampling",
+   "Importance weights are density ratios."
+  ],
+  [
+   "rl.mdp-bellman",
+   "rl.policy-gradient",
+   "The objective is expected return under the policy."
+  ],
+  [
+   "math.prob.monte-carlo-importance-sampling",
+   "rl.policy-gradient",
+   "The gradient is estimated by sampling trajectories."
+  ],
+  [
+   "math.calculus.multivariable-gradients",
+   "rl.policy-gradient",
+   "It is a gradient with respect to all policy parameters."
+  ],
+  [
+   "ml.softmax-classification",
+   "rl.policy-gradient",
+   "The gradient of log-softmax is the building block of grad log pi."
+  ],
+  [
+   "cs.programming.pytorch-autodiff",
+   "rl.policy-gradient",
+   "In practice it is implemented as a surrogate loss differentiated by autograd."
+  ],
+  [
+   "rl.policy-gradient",
+   "rl.baselines-advantage",
+   "It modifies the REINFORCE estimator."
+  ],
+  [
+   "math.stats.estimation-mle",
+   "rl.baselines-advantage",
+   "The argument is about bias and variance of an estimator."
+  ],
+  [
+   "math.info.entropy-cross-entropy-kl",
+   "rl.kl-regularised-rl",
+   "The regulariser is a KL divergence."
+  ],
+  [
+   "math.opt.convex-basics",
+   "rl.kl-regularised-rl",
+   "The closed form comes from a constrained convex problem over distributions (Lagrangian)."
+  ],
+  [
+   "rl.mdp-bellman",
+   "rl.kl-regularised-rl",
+   "It is the reward-maximisation objective with an added term."
+  ],
+  [
+   "rl.policy-gradient",
+   "rl.ppo-clipped-surrogate",
+   "The surrogate's gradient at the data-collecting policy is the policy gradient."
+  ],
+  [
+   "rl.baselines-advantage",
+   "rl.ppo-clipped-surrogate",
+   "The surrogate weights ratios by advantages."
+  ],
+  [
+   "math.prob.monte-carlo-importance-sampling",
+   "rl.ppo-clipped-surrogate",
+   "The ratio is an importance weight for off-policy reuse."
+  ],
+  [
+   "rl.kl-regularised-rl",
+   "rl.ppo-clipped-surrogate",
+   "Clipping is a cheap stand-in for a KL trust region."
+  ],
+  [
+   "opt.adamw-finetuning",
+   "rl.ppo-clipped-surrogate",
+   "Several minibatch epochs of AdamW are run per batch of rollouts."
+  ],
+  [
+   "rl.ppo-clipped-surrogate",
+   "rl.grpo-critic-free",
+   "Same clipped objective."
+  ],
+  [
+   "rl.baselines-advantage",
+   "rl.grpo-critic-free",
+   "The group baseline replaces the critic."
+  ],
+  [
+   "rl.text-generation-as-mdp",
+   "rl.grpo-critic-free",
+   "One whole response per group member is the unit of action."
+  ],
+  [
+   "rl.mdp-bellman",
+   "rl.value-functions-td",
+   "TD targets come from the Bellman equation."
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "rl.value-functions-td",
+   "The critic is a regression model that must generalise across states."
+  ],
+  [
+   "math.stats.regression",
+   "rl.value-functions-td",
+   "Value fitting is least-squares regression to targets."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "rl.exploration-bandits",
+   "Arms are random variables with unknown means."
+  ],
+  [
+   "math.stats.hypothesis-testing-ci",
+   "rl.exploration-bandits",
+   "UCB is a confidence-interval argument."
+  ],
+  [
+   "rl.value-functions-td",
+   "rl.mcts-alphazero",
+   "Leaf evaluation uses a learned value."
+  ],
+  [
+   "rl.exploration-bandits",
+   "rl.mcts-alphazero",
+   "Node selection is a bandit rule (UCB/PUCT)."
+  ],
+  [
+   "math.discrete.graphs",
+   "rl.mcts-alphazero",
+   "The search space is a tree/graph of states."
+  ],
+  [
+   "cs.algorithms-complexity",
+   "rl.mcts-alphazero",
+   "Branching factor and depth set the cost; this is the argument against token-level search."
+  ],
+  [
+   "rl.baselines-advantage",
+   "rl.credit-assignment",
+   "Credit is expressed as per-step advantage."
+  ],
+  [
+   "rl.value-functions-td",
+   "rl.credit-assignment",
+   "Step-level credit needs a value estimate."
+  ],
+  [
+   "rl.text-generation-as-mdp",
+   "rl.credit-assignment",
+   "What a 'step' is depends on the episode definition."
+  ],
+  [
+   "math.stats.regression",
+   "pt.learned-reward-models",
+   "The Bradley-Terry model is logistic regression on score differences."
+  ],
+  [
+   "math.stats.estimation-mle",
+   "pt.learned-reward-models",
+   "It is fitted by maximum likelihood on comparison outcomes."
+  ],
+  [
+   "lm.autoregressive-transformer-lm",
+   "pt.learned-reward-models",
+   "The scorer is the pretrained network with a new head."
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "pt.learned-reward-models",
+   "Its errors off the training distribution are what policies exploit."
+  ],
+  [
+   "pt.learned-reward-models",
+   "pt.rlhf-ppo",
+   "The reward is the reward model's score."
+  ],
+  [
+   "rl.ppo-clipped-surrogate",
+   "pt.rlhf-ppo",
+   "The policy is updated with PPO."
+  ],
+  [
+   "rl.kl-regularised-rl",
+   "pt.rlhf-ppo",
+   "A KL term keeps the policy near the SFT model."
+  ],
+  [
+   "pt.sft-instruction-tuning",
+   "pt.rlhf-ppo",
+   "Step one, and the reference policy."
+  ],
+  [
+   "rl.value-functions-td",
+   "pt.rlhf-ppo",
+   "Classic PPO-RLHF trains a critic for advantages."
+  ],
+  [
+   "rl.kl-regularised-rl",
+   "pt.dpo",
+   "DPO is the closed-form solution of this objective."
+  ],
+  [
+   "pt.learned-reward-models",
+   "pt.dpo",
+   "It reuses the Bradley-Terry likelihood with an implicit reward."
+  ],
+  [
+   "pt.sft-instruction-tuning",
+   "pt.dpo",
+   "The SFT model is both the starting point and the reference policy."
+  ],
+  [
+   "lm.sampling-decoding",
+   "pt.llm-judges",
+   "A judge is a prompted LM whose output is parsed into a score."
+  ],
+  [
+   "math.stats.hypothesis-testing-ci",
+   "pt.llm-judges",
+   "Its validity is an agreement statistic with uncertainty."
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "pt.llm-judges",
+   "A judge is a classifier used off its validated distribution."
+  ],
+  [
+   "pt.llm-judges",
+   "pt.rlaif-constitutional",
+   "The preference labels and critiques come from a model judge."
+  ],
+  [
+   "pt.rlhf-ppo",
+   "pt.rlaif-constitutional",
+   "Its RL phase is RLHF with AI-generated comparisons."
+  ],
+  [
+   "pt.sft-instruction-tuning",
+   "pt.rlaif-constitutional",
+   "Its first phase is SFT on revised responses."
+  ],
+  [
+   "se.testing-and-debugging",
+   "pt.verifiers-programmatic",
+   "A code verifier is a test suite; its gaps are untested behaviour."
+  ],
+  [
+   "cs.programming.python",
+   "pt.verifiers-programmatic",
+   "Graders and answer normalisers are ordinary programs."
+  ],
+  [
+   "cs.systems.operating-systems-processes",
+   "pt.verifiers-programmatic",
+   "Untrusted model code must run isolated, with limits."
+  ],
+  [
+   "logic.formal-proof-type-theory",
+   "formal.lean-verification",
+   "Lean's checking is type checking in dependent type theory."
+  ],
+  [
+   "lm.autoregressive-transformer-lm",
+   "formal.lean-verification",
+   "Autoformalisation and tactic proposal are LM generation."
+  ],
+  [
+   "pt.learned-reward-models",
+   "pt.process-vs-outcome-supervision",
+   "A PRM is a reward model applied per step."
+  ],
+  [
+   "lm.chain-of-thought",
+   "pt.process-vs-outcome-supervision",
+   "The steps being scored are the reasoning trace."
+  ],
+  [
+   "rl.credit-assignment",
+   "pt.process-vs-outcome-supervision",
+   "Step-level reward is one answer to the credit-assignment problem."
+  ],
+  [
+   "pt.verifiers-programmatic",
+   "pt.reward-hacking",
+   "Hacks target what the verifier does not check."
+  ],
+  [
+   "pt.learned-reward-models",
+   "pt.reward-hacking",
+   "Learned rewards are exploited through their errors."
+  ],
+  [
+   "sec.vulnerability-classes",
+   "pt.reward-hacking",
+   "Observed hacks (monkey-patching, reading privileged state, tampering with the evaluator) are standard exploit classes."
+  ],
+  [
+   "rl.policy-gradient",
+   "pt.reward-hacking",
+   "The estimator reinforces any behaviour correlated with reward, intended or not."
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "pt.reward-hacking",
+   "It is shortcut learning: the reward and the intent agree on-distribution and part ways off it."
+  ],
+  [
+   "lm.chain-of-thought",
+   "pt.cot-monitorability",
+   "The monitored object is the reasoning trace."
+  ],
+  [
+   "pt.llm-judges",
+   "pt.cot-monitorability",
+   "The monitor is an LLM judge."
+  ],
+  [
+   "pt.reward-hacking",
+   "pt.cot-monitorability",
+   "It is what the monitor is looking for."
+  ],
+  [
+   "pt.verifiers-programmatic",
+   "pt.rl-environments",
+   "Each environment ends in a grader."
+  ],
+  [
+   "rl.text-generation-as-mdp",
+   "pt.rl-environments",
+   "An environment defines state, action and reward for the agent."
+  ],
+  [
+   "rl.credit-assignment",
+   "pt.rl-environments",
+   "Long tool-using episodes make the terminal-reward signal thin."
+  ],
+  [
+   "cs.systems.operating-systems-processes",
+   "pt.rl-environments",
+   "Sandboxes are containers and processes with limits."
+  ],
+  [
+   "cs.systems.parallel-computing",
+   "pt.rl-environments",
+   "Rollout generation and training run as a distributed system."
+  ],
+  [
+   "math.prob.distributions",
+   "eval.pass-at-k-statistics",
+   "pass@k follows from binomial/hypergeometric counting."
+  ],
+  [
+   "math.stats.hypothesis-testing-ci",
+   "eval.pass-at-k-statistics",
+   "Small benchmarks need intervals and paired tests."
+  ],
+  [
+   "lm.sampling-decoding",
+   "eval.pass-at-k-statistics",
+   "The k attempts are independent samples at a stated temperature."
+  ],
+  [
+   "rl.grpo-critic-free",
+   "pt.rl-compute-scaling",
+   "The recipes being compared are GRPO-family variants."
+  ],
+  [
+   "eval.pass-at-k-statistics",
+   "pt.rl-compute-scaling",
+   "The y-axis is a pass rate with sampling noise."
+  ],
+  [
+   "math.stats.regression",
+   "pt.rl-compute-scaling",
+   "The law is a nonlinear regression fit."
+  ],
+  [
+   "lm.autoregressive-transformer-lm",
+   "inf.inference-cost-model",
+   "Cost follows from one forward pass per generated token."
+  ],
+  [
+   "cs.systems.memory-hierarchy",
+   "inf.inference-cost-model",
+   "The key-value cache and memory bandwidth bound throughput."
+  ],
+  [
+   "cs.systems.parallel-computing",
+   "inf.inference-cost-model",
+   "Parallel samples are batched on accelerators."
+  ],
+  [
+   "cs.algorithms-complexity",
+   "inf.inference-cost-model",
+   "Cost is counted as a function of sequence length and sample count."
+  ],
+  [
+   "lm.chain-of-thought",
+   "inf.long-cot-thinking-budgets",
+   "The budget is a cap on the reasoning trace."
+  ],
+  [
+   "inf.inference-cost-model",
+   "inf.long-cot-thinking-budgets",
+   "The trade is accuracy against tokens and latency."
+  ],
+  [
+   "rl.exploration-bandits",
+   "inf.long-cot-thinking-budgets",
+   "Deciding how much budget each problem gets is an allocation under uncertainty."
+  ],
+  [
+   "lm.sampling-decoding",
+   "inf.sampling-voting-reranking",
+   "The candidates are independent samples."
+  ],
+  [
+   "eval.pass-at-k-statistics",
+   "inf.sampling-voting-reranking",
+   "pass@N bounds what any selector can reach; cons@N is what voting reaches."
+  ],
+  [
+   "pt.learned-reward-models",
+   "inf.sampling-voting-reranking",
+   "Re-ranking uses a learned scorer."
+  ],
+  [
+   "pt.process-vs-outcome-supervision",
+   "inf.verifier-guided-search",
+   "The guide is a process reward model."
+  ],
+  [
+   "rl.mcts-alphazero",
+   "inf.verifier-guided-search",
+   "Tree search is the general form."
+  ],
+  [
+   "inf.sampling-voting-reranking",
+   "inf.verifier-guided-search",
+   "Best-of-N is the baseline and the degenerate case."
+  ],
+  [
+   "formal.lean-verification",
+   "inf.verifier-guided-search",
+   "In formal maths the step checker is exact."
+  ],
+  [
+   "rl.mcts-alphazero",
+   "inf.test-time-training",
+   "The loop is AlphaZero's search-then-learn cycle run per problem."
+  ],
+  [
+   "formal.lean-verification",
+   "inf.test-time-training",
+   "Variants are only useful because a checker labels them exactly."
+  ],
+  [
+   "pt.expert-iteration",
+   "inf.test-time-training",
+   "Learning from one's own verified attempts is the update rule."
+  ],
+  [
+   "math.calculus.chain-rule",
+   "ml.neural-nets-backprop",
+   "Backpropagation is the chain rule applied layer by layer."
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "ml.neural-nets-backprop",
+   "Layers and their gradients are matrix products."
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "ml.neural-nets-backprop",
+   "The gradients feed a stochastic gradient method."
+  ],
+  [
+   "math.info.entropy-cross-entropy-kl",
+   "ml.softmax-classification",
+   "The loss is a cross-entropy."
+  ],
+  [
+   "math.stats.estimation-mle",
+   "ml.softmax-classification",
+   "Minimising it is maximum likelihood."
+  ],
+  [
+   "math.calculus.multivariable-gradients",
+   "ml.softmax-classification",
+   "Training needs its gradient."
+  ],
+  [
+   "math.stats.estimation-mle",
+   "ml.supervised-learning-generalisation",
+   "Training is estimation from a sample."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "ml.supervised-learning-generalisation",
+   "Risk is an expectation over the data distribution."
+  ],
+  [
+   "math.stats.regression",
+   "ml.supervised-learning-generalisation",
+   "Regression is the first worked case."
+  ],
+  [
+   "cs.programming.python",
+   "cs.programming.pytorch-autodiff",
+   "PyTorch is a Python library."
+  ],
+  [
+   "ml.neural-nets-backprop",
+   "cs.programming.pytorch-autodiff",
+   "Autograd automates backpropagation; debugging it requires knowing what it computes."
+  ]
+ ],
+ "excluded": [
+  {
+   "name": "LoRA and other parameter-efficient fine-tuning",
+   "reason": "No frontier recipe read here (R1, Llama 3, Qwen3, Composer 2) depends on it; a deployment convenience for small-scale fine-tuning, not a prerequisite of any node."
+  },
+  {
+   "name": "TRPO and natural policy gradient",
+   "reason": "Replaced in practice by PPO's clipped surrogate; the trust-region idea is kept inside rl.ppo-clipped-surrogate."
+  },
+  {
+   "name": "Q-learning, DQN and off-policy value-based control",
+   "reason": "Not used in any LLM post-training recipe; rl.value-functions-td covers what AlphaProof and classic PPO-RLHF need."
+  },
+  {
+   "name": "Offline RL as a separate node",
+   "reason": "DPO is offline preference learning but needs only the KL-regularised objective; no current node depends on conservative offline RL methods."
+  },
+  {
+   "name": "Model-based RL, meta-RL, hierarchical RL",
+   "reason": "Taught in CS224R after the LLM lectures; no documented LLM post-training pipeline uses them."
+  },
+  {
+   "name": "MCTS for training-time self-improvement of reasoning LLMs",
+   "reason": "Reported unsuccessful by DeepSeek (R1 section 4.2) and avoided by Kimi k1.5; MCTS is kept only for formal proof and inference-time search."
+  },
+  {
+   "name": "Process reward models as the RL reward for the policy",
+   "reason": "Reported not worth the overhead in R1 and avoided in k1.5; kept as an inference-time re-ranker/search guide and as the contested node pt.process-vs-outcome-supervision."
+  },
+  {
+   "name": "Few-shot chain-of-thought prompting and prompt-engineering recipes",
+   "reason": "Superseded by RL-trained reasoning; only the mechanism (intermediate tokens as computation) is kept in lm.chain-of-thought."
+  },
+  {
+   "name": "Tree-of-Thoughts and similar prompt-level search scaffolds",
+   "reason": "2023 prompting-era methods; the search idea is covered by inf.verifier-guided-search."
+  },
+  {
+   "name": "Inverse RL and GAIL-style adversarial imitation",
+   "reason": "Reward learning for LLMs is done with pairwise preference models; no current pipeline uses adversarial imitation."
+  },
+  {
+   "name": "DPO variants (IPO, KTO, SimPO, ...)",
+   "reason": "No source retrieved shows a frontier system depending on a specific variant; they share DPO's prerequisites."
+  },
+  {
+   "name": "Self-play in adversarial games",
+   "reason": "Historical route to AlphaZero; the part still needed (search-then-learn loop) is in rl.mcts-alphazero and pt.expert-iteration."
+  },
+  {
+   "name": "Speculative decoding, quantisation and serving optimisations",
+   "reason": "Belong to B7; they change the price of inference compute, not the science of using it."
+  },
+  {
+   "name": "Transformer internals (attention variants, MoE, positional encodings)",
+   "reason": "Owned by B2; B6 needs only the policy interface in lm.autoregressive-transformer-lm."
+  }
+ ]
+}

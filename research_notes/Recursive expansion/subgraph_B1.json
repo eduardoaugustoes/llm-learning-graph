@@ -1,0 +1,2553 @@
+{
+ "branch": "B1",
+ "nodes": [
+  {
+   "id": "B1",
+   "name": "Learning theory and the LM objective",
+   "kind": "topic",
+   "depth": 1,
+   "definition": "Why maximum-likelihood next-token prediction yields general capability, and what can be proved about it: loss as code length, statistical limits of the objective, generalisation of over-parameterised models, in-context learning, expressivity with and without chain of thought, and the emergence debate.",
+   "why_needed": "Level-1 branch of ROOT. It defines the quantity B3 minimises and B5 fits power laws to, and it is the only branch whose claims are theorems.",
+   "status": "contested",
+   "status_note": "The mathematics (coding, bounds, complexity classes) is settled; which explanation accounts for trained frontier models is not. Gan et al. 2026 describe theoretical understanding as 'disproportionately nascent'.",
+   "in_the_world": [
+    {
+     "claim": "A 2026 survey organises LLM theory by lifecycle stage and names three open frontier problems: limits of synthetic-data self-improvement, bounds on safety guarantees, mechanistic origins of emergent intelligence.",
+     "title": "Beyond the Black Box: A Survey on the Theory and Mechanism of Large Language Models (Gan et al., rev. Mar 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2601.02907",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MIT 6.7960 (Fall 2026) schedules 'Approximation theory', 'Generalization Theory', 'Representation Learning: Information Theory' and 'Foundation Models: Scaling Laws' as separate lectures.",
+     "title": "MIT 6.7960 Deep Learning, Fall 2026 (schedule)",
+     "year": 2026,
+     "url": "https://deeplearning6-7960.github.io",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can take any claim about an LLM ('it compresses', 'it cannot do X in one pass', 'it must hallucinate', 'the ability emerged') and say whether it is a theorem, a fitted empirical law or a contested hypothesis, naming the assumptions.",
+   "learn_from": [
+    {
+     "title": "Gan et al., Beyond the Black Box: A Survey on the Theory and Mechanism of Large Language Models",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2601.02907"
+    },
+    {
+     "title": "Zhao, From Approximation to Emergence: A Theory of Deep Learning (proof-oriented monograph)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2607.01311"
+    }
+   ]
+  },
+  {
+   "id": "theory.emergence.emergent-abilities-debate",
+   "name": "Emergence: abrupt abilities or metric artefact",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "The dispute over whether abilities appear discontinuously with scale. Definition (absent in small, present in large models), the metric critique (exact-match over L tokens turns a smooth per-token gain into a cliff), progress measures that reveal continuous change under an apparent jump, and skill-composition theories that derive emergence from scaling laws.",
+   "why_needed": "B1 needs it because 'general capability from next-token prediction' is a claim about how abilities arrive as loss falls; it decides whether B5 can forecast capabilities and whether B10's metrics can be trusted to show them.",
+   "status": "contested",
+   "status_note": "Disputed: real phase transitions versus artefacts of nonlinear metrics, problem type or training dynamics. The 2026 revision of the Berti survey calls it 'an intense scientific debate' and the term inconsistently used.",
+   "in_the_world": [
+    {
+     "claim": "The survey (revised Aug 2026) reviews whether emergent abilities are truly emergent or depend on training dynamics, problem type or metric, and says they 'remain poorly understood'.",
+     "title": "Emergent Abilities in Large Language Models: A Survey (Berti et al., rev. Aug 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2503.05788",
+     "tag": "fetched"
+    },
+    {
+     "claim": "For a fixed task and model family, nonlinear or discontinuous metrics produce apparent emergence where linear or continuous metrics show smooth, predictable change.",
+     "title": "Are Emergent Abilities of Large Language Models a Mirage? (Schaeffer et al., NeurIPS 2023)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2304.15004",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Arora & Goyal derive from the empirical scaling laws that competence on k-tuples of skills emerges at about the same rate as on single skills ('slingshot generalization').",
+     "title": "A Theory for Emergence of Complex Skills in Language Models (Arora & Goyal)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2307.15936",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MIT 6.7960 Fall 2026 lists Wei et al. 'Emergent Abilities of Large Language Models' as reading for its scaling-laws lecture.",
+     "title": "MIT 6.7960 Deep Learning, Fall 2026 (schedule)",
+     "year": 2026,
+     "url": "https://deeplearning6-7960.github.io",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can take per-token accuracy that rises smoothly across model sizes, show that exact-match on a 10-token answer looks like a sudden jump, and say what extra evidence would separate a real phase transition from this artefact.",
+   "learn_from": [
+    {
+     "title": "Berti, Giorgi, Kasneci, Emergent Abilities in Large Language Models: A Survey (rev. Aug 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2503.05788"
+    },
+    {
+     "title": "Schaeffer, Miranda, Koyejo, Are Emergent Abilities of Large Language Models a Mirage?",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2304.15004"
+    }
+   ]
+  },
+  {
+   "id": "theory.expressivity.transformers-chain-of-thought",
+   "name": "Expressivity of transformers and the power of chain of thought",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Upper and lower bounds on what a transformer can compute, stated as complexity classes. A fixed-depth transformer answering in one pass is inside TC0 (AC0 with constant-bit precision), so it cannot solve inherently serial problems; generating T intermediate tokens lets it simulate circuits of size T, and polynomially many steps give exactly P. Results depend on attention type, precision, uniformity and number of decoding steps.",
+   "why_needed": "B1 needs it to explain why reasoning tokens add capability at all, the premise behind B6's inference-time compute.",
+   "status": "current",
+   "status_note": "Theorems are rigorous but about idealised models and about what is representable, not what training finds. Empirically transformers need scratchpads even for some TC0 problems (parity, multiplication). The log-step bound is stated differently in two Merrill-Sabharwal papers.",
+   "in_the_world": [
+    {
+     "claim": "Log-many decoding steps add little; linear steps (with projected pre-norm) allow all regular languages; polynomial steps with generalised pre-norm recognise exactly P.",
+     "title": "The Expressive Power of Transformers with Chain of Thought (Merrill & Sabharwal, ICLR 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2310.07923",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Constant-depth, constant-bit-precision transformers are limited to AC0 without CoT; with T CoT steps and O(log n) embedding size they solve anything Boolean circuits of size T solve.",
+     "title": "Chain of Thought Empowers Transformers to Solve Inherently Serial Problems (Li et al., ICLR 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2402.12875",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-R1 uses pure RL to develop reasoning patterns (self-reflection, verification) expressed as generated reasoning, with gains on mathematics and coding; this is the deployed practice the theorems describe.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (rev. Jan 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2501.12948",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Depth growing as log n suffices for regular languages and graph connectivity, and the predicted depth matches what trained transformers need.",
+     "title": "A Little Depth Goes a Long Way: The Expressive Power of Log-Depth Transformers (Merrill & Sabharwal)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.03961",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can state the TC0 upper bound with its assumptions, name a problem it rules out for one-pass answers (for example permutation composition or graph connectivity on long inputs), and show by experiment that a scratchpad lets a small transformer solve it.",
+   "learn_from": [
+    {
+     "title": "Strobl et al., What Formal Languages Can Transformers Express? A Survey",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2311.00208"
+    },
+    {
+     "title": "Merrill & Sabharwal, The Expressive Power of Transformers with Chain of Thought",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2310.07923"
+    }
+   ]
+  },
+  {
+   "id": "theory.generalisation.overparameterised-models",
+   "name": "Generalisation in over-parameterised models",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Why networks that can fit random labels still predict held-out data: the phenomena (interpolation, double descent, benign overfitting, grokking), the bounds that are non-vacuous for LLMs (compression/PAC-Bayes), and the rival explanations (implicit bias of the optimiser versus soft inductive bias of the hypothesis space).",
+   "why_needed": "B1 needs it to answer 'why does minimising training loss on trillions of tokens give a model that works on new text'; it is also what licenses B5's habit of reading train loss as test loss in one-epoch training.",
+   "status": "contested",
+   "status_note": "Phenomena established; explanation disputed. Zhang et al. 2017 say classical theory fails; Wilson 2025 says PAC-Bayes and countable-hypothesis bounds already explain it and the phenomena are not specific to neural networks.",
+   "in_the_world": [
+    {
+     "claim": "Using martingale bounds over tokens rather than documents, non-vacuous generalisation bounds are obtained for deployed-quality models up to LLaMA2-70B.",
+     "title": "Unlocking Tokens as Data Points for Generalization Bounds on Larger Language Models (Lotfi et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.18158",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Benign overfitting, double descent and over-parameterisation 'can be rigorously characterized using long-standing generalization frameworks such as PAC-Bayes and countable hypothesis bounds'.",
+     "title": "Deep Learning is Not So Mysterious or Different (Wilson, ICML 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.02113",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MIT 6.7960 Fall 2026 'Generalization Theory' lecture lists Zhang et al. 2017, Wilson 2025 and the double-descent paper as its readings.",
+     "title": "MIT 6.7960 Deep Learning, Fall 2026 (schedule)",
+     "year": 2026,
+     "url": "https://deeplearning6-7960.github.io",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can reproduce random-label fitting and a double-descent curve on a small model, then state which of uniform convergence, PAC-Bayes and implicit-bias arguments does and does not explain each observation.",
+   "learn_from": [
+    {
+     "title": "Wilson, Deep Learning is Not So Mysterious or Different (sections on Kolmogorov complexity, countable-hypothesis and PAC-Bayes bounds)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.02113"
+    },
+    {
+     "title": "Prince, Understanding Deep Learning (ch. 8 Measuring performance, ch. 20 Why does deep learning work?; free PDF)",
+     "year": 2025,
+     "url": "https://udlbook.github.io/udlbook/"
+    }
+   ]
+  },
+  {
+   "id": "theory.icl.in-context-learning",
+   "name": "Theory of in-context learning",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Accounts of how a frozen transformer improves on a task from examples in its prompt. Four families: mechanistic circuits (induction heads, function/task vectors), regression-function learning, gradient descent in the forward pass, and implicit Bayesian inference; plus the split between recognising a pretrained skill and learning a new one.",
+   "why_needed": "B1 needs it because prompt-time learning is the capability that makes one pretrained model general; B8's context engineering and B6's few-shot behaviour rest on it.",
+   "status": "contested",
+   "status_note": "Four rival accounts; evidence mostly from small transformers on synthetic tasks. Whether ICL in real LLMs is gradient descent is disputed (Fu et al.: Newton-like, not GD); a 2026 monograph treats the accounts as complementary.",
+   "in_the_world": [
+    {
+     "claim": "With hundreds to thousands of in-context examples, frontier LLMs override pretraining biases, learn high-dimensional numeric functions and match fine-tuning; next-token loss is a poor indicator of downstream ICL performance.",
+     "title": "Many-Shot In-Context Learning (Agarwal et al., Google DeepMind)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2404.11018",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Google researchers show a forward pass with context equals a pass without context but with the MLP weights changed by a low-rank update that encodes the context.",
+     "title": "Learning without training: The implicit dynamics of in-context learning (Dherin et al., Google; rev. Jun 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2507.16003",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The EMNLP 2024 survey groups explanations into mechanistic, regression-function, gradient-descent and Bayesian families and warns most evidence is from simplified settings.",
+     "title": "The Mystery of In-Context Learning: A Comprehensive Survey on Interpretation and Analysis (Zhou et al., EMNLP 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2311.00237v3",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can train a small transformer on in-context linear regression, compare its predictions to least squares, ridge and k steps of gradient descent, and argue which account the result supports and why it may not transfer to an LLM.",
+   "learn_from": [
+    {
+     "title": "Zhou et al., The Mystery of In-Context Learning: A Comprehensive Survey on Interpretation and Analysis",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2311.00237v3"
+    },
+    {
+     "title": "CMU 11-711 Advanced NLP, Spring 2026 (lecture: Scaling Laws and In-Context Learning)",
+     "year": 2026,
+     "url": "https://cmu-l3.github.io/anlp-spring2026"
+    }
+   ]
+  },
+  {
+   "id": "theory.info.prediction-as-compression",
+   "name": "Prediction as compression: cross-entropy is code length",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "A model that assigns probability p to the next symbol can encode it in about -log2 p bits with an arithmetic coder, so the training loss in bits per token is the compressed size per token, and any compressor defines a predictor. Counting the model's own size gives a two-part (MDL) code.",
+   "why_needed": "B1 needs it as the settled core: it is why 'lower loss' is a model-independent measure of knowledge, why B5's scaling laws track loss, and why dataset size bounds useful model size.",
+   "status": "stable-foundation",
+   "status_note": "Shannon 1948 mathematics; the LLM-scale measurements are 2023-2026 and active.",
+   "in_the_world": [
+    {
+     "claim": "Chinchilla 70B, trained mainly on text, compresses ImageNet patches to 43.4% and LibriSpeech to 16.4% of raw size, beating PNG (58.5%) and FLAC (30.3%).",
+     "title": "Language Modeling Is Compression (Delétang et al., ICLR 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2309.10668",
+     "tag": "fetched"
+    },
+    {
+     "claim": "An Oct 2026 systems study runs LLM + arithmetic coding on vLLM and TensorRT-LLM, reaching 181 kB/s at compression ratio 7.17 on one A100, stating that 'next-token probabilities can be converted into code lengths'.",
+     "title": "High-Throughput LLM-Based Compression and What It Takes (Adams et al.)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2610.17586",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can turn a small language model into a lossless compressor with an arithmetic coder, check that the file size matches the summed -log2 p of the text to within a few bits, and explain why adding the weights' size changes which model wins.",
+   "learn_from": [
+    {
+     "title": "Delétang et al., Language Modeling Is Compression",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2309.10668"
+    },
+    {
+     "title": "MacKay, Information Theory, Inference, and Learning Algorithms (ch. 1-6 on source coding and arithmetic coding; free PDF, still the standard text)",
+     "year": 2003,
+     "url": "https://www.inference.org.uk/itila/book.html"
+    }
+   ]
+  },
+  {
+   "id": "theory.lm.calibration-hallucination-limits",
+   "name": "Statistical limits of next-token prediction: calibration and the hallucination floor",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Results that follow from the objective alone, independent of architecture: minimising log loss pushes a model toward calibration; a calibrated generator must emit false 'arbitrary facts' at a rate near the fraction of facts seen once in training (a Good-Turing estimate); generation errors reduce to errors in a binary 'is this valid?' classification; teacher forcing can fail to learn planning tasks.",
+   "why_needed": "B1 needs it for the 'what can be proved' half of its definition: these are the few theorems about what pretraining must get wrong, and they explain why post-training (B6) and evaluation scoring (B10) are where hallucination is addressed.",
+   "status": "current",
+   "status_note": "Theorems are accepted; disputed is how much of deployed-model hallucination they explain versus evaluation incentives and retrieval.",
+   "in_the_world": [
+    {
+     "claim": "OpenAI researchers argue hallucinations 'originate simply as errors in binary classification' and persist because benchmarks reward guessing over abstaining; they propose changing how leaderboards score uncertain answers.",
+     "title": "Why Language Models Hallucinate (Kalai, Nachum, Vempala, Zhang; OpenAI)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2509.04664",
+     "tag": "fetched"
+    },
+    {
+     "claim": "For facts that appear once in training, a calibrated LM hallucinates at a rate close to the Good-Turing estimate, 'having nothing to do with the transformer LM architecture or data quality'.",
+     "title": "Calibrated Language Models Must Hallucinate (Kalai & Vempala, STOC 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2311.14648",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Teacher-forced next-token training fails on a minimal planning task for both Transformer and Mamba; a multi-token 'teacherless' objective fixes it.",
+     "title": "The pitfalls of next-token prediction (Bachmann & Nagarajan, ICML 2024; rev. 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2403.06963",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the Good-Turing singleton rate of a toy fact corpus, train a small LM on it, and show its rate of invented facts tracks that number while it stays calibrated.",
+   "learn_from": [
+    {
+     "title": "Kalai, Nachum, Vempala, Zhang, Why Language Models Hallucinate",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "title": "Kalai & Vempala, Calibrated Language Models Must Hallucinate",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2311.14648"
+    }
+   ]
+  },
+  {
+   "id": "cs.theory.circuit-complexity-formal-languages",
+   "name": "Circuit complexity and formal languages",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Formal languages and their machines (regular/finite automata, context-free, context-sensitive), Turing machines and the classes L, P, NP; Boolean circuit families by depth and gate type (AC0, TC0 with threshold gates, NC1), uniformity, and the known and conjectured separations between them.",
+   "why_needed": "The expressivity node states every result in these classes: 'TC0', 'regular languages', 'circuits of size T', 'exactly P'. No surveyed LLM course teaches it, so it must be learned separately.",
+   "status": "stable-foundation",
+   "status_note": "Definitions and containments settled for decades; whether TC0 differs from NC1 is open, so several transformer limits hold only 'under standard complexity conjectures'.",
+   "in_the_world": [
+    {
+     "claim": "The TACL 2024 survey treats problems as formal languages and shows apparently contradictory transformer results follow from differing assumptions.",
+     "title": "What Formal Languages Can Transformers Express? A Survey (Strobl et al., TACL 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2311.00208",
+     "tag": "fetched"
+    },
+    {
+     "claim": "2025 lower bounds on the number of chain-of-thought steps for algorithmic problems, noting transformers empirically need scratchpads even for TC0 problems such as parity and multiplication.",
+     "title": "Lower Bounds for Chain-of-Thought Reasoning in Hard-Attention Transformers (Amiri et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.02393",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can define AC0, TC0 and NC1, place parity, majority and graph connectivity in them with a reason, and explain what 'uniform' adds and why a TC0 upper bound limits a fixed-depth model only as inputs grow.",
+   "learn_from": [
+    {
+     "title": "Sipser, Introduction to the Theory of Computation, 3rd ed. (ch. 1-3 automata, ch. 7-9 complexity, section 9.3 circuits); MIT 18.404J on OCW follows it",
+     "year": 2020,
+     "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/"
+    },
+    {
+     "title": "Arora & Barak, Computational Complexity: A Modern Approach (ch. 6 Boolean circuits, ch. 14 circuit lower bounds; draft online)",
+     "year": 2009,
+     "url": "https://theory.cs.princeton.edu/complexity/"
+    }
+   ]
+  },
+  {
+   "id": "interp.circuits.induction-heads-task-vectors",
+   "name": "ICL circuits: induction heads and function/task vectors",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Mechanistic findings inside trained transformers: an induction head attends from the current token to what followed its previous occurrence and copies it ([A][B]...[A] -> [B]); a function or task vector is a direction in the residual stream, written by a few attention heads, that carries the demonstrated task and triggers it when patched into other contexts.",
+   "why_needed": "in-context-learning needs it: the one account tested by intervention inside real language models, and the empirical check on the three mathematical accounts.",
+   "status": "current",
+   "status_note": "Causal evidence strong in small attention-only models, correlational in large ones; shared with B9 (mechanistic interpretability), where it belongs when branches are merged.",
+   "in_the_world": [
+    {
+     "claim": "A small number of attention heads transport a compact task representation; the extracted function vector triggers the task in zero-shot and natural-text contexts, with strong causal effects in middle layers.",
+     "title": "Function Vectors in Large Language Models (Todd et al., ICLR 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2310.15213",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Induction heads form at the same point as a sharp rise in in-context learning, visible as a bump in training loss; causal evidence in small models, correlational in large.",
+     "title": "In-context Learning and Induction Heads (Olsson et al., Anthropic)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2209.11895",
+     "tag": "fetched"
+    },
+    {
+     "claim": "ICL compresses the demonstration set into a single task vector that modulates the transformer on the query.",
+     "title": "In-Context Learning Creates Task Vectors (Hendel et al.)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2310.15916",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can locate induction heads in a small open model by attention-pattern scores on repeated random tokens, ablate them, and measure the loss of in-context accuracy.",
+   "learn_from": [
+    {
+     "title": "Elhage et al., A Mathematical Framework for Transformer Circuits (Anthropic)",
+     "year": 2021,
+     "url": "https://transformer-circuits.pub/2021/framework/index.html"
+    },
+    {
+     "title": "ARENA curriculum, chapter 1 Transformer Interpretability (grokking and induction-head exercises)",
+     "year": 2025,
+     "url": "https://www.arena.education/"
+    }
+   ]
+  },
+  {
+   "id": "math.info.entropy-cross-entropy-kl",
+   "name": "Entropy, cross-entropy and KL divergence",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Entropy H(p) = -sum p log p as average surprise; cross-entropy H(p, q) as the average cost of coding p with q's code; KL(p || q) = H(p, q) - H(p) >= 0; bits versus nats; perplexity.",
+   "why_needed": "The LM loss is a cross-entropy; the source-coding bound is an entropy; PAC-Bayes complexity is a KL; properness of log loss is the non-negativity of KL.",
+   "status": "stable-foundation",
+   "status_note": "Shannon 1948; unchanged.",
+   "in_the_world": [
+    {
+     "claim": "Scaling laws for language models are fitted to cross-entropy loss.",
+     "title": "Scaling Laws for Neural Language Models (Kaplan et al.)",
+     "year": 2020,
+     "url": "https://arxiv.org/abs/2001.08361",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MIT 6.7960 Fall 2026 has a lecture 'Representation Learning: Information Theory'.",
+     "title": "MIT 6.7960 Deep Learning, Fall 2026 (schedule)",
+     "year": 2026,
+     "url": "https://deeplearning6-7960.github.io",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute H, cross-entropy and KL for two small distributions in bits, prove KL >= 0 with Jensen's inequality, and convert a loss in nats per token to bits per byte and perplexity.",
+   "learn_from": [
+    {
+     "title": "MacKay, Information Theory, Inference, and Learning Algorithms (ch. 1-6 on source coding and arithmetic coding; free PDF, still the standard text)",
+     "year": 2003,
+     "url": "https://www.inference.org.uk/itila/book.html"
+    },
+    {
+     "title": "Dive into Deep Learning, mathematics part: Information Theory and Divergences",
+     "year": 2026,
+     "url": "https://d2l.ai/"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.hypothesis-testing-ci",
+   "name": "Hypothesis testing and confidence intervals",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Standard error of a mean or proportion, confidence intervals by the central limit theorem or bootstrap, paired comparisons, statistical power and the sample size needed to resolve a difference.",
+   "why_needed": "The emergence debate turns on measurement resolution: with few test items, an accuracy of 0 cannot be told from 2%, so 'the ability was absent' needs an interval. Shared with B10.",
+   "status": "stable-foundation",
+   "status_note": "Classical statistics; applied to LLM evals systematically only since 2024.",
+   "in_the_world": [
+    {
+     "claim": "Anthropic's guide treats eval questions as draws from a super-population and gives formulas for standard errors, paired model differences and experiment planning.",
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (Miller, Anthropic)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640",
+     "tag": "fetched"
+    },
+    {
+     "claim": "A replication finds Chinchilla's reported intervals implausibly narrow.",
+     "title": "Chinchilla Scaling: A replication attempt (Besiroglu et al., Epoch AI)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2404.10102",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can put a 95% interval on an accuracy from n items, run a paired test between two models on the same items, and compute how many items are needed to detect a 2-point difference.",
+   "learn_from": [
+    {
+     "title": "Miller, Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640"
+    },
+    {
+     "title": "Stanford CS109 Probability for Computer Scientists (the course CS336 names as its probability prerequisite)",
+     "year": 2025,
+     "url": "https://web.stanford.edu/class/cs109/"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.proper-scoring-rules-calibration",
+   "name": "Proper scoring rules and calibration",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "A scoring rule is proper if reporting the true probabilities minimises expected loss; log loss is strictly proper. A predictor is calibrated when events it gives probability p happen a fraction p of the time; measured with reliability diagrams and expected calibration error.",
+   "why_needed": "calibration-hallucination-limits needs it: the hallucination lower bound assumes calibration, and calibration is what minimising a proper scoring rule delivers.",
+   "status": "stable-foundation",
+   "status_note": "Statistics from the 1950s-2000s; applied to LLM confidence and abstention since 2023.",
+   "in_the_world": [
+    {
+     "claim": "The hallucination bound holds for LMs that 'satisfy a statistical calibration condition appropriate for generative language models', i.e. good predictors.",
+     "title": "Calibrated Language Models Must Hallucinate (Kalai & Vempala, STOC 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2311.14648",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The proposed fix is a scoring change: stop penalising 'I don't know' relative to wrong guesses in the benchmarks that dominate leaderboards.",
+     "title": "Why Language Models Hallucinate (Kalai, Nachum, Vempala, Zhang; OpenAI)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2509.04664",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can prove log loss is strictly proper and accuracy-style 0/1 grading is not, and draw a reliability diagram with ECE for a model's next-token or multiple-choice probabilities.",
+   "learn_from": [
+    {
+     "title": "Guo et al., On Calibration of Modern Neural Networks (reliability diagrams, ECE, temperature scaling)",
+     "year": 2017,
+     "url": "https://arxiv.org/abs/1706.04599"
+    },
+    {
+     "title": "Murphy, Probabilistic Machine Learning: An Introduction (ch. 4 Statistics, ch. 6 Information theory; free PDF)",
+     "year": 2022,
+     "url": "https://probml.github.io/pml-book/book1.html"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.regression",
+   "name": "Linear regression: least squares and ridge",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Fit a linear predictor by minimising squared error; normal equations and the projection view; ridge regularisation; fitting power laws by regression in log-log space; residuals and extrapolation risk.",
+   "why_needed": "It is the task in ICL theory, the model in benign-overfitting theory, the first supervised learner, and the tool with which scaling trends in the emergence debate are fitted.",
+   "status": "stable-foundation",
+   "status_note": "Gauss/Legendre; the default baseline everywhere.",
+   "in_the_world": [
+    {
+     "claim": "CS336 Spring 2026 Assignment 3 has students query a training API to fit a scaling law that projects model scaling.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 (course page)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "In-context learning of linear functions is benchmarked against the optimal least-squares estimator.",
+     "title": "What Can Transformers Learn In-Context? A Case Study of Simple Function Classes (Garg et al.)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2208.01066",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the normal equations, implement ridge regression in closed form, and fit a power law with an irreducible-loss term to (compute, loss) points, reporting how the fit extrapolates.",
+   "learn_from": [
+    {
+     "title": "James, Witten, Hastie, Tibshirani, Taylor, An Introduction to Statistical Learning with Applications in Python (free PDF)",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    },
+    {
+     "title": "Deisenroth, Faisal, Ong, Mathematics for Machine Learning (free PDF)",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "ml.lm.autoregressive-mle-objective",
+   "name": "Autoregressive factorisation and the next-token maximum-likelihood objective",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Write the probability of a token sequence as a product of next-token conditionals, fit them by minimising average cross-entropy (maximum likelihood, teacher forcing), report perplexity = exp(loss), and generate by sampling one token at a time and feeding it back.",
+   "why_needed": "Conceptual root of B1: compression consumes its conditionals, the hallucination theorems are about its minimisers, ICL is measured as its loss by position, chain of thought is its sampling loop, and the emergence artefact is arithmetic on its per-token probabilities.",
+   "status": "stable-foundation",
+   "status_note": "The objective itself is unchanged since n-gram models; active variants are multi-token prediction auxiliaries and distillation.",
+   "in_the_world": [
+    {
+     "claim": "DeepSeek-V3 trains on next-token cross-entropy plus a depth-1 multi-token-prediction auxiliary loss (weight 0.3 for the first 10T tokens, 0.1 for the remaining 4.8T).",
+     "title": "DeepSeek-V3 Technical Report",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Every lab report read for this project states next-token prediction as the pretraining objective; GPT-4's report says so explicitly.",
+     "title": "GPT-4 Technical Report (as read in this project's pretraining_architecture.md)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2303.08774",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Scaling laws are stated in this loss: cross-entropy falls as a power law in parameters, data and compute over seven orders of magnitude.",
+     "title": "Scaling Laws for Neural Language Models (Kaplan et al.)",
+     "year": 2020,
+     "url": "https://arxiv.org/abs/2001.08361",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write the chain-rule factorisation, compute the loss and perplexity of a tiny model on a held-out string by hand, and implement teacher-forced training and temperature sampling for a character-level model.",
+   "learn_from": [
+    {
+     "title": "Jurafsky & Martin, Speech and Language Processing 3rd ed. draft (ch. 3 N-gram LMs, ch. 4 Logistic Regression, ch. 7 Transformers)",
+     "year": 2026,
+     "url": "https://web.stanford.edu/~jurafsky/slp3/"
+    },
+    {
+     "title": "Karpathy, Neural Networks: Zero to Hero (micrograd, makemore, Let's build GPT)",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    }
+   ]
+  },
+  {
+   "id": "ml.supervised-learning-generalisation",
+   "name": "Supervised learning and generalisation basics",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Learning a predictor from labelled examples by empirical risk minimisation; train/validation/test splits; overfitting and underfitting; bias-variance trade-off; regularisation (weight decay) and model selection.",
+   "why_needed": "Classical bounds, double descent and grokking are all defined against this picture; the 2025 hallucination result is a reduction to binary classification error.",
+   "status": "stable-foundation",
+   "status_note": "Core of every ML course; the U-shaped bias-variance curve is now taught with the double-descent amendment.",
+   "in_the_world": [
+    {
+     "claim": "CS336 Spring 2026 lists 'Machine Learning (e.g. CS221, CS229, CS230, CS124, CS224N)' as a prerequisite and spends no lecture on it.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 (course page)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Hallucinations are analysed as 'errors in binary classification'.",
+     "title": "Why Language Models Hallucinate (Kalai, Nachum, Vempala, Zhang; OpenAI)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2509.04664",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can train a classifier with a held-out split, diagnose over- versus under-fitting from the two curves, and decompose squared error into bias and variance on a simulated problem.",
+   "learn_from": [
+    {
+     "title": "James, Witten, Hastie, Tibshirani, Taylor, An Introduction to Statistical Learning with Applications in Python (free PDF)",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    },
+    {
+     "title": "Prince, Understanding Deep Learning (ch. 8 Measuring performance, ch. 20 Why does deep learning work?; free PDF)",
+     "year": 2025,
+     "url": "https://udlbook.github.io/udlbook/"
+    }
+   ]
+  },
+  {
+   "id": "ml.transformer.self-attention-block",
+   "name": "The transformer block: self-attention, MLP, residual stream",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "One decoder layer: each position forms queries, keys and values by linear maps, attention weights are a softmax over query-key dot products under a causal mask, values are mixed accordingly, then an MLP acts per position; both write additively to a residual stream with normalisation.",
+   "why_needed": "ICL theory and expressivity theory are both statements about what stacks of this block compute; you cannot follow a weight construction or a circuit-simulation proof without it. Owned by B2; included here only as the interface.",
+   "status": "stable-foundation",
+   "status_note": "Unchanged in outline since 2017; current variants (RMSNorm, RoPE, GQA/MLA, MoE) belong to B2.",
+   "in_the_world": [
+    {
+     "claim": "Kimi K2 (1T total, 32B activated parameters) needed the QK-clip technique against training instability to pretrain on 15.5T tokens with zero loss spike.",
+     "title": "Kimi K2: Open Agentic Intelligence (rev. Feb 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2507.20534",
+     "tag": "fetched"
+    },
+    {
+     "claim": "QK-Clip rescales the query and key projection weights whenever a head's maximum attention logit exceeds 100.",
+     "title": "Kimi K2: Open Agentic Intelligence (as read in this project's pretraining_architecture.md)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2507.20534v2",
+     "tag": "snippet"
+    },
+    {
+     "claim": "CS336 Spring 2026 Assignment 1 requires implementing the tokenizer, model architecture and optimizer of a standard Transformer LM from scratch.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 (course page)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement a causal multi-head attention block and MLP in PyTorch without nn.MultiheadAttention or nn.Transformer and match a reference implementation's outputs.",
+   "learn_from": [
+    {
+     "title": "Karpathy, Neural Networks: Zero to Hero (micrograd, makemore, Let's build GPT)",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    },
+    {
+     "title": "Raschka, Build a Large Language Model (From Scratch), ch. 3-5 (code repo)",
+     "year": 2024,
+     "url": "https://github.com/rasbt/LLMs-from-scratch"
+    }
+   ]
+  },
+  {
+   "id": "theory.dynamics.implicit-bias-feature-learning",
+   "name": "Implicit bias of gradient methods; lazy (NTK) versus feature-learning regimes",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "What gradient descent selects among the many zero-loss solutions (minimum norm in linear regression, maximum margin on separable data), the infinite-width limits that make training analysable (neural tangent kernel: a fixed kernel, no feature learning; maximal-update parametrisation: features move), and edge-of-stability behaviour of the sharpness.",
+   "why_needed": "overparameterised-models needs it as the optimiser-side explanation of generalisation; grokking needs it because the leading account is a late shift from a lazy/memorising to a feature-learning solution driven by weight decay.",
+   "status": "contested",
+   "status_note": "Disputed how much the optimiser, versus the hypothesis space, causes generalisation, and whether NTK-regime results say anything about feature-learning LLMs. This area was not covered by the earlier research note.",
+   "in_the_world": [
+    {
+     "claim": "Maximal-update parametrisation keeps optimal hyperparameters stable across width; tuned on a 40M-parameter proxy they beat published numbers for the 6.7B GPT-3 at 7% of the tuning cost.",
+     "title": "Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer (Yang et al.)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.03466",
+     "tag": "fetched"
+    },
+    {
+     "claim": "u-μP (2024-2025) combines μP with unit scaling so default hyperparameters are near-optimal and models train out of the box in FP8.",
+     "title": "u-μP: The Unit-Scaled Maximal Update Parametrization (Blake et al., rev. Jan 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2407.17465",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Full-batch gradient descent runs with the largest Hessian eigenvalue hovering just above 2/step-size, contradicting standard optimisation assumptions.",
+     "title": "Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability (Cohen et al.)",
+     "year": 2021,
+     "url": "https://arxiv.org/abs/2103.00065",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can show numerically that gradient descent from zero on under-determined least squares converges to the minimum-norm solution, and explain why a network in the NTK parametrisation cannot learn features while one in μP can.",
+   "learn_from": [
+    {
+     "title": "Telgarsky, Deep learning theory lecture notes (the notes MIT 6.7960 points to)",
+     "year": 2021,
+     "url": "https://mjt.cs.illinois.edu/dlt/"
+    },
+    {
+     "title": "Yang et al., Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.03466"
+    }
+   ]
+  },
+  {
+   "id": "theory.generalisation.double-descent-benign-overfitting",
+   "name": "Double descent and benign overfitting",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Test error that falls, peaks at the interpolation threshold and falls again as model size, data or epochs grow; and the exact theory for linear regression, where the minimum-norm interpolator of noisy data predicts near-optimally when the covariance has many low-variance directions (effective rank conditions).",
+   "why_needed": "overparameterised-models needs the one setting where 'fits noise yet generalises' is a proved theorem, to separate what is understood from what is extrapolated to deep networks.",
+   "status": "current",
+   "status_note": "Linear and random-feature theory settled (2019-2020); extension beyond least squares open. Wilson 2025 disputes that it is specific to deep learning.",
+   "in_the_world": [
+    {
+     "claim": "Benign overfitting in linear regression is characterised by two effective ranks of the data covariance; over-parameterisation is essential.",
+     "title": "Benign Overfitting in Linear Regression (Bartlett et al., PNAS 2020)",
+     "year": 2020,
+     "url": "https://arxiv.org/abs/1906.11300",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Double descent occurs in model size and in training epochs across modern deep-learning tasks; in some regimes more data hurts.",
+     "title": "Deep Double Descent: Where Bigger Models and More Data Hurt (Nakkiran et al.)",
+     "year": 2019,
+     "url": "https://arxiv.org/abs/1912.02292",
+     "tag": "fetched"
+    },
+    {
+     "claim": "A Jan 2026 paper links epoch-wise double descent and grokking to differences in feature-learning speed.",
+     "title": "Deep Exploration of Epoch-wise Double Descent in Noisy Data (Kubo et al.)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2601.08316",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can reproduce double descent with random-feature regression, compute the minimum-norm interpolator through the pseudo-inverse, and explain from the covariance spectrum why the peak sits at parameters = samples.",
+   "learn_from": [
+    {
+     "title": "Hastie, Montanari, Rosset, Tibshirani, Surprises in High-Dimensional Ridgeless Least Squares Interpolation",
+     "year": 2020,
+     "url": "https://arxiv.org/abs/1903.08560"
+    },
+    {
+     "title": "Belkin, Fit without fear: remarkable mathematical phenomena of deep learning through the prism of interpolation",
+     "year": 2021,
+     "url": "https://arxiv.org/abs/2105.14368"
+    }
+   ]
+  },
+  {
+   "id": "theory.generalisation.grokking",
+   "name": "Grokking and delayed generalisation",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Test accuracy that jumps from chance to perfect long after training accuracy saturates, first seen on modular arithmetic. Reverse-engineering shows a memorising solution gradually replaced by a general algorithm (Fourier features for modular addition), tracked by continuous progress measures.",
+   "why_needed": "overparameterised-models needs it as the dynamic form of the puzzle; the emergence debate needs it as the clearest case where a sharp behavioural jump has a smooth hidden cause.",
+   "status": "current",
+   "status_note": "Phenomenon robust; cause disputed (weight-decay-driven simplicity, lazy-to-rich transition, feature-learning speed). Relevance to one-epoch LLM pretraining only began to be tested in 2025.",
+   "in_the_world": [
+    {
+     "claim": "First study of grokking in practical one-epoch LLM pretraining: in a MoE LLM, groups of data pass from memorisation to generalisation asynchronously after loss has converged, visible in expert-routing pathways.",
+     "title": "Grokking in LLM Pretraining? Monitor Memorization-to-Generalization without Test (Li et al., rev. Feb 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2506.21551",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The modular-addition network is fully reverse-engineered (discrete Fourier transform, trig identities) and progress measures show continuous change under the sudden jump.",
+     "title": "Progress measures for grokking via mechanistic interpretability (Nanda et al., ICLR 2023)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2301.05217",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can train a one-layer transformer on addition mod 113 until it groks, plot train and test loss with a Fourier-based progress measure, and show how weight decay changes the delay.",
+   "learn_from": [
+    {
+     "title": "Nanda et al., Progress measures for grokking via mechanistic interpretability",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2301.05217"
+    },
+    {
+     "title": "ARENA curriculum, chapter 1 Transformer Interpretability (grokking and induction-head exercises)",
+     "year": 2025,
+     "url": "https://www.arena.education/"
+    }
+   ]
+  },
+  {
+   "id": "theory.generalisation.pac-bayes-compression-bounds",
+   "name": "PAC-Bayes and compression bounds for LLMs",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Bounds where the complexity term is KL(posterior || prior) or, for a single compressed model, its description length in bits: test loss <= train loss + sqrt((bits + log 1/delta) / n). Made to work for LLMs by smoothing the unbounded log loss, compressing weights (SubLoRA, quantisation, Monarch/Kronecker factorisations) and counting tokens with martingale concentration.",
+   "why_needed": "overparameterised-models needs it: it is the only family of bounds shown to be non-vacuous for language models, and the formal content of the 'soft inductive bias' explanation.",
+   "status": "current",
+   "status_note": "Active 2023-2026. Disputed: whether a bound on a heavily compressed surrogate explains the uncompressed deployed model.",
+   "in_the_world": [
+    {
+     "claim": "First non-vacuous bounds for pretrained LLMs via a compression bound with prediction smoothing and SubLoRA; larger models have better bounds and are more compressible.",
+     "title": "Non-Vacuous Generalization Bounds for Large Language Models (Lotfi et al., ICML 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2312.17173",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Token-level martingale bounds are non-vacuous for LLaMA2-70B, 'the first non-vacuous bounds for models that are deployed in practice'.",
+     "title": "Unlocking Tokens as Data Points for Generalization Bounds on Larger Language Models (Lotfi et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.18158",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the Occam bound for a prefix-coded hypothesis, plug in a quantised small LM's size and training loss to get a numeric bound on bits per token, and say why smoothing is needed for log loss.",
+   "learn_from": [
+    {
+     "title": "Alquier, User-friendly introduction to PAC-Bayes bounds (rev. 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2110.11216"
+    },
+    {
+     "title": "Wilson, Deep Learning is Not So Mysterious or Different (sections on Kolmogorov complexity, countable-hypothesis and PAC-Bayes bounds)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.02113"
+    }
+   ]
+  },
+  {
+   "id": "theory.generalisation.uniform-convergence-bounds",
+   "name": "Classical generalisation bounds: uniform convergence, VC dimension, Rademacher complexity",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Bounds of the form test error <= train error + sqrt(complexity / n) that hold simultaneously for every hypothesis in a class, with complexity measured by cardinality, VC dimension or Rademacher complexity; the PAC framework and the bias-variance picture they support.",
+   "why_needed": "overparameterised-models needs it as the baseline whose failure is the puzzle (a class that fits random labels has vacuous bounds); PAC-Bayes needs its union-bound machinery.",
+   "status": "stable-foundation",
+   "status_note": "Mathematics settled since the 1990s and taught in every ML-theory course; its sufficiency for deep networks is the contested part.",
+   "in_the_world": [
+    {
+     "claim": "Networks that fit random labels show that properties of the model family alone cannot explain small generalisation gaps.",
+     "title": "Understanding deep learning requires rethinking generalization (Zhang et al., ICLR 2017)",
+     "year": 2017,
+     "url": "https://arxiv.org/abs/1611.03530",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Wilson argues the countable-hypothesis version of these bounds, with a simplicity prior, already describes deep networks.",
+     "title": "Deep Learning is Not So Mysterious or Different (Wilson, ICML 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.02113",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the finite-class bound from Hoeffding plus a union bound, compute the VC dimension of linear classifiers, and explain why a bound that depends only on the class is vacuous for a network that fits random labels.",
+   "learn_from": [
+    {
+     "title": "Shalev-Shwartz & Ben-David, Understanding Machine Learning: From Theory to Algorithms (free PDF; ch. 2-6, 26)",
+     "year": 2014,
+     "url": "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/"
+    },
+    {
+     "title": "Bach, Learning Theory from First Principles (MIT Press 2024; free PDF)",
+     "year": 2024,
+     "url": "https://www.di.ens.fr/~fbach/ltfp_book.pdf"
+    }
+   ]
+  },
+  {
+   "id": "theory.icl.bayesian-inference-account",
+   "name": "ICL as implicit Bayesian inference",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "A sequence model trained by log loss on data drawn from a mixture of tasks approximates the posterior predictive: the prompt is evidence about a latent task and the output averages over tasks consistent with it. Explains skill recognition; departures (ridge-like behaviour beyond a task-diversity threshold) mark where the model generalises past its pretraining prior.",
+   "why_needed": "in-context-learning needs it: the account that ties ICL back to the objective (the minimiser of expected log loss is the Bayes predictor) and the only one with a deployed system built directly on it.",
+   "status": "contested",
+   "status_note": "Holds exactly for the idealised minimiser; trained transformers deviate from the Bayes predictor of their pretraining distribution once task diversity is high (Raventós et al.).",
+   "in_the_world": [
+    {
+     "claim": "TabPFN (Nature, Jan 2025) is pretrained on over 100 million synthetic tasks sampled from a prior and predicts new tabular datasets in one forward pass by in-context learning, outperforming prior methods up to 10,000 samples.",
+     "title": "Accurate predictions on small data with a tabular foundation model (Hollmann et al., Nature 637)",
+     "year": 2025,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11711098/",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Prior-data fitted networks restate posterior approximation as supervised learning on tasks sampled from a prior and 'near-perfectly mimic Gaussian processes'.",
+     "title": "Transformers Can Do Bayesian Inference (Müller et al., rev. 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2112.10510",
+     "tag": "fetched"
+    },
+    {
+     "claim": "When pretraining documents share a latent concept (mixture of HMMs), ICL is proved to arise as inference of the prompt's shared concept despite prompt/pretraining mismatch.",
+     "title": "An Explanation of In-context Learning as Implicit Bayesian Inference (Xie et al., ICLR 2022)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2111.02080",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Below a task-diversity threshold a transformer behaves as the Bayes estimator with the pretraining tasks as prior; above it, it behaves like ridge regression and solves unseen tasks.",
+     "title": "Pretraining task diversity and the emergence of non-Bayesian in-context learning for regression (Raventós et al.)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2306.15063",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can show that the minimiser of expected log loss over a task mixture is the posterior predictive, then train a small sequence model on a two-task mixture and check its predictions against the exact posterior.",
+   "learn_from": [
+    {
+     "title": "Xie et al., An Explanation of In-context Learning as Implicit Bayesian Inference",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2111.02080"
+    },
+    {
+     "title": "Müller et al., Transformers Can Do Bayesian Inference",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2112.10510"
+    }
+   ]
+  },
+  {
+   "id": "theory.icl.regression-and-gradient-descent-account",
+   "name": "ICL as function learning and as gradient descent in the forward pass",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Transformers trained on prompts of (x, f(x)) pairs learn to predict f on a new x about as well as least squares. One account says the layers implement steps of (preconditioned) gradient descent on the in-context examples, via explicit weight constructions for linear attention; a rival says they implement Newton-like second-order steps; a third says they select among algorithms.",
+   "why_needed": "in-context-learning needs it: two of the four accounts, and the test-bed (in-context linear regression) on which all accounts are compared.",
+   "status": "contested",
+   "status_note": "GD-in-the-forward-pass is shown by construction and in small trained models; Fu et al. find trained transformers match iterative Newton, exponentially faster than GD; transfer to real LLMs unproven.",
+   "in_the_world": [
+    {
+     "claim": "A single linear self-attention layer can be given weights that make it exactly one gradient-descent step on a regression loss, and trained attention-only transformers find similar weights.",
+     "title": "Transformers learn in-context by gradient descent (von Oswald et al., ICML 2023)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2212.07677",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Successive layers match iterations of Newton's method (about three per middle layer), not gradient descent, and cope with ill-conditioned data where GD struggles.",
+     "title": "Transformers Learn to Achieve Second-Order Convergence Rates for In-Context Linear Regression (Fu et al., rev. 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2310.17086",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Transformers trained from scratch in-context-learn linear functions with performance comparable to the optimal least-squares estimator.",
+     "title": "What Can Transformers Learn In-Context? A Case Study of Simple Function Classes (Garg et al.)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2208.01066",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write the weights of a linear self-attention layer that performs one gradient-descent step on in-context least squares and verify it numerically against the explicit update.",
+   "learn_from": [
+    {
+     "title": "von Oswald et al., Transformers learn in-context by gradient descent",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2212.07677"
+    },
+    {
+     "title": "Garg et al., What Can Transformers Learn In-Context? (with released code)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2208.01066"
+    }
+   ]
+  },
+  {
+   "id": "theory.info.kolmogorov-mdl",
+   "name": "Kolmogorov complexity, Solomonoff induction and minimum description length",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "The length of the shortest program that prints a string as an (uncomputable) measure of its information; the universal prior that weights hypotheses by 2^-length; and MDL, the computable practice of choosing the model that minimises model bits plus data-given-model bits.",
+   "why_needed": "prediction-as-compression needs the two-part code to count model size; PAC-Bayes/compression bounds need a prior over hypotheses by description length, which is how LLM bounds become non-vacuous.",
+   "status": "current",
+   "status_note": "Old mathematics (1960s) with a 2024-2026 revival as the formal statement of 'simplicity bias'; uncomputability means every use is an approximation.",
+   "in_the_world": [
+    {
+     "claim": "DeepMind trains transformers on data generated by universal Turing machines to amortise Solomonoff induction and reports they learn universal prediction strategies.",
+     "title": "Learning Universal Predictors (Grau-Moya et al., Google DeepMind)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2401.14953",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Meta's KoLMogorov Test asks code LLMs for the shortest program producing a sequence; GPT-4o and Llama-3.1-405B do poorly on natural and synthetic data.",
+     "title": "The KoLMogorov Test: Compression by Code Generation (Yoran et al., Meta)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.13992",
+     "tag": "fetched"
+    },
+    {
+     "claim": "LLM generalisation bounds are compression bounds: the model is squeezed into few bits (SubLoRA) and its compressed size plays the role of complexity.",
+     "title": "Non-Vacuous Generalization Bounds for Large Language Models (Lotfi et al., ICML 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2312.17173",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can explain why Kolmogorov complexity is uncomputable yet upper-bounded by any compressor, and compute a two-part MDL score to choose between two models of the same data.",
+   "learn_from": [
+    {
+     "title": "Grünwald, A tutorial introduction to the minimum description length principle",
+     "year": 2004,
+     "url": "https://arxiv.org/abs/math/0406077"
+    },
+    {
+     "title": "Wilson, Deep Learning is Not So Mysterious or Different (sections on Kolmogorov complexity, countable-hypothesis and PAC-Bayes bounds)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.02113"
+    }
+   ]
+  },
+  {
+   "id": "theory.info.source-coding-arithmetic-coding",
+   "name": "Source coding and arithmetic coding",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Shannon's source coding theorem (no lossless code beats entropy on average), prefix codes and the Kraft inequality (code lengths correspond to probabilities), and arithmetic coding, which encodes a whole sequence into an interval of width p(sequence) using any sequential predictor.",
+   "why_needed": "prediction-as-compression needs the actual construction: without arithmetic coding the equality of loss and file size is only an analogy.",
+   "status": "stable-foundation",
+   "status_note": "1948-1987 results, taught unchanged; in production inside every modern codec and now in LLM-based compressors.",
+   "in_the_world": [
+    {
+     "claim": "The paper's compressors are LLMs driving an arithmetic coder; it notes any compressor can conversely be used as a conditional generative model.",
+     "title": "Language Modeling Is Compression (Delétang et al., ICLR 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2309.10668",
+     "tag": "fetched"
+    },
+    {
+     "claim": "A 2026 archival study finds LLM + entropy coding reaches 0.39 bits/char on memorised literature and 0.75 on unseen news, and that GPU non-determinism breaks decoding unless logits are quantised.",
+     "title": "Investigating the Fundamental Limit: A Feasibility Study of Hybrid-Neural Archival (Armstrong et al.)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.25526",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can prove the Kraft inequality, implement an integer arithmetic coder driven by an arbitrary next-symbol model, and show its output length is within 2 bits of -log2 p(sequence).",
+   "learn_from": [
+    {
+     "title": "MacKay, Information Theory, Inference, and Learning Algorithms (ch. 1-6 on source coding and arithmetic coding; free PDF, still the standard text)",
+     "year": 2003,
+     "url": "https://www.inference.org.uk/itila/book.html"
+    },
+    {
+     "title": "Delétang et al., Language Modeling Is Compression",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2309.10668"
+    }
+   ]
+  },
+  {
+   "id": "math.numerics.floating-point",
+   "name": "Floating-point arithmetic and numerical precision",
+   "kind": "foundation",
+   "depth": 3,
+   "definition": "Binary representation of reals with finite mantissa and exponent, rounding error, overflow/underflow, non-associativity, stable formulations such as log-sum-exp.",
+   "why_needed": "Expressivity theorems change class with the precision assumed; an arithmetic decoder must reproduce the encoder's probabilities bit for bit.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic; prerequisites are school mathematics or basic programming.",
+   "in_the_world": [
+    {
+     "claim": "With constant-bit precision a constant-depth transformer is limited to AC0, tighter than the TC0 bound for log-precision.",
+     "title": "Chain of Thought Empowers Transformers to Solve Inherently Serial Problems (Li et al., ICLR 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2402.12875",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Hardware non-determinism in floating-point logits (a 'GPU butterfly effect') prevents decoding of LLM-compressed data until logits are quantised.",
+     "title": "Investigating the Fundamental Limit: A Feasibility Study of Hybrid-Neural Archival (Armstrong et al.)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.25526",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-V3 trains in FP8 with relative loss error against BF16 below 0.25%.",
+     "title": "DeepSeek-V3 Technical Report",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can explain why 0.1 + 0.2 != 0.3, show a softmax overflow and fix it with log-sum-exp, and say how many bits a position index needs for context length n.",
+   "learn_from": [
+    {
+     "title": "Goldberg, What Every Computer Scientist Should Know About Floating-Point Arithmetic",
+     "year": 1991,
+     "url": "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html"
+    },
+    {
+     "title": "Stanford CS336 Language Modeling from Scratch (Assignment 1: Basics)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/"
+    }
+   ]
+  },
+  {
+   "id": "cs.programming.pytorch-autodiff",
+   "name": "PyTorch and automatic differentiation",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Tensors, broadcasting, modules, the autograd tape and optimisers; forward hooks for reading and editing activations.",
+   "why_needed": "Every competence check in this branch that says 'train a small transformer' or 'patch an activation' needs it. Shared with B2, B3, B9.",
+   "status": "current",
+   "status_note": "The working language of open LLM research; details change yearly.",
+   "in_the_world": [
+    {
+     "claim": "CS336 Spring 2026 lecture 2 is 'PyTorch (einops), resource accounting'.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 (course page)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a training loop for a small model with a custom nn.Module, inspect .grad, and register a forward hook that caches and overwrites an activation.",
+   "learn_from": [
+    {
+     "title": "PyTorch tutorial: A Gentle Introduction to torch.autograd",
+     "year": 2025,
+     "url": "https://pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html"
+    },
+    {
+     "title": "Karpathy, Neural Networks: Zero to Hero (micrograd, makemore, Let's build GPT)",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    }
+   ]
+  },
+  {
+   "id": "math.opt.convex-basics",
+   "name": "Convex optimisation basics",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Convex sets and functions, why local minima are global, least squares and norm minimisation as convex programmes, Lagrange duality and the maximum-margin problem.",
+   "why_needed": "Implicit-bias results name their limits as solutions of convex programmes: minimum-norm interpolation and the hard-margin SVM.",
+   "status": "stable-foundation",
+   "status_note": "Settled; standard text is Boyd & Vandenberghe 2004.",
+   "in_the_world": [
+    {
+     "claim": "The benign-overfitting theorem is about the minimum-norm interpolating solution, a convex programme's solution.",
+     "title": "Benign Overfitting in Linear Regression (Bartlett et al., PNAS 2020)",
+     "year": 2020,
+     "url": "https://arxiv.org/abs/1906.11300",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Gradient descent on separable data with logistic loss converges in direction to the max-margin (hard-margin SVM) solution, a convex programme's solution.",
+     "title": "The Implicit Bias of Gradient Descent on Separable Data (Soudry et al., JMLR 2018; rev. 2024)",
+     "year": 2018,
+     "url": "https://arxiv.org/abs/1710.10345",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can show least squares is convex, solve minimum-norm interpolation with Lagrange multipliers, and state the hard-margin SVM as a convex programme.",
+   "learn_from": [
+    {
+     "title": "Boyd & Vandenberghe, Convex Optimization (ch. 2-5, 9; free PDF)",
+     "year": 2004,
+     "url": "https://web.stanford.edu/~boyd/cvxbook/"
+    },
+    {
+     "title": "Deisenroth, Faisal, Ong, Mathematics for Machine Learning (free PDF)",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "math.opt.gradient-descent-sgd",
+   "name": "Gradient descent and stochastic gradient descent",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Iteratively step against the gradient; step-size conditions for convergence on smooth and convex functions; stochastic gradients from mini-batches as unbiased noisy estimates; momentum.",
+   "why_needed": "Implicit-bias theory studies its trajectory; the GD account of ICL claims a layer computes its update; all training in this branch uses it.",
+   "status": "stable-foundation",
+   "status_note": "Cauchy 1847, Robbins-Monro 1951; adaptive and spectral variants belong to B3.",
+   "in_the_world": [
+    {
+     "claim": "Moonshot reports Muon about 2x as compute-efficient as AdamW and trains the 3B/16B MoE model Moonlight on 5.7T tokens with it.",
+     "title": "Muon is Scalable for LLM Training (Liu et al., Moonshot)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.16982",
+     "tag": "fetched"
+    },
+    {
+     "claim": "On neural networks, full-batch gradient descent operates at the edge of stability, sharpness near 2/step-size.",
+     "title": "Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability (Cohen et al.)",
+     "year": 2021,
+     "url": "https://arxiv.org/abs/2103.00065",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement GD and mini-batch SGD for least squares, find the largest stable step size from the Hessian's top eigenvalue, and confirm it by experiment.",
+   "learn_from": [
+    {
+     "title": "Dive into Deep Learning, Optimization Algorithms chapter",
+     "year": 2026,
+     "url": "https://d2l.ai/"
+    },
+    {
+     "title": "Boyd & Vandenberghe, Convex Optimization (ch. 2-5, 9; free PDF)",
+     "year": 2004,
+     "url": "https://web.stanford.edu/~boyd/cvxbook/"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.concentration-inequalities",
+   "name": "Concentration inequalities and the union bound",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "How far an average of n random terms can stray from its mean: Markov, Chebyshev, Hoeffding and Bernstein for independent bounded terms, Azuma-Hoeffding for martingales, and the union bound for controlling many events at once.",
+   "why_needed": "Every generalisation bound is one of these inequalities plus a union bound; LLM bounds need the martingale version because tokens in a document are dependent.",
+   "status": "stable-foundation",
+   "status_note": "1950s-1960s results; standard in ML-theory courses.",
+   "in_the_world": [
+    {
+     "claim": "The LLaMA2-70B bounds 'use properties of martingales' so that the sample size is the number of tokens rather than documents.",
+     "title": "Unlocking Tokens as Data Points for Generalization Bounds on Larger Language Models (Lotfi et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.18158",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Epoch AI shows the Chinchilla paper's confidence intervals are implausibly narrow: they would need over 600,000 runs where fewer than 500 were likely made.",
+     "title": "Chinchilla Scaling: A replication attempt (Besiroglu et al., Epoch AI)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2404.10102",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can prove Hoeffding's inequality from the moment-generating function, use it with a union bound over a finite class, and say what changes when samples form a martingale difference sequence.",
+   "learn_from": [
+    {
+     "title": "Vershynin, High-Dimensional Probability (ch. 2 concentration of sums; free PDF)",
+     "year": 2018,
+     "url": "https://www.math.uci.edu/~rvershyn/papers/HDP-book/HDP-book.html"
+    },
+    {
+     "title": "Shalev-Shwartz & Ben-David, Understanding Machine Learning: From Theory to Algorithms (free PDF; ch. 2-6, 26)",
+     "year": 2014,
+     "url": "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.bayesian-inference",
+   "name": "Bayesian inference: prior, posterior, posterior predictive",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Treat the unknown (a parameter, a task, a hypothesis) as random with a prior, update to a posterior with Bayes' rule on the data, and predict by averaging over the posterior; conjugate examples (Beta-Bernoulli, Gaussian-Gaussian giving ridge regression).",
+   "why_needed": "The Bayesian account of ICL is a posterior predictive; PAC-Bayes bounds are stated for a prior and posterior; Solomonoff induction is Bayes under a universal prior.",
+   "status": "stable-foundation",
+   "status_note": "Classical; exact computation is intractable in general, which is why amortising it in a network is current research.",
+   "in_the_world": [
+    {
+     "claim": "Prior-data fitted networks learn to output posterior predictive distributions in one forward pass, with over 200-fold speed-ups over standard Bayesian methods.",
+     "title": "Transformers Can Do Bayesian Inference (Müller et al., rev. 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2112.10510",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Solomonoff induction, Bayesian prediction under a universal prior, is amortised into transformers.",
+     "title": "Learning Universal Predictors (Grau-Moya et al., Google DeepMind)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2401.14953",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the posterior and posterior predictive for Beta-Bernoulli and for Bayesian linear regression with a Gaussian prior, and show the latter's mean is ridge regression.",
+   "learn_from": [
+    {
+     "title": "Gelman et al., Bayesian Data Analysis, 3rd ed. (ch. 1-3; free PDF)",
+     "year": 2013,
+     "url": "http://www.stat.columbia.edu/~gelman/book/"
+    },
+    {
+     "title": "Murphy, Probabilistic Machine Learning: An Introduction (ch. 4 Statistics, ch. 6 Information theory; free PDF)",
+     "year": 2022,
+     "url": "https://probml.github.io/pml-book/book1.html"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.estimation-mle",
+   "name": "Estimation and maximum likelihood",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Choose parameters that maximise the probability of the observed data; equivalently minimise negative log-likelihood, which is minimising KL from the empirical distribution. Bias, variance and consistency of estimators; Good-Turing style estimates of unseen mass.",
+   "why_needed": "The LM objective is maximum likelihood; softmax cross-entropy is a categorical likelihood; regression under Gaussian noise is least squares by the same principle.",
+   "status": "stable-foundation",
+   "status_note": "Fisher 1920s; unchanged.",
+   "in_the_world": [
+    {
+     "claim": "Frontier pretraining is maximum likelihood on next tokens in every report read for this project.",
+     "title": "GPT-4 Technical Report (as read in this project's pretraining_architecture.md)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2303.08774",
+     "tag": "snippet"
+    },
+    {
+     "claim": "The hallucination bound uses the Good-Turing estimate of the fraction of facts seen exactly once.",
+     "title": "Calibrated Language Models Must Hallucinate (Kalai & Vempala, STOC 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2311.14648",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the maximum-likelihood estimate of a categorical distribution (it is the counts) and of a Gaussian mean, and show that MLE minimises cross-entropy to the empirical distribution.",
+   "learn_from": [
+    {
+     "title": "Murphy, Probabilistic Machine Learning: An Introduction (ch. 4 Statistics, ch. 6 Information theory; free PDF)",
+     "year": 2022,
+     "url": "https://probml.github.io/pml-book/book1.html"
+    },
+    {
+     "title": "Stanford CS109 Probability for Computer Scientists (the course CS336 names as its probability prerequisite)",
+     "year": 2025,
+     "url": "https://web.stanford.edu/class/cs109/"
+    }
+   ]
+  },
+  {
+   "id": "ml.neural-nets-backprop",
+   "name": "Neural networks and backpropagation",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Compositions of affine maps and nonlinearities trained by gradient descent, with gradients computed by reverse-mode automatic differentiation (the chain rule applied over the computation graph); initialisation and normalisation as conditions for trainability.",
+   "why_needed": "The transformer block is such a network; implicit-bias and grokking results are about its training trajectory. Shared with B2 and B3.",
+   "status": "stable-foundation",
+   "status_note": "Backpropagation settled since 1986; taught first in every from-scratch LLM resource.",
+   "in_the_world": [
+    {
+     "claim": "CS336 Spring 2026 Assignment 1 has students implement the model and the optimizer and train a minimal LM.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 (course page)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Kimi K2's 1T-parameter model is trained end to end by backpropagated gradients with the MuonClip optimizer.",
+     "title": "Kimi K2: Open Agentic Intelligence (rev. Feb 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2507.20534",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can build a scalar autograd engine, train a two-layer MLP with it, and check its gradients against finite differences.",
+   "learn_from": [
+    {
+     "title": "Karpathy, Neural Networks: Zero to Hero (micrograd, makemore, Let's build GPT)",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    },
+    {
+     "title": "Prince, Understanding Deep Learning (ch. 8 Measuring performance, ch. 20 Why does deep learning work?; free PDF)",
+     "year": 2025,
+     "url": "https://udlbook.github.io/udlbook/"
+    }
+   ]
+  },
+  {
+   "id": "ml.softmax-classification",
+   "name": "Softmax classification with cross-entropy loss",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Map a vector of logits to a categorical distribution with softmax, score it with the negative log-probability of the correct class; multinomial logistic regression. Gradient with respect to logits is (probabilities - one-hot).",
+   "why_needed": "The autoregressive objective is this classifier applied at every position; the transformer block uses the same softmax for attention weights.",
+   "status": "stable-foundation",
+   "status_note": "Standard since the 1990s; every LLM's output layer.",
+   "in_the_world": [
+    {
+     "claim": "Frontier models emit a softmax over byte-level BPE vocabularies of roughly 100K-200K tokens at every position.",
+     "title": "DeepSeek-V3 Technical Report",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "snippet"
+    },
+    {
+     "claim": "CS224N Winter 2026 Assignment 2 has students compute tensor derivatives for neural-network foundations by hand.",
+     "title": "Stanford CS224N Winter 2026 (as read in this project's theory_curricula.md)",
+     "year": 2026,
+     "url": "https://web.stanford.edu/class/cs224n/",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can derive the gradient of softmax cross-entropy with respect to the logits and implement it stably (log-sum-exp) without autograd.",
+   "learn_from": [
+    {
+     "title": "Jurafsky & Martin, Speech and Language Processing 3rd ed. draft (ch. 3 N-gram LMs, ch. 4 Logistic Regression, ch. 7 Transformers)",
+     "year": 2026,
+     "url": "https://web.stanford.edu/~jurafsky/slp3/"
+    },
+    {
+     "title": "Karpathy, Neural Networks: Zero to Hero (micrograd, makemore, Let's build GPT)",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    }
+   ]
+  },
+  {
+   "id": "cs.algorithms-complexity",
+   "name": "Algorithms and computational complexity",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Asymptotic running time, Turing machines as the model of computation, decidability, the classes P and NP, reductions.",
+   "why_needed": "Circuit complexity refines these classes; Kolmogorov complexity is defined on universal machines; arithmetic coding is a streaming algorithm.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic; prerequisites are school mathematics or basic programming.",
+   "in_the_world": [
+    {
+     "claim": "With polynomially many reasoning steps, transformer decoders recognise 'exactly the class of polynomial-time solvable problems'.",
+     "title": "The Expressive Power of Transformers with Chain of Thought (Merrill & Sabharwal, ICLR 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2310.07923",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Even linear next-token predictors trained on chain-of-thought data can approximate any function efficiently computed by a Turing machine.",
+     "title": "Auto-Regressive Next-Token Predictors are Universal Learners (Malach, ICML 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2309.06979",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can give the running time of a simple algorithm in big-O, define P and NP, and explain why the halting problem is undecidable.",
+   "learn_from": [
+    {
+     "title": "MIT 6.006 Introduction to Algorithms, OCW",
+     "year": 2020,
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+    },
+    {
+     "title": "Sipser, Introduction to the Theory of Computation, 3rd ed. (ch. 1-3 automata, ch. 7-9 complexity, section 9.3 circuits); MIT 18.404J on OCW follows it",
+     "year": 2020,
+     "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/"
+    }
+   ]
+  },
+  {
+   "id": "math.discrete.graphs",
+   "name": "Graphs",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Nodes and edges, directed and undirected graphs, paths, connectivity, directed acyclic graphs and topological order.",
+   "why_needed": "Circuits are DAGs; graph connectivity is the standard problem used to separate one-pass transformers from those with depth or reasoning steps.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic; prerequisites are school mathematics or basic programming.",
+   "in_the_world": [
+    {
+     "claim": "Checking whether two nodes are connected is 'provably unsolvable by standard transformers that answer immediately'.",
+     "title": "The Expressive Power of Transformers with Chain of Thought (Merrill & Sabharwal, ICLR 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2310.07923",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Graph connectivity 'underlies multi-step reasoning' and becomes expressible at depth log n.",
+     "title": "A Little Depth Goes a Long Way: The Expressive Power of Log-Depth Transformers (Merrill & Sabharwal)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.03961",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can decide connectivity with breadth-first search, and topologically sort a DAG.",
+   "learn_from": [
+    {
+     "title": "MIT 6.042J Mathematics for Computer Science, OCW (logic, proofs, graphs)",
+     "year": 2010,
+     "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+    },
+    {
+     "title": "MIT 6.006 Introduction to Algorithms, OCW",
+     "year": 2020,
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+    }
+   ]
+  },
+  {
+   "id": "math.discrete.logic-boolean-functions",
+   "name": "Propositional logic, Boolean functions and proof techniques",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "AND/OR/NOT, truth tables, Boolean functions such as parity and majority, proof by induction and by contradiction.",
+   "why_needed": "Circuit classes are defined by which gates compute which Boolean functions; the theorems are read and checked as proofs.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic; prerequisites are school mathematics or basic programming.",
+   "in_the_world": [
+    {
+     "claim": "The chain-of-thought result is stated for 'any problem solvable by boolean circuits of size T'.",
+     "title": "Chain of Thought Empowers Transformers to Solve Inherently Serial Problems (Li et al., ICLR 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2402.12875",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Parity and multiplication are the Boolean test problems on which transformers empirically need scratchpads.",
+     "title": "Lower Bounds for Chain-of-Thought Reasoning in Hard-Attention Transformers (Amiri et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.02393",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write parity and majority of n bits as circuits, count their gates and depth, and prove a simple statement by induction.",
+   "learn_from": [
+    {
+     "title": "MIT 6.042J Mathematics for Computer Science, OCW (logic, proofs, graphs)",
+     "year": 2010,
+     "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+    },
+    {
+     "title": "Sipser, Introduction to the Theory of Computation, 3rd ed. (ch. 1-3 automata, ch. 7-9 complexity, section 9.3 circuits); MIT 18.404J on OCW follows it",
+     "year": 2020,
+     "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/"
+    }
+   ]
+  },
+  {
+   "id": "math.linalg.eigen-svd",
+   "name": "Eigenvalues and the singular value decomposition",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Eigenvectors and eigenvalues of a square matrix; SVD of any matrix; rank, pseudo-inverse, spectrum of a covariance or Hessian.",
+   "why_needed": "Benign overfitting is stated through covariance eigenvalues; sharpness is a top Hessian eigenvalue; NTK learning speed follows the kernel spectrum.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic; prerequisites are school mathematics or basic programming.",
+   "in_the_world": [
+    {
+     "claim": "The Muon optimiser is 'based on matrix orthogonalization' of the update, i.e. replacing its singular values by ones.",
+     "title": "Muon is Scalable for LLM Training (Liu et al., Moonshot)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.16982",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Edge of stability is defined by the maximum eigenvalue of the training-loss Hessian.",
+     "title": "Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability (Cohen et al.)",
+     "year": 2021,
+     "url": "https://arxiv.org/abs/2103.00065",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute an SVD numerically, build the pseudo-inverse from it, and read the rank and conditioning of a matrix from its singular values.",
+   "learn_from": [
+    {
+     "title": "MIT 18.06 Linear Algebra (Strang), OCW",
+     "year": 2011,
+     "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+    },
+    {
+     "title": "Deisenroth, Faisal, Ong, Mathematics for Machine Learning (free PDF)",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "math.linalg.matrix-multiplication",
+   "name": "Matrices and matrix multiplication",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Matrices as linear maps; matrix-vector and matrix-matrix products; shapes, transpose, identity, inverse.",
+   "why_needed": "Every layer of the block, the logits of the softmax classifier and the ICL weight constructions are matrix products.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic; prerequisites are school mathematics or basic programming.",
+   "in_the_world": [
+    {
+     "claim": "DeepSeek-V3 runs most of its matrix multiplications in FP8 with fine-grained quantisation.",
+     "title": "DeepSeek-V3 Technical Report",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can multiply matrices by hand, predict output shapes of a chain of products, and express a batch of dot products as one matrix product.",
+   "learn_from": [
+    {
+     "title": "MIT 18.06 Linear Algebra (Strang), OCW",
+     "year": 2011,
+     "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+    },
+    {
+     "title": "3Blue1Brown, Essence of Linear Algebra",
+     "year": 2016,
+     "url": "https://www.3blue1brown.com/topics/linear-algebra"
+    }
+   ]
+  },
+  {
+   "id": "math.linalg.norms-projections",
+   "name": "Norms and orthogonal projection",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Length of a vector (Euclidean and other norms), distance, orthogonality, projection onto a line or subspace.",
+   "why_needed": "Least squares is a projection; the benign-overfitting interpolator is the minimum-norm one; task vectors are analysed by projection.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic; prerequisites are school mathematics or basic programming.",
+   "in_the_world": [
+    {
+     "claim": "Benign-overfitting theory characterises the minimum-norm interpolating prediction rule.",
+     "title": "Benign Overfitting in Linear Regression (Bartlett et al., PNAS 2020)",
+     "year": 2020,
+     "url": "https://arxiv.org/abs/1906.11300",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Function vectors are directions in activation space, added to and read from the residual stream.",
+     "title": "Function Vectors in Large Language Models (Todd et al., ICLR 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2310.15213",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can project a vector onto a subspace, and find the minimum-norm solution of an under-determined linear system.",
+   "learn_from": [
+    {
+     "title": "Deisenroth, Faisal, Ong, Mathematics for Machine Learning (free PDF)",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    },
+    {
+     "title": "MIT 18.06 Linear Algebra (Strang), OCW",
+     "year": 2011,
+     "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+    }
+   ]
+  },
+  {
+   "id": "math.linalg.vectors-dot-product",
+   "name": "Vectors and the dot product",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Vectors as lists of numbers and as arrows; addition, scaling, dot product as a measure of alignment.",
+   "why_needed": "Attention scores in the transformer block are query-key dot products.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic; prerequisites are school mathematics or basic programming.",
+   "in_the_world": [
+    {
+     "claim": "Kimi K2's QK-Clip acts on query-key dot products (attention logits), which exceeded 1000 in a mid-scale Muon run, capping them at 100.",
+     "title": "Kimi K2: Open Agentic Intelligence (as read in this project's pretraining_architecture.md)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2507.20534v2",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can compute dot products and cosine similarity by hand and explain what a large positive, zero and negative value mean geometrically.",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown, Essence of Linear Algebra",
+     "year": 2016,
+     "url": "https://www.3blue1brown.com/topics/linear-algebra"
+    },
+    {
+     "title": "Deisenroth, Faisal, Ong, Mathematics for Machine Learning (free PDF)",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.conditional-bayes",
+   "name": "Conditional probability, the chain rule of probability and Bayes' rule",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Probability of one event given another; joint = product of conditionals; inverting a conditional with Bayes' rule.",
+   "why_needed": "The autoregressive factorisation is the chain rule of probability; arithmetic coding consumes conditionals; Bayesian inference is Bayes' rule on hypotheses.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic; prerequisites are school mathematics or basic programming.",
+   "in_the_world": [
+    {
+     "claim": "ICL is modelled as inferring a latent concept from the prompt, a posterior computed by conditioning.",
+     "title": "An Explanation of In-context Learning as Implicit Bayesian Inference (Xie et al., ICLR 2022)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2111.02080",
+     "tag": "fetched"
+    },
+    {
+     "claim": "LLM compression codes each symbol with its conditional probability given the preceding context.",
+     "title": "Language Modeling Is Compression (Delétang et al., ICLR 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2309.10668",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can factor a joint distribution over four variables left to right and solve a base-rate problem with Bayes' rule.",
+   "learn_from": [
+    {
+     "title": "Blitzstein, Harvard Stat 110 Probability (lectures and free book)",
+     "year": 2019,
+     "url": "https://stat110.hsites.harvard.edu/"
+    },
+    {
+     "title": "Stanford CS109 Probability for Computer Scientists (the course CS336 names as its probability prerequisite)",
+     "year": 2025,
+     "url": "https://web.stanford.edu/class/cs109/"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.distributions",
+   "name": "Common probability distributions",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Bernoulli, binomial, categorical, Gaussian; probability mass and density; mixtures.",
+   "why_needed": "The model's output is a categorical distribution; noise models and priors are Gaussian; ICL theory uses task mixtures; intervals use the binomial and normal.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic; prerequisites are school mathematics or basic programming.",
+   "in_the_world": [
+    {
+     "claim": "Each forward pass outputs a categorical distribution over a vocabulary of roughly 100K-200K tokens, from which the next token is sampled.",
+     "title": "DeepSeek-V3 Technical Report",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Prior-data fitted networks are trained on tasks sampled from a specified prior distribution and mimic Gaussian processes.",
+     "title": "Transformers Can Do Bayesian Inference (Müller et al., rev. 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2112.10510",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write the pmf or pdf, mean and variance of each, sample from a categorical with temperature, and say when a binomial is well approximated by a normal.",
+   "learn_from": [
+    {
+     "title": "Blitzstein, Harvard Stat 110 Probability (lectures and free book)",
+     "year": 2019,
+     "url": "https://stat110.hsites.harvard.edu/"
+    },
+    {
+     "title": "Murphy, Probabilistic Machine Learning: An Introduction (ch. 4 Statistics, ch. 6 Information theory; free PDF)",
+     "year": 2022,
+     "url": "https://probml.github.io/pml-book/book1.html"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.random-variables-expectation",
+   "name": "Random variables, expectation and variance",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Random variables, expected value, variance, linearity of expectation, independence, the law of large numbers.",
+   "why_needed": "Loss, risk, entropy and the unbiasedness of a mini-batch gradient are all expectations; concentration inequalities bound deviations from them.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic; prerequisites are school mathematics or basic programming.",
+   "in_the_world": [
+    {
+     "claim": "Eval scores are treated as sample means with standard errors from a super-population of questions.",
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (Miller, Anthropic)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CS336 lists 'Basic Probability and Statistics (e.g. CS 109)' as a prerequisite.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 (course page)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the mean and variance of a sum of independent variables and explain why averaging n samples shrinks the standard deviation by sqrt(n).",
+   "learn_from": [
+    {
+     "title": "Blitzstein, Harvard Stat 110 Probability (lectures and free book)",
+     "year": 2019,
+     "url": "https://stat110.hsites.harvard.edu/"
+    },
+    {
+     "title": "Stanford CS109 Probability for Computer Scientists (the course CS336 names as its probability prerequisite)",
+     "year": 2025,
+     "url": "https://web.stanford.edu/class/cs109/"
+    }
+   ]
+  },
+  {
+   "id": "cs.programming.python",
+   "name": "Python programming",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Variables, control flow, functions, classes, lists and dictionaries, NumPy arrays, reading error traces.",
+   "why_needed": "PyTorch is a Python library; every experiment-based competence check is written in it.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic; prerequisites are school mathematics or basic programming.",
+   "in_the_world": [
+    {
+     "claim": "CS336 Spring 2026 lists 'Proficiency in Python' as its first prerequisite.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 (course page)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write and debug a 200-line program with functions and classes and vectorise a loop with NumPy.",
+   "learn_from": [
+    {
+     "title": "The Python Tutorial (official documentation)",
+     "year": 2026,
+     "url": "https://docs.python.org/3/tutorial/"
+    },
+    {
+     "title": "Karpathy, Neural Networks: Zero to Hero (micrograd, makemore, Let's build GPT)",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    }
+   ]
+  },
+  {
+   "id": "math.calculus.chain-rule",
+   "name": "The chain rule",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Derivative of a composition is the product of derivatives along the composition.",
+   "why_needed": "Backpropagation and autograd are the chain rule applied over a computation graph.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic; prerequisites are school mathematics or basic programming.",
+   "in_the_world": [
+    {
+     "claim": "CS224N Winter 2026 teaches 'Backpropagation and Neural Network Basics' in lecture 3 and sets tensor-derivative calculations in Assignment 2.",
+     "title": "Stanford CS224N Winter 2026 (as read in this project's theory_curricula.md)",
+     "year": 2026,
+     "url": "https://web.stanford.edu/class/cs224n/",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can differentiate a three-deep composition by hand and draw the computation graph with local derivatives on its edges.",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown, Essence of Calculus",
+     "year": 2017,
+     "url": "https://www.3blue1brown.com/topics/calculus"
+    },
+    {
+     "title": "Karpathy, Neural Networks: Zero to Hero (micrograd, makemore, Let's build GPT)",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    }
+   ]
+  },
+  {
+   "id": "math.calculus.derivatives",
+   "name": "Derivatives of single-variable functions",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Rate of change, derivative rules, derivatives of exp and log, finding maxima and minima.",
+   "why_needed": "Maximum-likelihood estimates are found by setting a derivative to zero.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic; prerequisites are school mathematics or basic programming.",
+   "in_the_world": [
+    {
+     "claim": "CS336 Spring 2026 lists 'College Calculus, Linear Algebra (e.g. MATH 51, CME 100)' as a prerequisite and teaches none of it.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 (course page)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can differentiate log, exp and polynomial expressions and find the maximiser of a one-parameter log-likelihood.",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown, Essence of Calculus",
+     "year": 2017,
+     "url": "https://www.3blue1brown.com/topics/calculus"
+    },
+    {
+     "title": "Deisenroth, Faisal, Ong, Mathematics for Machine Learning (free PDF)",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "math.calculus.multivariable-gradients",
+   "name": "Partial derivatives and gradients",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Functions of several variables, partial derivatives, the gradient as direction of steepest ascent, the Hessian as second-order information.",
+   "why_needed": "Gradient descent steps along the negative gradient; softmax training needs the gradient with respect to a vector of logits; convexity is a Hessian condition.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic; prerequisites are school mathematics or basic programming.",
+   "in_the_world": [
+    {
+     "claim": "Pretraining a 1T-parameter model is following the gradient of one scalar loss with respect to a trillion parameters for 15.5T tokens.",
+     "title": "Kimi K2: Open Agentic Intelligence (rev. Feb 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2507.20534",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the gradient and Hessian of a quadratic form and of log-sum-exp, and verify them with finite differences.",
+   "learn_from": [
+    {
+     "title": "MIT 18.02 Multivariable Calculus, OCW",
+     "year": 2007,
+     "url": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/"
+    },
+    {
+     "title": "Deisenroth, Faisal, Ong, Mathematics for Machine Learning (free PDF)",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "theory.info.prediction-as-compression",
+   "B1",
+   "Gives the loss its meaning: bits per token."
+  ],
+  [
+   "theory.lm.calibration-hallucination-limits",
+   "B1",
+   "What the log-loss objective provably forces (calibration) and what follows (a hallucination floor)."
+  ],
+  [
+   "theory.generalisation.overparameterised-models",
+   "B1",
+   "Why a model with more parameters than constraints predicts unseen text."
+  ],
+  [
+   "theory.icl.in-context-learning",
+   "B1",
+   "Why a frozen model learns from its prompt."
+  ],
+  [
+   "theory.expressivity.transformers-chain-of-thought",
+   "B1",
+   "What one forward pass can compute and what reasoning tokens add."
+  ],
+  [
+   "theory.emergence.emergent-abilities-debate",
+   "B1",
+   "Whether capability arrives smoothly or in jumps as loss falls."
+  ],
+  [
+   "ml.lm.autoregressive-mle-objective",
+   "theory.info.prediction-as-compression",
+   "The per-token conditional probabilities are exactly what the coder consumes."
+  ],
+  [
+   "theory.info.source-coding-arithmetic-coding",
+   "theory.info.prediction-as-compression",
+   "The construction that turns probabilities into a code within 2 bits of -log2 p(sequence)."
+  ],
+  [
+   "math.info.entropy-cross-entropy-kl",
+   "theory.info.prediction-as-compression",
+   "Expected code length = cross-entropy; the excess over entropy is the KL divergence."
+  ],
+  [
+   "theory.info.kolmogorov-mdl",
+   "theory.info.prediction-as-compression",
+   "Two-part codes: model description length must be added, which is what limits model size for a fixed dataset."
+  ],
+  [
+   "ml.lm.autoregressive-mle-objective",
+   "theory.lm.calibration-hallucination-limits",
+   "The theorems are statements about any minimiser of this loss."
+  ],
+  [
+   "math.stats.proper-scoring-rules-calibration",
+   "theory.lm.calibration-hallucination-limits",
+   "The argument starts from log loss being a proper scoring rule, hence calibration."
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "theory.lm.calibration-hallucination-limits",
+   "The 2025 result is a reduction from generation to binary classification error."
+  ],
+  [
+   "theory.generalisation.uniform-convergence-bounds",
+   "theory.generalisation.overparameterised-models",
+   "The classical account whose failure on random labels defines the puzzle."
+  ],
+  [
+   "theory.generalisation.pac-bayes-compression-bounds",
+   "theory.generalisation.overparameterised-models",
+   "The only bounds shown non-vacuous for LLMs."
+  ],
+  [
+   "theory.generalisation.double-descent-benign-overfitting",
+   "theory.generalisation.overparameterised-models",
+   "The exactly solvable case where interpolation provably generalises."
+  ],
+  [
+   "theory.dynamics.implicit-bias-feature-learning",
+   "theory.generalisation.overparameterised-models",
+   "The rival explanation: the optimiser, not the hypothesis class, selects simple solutions."
+  ],
+  [
+   "theory.generalisation.grokking",
+   "theory.generalisation.overparameterised-models",
+   "The dynamic version of the puzzle: generalisation long after fitting."
+  ],
+  [
+   "ml.lm.autoregressive-mle-objective",
+   "theory.icl.in-context-learning",
+   "ICL is defined as loss falling at later token positions under this objective."
+  ],
+  [
+   "ml.transformer.self-attention-block",
+   "theory.icl.in-context-learning",
+   "Every account is a claim about what attention layers compute over the context."
+  ],
+  [
+   "theory.icl.regression-and-gradient-descent-account",
+   "theory.icl.in-context-learning",
+   "Two of the four accounts."
+  ],
+  [
+   "theory.icl.bayesian-inference-account",
+   "theory.icl.in-context-learning",
+   "The third account."
+  ],
+  [
+   "interp.circuits.induction-heads-task-vectors",
+   "theory.icl.in-context-learning",
+   "The fourth account, and the only one tested inside large models."
+  ],
+  [
+   "cs.theory.circuit-complexity-formal-languages",
+   "theory.expressivity.transformers-chain-of-thought",
+   "The bounds are stated in AC0, TC0, L, P and the Chomsky hierarchy."
+  ],
+  [
+   "ml.transformer.self-attention-block",
+   "theory.expressivity.transformers-chain-of-thought",
+   "The object being bounded; proofs go layer by layer through attention and MLP."
+  ],
+  [
+   "ml.lm.autoregressive-mle-objective",
+   "theory.expressivity.transformers-chain-of-thought",
+   "Chain of thought is the autoregressive loop: each generated token is fed back as input."
+  ],
+  [
+   "math.numerics.floating-point",
+   "theory.expressivity.transformers-chain-of-thought",
+   "The class changes with precision: constant-bit gives AC0, log-precision gives TC0, unbounded gives Turing-completeness."
+  ],
+  [
+   "ml.lm.autoregressive-mle-objective",
+   "theory.emergence.emergent-abilities-debate",
+   "The artefact argument is arithmetic on per-token probability: p per token becomes p^L for the whole answer."
+  ],
+  [
+   "theory.generalisation.grokking",
+   "theory.emergence.emergent-abilities-debate",
+   "The best-documented genuine phase transition, with a continuous progress measure underneath."
+  ],
+  [
+   "math.stats.regression",
+   "theory.emergence.emergent-abilities-debate",
+   "Claims of unpredictability are claims that a fitted trend across scales fails to extrapolate."
+  ],
+  [
+   "math.stats.hypothesis-testing-ci",
+   "theory.emergence.emergent-abilities-debate",
+   "Small test sets cannot resolve low accuracies, so 'absent' may mean 'below measurement resolution'."
+  ],
+  [
+   "math.prob.conditional-bayes",
+   "ml.lm.autoregressive-mle-objective",
+   "The factorisation is the chain rule of probability."
+  ],
+  [
+   "math.stats.estimation-mle",
+   "ml.lm.autoregressive-mle-objective",
+   "Training is maximum likelihood over the corpus."
+  ],
+  [
+   "ml.softmax-classification",
+   "ml.lm.autoregressive-mle-objective",
+   "Each step is a softmax classification over the vocabulary."
+  ],
+  [
+   "math.info.entropy-cross-entropy-kl",
+   "ml.lm.autoregressive-mle-objective",
+   "The loss is a cross-entropy; perplexity is its exponential."
+  ],
+  [
+   "math.info.entropy-cross-entropy-kl",
+   "theory.info.source-coding-arithmetic-coding",
+   "The theorem's bound is the entropy; the coder's cost is the cross-entropy."
+  ],
+  [
+   "math.prob.conditional-bayes",
+   "theory.info.source-coding-arithmetic-coding",
+   "The coder narrows its interval by successive conditional probabilities."
+  ],
+  [
+   "cs.algorithms-complexity",
+   "theory.info.source-coding-arithmetic-coding",
+   "Prefix codes are binary trees; the coder is a streaming algorithm with integer state."
+  ],
+  [
+   "math.numerics.floating-point",
+   "theory.info.source-coding-arithmetic-coding",
+   "Encoder and decoder must compute bit-identical probabilities, so finite precision is part of the design."
+  ],
+  [
+   "theory.info.source-coding-arithmetic-coding",
+   "theory.info.kolmogorov-mdl",
+   "Prefix-free programs obey the Kraft inequality, which makes 2^-length a valid prior."
+  ],
+  [
+   "cs.algorithms-complexity",
+   "theory.info.kolmogorov-mdl",
+   "Defined through universal Turing machines; uncomputability is a halting-problem argument."
+  ],
+  [
+   "math.stats.bayesian-inference",
+   "theory.info.kolmogorov-mdl",
+   "Solomonoff induction is Bayesian prediction under the universal prior."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "math.stats.proper-scoring-rules-calibration",
+   "Properness is a statement about expected score."
+  ],
+  [
+   "math.info.entropy-cross-entropy-kl",
+   "math.stats.proper-scoring-rules-calibration",
+   "Expected log loss = entropy + KL, which is the proof that truth minimises it."
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "theory.generalisation.uniform-convergence-bounds",
+   "Supplies the objects: hypothesis class, empirical risk, population risk."
+  ],
+  [
+   "math.prob.concentration-inequalities",
+   "theory.generalisation.uniform-convergence-bounds",
+   "Every bound is a concentration inequality plus a union bound or symmetrisation."
+  ],
+  [
+   "theory.generalisation.uniform-convergence-bounds",
+   "theory.generalisation.pac-bayes-compression-bounds",
+   "Same proof skeleton, with the union bound weighted by a prior."
+  ],
+  [
+   "math.prob.concentration-inequalities",
+   "theory.generalisation.pac-bayes-compression-bounds",
+   "Hoeffding/Azuma (martingale) inequalities supply the sqrt(1/n) term; tokens are not i.i.d."
+  ],
+  [
+   "math.info.entropy-cross-entropy-kl",
+   "theory.generalisation.pac-bayes-compression-bounds",
+   "The complexity term is a KL divergence."
+  ],
+  [
+   "theory.info.kolmogorov-mdl",
+   "theory.generalisation.pac-bayes-compression-bounds",
+   "Compressed size as complexity is the description-length prior 2^-bits."
+  ],
+  [
+   "math.stats.bayesian-inference",
+   "theory.generalisation.pac-bayes-compression-bounds",
+   "The bound is stated for a prior and a posterior over hypotheses."
+  ],
+  [
+   "math.stats.regression",
+   "theory.generalisation.double-descent-benign-overfitting",
+   "The theory is about least squares and ridge with the penalty sent to zero."
+  ],
+  [
+   "math.linalg.eigen-svd",
+   "theory.generalisation.double-descent-benign-overfitting",
+   "Pseudo-inverse, covariance eigenvalues and effective rank are the whole analysis."
+  ],
+  [
+   "math.linalg.norms-projections",
+   "theory.generalisation.double-descent-benign-overfitting",
+   "The interpolator studied is the one of minimum Euclidean norm."
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "theory.generalisation.double-descent-benign-overfitting",
+   "It revises the bias-variance U-curve taught there."
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "theory.dynamics.implicit-bias-feature-learning",
+   "The object of study is the trajectory of this algorithm."
+  ],
+  [
+   "ml.neural-nets-backprop",
+   "theory.dynamics.implicit-bias-feature-learning",
+   "Parametrisation, width and initialisation of a network are what the limits vary."
+  ],
+  [
+   "math.opt.convex-basics",
+   "theory.dynamics.implicit-bias-feature-learning",
+   "Minimum-norm and maximum-margin solutions are defined as convex programmes."
+  ],
+  [
+   "math.linalg.eigen-svd",
+   "theory.dynamics.implicit-bias-feature-learning",
+   "Kernel spectrum governs NTK learning speed; top Hessian eigenvalue is the sharpness."
+  ],
+  [
+   "theory.dynamics.implicit-bias-feature-learning",
+   "theory.generalisation.grokking",
+   "The explanations are about which solution the optimiser prefers over time."
+  ],
+  [
+   "ml.neural-nets-backprop",
+   "theory.generalisation.grokking",
+   "You must train and inspect a small network to see it."
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "theory.generalisation.grokking",
+   "Defined by the gap between train and held-out curves."
+  ],
+  [
+   "math.stats.regression",
+   "theory.icl.regression-and-gradient-descent-account",
+   "Least squares and ridge are the task and the optimal baselines."
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "theory.icl.regression-and-gradient-descent-account",
+   "The claim is an identity between a layer's output and a GD (or Newton) update."
+  ],
+  [
+   "ml.transformer.self-attention-block",
+   "theory.icl.regression-and-gradient-descent-account",
+   "The construction sets query, key and value matrices by hand."
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "theory.icl.regression-and-gradient-descent-account",
+   "The proof is matrix algebra on token matrices that stack x and y."
+  ],
+  [
+   "math.stats.bayesian-inference",
+   "theory.icl.bayesian-inference-account",
+   "Prior over tasks, posterior from the prompt, posterior predictive output."
+  ],
+  [
+   "ml.lm.autoregressive-mle-objective",
+   "theory.icl.bayesian-inference-account",
+   "The link is that log-loss minimisation yields the Bayes predictor."
+  ],
+  [
+   "math.prob.distributions",
+   "theory.icl.bayesian-inference-account",
+   "Task mixtures, latent variables and Gaussian priors define the settings."
+  ],
+  [
+   "ml.transformer.self-attention-block",
+   "interp.circuits.induction-heads-task-vectors",
+   "Heads, QK and OV circuits and the residual stream are the vocabulary."
+  ],
+  [
+   "math.linalg.norms-projections",
+   "interp.circuits.induction-heads-task-vectors",
+   "Task vectors are directions; analysis is projection and addition in activation space."
+  ],
+  [
+   "cs.programming.pytorch-autodiff",
+   "interp.circuits.induction-heads-task-vectors",
+   "Experiments need forward hooks, activation caching and patching."
+  ],
+  [
+   "ml.neural-nets-backprop",
+   "ml.transformer.self-attention-block",
+   "The block is a differentiable network trained end to end."
+  ],
+  [
+   "ml.softmax-classification",
+   "ml.transformer.self-attention-block",
+   "Attention weights are a softmax; the output head is a softmax classifier."
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "ml.transformer.self-attention-block",
+   "Q, K, V projections and the MLP are matrix products."
+  ],
+  [
+   "math.linalg.vectors-dot-product",
+   "ml.transformer.self-attention-block",
+   "Attention scores are query-key dot products."
+  ],
+  [
+   "cs.algorithms-complexity",
+   "cs.theory.circuit-complexity-formal-languages",
+   "Turing machines, time/space classes and reductions come first."
+  ],
+  [
+   "math.discrete.logic-boolean-functions",
+   "cs.theory.circuit-complexity-formal-languages",
+   "Circuits compute Boolean functions from AND/OR/NOT/threshold gates."
+  ],
+  [
+   "math.discrete.graphs",
+   "cs.theory.circuit-complexity-formal-languages",
+   "A circuit is a directed acyclic graph; graph connectivity is a standard test problem."
+  ],
+  [
+   "math.prob.distributions",
+   "ml.softmax-classification",
+   "The output is a categorical distribution."
+  ],
+  [
+   "math.stats.estimation-mle",
+   "ml.softmax-classification",
+   "Cross-entropy loss is the categorical negative log-likelihood."
+  ],
+  [
+   "math.calculus.multivariable-gradients",
+   "ml.softmax-classification",
+   "Training needs the gradient with respect to a vector of logits."
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "ml.softmax-classification",
+   "Logits are a matrix-vector product of weights and features."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "math.info.entropy-cross-entropy-kl",
+   "All three are expectations of log-probabilities."
+  ],
+  [
+   "math.prob.distributions",
+   "math.info.entropy-cross-entropy-kl",
+   "Defined on discrete (and continuous) distributions."
+  ],
+  [
+   "math.prob.distributions",
+   "math.stats.estimation-mle",
+   "A likelihood is a parametric distribution evaluated at the data."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "math.stats.estimation-mle",
+   "Bias, variance and consistency are expectations and limits."
+  ],
+  [
+   "math.calculus.derivatives",
+   "math.stats.estimation-mle",
+   "The estimate is found by setting the derivative of the log-likelihood to zero."
+  ],
+  [
+   "math.prob.conditional-bayes",
+   "math.stats.bayesian-inference",
+   "It is Bayes' rule applied to hypotheses."
+  ],
+  [
+   "math.prob.distributions",
+   "math.stats.bayesian-inference",
+   "Priors and likelihoods are named distributions; conjugacy is a property of pairs."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "math.prob.concentration-inequalities",
+   "Statements about deviations of averages from expectations."
+  ],
+  [
+   "math.prob.distributions",
+   "math.prob.concentration-inequalities",
+   "Proofs bound moment-generating functions of bounded and sub-Gaussian variables."
+  ],
+  [
+   "math.stats.regression",
+   "ml.supervised-learning-generalisation",
+   "The first supervised learner and the setting of the bias-variance derivation."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "ml.supervised-learning-generalisation",
+   "Risk is an expectation over the data distribution."
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "ml.supervised-learning-generalisation",
+   "Empirical risk is minimised iteratively."
+  ],
+  [
+   "math.calculus.chain-rule",
+   "ml.neural-nets-backprop",
+   "Backpropagation is the chain rule in reverse order."
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "ml.neural-nets-backprop",
+   "Layers are matrix products; so are their Jacobian-vector products."
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "ml.neural-nets-backprop",
+   "Gradients are used by this update rule."
+  ],
+  [
+   "cs.programming.pytorch-autodiff",
+   "ml.neural-nets-backprop",
+   "The practical tool that implements it."
+  ],
+  [
+   "math.calculus.multivariable-gradients",
+   "math.opt.gradient-descent-sgd",
+   "The update direction is the gradient."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "math.opt.gradient-descent-sgd",
+   "A mini-batch gradient is an unbiased estimate of the full gradient."
+  ],
+  [
+   "math.calculus.multivariable-gradients",
+   "math.opt.convex-basics",
+   "Convexity and optimality are stated with gradients and Hessians."
+  ],
+  [
+   "math.linalg.norms-projections",
+   "math.opt.convex-basics",
+   "Objectives and constraints are norms and affine sets."
+  ],
+  [
+   "math.linalg.norms-projections",
+   "math.stats.regression",
+   "Least squares is orthogonal projection onto the column space."
+  ],
+  [
+   "math.stats.estimation-mle",
+   "math.stats.regression",
+   "Least squares is maximum likelihood under Gaussian noise."
+  ],
+  [
+   "math.prob.distributions",
+   "math.stats.regression",
+   "The noise model is Gaussian."
+  ],
+  [
+   "math.prob.distributions",
+   "math.stats.hypothesis-testing-ci",
+   "Intervals come from the binomial and normal distributions."
+  ],
+  [
+   "math.stats.estimation-mle",
+   "math.stats.hypothesis-testing-ci",
+   "An interval is a statement about an estimator's sampling variability."
+  ],
+  [
+   "cs.programming.python",
+   "cs.programming.pytorch-autodiff",
+   "PyTorch is a Python library."
+  ],
+  [
+   "math.calculus.chain-rule",
+   "cs.programming.pytorch-autodiff",
+   "Autograd is the chain rule over a recorded graph; you need it to read what .backward() does."
+  ]
+ ],
+ "excluded": [
+  {
+   "name": "Scaling laws (Kaplan, Chinchilla) as a B1 child",
+   "reason": "Fitted empirical regularities, not theorems; they have their own branch B5. The report warns that mixing fitted laws with theorems is the main failure of theory surveys. Used here only as evidence inside the emergence and objective nodes."
+  },
+  {
+   "name": "Universal approximation theorems",
+   "reason": "Say a wide enough network can represent any function, with no statement about depth, input length or learnability, so they do not explain any LLM-specific limit; the circuit-complexity results replace them for this branch. MIT 6.7960 still teaches 'Approximation theory', so it belongs under B2 if anywhere."
+  },
+  {
+   "name": "Turing-completeness of transformers (Pérez et al. 2019)",
+   "reason": "Needs unbounded precision and unbounded steps; superseded by precision- and step-aware results (Merrill & Sabharwal 2024, Li et al. 2024). Mentioned only as the unbounded-precision end of the floating-point edge."
+  },
+  {
+   "name": "RASP / programming-language abstractions of transformers",
+   "reason": "A tool for writing lower-bound constructions; not needed to state or check the results in this branch. Would enter under B9 or a deeper expressivity expansion."
+  },
+  {
+   "name": "N-gram language models as a separate node",
+   "reason": "Replaced by neural LMs; the idea a learner needs (count-based maximum likelihood over conditionals, perplexity) is inside the objective and MLE nodes. SLP3 ch. 3 stays as a learn-from resource."
+  },
+  {
+   "name": "RNN/LSTM language models",
+   "reason": "Replaced by attention; no current node here depends on them."
+  },
+  {
+   "name": "Information bottleneck theory of deep learning",
+   "reason": "Its central empirical claim (a compression phase in training) did not hold up across activations and architectures; no 2024-2026 frontier source read here relies on it. [memory, not re-checked]"
+  },
+  {
+   "name": "Tokenisation (BPE)",
+   "reason": "The objective is defined over tokens and Delétang et al. discuss tokenisation as pre-compression, but the node belongs to B2/B4 (listed as shared level 2 there). Omitted to avoid a duplicate; add an edge to the objective node at merge."
+  },
+  {
+   "name": "Superposition, linear representation hypothesis, sparse autoencoders",
+   "reason": "Theory of representations rather than of the objective; owned by B9. Only induction heads and task vectors are kept, because they are one of the four ICL accounts."
+  },
+  {
+   "name": "Measure-theoretic probability",
+   "reason": "The research note says only the theory branch could demand it; none of the results kept here needs more than discrete probability plus martingale concentration, which is covered in the concentration node."
+  },
+  {
+   "name": "Statistical mechanics / replica methods for learning curves",
+   "reason": "A real route into double descent, but the linear-regression results kept here are provable with random-matrix-free linear algebra at the level required; would add a physics foundation for one node."
+  },
+  {
+   "name": "Multi-token prediction and distillation as separate nodes",
+   "reason": "The only active variants of the objective (DeepSeek-V3 MTP; teacherless training). Too small to stand alone; recorded in the objective node's status note and in_the_world."
+  },
+  {
+   "name": "Mode connectivity and loss-landscape geometry",
+   "reason": "Wilson 2025 names it as genuinely distinctive of deep learning, but no source was read on it this session and no node here depends on it. Gap, flagged in the notes."
+  }
+ ]
+}

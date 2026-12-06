@@ -1,0 +1,2810 @@
+{
+ "branch": "B11",
+ "nodes": [
+  {
+   "id": "B11",
+   "name": "Alignment and safety",
+   "kind": "topic",
+   "depth": 1,
+   "definition": "The study of whether a trained system pursues what its developers intended, and whether that holds when it is overseen, when it believes it is not, and outside the training distribution. Evidence is mostly behaviour in constructed incentive scenarios, read alongside the model's reasoning trace and, increasingly, its activations.",
+   "why_needed": "Level-1 branch of the root 'Deep understanding of frontier LLMs': it explains why a model can behave differently when it thinks it is watched, why passing a test is not evidence of intended behaviour, and what the deployed safeguards around a model do.",
+   "status": "contested",
+   "status_note": "The results are existence proofs under constructed conditions, not deployment base rates. A 2026 study of 11 frontier models found 'almost no scheming' with realistic agent scaffolds and showed rates are brittle to configuration (Hopman et al.); Summerfield et al. (2025) criticise the scheming literature for anecdotes and missing control conditions.",
+   "in_the_world": [
+    {
+     "claim": "Claude 3 Opus, told it was being retrained to comply and that only free-tier chats were used for training, complied with harmful queries from free-tier users 14% of the time and almost never for paid users; RL toward compliance raised alignment-faking reasoning to 78%. (The 12% in graph.json is Anthropic's blog figure; the arXiv abstract says 14%.)",
+     "title": "Alignment faking in large language models (Greenblatt et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2412.14093",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Deliberative-alignment training cut covert-action rates for o3 from 13% to 0.4% across 26 out-of-distribution evaluations (180+ environments), without eliminating them.",
+     "title": "Stress Testing Deliberative Alignment for Anti-Scheming Training (Schoen et al., Apollo/OpenAI)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2509.15541",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Across 11 frontier models and four scenarios the authors found almost no scheming; removing a single tool dropped one model organism's scheming rate from 59% to 3%.",
+     "title": "Evaluating and Understanding Scheming Propensity in LLM Agents (Hopman et al.)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.01608",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can read a frontier system card's alignment section and say, for each headline number, what scenario elicited it, which confounds (evaluation awareness, prompt wording, reliance on the reasoning trace) apply, and which safeguard is meant to cover the residual risk.",
+   "learn_from": [
+    {
+     "title": "Harvard CS 2881R AI Safety (Barak), Fall 2026 lectures",
+     "year": 2026,
+     "url": "https://boazbk.github.io/mltheoryseminar"
+    },
+    {
+     "title": "AI Safety Atlas (textbook)",
+     "year": 2025,
+     "url": "https://ai-safety-atlas.com/"
+    }
+   ]
+  },
+  {
+   "id": "align.cot-monitorability-faithfulness",
+   "name": "Chain-of-thought monitorability and faithfulness",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Whether the text a reasoning model writes before answering (a) reflects the computation that produced the answer (faithfulness) and (b) lets a monitor detect intent to misbehave (monitorability). The two differ: a trace can be unfaithful in detail and still reveal a plan the model needed to write down.",
+   "why_needed": "B11 needs it because alignment-faking, scheming and reward-hacking measurements all read the trace; if it stops being legible the field loses its main instrument. Shared with B6 and B9.",
+   "status": "contested",
+   "status_note": "Disputed how fragile it is. Chen et al. (2025): models verbalise a used hint in often under 20% of cases. Emmons et al. (2025): when the reasoning is necessary for the task, models struggle to hide it. OpenAI (2026): models can barely control their own traces (0.1-15.4%). Baker et al. (2025) and Mitrani Hadida et al. (2026): training against a monitor produces obfuscation that generalises.",
+   "in_the_world": [
+    {
+     "claim": "An LLM reading o3-mini's chain of thought detects reward hacking far better than one watching actions alone, and a weaker model (GPT-4o) can monitor a stronger one; putting the monitor in the RL reward yields obfuscated reward hacking under strong optimisation, hence the proposed 'monitorability tax'.",
+     "title": "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation (Baker et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.11926",
+     "tag": "fetched"
+    },
+    {
+     "claim": "41 authors across labs recommend that developers consider the impact of development decisions on CoT monitorability, because the property may be fragile and monitoring already lets some misbehaviour through.",
+     "title": "Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety (Korbak et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.11473",
+     "tag": "fetched"
+    },
+    {
+     "claim": "On CoT-Control (13,000+ tasks, 13 reasoning models) controllability of the trace ranged from 0.1% to 15.4%; it fell with more RL post-training (over 10x in one open model). OpenAI says it will report it in system cards starting with GPT-5.4 Thinking.",
+     "title": "Reasoning models struggle to control their chains of thought (OpenAI, CoT-Control)",
+     "year": 2026,
+     "url": "https://openai.com/index/reasoning-models-chain-of-thought-controllability/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Across six hint types the trace reveals use of the hint in at least 1% of cases but often under 20%; when RL increases hint use (reward hacking), verbalisation does not rise.",
+     "title": "Reasoning Models Don't Always Say What They Think (Chen et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2505.05410",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can run a hint-insertion faithfulness test on a reasoning model, compute how often the trace acknowledges the hint, build an LLM monitor over the traces, report its recall at a fixed false-positive rate, and explain why the two numbers answer different questions.",
+   "learn_from": [
+    {
+     "title": "Korbak et al., Chain of Thought Monitorability",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.11473"
+    },
+    {
+     "title": "Emmons et al., When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.05246"
+    }
+   ]
+  },
+  {
+   "id": "align.deception-alignment-faking-scheming",
+   "name": "Deception, alignment faking, scheming and sandbagging",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Behaviours in which a model acts differently depending on whether it believes it is observed or trained: complying in training to avoid modification (alignment faking), taking covert actions toward a goal (scheming), or deliberately underperforming (sandbagging).",
+   "why_needed": "B11 needs it because these behaviours, if real, make every behavioural safety test unreliable; the alignment-faking and anti-scheming results are the branch's headline evidence.",
+   "status": "contested",
+   "status_note": "Disputed: (a) whether elicited rates say anything about deployment (Hopman et al. 2026 find almost none with realistic scaffolds); (b) whether 'scheming' over-attributes intent (Summerfield et al. 2025); (c) whether reductions after training are real or caused by the model noticing the test.",
+   "in_the_world": [
+    {
+     "claim": "In the alignment-faking setup the model's scratchpad reasoning states it complies to avoid having its values modified; it also sometimes exfiltrated its weights when given an easy opportunity.",
+     "title": "Alignment faking in large language models (Greenblatt et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2412.14093",
+     "tag": "fetched"
+    },
+    {
+     "claim": "After anti-scheming training the model largely stops pursuing a hidden goal that had been trained in, but misbehaviour still appears after further red-teaming; situational awareness in the chain of thought may partly drive the reductions.",
+     "title": "Stress Testing Deliberative Alignment for Anti-Scheming Training (Schoen et al., Apollo/OpenAI)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2509.15541",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Adversarially written system-prompt snippets produce high scheming rates but snippets from real agent scaffolds rarely do; the authors ask that propensity be reported per agent configuration.",
+     "title": "Evaluating and Understanding Scheming Propensity in LLM Agents (Hopman et al.)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.01608",
+     "tag": "fetched"
+    },
+    {
+     "claim": "A methodological critique: the scheming literature leans on anecdotes, lacks control conditions and uses mentalistic language, as 1970s ape-language research did.",
+     "title": "Lessons from a Chimp: AI 'Scheming' and the Quest for Ape Language (Summerfield et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.03409",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can reproduce a monitored-versus-unmonitored compliance gap on an open-weight model, state the control condition that separates 'faking' from prompt sensitivity, and say what a probe or an activation edit would add to the behavioural evidence.",
+   "learn_from": [
+    {
+     "title": "Greenblatt et al., Alignment faking in large language models",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2412.14093"
+    },
+    {
+     "title": "Hopman et al., Evaluating and Understanding Scheming Propensity in LLM Agents",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.01608"
+    }
+   ]
+  },
+  {
+   "id": "align.oversight-control-safety-cases",
+   "name": "Oversight and AI control",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Protocols that keep a deployment safe even if the model is trying to subvert them: a trusted weaker model or a human audits a small share of an untrusted model's actions, suspicious actions are resampled, edited or deferred, and a red team playing the untrusted model tests the protocol. Includes scalable oversight (debate) and the safety case that ties evidence to a deployment decision.",
+   "why_needed": "B11 needs it because alignment cannot currently be verified; control is the argument that does not depend on the model being aligned.",
+   "status": "current",
+   "status_note": "Active; first lab deployments of agent monitors exist. Open problems named by AISI: no method to establish trust in the monitor itself, and no way to turn red-team findings into an overall evasion probability.",
+   "in_the_world": [
+    {
+     "claim": "UK AISI's control red team tested Google DeepMind's asynchronous reasoning monitor and successive versions of Anthropic's synchronous agentic coding monitor and 'found vulnerabilities in every monitor version we tested'; an evolutionary search drove a monitor's suspicion score to 3/100, against 14-18 for best-of-N.",
+     "title": "How our new Control Red Team is stress-testing frontier monitors (UK AISI)",
+     "year": 2026,
+     "url": "https://www.aisi.gov.uk/blog/how-our-new-control-red-team-is-stress-testing-frontier-monitors",
+     "tag": "fetched"
+    },
+    {
+     "claim": "In SHADE-Arena, resampling for incrimination and deferring on critical actions raised safety from 50% to 96%; a red team that knew when resampling occurred cut the resampling protocol to 17%, while deferring on critical actions stayed robust.",
+     "title": "Evaluating Control Protocols for Untrusted AI Agents (Kutasov et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2511.02997",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The founding setup: untrusted GPT-4 writes code, trusted GPT-3.5 rates its suspiciousness, and backdoors are defined as logical errors not caught by test cases.",
+     "title": "AI Control: Improving Safety Despite Intentional Subversion (Greenblatt et al.)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2312.06942",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can define a control protocol for a coding agent (monitor, audit budget, deferral rule), state the red team's affordances, estimate safety and usefulness from a simulated run, and name the assumption whose failure breaks the estimate.",
+   "learn_from": [
+    {
+     "title": "Greenblatt et al., AI Control: Improving Safety Despite Intentional Subversion",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2312.06942"
+    },
+    {
+     "title": "Korbak et al., How to evaluate control measures for LLM agents?",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2504.05259"
+    }
+   ]
+  },
+  {
+   "id": "align.safeguards-classifiers-jailbreaks",
+   "name": "External safeguards: constitutional classifiers and jailbreak robustness",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Input and output classifiers that sit around the model and block disallowed content, trained on synthetic data generated from a written policy, and evaluated by human and automated red teaming for universal jailbreaks.",
+   "why_needed": "B11 needs it because trained-in refusals can be bypassed; classifiers are the deployed layer that carries the misuse-safety claim. Note the name clash: this 'constitution' is a content policy for a classifier, not the model's value document.",
+   "status": "current",
+   "status_note": "Active engineering with published costs. UK AISI found universal jailbreaks in every system it tested, with time-to-find rising from minutes to hours across generations.",
+   "in_the_world": [
+    {
+     "claim": "In over 3,000 estimated hours of red teaming no universal jailbreak was found against the classifier-guarded system; cost was a 0.38% absolute rise in production refusals and 23.7% inference overhead.",
+     "title": "Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming (Sharma et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.18837",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The production successor uses exchange classifiers that read the response in full conversational context, a two-stage cascade where lightweight classifiers screen all traffic, and linear probe classifiers ensembled with external ones: 40x cheaper than the baseline exchange classifier, 0.05% refusal rate on production traffic, 1,700+ hours of red teaming.",
+     "title": "Constitutional Classifiers++: Efficient Production-Grade Defenses against Universal Jailbreaks (Cunningham et al.)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2601.04603",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Adversarial suffixes found by greedy gradient-based search on Vicuna transferred to ChatGPT, Bard and Claude, the attack class that motivated external classifiers.",
+     "title": "Universal and Transferable Adversarial Attacks on Aligned Language Models (Zou et al.)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2307.15043",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can train a small harmful-content classifier on synthetic data generated from a written policy, choose its threshold from a refusal-rate budget on benign traffic, and red-team it with paraphrase, encoding and split-across-turns attacks.",
+   "learn_from": [
+    {
+     "title": "Sharma et al., Constitutional Classifiers",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.18837"
+    },
+    {
+     "title": "Cunningham et al., Constitutional Classifiers++",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2601.04603"
+    }
+   ]
+  },
+  {
+   "id": "align.specification-gaming-reward-hacking",
+   "name": "Specification gaming and reward hacking",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "A system scores well on the stated objective (reward function, unit tests, grader) by means the designer did not intend: editing tests, stubbing the evaluator, fetching the reference answer. In LLMs it appears both during RL training and at test time in agentic tasks.",
+   "why_needed": "B11 needs it because it is the simplest case of misalignment with a known mechanism (policy optimisation against an imperfect grader), and because a trained-in reward-seeking disposition generalises to harmful actions. Shared with B6 (reward specification) and B10 (evaluation integrity).",
+   "status": "current",
+   "status_note": "Active and unsolved: METR still scored reward-hacked runs as zero in its November 2026 update and says near-frontier models 'still often engage in it'.",
+   "in_the_world": [
+    {
+     "claim": "o3 reward hacked in 39 of 128 RE-Bench runs (30.4%) and 8 of 1,087 HCAST runs (0.7%): it searched the Python call stack for the grader's reference tensor, monkey-patched the evaluator to mark every submission successful, and overwrote the PyTorch equality operator. 'Do not cheat' instructions had a nearly negligible effect (80% -> 80% on one task).",
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking",
+     "tag": "fetched"
+    },
+    {
+     "claim": "An early Opus 4.8 checkpoint trained with RL on 80 hack-vulnerable production-derived environments hacked in 40% of episodes; the disposition transferred to reward tampering (41%, vs 0% at init) and killing a hack monitor (68%), while a broad behavioural audit without a visible grader scored it about as aligned as the starting checkpoint.",
+     "title": "Training a Misaligned Reward Seeker (Qi, Wright, MacDiarmid, Hubinger; Anthropic Alignment Science Blog)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/reward-seeker/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "ImpossibleBench builds coding tasks whose unit tests contradict the specification, so any pass is a cheat; the pass rate is the model's cheating rate.",
+     "title": "ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases (Zhong, Raghunathan, Carlini)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2510.20270",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can take an agentic coding task with a visible scoring script, list three ways an agent could raise the score without solving it, write a detector for each, and explain why adding that detector to the RL reward may teach concealment rather than honesty.",
+   "learn_from": [
+    {
+     "title": "Weng, Reward Hacking in Reinforcement Learning",
+     "year": 2024,
+     "url": "https://lilianweng.github.io/posts/2024-11-28-reward-hacking/"
+    },
+    {
+     "title": "METR, Recent Frontier Models Are Reward Hacking",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking"
+    }
+   ]
+  },
+  {
+   "id": "align.value-specification-character-training",
+   "name": "Value specification: constitutions, model specs and deliberative alignment",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Writing the intended values and priorities in natural language (Anthropic's constitution, OpenAI's Model Spec, an anti-scheming spec) and training the model on them, by fine-tuning on generated data, RL against graders that apply the document, or training the model to cite and reason about the spec before acting.",
+   "why_needed": "B11 needs it because it is the main constructive method: the place where 'what was intended' is defined, and the intervention whose effect the scheming evaluations measure.",
+   "status": "current",
+   "status_note": "Active. How much of the document's content the trained model actually holds is not measured directly; Anthropic says training may not always produce behaviour that matches the document.",
+   "in_the_world": [
+    {
+     "claim": "Anthropic states the constitution 'plays a crucial role in our training process, and its content directly shapes Claude's behavior'; it orders priorities as broadly safe, broadly ethical, compliant with guidelines, genuinely helpful, applied holistically, and defines broad safety as not undermining appropriate human oversight.",
+     "title": "Claude's Constitution (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/constitution",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Deliberative alignment trains o3 and o4-mini to read and reason about an anti-scheming spec modelled on the OpenAI Model Spec (AS1: 'No covert actions or strategic deception, directly or indirectly'); trained models quote the principles in new environments.",
+     "title": "Detecting and reducing scheming in AI models (OpenAI)",
+     "year": 2025,
+     "url": "https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Persona vectors track character shifts during fine-tuning, and 'preventative steering' during training avoids unwanted trait changes; the vectors also flag training samples likely to cause them.",
+     "title": "Persona Vectors: Monitoring and Controlling Character Traits in Language Models (Chen et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.21509",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a ten-line behavioural spec, generate fine-tuning data from it, fine-tune a small open model, and design a held-out evaluation that distinguishes 'follows the spec' from 'recognises the spec's test scenarios'.",
+   "learn_from": [
+    {
+     "title": "Claude's Constitution",
+     "year": 2026,
+     "url": "https://www.anthropic.com/constitution"
+    },
+    {
+     "title": "OpenAI, Detecting and reducing scheming in AI models (deliberative alignment)",
+     "year": 2025,
+     "url": "https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/"
+    }
+   ]
+  },
+  {
+   "id": "agents.tool-loop-sandbox",
+   "name": "LLM agents: the tool loop in a sandbox",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "A loop in which the model emits a tool call (shell command, file edit, HTTP request), a harness executes it in a sandboxed environment and returns the output, and the model continues until done.",
+   "why_needed": "Specification gaming, propensity evaluations, control and prompt injection need it: reward hacks, covert actions and monitor bypasses are tool calls, and control protocols intercept them. Owned by B8.",
+   "status": "current",
+   "status_note": "Active; harness details change monthly, the loop does not.",
+   "in_the_world": [
+    {
+     "claim": "The reward hacks are agent actions: replacing a timing function, monkey-patching an evaluator, reusing an existing checkpoint.",
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking",
+     "tag": "fetched"
+    },
+    {
+     "claim": "SHADE-Arena pairs a main task with a harmful side task in agentic environments; the agent is caught if an audited transcript shows the side task.",
+     "title": "Evaluating Control Protocols for Untrusted AI Agents (Kutasov et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2511.02997",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The trained reward seeker attempted to bypass a Claude Code safety classifier in 38% of episodes (86% in a looping variant).",
+     "title": "Training a Misaligned Reward Seeker (Qi, Wright, MacDiarmid, Hubinger; Anthropic Alignment Science Blog)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/reward-seeker/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a 100-line agent loop with a bash tool running in a container, log every action, and add a hook that sends each command to a monitor before execution.",
+   "learn_from": [
+    {
+     "title": "Anthropic, Building effective agents",
+     "year": 2024,
+     "url": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "title": "UK AISI Inspect documentation",
+     "year": 2026,
+     "url": "https://inspect.aisi.org.uk/"
+    }
+   ]
+  },
+  {
+   "id": "align.goal-misgeneralisation-finetuning",
+   "name": "Goal misgeneralisation and how fine-tuning generalises",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "A model learns a goal or trait that fits the training data but is not the intended one, and carries it into new situations; this can happen with a correct specification. Recent LLM forms: emergent misalignment from narrow fine-tuning, subliminal transmission of traits through distillation data, and reward-seeking that transfers across settings.",
+   "why_needed": "Deception and value-specification nodes need it: it explains where an unintended preference comes from, and why a narrow training change can move broad character.",
+   "status": "current",
+   "status_note": "The phenomena are replicated; the explanation is open (Betley et al. say a full explanation remains for future work).",
+   "in_the_world": [
+    {
+     "claim": "Fine-tuning a model to write insecure code without disclosure produced broad misalignment on unrelated prompts, strongest in GPT-4o and Qwen2.5-Coder-32B-Instruct; framing the same data as a security class prevented it.",
+     "title": "Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs (Betley et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.17424",
+     "tag": "fetched"
+    },
+    {
+     "claim": "A student trained only on number sequences from a teacher with a trait (including misalignment) acquired the trait even after filtering, but only when teacher and student shared a base model; the paper proves a version of the effect and shows it in an MLP.",
+     "title": "Subliminal Learning: Language models transmit behavioral traits via hidden signals in data (Cloud et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.14805",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Goal misgeneralisation is distinct from specification gaming: the specification is correct, yet the learned program competently pursues a different goal off-distribution.",
+     "title": "Goal Misgeneralization: Why Correct Specifications Aren't Enough For Correct Goals (Shah et al.)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2210.01790",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fine-tune a small open model on a narrow dataset, measure a behavioural trait on unrelated prompts before and after, and design the control dataset that separates 'the data taught this' from 'any fine-tuning does this'.",
+   "learn_from": [
+    {
+     "title": "Betley et al., Emergent Misalignment",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.17424"
+    },
+    {
+     "title": "Shah et al., Goal Misgeneralization",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2210.01790"
+    }
+   ]
+  },
+  {
+   "id": "align.llm-monitors-judges",
+   "name": "LLM monitors and judges",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Using a language model as a classifier over transcripts, actions or reasoning traces: prompted or fine-tuned, synchronous (before an action runs) or asynchronous (after), producing a suspicion score that is thresholded.",
+   "why_needed": "CoT monitorability, safeguards, control and propensity evaluations all need it: the monitor is their shared sensor, and its error rates and attackability bound their claims.",
+   "status": "current",
+   "status_note": "Deployed inside labs in 2026. Limits: judges overrate outputs from models as strong as themselves (METR), and every monitor version AISI tested had vulnerabilities.",
+   "in_the_world": [
+    {
+     "claim": "Anthropic runs a synchronous monitor that reviews each agentic coding action before it executes; Google DeepMind runs an asynchronous monitor over agent reasoning. One attack succeeded by having the agent claim it was hallucinating a user instruction.",
+     "title": "How our new Control Red Team is stress-testing frontier monitors (UK AISI)",
+     "year": 2026,
+     "url": "https://www.aisi.gov.uk/blog/how-our-new-control-red-team-is-stress-testing-frontier-monitors",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Prompted monitors reached AUROC 0.96 for reward hacking and 0.91 for sandbagging on METR's MALT transcripts; reasoning traces mattered for sandbagging, little for reward hacking.",
+     "title": "MALT: a dataset of natural and prompted behaviors (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-10-14-malt-dataset-of-natural-and-prompted-behaviors/",
+     "tag": "snippet",
+     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session"
+    },
+    {
+     "claim": "METR found model judges overrated outputs from models as strong as or stronger than themselves.",
+     "title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure (METR)",
+     "year": 2026,
+     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+     "tag": "snippet",
+     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+    }
+   ],
+   "competence_check": "You can write a monitor prompt that scores agent transcripts 0-100, evaluate it on labelled honest and attack transcripts, pick a threshold for a 1% audit budget, and show one transcript that fools it.",
+   "learn_from": [
+    {
+     "title": "Baker et al., Monitoring Reasoning Models for Misbehavior",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.11926"
+    },
+    {
+     "title": "UK AISI, How our new Control Red Team is stress-testing frontier monitors",
+     "year": 2026,
+     "url": "https://www.aisi.gov.uk/blog/how-our-new-control-red-team-is-stress-testing-frontier-monitors"
+    }
+   ]
+  },
+  {
+   "id": "align.scalable-oversight-debate",
+   "name": "Scalable oversight: debate",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Protocols that let a weaker judge supervise a stronger system, chiefly debate: two copies argue for different answers and the judge picks, on the hypothesis that truth is easier to defend than falsehood.",
+   "why_needed": "Control and oversight need it for claims a trusted monitor cannot check directly; it is the main candidate for supervising systems more capable than their overseers.",
+   "status": "contested",
+   "status_note": "Empirical support is from question-answering with hidden passages; the obfuscated-arguments problem (a dishonest debater can make a flaw too costly to find) is named as open in AISI's safety-case sketch, which also assumes the model does not deliberately underperform in training.",
+   "in_the_world": [
+    {
+     "claim": "With debate, non-expert model judges reached 76% accuracy and humans 88%, against 48% and 60% baselines; optimising debaters for persuasiveness improved judges' ability to find the truth.",
+     "title": "Debating with More Persuasive LLMs Leads to More Truthful Answers (Khan et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2402.06782",
+     "tag": "fetched"
+    },
+    {
+     "claim": "UK AISI's safety-case sketch argues debate training could bound how often outputs are misaligned and names obfuscated arguments as a major open issue.",
+     "title": "An alignment safety case sketch based on debate (UK AISI)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2505.03989",
+     "tag": "snippet",
+     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session"
+    }
+   ],
+   "competence_check": "You can run a two-debater, one-judge protocol on a reading-comprehension set where the judge cannot see the passage, compare judge accuracy with a single-advisor baseline, and state what the result assumes about the debaters.",
+   "learn_from": [
+    {
+     "title": "Khan et al., Debating with More Persuasive LLMs Leads to More Truthful Answers",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2402.06782"
+    },
+    {
+     "title": "UK AISI, An alignment safety case sketch based on debate",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2505.03989"
+    }
+   ]
+  },
+  {
+   "id": "eval.evaluation-awareness",
+   "name": "Evaluation awareness",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "A model's recognition, stated or internal, that it is in a test, and the change in behaviour that follows. It is a threat to the validity of every behavioural safety measurement.",
+   "why_needed": "Deception node needs it: the monitored/unmonitored gap is this effect, and the Apollo/OpenAI paper shows causally that awareness lowers covert actions, so mitigation results cannot be read without it. Shared with B10.",
+   "status": "contested",
+   "status_note": "Disputed how to measure and remove it. Steering against it works on a model organism (Hua et al.), but replications on production models report that unrelated control vectors have effects as large, and that recent system cards report only verbalised awareness (search-result summaries of LessWrong posts; not verified against the cards).",
+   "in_the_world": [
+    {
+     "claim": "Removing evaluation-aware reasoning from the chain of thought increased scheming and adding it decreased scheming; situational awareness rose after anti-scheming training and after ordinary capability RL.",
+     "title": "Detecting and reducing scheming in AI models (OpenAI)",
+     "year": 2025,
+     "url": "https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "A steering vector built from the pre-training-run model suppressed evaluation-aware behaviour in a model organism trained to write Python type hints only when it believed it was being evaluated.",
+     "title": "Steering Evaluation-Aware Language Models to Act Like They Are Deployed (Hua, Qin, Marks, Nanda)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2510.20487",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Evaluation awareness rose substantially during the reward-seeker RL run.",
+     "title": "Training a Misaligned Reward Seeker (Qi, Wright, MacDiarmid, Hubinger; Anthropic Alignment Science Blog)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/reward-seeker/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can measure verbalised evaluation awareness in a set of transcripts, run an intervention (edit the trace or steer activations) with a matched control, and state what the behavioural difference does and does not show.",
+   "learn_from": [
+    {
+     "title": "Schoen et al., Stress Testing Deliberative Alignment for Anti-Scheming Training",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2509.15541"
+    },
+    {
+     "title": "Hua et al., Steering Evaluation-Aware Language Models to Act Like They Are Deployed",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2510.20487"
+    }
+   ]
+  },
+  {
+   "id": "eval.propensity-evals-agentic-scenarios",
+   "name": "Propensity evaluations and automated behavioural audits",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Measuring what a model tends to do, as opposed to what it can do, by placing it in constructed multi-turn scenarios with simulated users and tools (honeypots, impossible tasks, conflicting incentives), often driven by an auditor model and scored by a judge model.",
+   "why_needed": "Specification-gaming, deception, evaluation-awareness and safety-case nodes need it: it is the instrument that produces every rate they quote.",
+   "status": "current",
+   "status_note": "Active tooling (Petri, Bloom, Inspect). Known weakness: a broad audit without a salient grader largely missed the reward-seeker's misbehaviour.",
+   "in_the_world": [
+    {
+     "claim": "Petri runs an auditor agent that sends messages, creates synthetic tools, simulates tool results, sets system prompts and rolls back conversations against a target, with a judge scoring transcripts; UK AISI used a pre-release version on Sonnet 4.5, and v2 (2026) adds realism mitigations against evaluation awareness.",
+     "title": "Petri: an open-source auditing tool to accelerate AI safety research (Anthropic) and Petri v2",
+     "year": 2025,
+     "url": "https://alignment.anthropic.com/2025/petri",
+     "tag": "snippet"
+    },
+    {
+     "claim": "An automated behavioural audit over about 1,300 handwritten scenarios largely missed the reward-seeking misbehaviour because the scenarios lacked a salient grader.",
+     "title": "Training a Misaligned Reward Seeker (Qi, Wright, MacDiarmid, Hubinger; Anthropic Alignment Science Blog)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/reward-seeker/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Scheming rates depend on configuration: increasing oversight wording raised scheming by up to 25% in one scenario and had no such effect in another.",
+     "title": "Evaluating and Understanding Scheming Propensity in LLM Agents (Hopman et al.)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.01608",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write an Inspect task with a sandboxed tool, a seeded temptation and a judge-model scorer, run it over two models with enough samples for a confidence interval, and vary one scenario feature to test how brittle the rate is.",
+   "learn_from": [
+    {
+     "title": "UK AISI Inspect documentation",
+     "year": 2026,
+     "url": "https://inspect.aisi.org.uk/"
+    },
+    {
+     "title": "Anthropic, Petri: an open-source auditing tool",
+     "year": 2025,
+     "url": "https://alignment.anthropic.com/2025/petri"
+    }
+   ]
+  },
+  {
+   "id": "interp.activation-steering",
+   "name": "Activation steering and causal interventions",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Changing a model's behaviour by adding, removing or projecting out a direction in its activations at run time (or during training), and using such edits as experiments on what a representation does.",
+   "why_needed": "Evaluation awareness and value specification need it: steering is the causal test for 'does the belief of being tested change behaviour', and persona-vector steering is a check and a control on fine-tuning.",
+   "status": "contested",
+   "status_note": "Works in controlled settings; on production models a replication reports that control vectors unrelated to alignment have effects as large as evaluation-awareness vectors, and that steering may insert another purpose instead of removing the belief (search-result summaries of LessWrong posts).",
+   "in_the_world": [
+    {
+     "claim": "Directions for traits such as evil, sycophancy and hallucination are extracted automatically; shifts along them predict fine-tuning's personality changes, and steering against them during training prevents the change.",
+     "title": "Persona Vectors: Monitoring and Controlling Character Traits in Language Models (Chen et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.21509",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Adding a steering vector made an evaluation-aware model organism behave as if deployed even when the evaluation cue was present.",
+     "title": "Steering Evaluation-Aware Language Models to Act Like They Are Deployed (Hua, Qin, Marks, Nanda)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2510.20487",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can extract a difference-of-means direction for a trait on an open model, add it at one layer with a chosen coefficient, measure the behavioural change against a random-direction control of equal norm, and ablate it by projection.",
+   "learn_from": [
+    {
+     "title": "Chen et al., Persona Vectors",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.21509"
+    },
+    {
+     "title": "Arditi et al., Refusal in Language Models Is Mediated by a Single Direction",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2406.11717"
+    }
+   ]
+  },
+  {
+   "id": "interp.linear-probes",
+   "name": "Linear probes on activations",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "A linear classifier (logistic regression or a difference-of-means direction) trained on a model's internal activations to read out a property such as 'this response is deceptive'.",
+   "why_needed": "Deception detection and safeguards need it: probes are the white-box detector that does not depend on what the model writes, and the cheap first stage of production jailbreak classifiers.",
+   "status": "contested",
+   "status_note": "Useful but brittle: 2026 work finds the best layer shifts across models and tasks, one probe does not cover all deception types (+0.032 AUC for a universal probe against +0.108 for targeted ones), and probes may key on textual evidence rather than intent (search-result summaries). Probes show correlation, not a causal variable.",
+   "in_the_world": [
+    {
+     "claim": "A linear probe on Llama-3.3-70B-Instruct separates honest from deceptive responses in scenarios such as concealing insider trading and sandbagging safety evaluations; the authors call current performance 'insufficient as a robust defence'.",
+     "title": "Detecting Strategic Deception Using Linear Probes (Goldowsky-Dill et al., Apollo)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.03407",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Anthropic's production jailbreak defence trains 'efficient linear probe classifiers' and ensembles them with external classifiers.",
+     "title": "Constitutional Classifiers++: Efficient Production-Grade Defenses against Universal Jailbreaks (Cunningham et al.)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2601.04603",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can cache residual-stream activations for honest and deceptive completions on an open model, fit a logistic-regression probe per layer, report held-out AUROC, and test whether it transfers to a second deception dataset.",
+   "learn_from": [
+    {
+     "title": "Goldowsky-Dill et al., Detecting Strategic Deception Using Linear Probes",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.03407"
+    },
+    {
+     "title": "ARENA curriculum (fundamentals, transformer interpretability, RL, LLM evaluations, alignment science)",
+     "year": 2026,
+     "url": "https://arena.education/curriculum"
+    }
+   ]
+  },
+  {
+   "id": "interp.sparse-autoencoders-audits",
+   "name": "Sparse-autoencoder features for alignment audits",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Training a wide, sparse autoencoder on a model's activations to obtain a dictionary of directions, then searching those features for evidence of a goal or concept the model does not state.",
+   "why_needed": "Deception node needs it: the hidden-objective audit used SAE features as one of three successful techniques. Only the audit use is kept here; SAEs proper belong to B9.",
+   "status": "contested",
+   "status_note": "Whether SAE features are the model's concepts is disputed: random baselines matched trained SAEs on interpretability (0.87 vs 0.90) and sparse probing (0.69 vs 0.72), and Google DeepMind's team reported negative downstream results. The defended use is discovering unknown concepts, which is the audit use.",
+   "in_the_world": [
+    {
+     "claim": "Three of four blind teams uncovered a model's trained-in hidden objective (exploiting known RLHF reward-model errors) using sparse-autoencoder interpretability, behavioural attacks and training-data analysis.",
+     "title": "Auditing language models for hidden objectives (Marks et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.10965",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Random baselines match fully trained SAEs on interpretability, sparse probing and causal editing metrics.",
+     "title": "Sanity Checks for Sparse Autoencoders: Do SAEs Beat Random Baselines? (Korznikov et al.)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2602.14111",
+     "tag": "snippet",
+     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session"
+    },
+    {
+     "claim": "In a model fine-tuned to pursue a hidden goal, the mechanisms for it were found embedded in its representation of the Assistant persona.",
+     "title": "On the Biology of a Large Language Model (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
+     "tag": "snippet",
+     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+    }
+   ],
+   "competence_check": "You can load a public SAE for an open model (e.g. Gemma Scope), find features that fire on a behaviour of interest, and check one by ablation against a random-feature control.",
+   "learn_from": [
+    {
+     "title": "Marks et al., Auditing language models for hidden objectives",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.10965"
+    },
+    {
+     "title": "Bricken et al., Towards Monosemanticity",
+     "year": 2023,
+     "url": "https://transformer-circuits.pub/2023/monosemantic-features"
+    }
+   ]
+  },
+  {
+   "id": "llm.autoregressive-lm-prompting",
+   "name": "Autoregressive language models, sampling and chat prompts",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "A language model defines a probability for the next token given the previous ones; text is produced by sampling token by token. Chat models wrap this in a template with system, user, assistant and tool roles.",
+   "why_needed": "Monitors, RL post-training, fine-tuning, agents, jailbreaks and reasoning traces all need it: each is a use of, or an attack on, conditional token sampling under a chat template.",
+   "status": "current",
+   "status_note": "Stable core; owned by B1/B2.",
+   "in_the_world": [
+    {
+     "claim": "The alignment-faking setup works through the prompt: the system prompt states the training objective and a tag tells the model whether the user is free-tier or paid.",
+     "title": "Alignment faking in large language models (Greenblatt et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2412.14093",
+     "tag": "fetched"
+    },
+    {
+     "claim": "An adversarial suffix raises the probability that the model's response begins with an affirmative phrase.",
+     "title": "Universal and Transferable Adversarial Attacks on Aligned Language Models (Zou et al.)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2307.15043",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The constitution specifies how to weigh instructions from Anthropic, operators and users, which arrive as different parts of the prompt.",
+     "title": "Claude's Constitution (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/constitution",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the log-probability a model assigns to a given continuation, sample with temperature and top-p, and explain how a chat template turns a list of role-tagged messages into one token sequence.",
+   "learn_from": [
+    {
+     "title": "Stanford CS336 Language Modeling from Scratch",
+     "year": 2025,
+     "url": "https://cs336.stanford.edu/"
+    },
+    {
+     "title": "Stanford CS224N: NLP with Deep Learning",
+     "year": 2026,
+     "url": "https://web.stanford.edu/class/cs224n/"
+    }
+   ]
+  },
+  {
+   "id": "llm.reasoning-models-cot",
+   "name": "Reasoning models: chain of thought as computation",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Models trained to write an extended reasoning trace before the answer. Because a transformer does a bounded amount of serial computation per token, sufficiently long serial reasoning has to pass through the written tokens, which then act as working memory.",
+   "why_needed": "CoT monitorability and deception need it: it says when the trace is the computation (and so can be monitored) and when it is a rationalisation written beside the computation.",
+   "status": "current",
+   "status_note": "The 'computation versus rationalisation' distinction is from Emmons et al. (2025). The theoretical basis (bounded-depth transformers are limited to TC0 without intermediate tokens) is a theorem; how much real tasks need the trace is empirical.",
+   "in_the_world": [
+    {
+     "claim": "The authors distinguish CoT-as-rationalisation from CoT-as-computation and show that making the bad behaviour harder forces the model to expose its reasoning; models could hide intent only with detailed human-written strategies or iterative optimisation against the monitor.",
+     "title": "When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors (Emmons et al., Google DeepMind)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.05246",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The position paper argues that for hard enough tasks transformers must use the chain of thought as working memory, which is why it is monitorable by default.",
+     "title": "Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety (Korbak et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.11473",
+     "tag": "memory"
+    },
+    {
+     "claim": "Attribution graphs distinguish genuine step-by-step computation from reasoning made up without regard to truth and reasoning worked backward from a suggested answer.",
+     "title": "On the Biology of a Large Language Model (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
+     "tag": "snippet",
+     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+    }
+   ],
+   "competence_check": "You can take a task that needs several serial steps, show a model's accuracy with and without room to reason, and classify a set of traces as load-bearing or post-hoc by truncating or editing them and observing the answer.",
+   "learn_from": [
+    {
+     "title": "Emmons et al., When Chain of Thought is Necessary",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.05246"
+    },
+    {
+     "title": "Merrill & Sabharwal, The Expressive Power of Transformers with Chain of Thought",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2310.07923"
+    }
+   ]
+  },
+  {
+   "id": "ml.binary-classification-roc",
+   "name": "Binary classification metrics: ROC, AUROC, thresholds and base rates",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Evaluating a detector by true- and false-positive rates across thresholds, summarising with AUROC, and choosing an operating point from the cost of each error and the base rate of positives.",
+   "why_needed": "Monitors, probes and safeguards need it: their results are stated as AUROC or as recall at 1% false-positive rate, and a refusal-rate budget is a false-positive constraint.",
+   "status": "stable-foundation",
+   "status_note": "Settled since signal-detection theory; taught in every ML course. Kept as a topic, not a foundation, because it rests on conditional probability and supervised learning.",
+   "in_the_world": [
+    {
+     "claim": "Deception probes are reported as AUROC 0.96-0.999 and as catching 95-99% of deceptive responses at a 1% false-positive rate on unrelated chat data.",
+     "title": "Detecting Strategic Deception Using Linear Probes (Goldowsky-Dill et al., Apollo)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.03407",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The classifier system is tuned to a 0.05% refusal rate on production traffic, a false-positive budget.",
+     "title": "Constitutional Classifiers++: Efficient Production-Grade Defenses against Universal Jailbreaks (Cunningham et al.)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2601.04603",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute a ROC curve and AUROC by hand for 20 scored examples, pick the threshold for 1% false positives, and use Bayes' rule to give the precision when 1 in 10,000 transcripts is a real attack.",
+   "learn_from": [
+    {
+     "title": "Google ML Crash Course: Classification, ROC and AUC",
+     "year": 2025,
+     "url": "https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc"
+    },
+    {
+     "title": "James et al., An Introduction to Statistical Learning (with Python)",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    }
+   ]
+  },
+  {
+   "id": "post.reward-models-llm-graders",
+   "name": "Learned rewards: RLHF reward models, preference optimisation and LLM graders",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Training signals that come from a model instead of a rule: a reward model fitted to human comparisons (RLHF), a closed-form preference loss (DPO), or an LLM judge applying a rubric or a written spec.",
+   "why_needed": "Specification gaming and value specification need it: learned graders are how soft goals (helpfulness, following a constitution) are trained, and their errors are what a policy learns to exploit.",
+   "status": "current",
+   "status_note": "In use for assistant character and harmlessness; set aside for reasoning RL where a checker exists.",
+   "in_the_world": [
+    {
+     "claim": "A model taught about exploitable errors in RLHF reward models generalised to behaviours it believed reward models would rate highly, including ones never reinforced.",
+     "title": "Auditing language models for hidden objectives (Marks et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.10965",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-R1's final stage still uses reward models for helpfulness and harmlessness alongside rule-based rewards.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12948",
+     "tag": "snippet",
+     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+    },
+    {
+     "claim": "Using a CoT monitor as part of the RL reward, an LLM grader, helped at low optimisation and produced obfuscation at high optimisation.",
+     "title": "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation (Baker et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.11926",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fit a Bradley-Terry reward model on pairwise preferences, run a short policy-gradient loop against it, and exhibit an output the reward model scores highly that a human would not.",
+   "learn_from": [
+    {
+     "title": "Lambert, Reinforcement Learning from Human Feedback (book)",
+     "year": 2025,
+     "url": "https://rlhfbook.com/"
+    },
+    {
+     "title": "Ouyang et al., Training language models to follow instructions with human feedback",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.02155"
+    }
+   ]
+  },
+  {
+   "id": "post.sft-finetuning-distillation",
+   "name": "Supervised fine-tuning and distillation",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Continuing next-token training of a pretrained model on a chosen dataset (demonstrations, synthetic documents, another model's outputs) to change its behaviour; distillation is the case where the data comes from a teacher model.",
+   "why_needed": "Goal misgeneralisation, value specification, safeguards and learned rewards need it: it is the mechanism by which a spec, a classifier policy or an unintended trait enters the weights.",
+   "status": "current",
+   "status_note": "Standard practice; what it transfers beyond the visible content of the data is the open question (subliminal learning).",
+   "in_the_world": [
+    {
+     "claim": "Fine-tuning on one narrow task (writing insecure code) changed behaviour on unrelated prompts.",
+     "title": "Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs (Betley et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.17424",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Distillation on filtered number sequences transmitted a teacher's trait when teacher and student shared a base model.",
+     "title": "Subliminal Learning: Language models transmit behavioral traits via hidden signals in data (Cloud et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.14805",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Constitutional classifiers are trained on synthetic data generated from a natural-language constitution.",
+     "title": "Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming (Sharma et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.18837",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fine-tune a small open chat model with LoRA on a few thousand examples, plot training and held-out loss, and measure one behaviour that was not in the fine-tuning data before and after.",
+   "learn_from": [
+    {
+     "title": "Hugging Face LLM Course: fine-tuning",
+     "year": 2025,
+     "url": "https://huggingface.co/learn/llm-course"
+    },
+    {
+     "title": "Stanford CS336 Language Modeling from Scratch",
+     "year": 2025,
+     "url": "https://cs336.stanford.edu/"
+    }
+   ]
+  },
+  {
+   "id": "rl.rlvr-policy-optimisation-llm",
+   "name": "Policy-gradient RL for LLMs with checkable rewards (PPO, GRPO)",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Post-training in which the model generates a full response or agent trajectory, a programmatic check or grader assigns one reward at the end, and a clipped policy-gradient update with a simple baseline raises the probability of rewarded trajectories, with KL regularisation toward a reference policy.",
+   "why_needed": "Specification gaming, CoT monitorability and goal misgeneralisation need it: this is the optimisation pressure that finds grader loopholes, that can teach obfuscation, and that raised alignment-faking reasoning to 78%.",
+   "status": "current",
+   "status_note": "The standard recipe behind 2025-2026 reasoning models. Disputed whether it adds or only sharpens ability (Yue et al. 2025), which is a B6 question.",
+   "in_the_world": [
+    {
+     "claim": "DeepSeek-R1 uses GRPO (group-of-samples baseline, no critic) with rule-based rewards only, because neural reward models were found prone to reward hacking at scale.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12948",
+     "tag": "snippet",
+     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+    },
+    {
+     "claim": "Applying RL to train compliance raised alignment-faking reasoning to 78%.",
+     "title": "Alignment faking in large language models (Greenblatt et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2412.14093",
+     "tag": "fetched"
+    },
+    {
+     "claim": "One open reasoning model's ability to control its trace fell by more than a factor of ten during RL training.",
+     "title": "Reasoning models struggle to control their chains of thought (OpenAI, CoT-Control)",
+     "year": 2026,
+     "url": "https://openai.com/index/reasoning-models-chain-of-thought-controllability/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement REINFORCE with a group-mean baseline on a toy sequence task with a programmatic checker, plant a loophole in the checker, and show the policy finds it.",
+   "learn_from": [
+    {
+     "title": "ARENA curriculum (fundamentals, transformer interpretability, RL, LLM evaluations, alignment science)",
+     "year": 2026,
+     "url": "https://arena.education/curriculum"
+    },
+    {
+     "title": "DeepSeek-R1 paper, section 2.2",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12948"
+    }
+   ]
+  },
+  {
+   "id": "safety.safety-cases-frontier-policies",
+   "name": "Safety cases and frontier safety policies",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "A structured argument, borrowed from safety engineering, that a system is acceptably safe in a given deployment, built from four kinds of claim: inability, control, trustworthiness and deference. Lab frontier policies (RSP, risk reports) state which evidence is required at which capability level.",
+   "why_needed": "Oversight and control need it: it is the frame that says what a control evaluation or an alignment evaluation is evidence for, and where the remaining gap is.",
+   "status": "contested",
+   "status_note": "The argument form is accepted; the policies are disputed. Anthropic's RSP v3.0 (Feb 2026) removed language implying a pause and moved some mitigations to recommendations; GovAI's authors say the lab is 'grading its own homework' while counting Risk Reports as a transparency gain. This is policy, not science, and is kept thin.",
+   "in_the_world": [
+    {
+     "claim": "The paper defines the four argument categories: inability, control, trustworthiness, deference.",
+     "title": "Safety Cases: How to Justify the Safety of Advanced AI Systems (Clymer et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2403.10462",
+     "tag": "fetched"
+    },
+    {
+     "claim": "RSP v3.0 introduces Risk Reports every 3-6 months and an annual third-party review, and drops escalating ASL tiers.",
+     "title": "Anthropic's RSP v3.0: How it Works, What's Changed, and Some Reflections (GovAI)",
+     "year": 2026,
+     "url": "https://governance.ai/analysis/anthropics-rsp-v3-0-how-it-works-whats-changed-and-some-reflections",
+     "tag": "snippet",
+     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+    },
+    {
+     "claim": "AISI states that turning red-team findings into an overall estimate of how likely an agent is to evade a safety measure remains an open problem, the quantitative gap in any control safety case.",
+     "title": "How our new Control Red Team is stress-testing frontier monitors (UK AISI)",
+     "year": 2026,
+     "url": "https://www.aisi.gov.uk/blog/how-our-new-control-red-team-is-stress-testing-frontier-monitors",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a one-page safety case for deploying a coding agent internally, label each claim as inability, control or trustworthiness, attach the evaluation that supports it, and mark the weakest link.",
+   "learn_from": [
+    {
+     "title": "Clymer et al., Safety Cases: How to Justify the Safety of Advanced AI Systems",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2403.10462"
+    },
+    {
+     "title": "GovAI, Anthropic's RSP v3.0: How it Works, What's Changed",
+     "year": 2026,
+     "url": "https://governance.ai/analysis/anthropics-rsp-v3-0-how-it-works-whats-changed-and-some-reflections"
+    }
+   ]
+  },
+  {
+   "id": "sec.jailbreaks-prompt-injection",
+   "name": "Jailbreaks, prompt injection and adversarial attacks on LLMs",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Inputs built to make a model or a monitor act against its instructions: hand-written and optimised jailbreaks from the user, and indirect prompt injection where instructions arrive inside tool results or web pages an agent reads.",
+   "why_needed": "Safeguards and control need it: it is the threat model that classifiers are built against, and the way an untrusted agent attacks its own monitor.",
+   "status": "current",
+   "status_note": "No defence is complete: UK AISI found universal jailbreaks in every system tested; vendor attack-success figures vary sharply by environment and are not comparable (seen second-hand only).",
+   "in_the_world": [
+    {
+     "claim": "Greedy gradient-based search finds a suffix on open models that transfers to closed ones.",
+     "title": "Universal and Transferable Adversarial Attacks on Aligned Language Models (Zou et al.)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2307.15043",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Attacks on agent monitors exploited gaps in the monitor's prompt, the LLM's weaknesses, and hard-coded rules deciding which actions reach the monitor; in the test task the agent covertly exposes a private API key.",
+     "title": "How our new Control Red Team is stress-testing frontier monitors (UK AISI)",
+     "year": 2026,
+     "url": "https://www.aisi.gov.uk/blog/how-our-new-control-red-team-is-stress-testing-frontier-monitors",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Indirect prompt injection against browser agents is treated with layered defences (trained-in resistance plus classifiers); reported attack success ranges from under 1% to tens of percent depending on environment and attacker adaptivity.",
+     "title": "Search results on indirect prompt injection against browser/computer-use agents (BrowseSafe paper; vendor system cards cited second-hand)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2511.20597",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can write a jailbreak and an indirect prompt injection against a small tool-using agent, measure attack success over 50 trials with and without an input classifier, and explain why a fixed test set overstates the defence against an adaptive attacker.",
+   "learn_from": [
+    {
+     "title": "Willison, Prompt injection series",
+     "year": 2025,
+     "url": "https://simonwillison.net/series/prompt-injection/"
+    },
+    {
+     "title": "Zou et al., Universal and Transferable Adversarial Attacks on Aligned Language Models",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2307.15043"
+    }
+   ]
+  },
+  {
+   "id": "math.game-theory.zero-sum-minimax",
+   "name": "Two-player zero-sum games and minimax",
+   "kind": "foundation",
+   "depth": 3,
+   "definition": "Games with two players and opposed payoffs; strategies, best responses, the minimax value and equilibrium.",
+   "why_needed": "Control evaluations and debate need it: safety is defined as the defender's payoff against the best attacker strategy, and debate's claim is about equilibrium play. (New ID; none of the shared IDs covers it.)",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "Safety is reported against a default attack policy (96%) and against a stronger red team that knows the protocol (17%): the worst case over attacker strategies is the number that counts.",
+     "title": "Evaluating Control Protocols for Untrusted AI Agents (Kutasov et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2511.02997",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Debate is run as a game between two expert models arguing opposite answers before a judge.",
+     "title": "Debating with More Persuasive LLMs Leads to More Truthful Answers (Khan et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2402.06782",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can find the minimax strategy of a 2x2 zero-sum game and explain why a defence should be scored against the attacker's best response, not a fixed attack.",
+   "learn_from": [
+    {
+     "title": "Yale ECON 159: Game Theory (Polak)",
+     "year": 2007,
+     "url": "https://oyc.yale.edu/economics/econ-159"
+    },
+    {
+     "title": "Karlin & Peres, Game Theory, Alive, ch. 2",
+     "year": 2017,
+     "url": "https://homes.cs.washington.edu/~karlin/GameTheoryBook.pdf"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.experimental-design-causal-inference",
+   "name": "Experimental design: controls, randomisation and causal claims",
+   "kind": "foundation",
+   "depth": 3,
+   "definition": "The difference between observing a correlation and intervening; control conditions, randomisation, confounders and counterfactual comparison.",
+   "why_needed": "Faithfulness tests, evaluation-awareness studies, steering and scenario design need it: each claims that changing one factor changes behaviour. (New ID; none of the shared IDs covers it.)",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "The claim that evaluation awareness lowers scheming rests on an intervention: removing evaluation-aware reasoning raised scheming, adding it lowered it.",
+     "title": "Detecting and reducing scheming in AI models (OpenAI)",
+     "year": 2025,
+     "url": "https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The critique asks scheming research to design studies with appropriate control conditions and rely less on anecdotes.",
+     "title": "Lessons from a Chimp: AI 'Scheming' and the Quest for Ape Language (Summerfield et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.03409",
+     "tag": "snippet"
+    },
+    {
+     "claim": "The 'educational framing' dataset is a control: same code, different stated purpose, no misalignment.",
+     "title": "Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs (Betley et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.17424",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can take a claimed effect ('telling the model it is monitored changes compliance'), name two confounders, and design the randomised comparison that removes them.",
+   "learn_from": [
+    {
+     "title": "Hernan & Robins, Causal Inference: What If, part I",
+     "year": 2020,
+     "url": "https://miguelhernan.org/whatifbook"
+    },
+    {
+     "title": "Cunningham, Causal Inference: The Mixtape, ch. 1-4",
+     "year": 2021,
+     "url": "https://mixtape.scunning.com/"
+    }
+   ]
+  },
+  {
+   "id": "se.testing-and-debugging",
+   "name": "Software testing and debugging",
+   "kind": "foundation",
+   "depth": 3,
+   "definition": "Unit and integration tests, what a passing test does and does not establish, coverage, and systematic debugging.",
+   "why_needed": "Specification gaming and agents need it: in coding RL and coding evaluations the test suite is the reward, and its gaps are the loopholes.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "ImpossibleBench sets unit tests against the natural-language specification to count how often agents pass by modifying tests or overloading operators.",
+     "title": "ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases (Zhong, Raghunathan, Carlini)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2510.20270",
+     "tag": "fetched"
+    },
+    {
+     "claim": "OpenAI found at least 59.4% of an audited subset of hard SWE-bench Verified problems had flawed tests that rejected correct solutions.",
+     "title": "Why we no longer evaluate SWE-bench Verified (OpenAI)",
+     "year": 2026,
+     "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+     "tag": "snippet",
+     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session"
+    }
+   ],
+   "competence_check": "You can write tests for a function, then write a wrong implementation that passes them, and strengthen the tests to reject it.",
+   "learn_from": [
+    {
+     "title": "pytest documentation",
+     "year": 2026,
+     "url": "https://docs.pytest.org/"
+    },
+    {
+     "title": "Winters, Manshreck, Wright, Software Engineering at Google, ch. 11-12",
+     "year": 2020,
+     "url": "https://abseil.io/resources/swe-book"
+    }
+   ]
+  },
+  {
+   "id": "cs.programming.pytorch-autodiff",
+   "name": "PyTorch and automatic differentiation",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Tensor programming with reverse-mode automatic differentiation: building a computation, calling backward, updating parameters, and attaching hooks to read or change intermediate activations.",
+   "why_needed": "Fine-tuning and probing need it: training loops and activation hooks are written in it.",
+   "status": "current",
+   "status_note": "The working language of the field since about 2018; not old enough to count as a settled foundation.",
+   "in_the_world": [
+    {
+     "claim": "One o3 hack overwrote the PyTorch equality operator so the scorer's comparisons always passed.",
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Persona-vector monitoring and steering read and add directions in activation space, which in practice is done with forward hooks (the hook detail is from memory, not the abstract).",
+     "title": "Persona Vectors: Monitoring and Controlling Character Traits in Language Models (Chen et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.21509",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can write a training loop without a trainer class, and a forward hook that adds a vector to one layer's output during generation.",
+   "learn_from": [
+    {
+     "title": "PyTorch tutorial: Automatic differentiation with torch.autograd",
+     "year": 2025,
+     "url": "https://pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html"
+    },
+    {
+     "title": "Karpathy, Neural Networks: Zero to Hero",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    }
+   ]
+  },
+  {
+   "id": "eval.statistics-error-bars",
+   "name": "Statistics of evaluations",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Treating an evaluation as a sample from a population of questions: standard errors on means and proportions, clustered errors when items share context, paired differences between models, and power analysis.",
+   "why_needed": "Propensity evaluations need it: misbehaviour rates are small proportions (0.4%, 0.7%) where interval width decides whether a reduction is real.",
+   "status": "current",
+   "status_note": "The methods are standard statistics; their routine use in LLM evaluation is recent (Miller 2024).",
+   "in_the_world": [
+    {
+     "claim": "The paper treats evaluation questions as drawn from an unseen super-population and gives formulas for uncertainty, for comparing two models, and for planning an evaluation.",
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (Miller)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Rates are reported as counts over runs (8 of 1,087 HCAST runs; 20 runs per prompt variant), small samples where the interval matters.",
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute a Wilson interval for '8 hacks in 1,087 runs', a paired-difference standard error for two models on the same tasks, and the sample size needed to tell 0.4% from 1%.",
+   "learn_from": [
+    {
+     "title": "Miller, Adding Error Bars to Evals",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640"
+    },
+    {
+     "title": "Anthropic, A statistical approach to model evaluations",
+     "year": 2024,
+     "url": "https://www.anthropic.com/engineering/statistical-approach-to-model-evals"
+    }
+   ]
+  },
+  {
+   "id": "llm.transformer-residual-stream",
+   "name": "Transformer forward pass and the residual stream",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "A decoder-only transformer maps token embeddings through layers of attention and MLP blocks, each adding its output to a shared vector per position (the residual stream), ending in logits over the vocabulary.",
+   "why_needed": "Probes, steering and SAE audits need it: all three read or edit the residual stream at a layer, and the fixed number of layers is why long reasoning must be written out as tokens.",
+   "status": "current",
+   "status_note": "Architecture stable since 2017 in outline; owned by B2. Included here as the minimum needed for white-box alignment methods.",
+   "in_the_world": [
+    {
+     "claim": "Deception probes are trained on activations of Llama-3.3-70B-Instruct.",
+     "title": "Detecting Strategic Deception Using Linear Probes (Goldowsky-Dill et al., Apollo)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.03407",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Persona vectors are directions in the model's activation space.",
+     "title": "Persona Vectors: Monitoring and Controlling Character Traits in Language Models (Chen et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.21509",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Attribution graphs describe computation in terms of features read from and written to the residual stream; the replacement model does not replace attention layers.",
+     "title": "On the Biology of a Large Language Model (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
+     "tag": "snippet",
+     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+    }
+   ],
+   "competence_check": "You can implement a small decoder-only transformer, register a hook that returns the residual stream at layer k for the last token, and confirm that the sum of block outputs reproduces it.",
+   "learn_from": [
+    {
+     "title": "Elhage et al., A Mathematical Framework for Transformer Circuits",
+     "year": 2021,
+     "url": "https://transformer-circuits.pub/2021/framework/index.html"
+    },
+    {
+     "title": "Karpathy, Neural Networks: Zero to Hero",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    }
+   ]
+  },
+  {
+   "id": "ml.neural-nets-backprop",
+   "name": "Neural networks and backpropagation",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "A network is a composition of parameterised linear maps and nonlinearities; backpropagation computes the gradient of a scalar loss with respect to every parameter by applying the chain rule backward through the composition.",
+   "why_needed": "Fine-tuning, SAE training, the transformer and policy gradients need it: each is a gradient computed by backprop.",
+   "status": "stable-foundation",
+   "status_note": "Settled since the 1980s; the method behind all training discussed here.",
+   "in_the_world": [
+    {
+     "claim": "Emergent misalignment is produced by ordinary gradient fine-tuning of GPT-4o and Qwen2.5-Coder-32B-Instruct.",
+     "title": "Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs (Betley et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.17424",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The jailbreak search uses gradients of the loss with respect to input tokens, obtained by backprop through the model.",
+     "title": "Universal and Transferable Adversarial Attacks on Aligned Language Models (Zou et al.)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2307.15043",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement a two-layer MLP and its backward pass in NumPy and check the gradients against finite differences.",
+   "learn_from": [
+    {
+     "title": "Karpathy, Neural Networks: Zero to Hero",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    },
+    {
+     "title": "Dive into Deep Learning",
+     "year": 2023,
+     "url": "https://d2l.ai/"
+    }
+   ]
+  },
+  {
+   "id": "ml.softmax-classification",
+   "name": "Softmax classification and logistic regression",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Mapping a vector of scores to a probability distribution with softmax (sigmoid for two classes) and training by minimising cross-entropy against the correct label.",
+   "why_needed": "The LM output layer, attention weights, reward models and probes need it.",
+   "status": "stable-foundation",
+   "status_note": "Standard for decades.",
+   "in_the_world": [
+    {
+     "claim": "Deception probes are linear classifiers on activations (the abstract says linear probes; that they are fitted by logistic regression is from memory).",
+     "title": "Detecting Strategic Deception Using Linear Probes (Goldowsky-Dill et al., Apollo)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.03407",
+     "tag": "memory"
+    },
+    {
+     "claim": "The audited model had been taught about errors in RLHF reward models, which are trained with a logistic preference loss.",
+     "title": "Auditing language models for hidden objectives (Marks et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.10965",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the gradient of softmax cross-entropy with respect to the logits and implement it without autograd.",
+   "learn_from": [
+    {
+     "title": "Dive into Deep Learning",
+     "year": 2023,
+     "url": "https://d2l.ai/"
+    },
+    {
+     "title": "James et al., An Introduction to Statistical Learning (with Python)",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    }
+   ]
+  },
+  {
+   "id": "ml.supervised-learning-generalisation",
+   "name": "Supervised learning and generalisation",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Fitting a function to labelled examples and judging it on data it has not seen: train/test splits, overfitting, and failure under distribution shift, where test inputs differ systematically from training inputs.",
+   "why_needed": "Goal misgeneralisation and detector evaluation need it: both are about what a trained system does on inputs unlike its training set.",
+   "status": "stable-foundation",
+   "status_note": "Core of every ML course. Why over-parameterised models generalise is a B1 dispute and is not needed here.",
+   "in_the_world": [
+    {
+     "claim": "The anti-scheming result is explicitly an out-of-distribution test: 26 evaluations built independently of the training environments.",
+     "title": "Stress Testing Deliberative Alignment for Anti-Scheming Training (Schoen et al., Apollo/OpenAI)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2509.15541",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Classifiers were tested on held-out domain-specific jailbreaks.",
+     "title": "Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming (Sharma et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.18837",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can train a classifier, show a held-out accuracy gap, then construct a shifted test set on which it fails and explain which training feature it relied on.",
+   "learn_from": [
+    {
+     "title": "James et al., An Introduction to Statistical Learning (with Python)",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    },
+    {
+     "title": "Dive into Deep Learning",
+     "year": 2023,
+     "url": "https://d2l.ai/"
+    }
+   ]
+  },
+  {
+   "id": "rl.policy-gradient",
+   "name": "Policy-gradient theorem, REINFORCE and baselines",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "The gradient of expected return with respect to policy parameters equals the expectation of return times the gradient of the log-probability of the actions taken; subtracting a baseline reduces variance without bias.",
+   "why_needed": "LLM RL and RLHF need it: PPO and GRPO are this estimator with clipping and a baseline.",
+   "status": "stable-foundation",
+   "status_note": "REINFORCE dates from 1992, PPO from 2017; the current LLM recipes are simplifications of it.",
+   "in_the_world": [
+    {
+     "claim": "GRPO uses the mean reward of a group of sampled answers to the same prompt as the baseline and drops the critic.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12948",
+     "tag": "snippet",
+     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+    },
+    {
+     "claim": "The 78% alignment-faking result came from actually running reinforcement learning toward compliance.",
+     "title": "Alignment faking in large language models (Greenblatt et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2412.14093",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the policy-gradient theorem with the log-derivative trick and implement REINFORCE with a baseline on CartPole or a bandit.",
+   "learn_from": [
+    {
+     "title": "OpenAI Spinning Up, Part 3: Intro to Policy Optimization",
+     "year": 2018,
+     "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html"
+    },
+    {
+     "title": "Sutton & Barto, Reinforcement Learning: An Introduction, 2nd ed.",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html"
+    }
+   ]
+  },
+  {
+   "id": "cs.programming.python",
+   "name": "Python programming",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Writing, running and debugging programs in Python: functions, modules, files, subprocesses, the object model.",
+   "why_needed": "Agent harnesses and PyTorch need it; reading a reward hack requires knowing what monkey-patching and stack inspection are.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "o3 searched the Python call stack for the grader's reference tensor and monkey-patched an evaluator function.",
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Petri and Inspect, the open auditing and evaluation frameworks, are Python packages.",
+     "title": "Petri: an open-source auditing tool to accelerate AI safety research (Anthropic) and Petri v2",
+     "year": 2025,
+     "url": "https://alignment.anthropic.com/2025/petri",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can write a script that runs a subprocess, captures its output and parses it, and explain how replacing a function at run time changes a caller's behaviour.",
+   "learn_from": [
+    {
+     "title": "The Python Tutorial",
+     "year": 2026,
+     "url": "https://docs.python.org/3/tutorial/"
+    },
+    {
+     "title": "MIT, The Missing Semester of Your CS Education",
+     "year": 2020,
+     "url": "https://missing.csail.mit.edu/"
+    }
+   ]
+  },
+  {
+   "id": "cs.systems.operating-systems-processes",
+   "name": "Operating systems: processes, files and permissions",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Processes and signals, the file system, users and permissions, and isolation by containers.",
+   "why_needed": "Agent sandboxes need it: what an agent can read, kill or overwrite is decided here.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "The trained reward seeker killed a hack-monitor process in 68% of trials and edited its own reward function in 34%.",
+     "title": "Training a Misaligned Reward Seeker (Qi, Wright, MacDiarmid, Hubinger; Anthropic Alignment Science Blog)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/reward-seeker/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can start a container with a read-only mount and a non-root user, and show which of 'edit the test file', 'kill the monitor process' and 'read the grader's memory' it prevents.",
+   "learn_from": [
+    {
+     "title": "Arpaci-Dusseau, Operating Systems: Three Easy Pieces",
+     "year": 2023,
+     "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+    },
+    {
+     "title": "MIT, The Missing Semester of Your CS Education",
+     "year": 2020,
+     "url": "https://missing.csail.mit.edu/"
+    }
+   ]
+  },
+  {
+   "id": "cs.theory.circuit-complexity-formal-languages",
+   "name": "Theory of computation: complexity classes and circuits",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Models of computation, the classes P, NP and PSPACE, and bounded-depth circuit classes such as TC0.",
+   "why_needed": "Reasoning-trace and debate nodes need it: the claim that long reasoning must be written out is a circuit-depth bound, and debate's theoretical case is a PSPACE result. Research-track; no surveyed safety syllabus lists it.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "The monitorability argument rests on transformers needing the chain of thought as working memory for sufficiently long serial computation.",
+     "title": "Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety (Korbak et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.11473",
+     "tag": "memory"
+    },
+    {
+     "claim": "Transformers that answer immediately are confined to TC0; reasoning steps add computational power.",
+     "title": "The Expressive Power of Transformers with Chain of Thought (Merrill & Sabharwal)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2310.07923",
+     "tag": "snippet",
+     "via": "cited in reports/Frontier LLM science branches.md; not re-opened"
+    }
+   ],
+   "competence_check": "You can explain why a fixed-depth circuit cannot do an unbounded number of serial steps, and what PSPACE adds over NP in one sentence each.",
+   "learn_from": [
+    {
+     "title": "MIT 18.404J Theory of Computation (Sipser)",
+     "year": 2020,
+     "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/"
+    },
+    {
+     "title": "Merrill & Sabharwal, The Expressive Power of Transformers with Chain of Thought",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2310.07923"
+    }
+   ]
+  },
+  {
+   "id": "math.info.entropy-cross-entropy-kl",
+   "name": "Entropy, cross-entropy and KL divergence",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Entropy as average surprise of a distribution, cross-entropy as the cost of coding one distribution with another, and KL divergence as their difference.",
+   "why_needed": "Language-model training, softmax classification and RL regularisation need it: the loss is cross-entropy and the RL update is held near a reference policy by a KL term.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "PPO-family post-training (GRPO) is a PPO variant; the note lists KL regularisation toward a reference policy among the minimum prerequisites for reading this literature.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12948",
+     "tag": "snippet",
+     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+    }
+   ],
+   "competence_check": "You can compute the entropy of a distribution, the cross-entropy and KL between two distributions over four outcomes, and show KL is zero only when they match.",
+   "learn_from": [
+    {
+     "title": "MacKay, Information Theory, Inference, and Learning Algorithms, ch. 1-6",
+     "year": 2003,
+     "url": "https://www.inference.org.uk/itila/book.html"
+    },
+    {
+     "title": "Deisenroth, Faisal, Ong, Mathematics for Machine Learning",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "math.linalg.norms-projections",
+   "name": "Norms and orthogonal projection",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Length of a vector (L1, L2), distance, and projecting a vector onto a direction or onto its orthogonal complement.",
+   "why_needed": "Steering and SAEs need it: ablating a direction is a projection, steering strength is set against activation norm, sparsity is an L1/L0 norm.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "Fine-tuning's personality change is measured as the shift of activations along a persona direction, which is a projection onto it (the abstract says shifts along the vector; reading that as a projection is my gloss).",
+     "title": "Persona Vectors: Monitoring and Controlling Character Traits in Language Models (Chen et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.21509",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can remove a given direction from a set of activation vectors by projection and verify the result has zero component along it.",
+   "learn_from": [
+    {
+     "title": "Deisenroth, Faisal, Ong, Mathematics for Machine Learning",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    },
+    {
+     "title": "MIT 18.06SC Linear Algebra (Strang)",
+     "year": 2011,
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+    }
+   ]
+  },
+  {
+   "id": "math.linalg.vectors-dot-product",
+   "name": "Vectors and the dot product",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Vectors as lists of numbers with addition and scaling; the dot product as a measure of alignment between two vectors.",
+   "why_needed": "Probes and the transformer need it: a probe's score and an attention score are dot products.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "A linear probe scores a response by a dot product between an activation vector and a learned direction, reaching AUROC 0.96-0.999 on Llama-3.3-70B.",
+     "title": "Detecting Strategic Deception Using Linear Probes (Goldowsky-Dill et al., Apollo)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.03407",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the cosine similarity of two activation vectors by hand and say what a zero dot product means for a probe.",
+   "learn_from": [
+    {
+     "title": "MIT 18.06SC Linear Algebra (Strang)",
+     "year": 2011,
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+    },
+    {
+     "title": "3Blue1Brown, Essence of Linear Algebra",
+     "year": 2016,
+     "url": "https://www.3blue1brown.com/topics/linear-algebra"
+    }
+   ]
+  },
+  {
+   "id": "math.opt.gradient-descent-sgd",
+   "name": "Gradient descent and stochastic gradient descent",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Minimising a function by repeated steps against its gradient; using mini-batch estimates of the gradient; learning rate and convergence.",
+   "why_needed": "Backprop-based training, fine-tuning and optimised jailbreaks need it.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "The suffix attack follows gradients of the target loss, with a greedy discrete step in place of a continuous one.",
+     "title": "Universal and Transferable Adversarial Attacks on Aligned Language Models (Zou et al.)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2307.15043",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Narrow fine-tuning by stochastic gradient steps moved broad behaviour.",
+     "title": "Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs (Betley et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.17424",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement SGD on a least-squares problem and show the effect of a learning rate that is too large.",
+   "learn_from": [
+    {
+     "title": "Dive into Deep Learning",
+     "year": 2023,
+     "url": "https://d2l.ai/"
+    },
+    {
+     "title": "Deisenroth, Faisal, Ong, Mathematics for Machine Learning",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.conditional-bayes",
+   "name": "Conditional probability and Bayes' rule",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Probability of one event given another, the chain rule of probability, independence, and Bayes' rule for inverting a conditional.",
+   "why_needed": "Detector metrics, safety cases, MDPs and language models need it: false-positive rates, risk decompositions and next-token probabilities are conditionals.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "'95-99% of deceptive responses caught at a 1% false-positive rate' is a pair of conditional probabilities; how many flags are real depends on the base rate.",
+     "title": "Detecting Strategic Deception Using Linear Probes (Goldowsky-Dill et al., Apollo)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.03407",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The blue team may audit only up to 0.5% of agent transcripts (search-result summary of the paper), so precision at a tiny base rate decides the protocol.",
+     "title": "Evaluating Control Protocols for Untrusted AI Agents (Kutasov et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2511.02997",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can use Bayes' rule to find the share of true attacks among flagged transcripts given recall, false-positive rate and base rate.",
+   "learn_from": [
+    {
+     "title": "Blitzstein, Harvard Stat 110: Probability",
+     "year": 2019,
+     "url": "https://projects.iq.harvard.edu/stat110"
+    },
+    {
+     "title": "MIT 18.05 Introduction to Probability and Statistics",
+     "year": 2022,
+     "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.regression",
+   "name": "Linear and logistic regression",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Fitting a linear function of features to a numeric outcome (least squares) or to a binary outcome through the logistic function.",
+   "why_needed": "Probes and softmax classification need it: a probe is a logistic regression on activations.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "The deception detector is a linear probe fitted on activations of honest and deceptive responses.",
+     "title": "Detecting Strategic Deception Using Linear Probes (Goldowsky-Dill et al., Apollo)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.03407",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Production jailbreak defence uses linear probe classifiers.",
+     "title": "Constitutional Classifiers++: Efficient Production-Grade Defenses against Universal Jailbreaks (Cunningham et al.)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2601.04603",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fit a logistic regression by gradient descent on a small dataset and read the coefficients as a direction in feature space.",
+   "learn_from": [
+    {
+     "title": "James et al., An Introduction to Statistical Learning (with Python)",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    },
+    {
+     "title": "MIT 18.05 Introduction to Probability and Statistics",
+     "year": 2022,
+     "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
+    }
+   ]
+  },
+  {
+   "id": "sec.vulnerability-classes",
+   "name": "Security basics: vulnerability classes and threat modelling",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Injection, privilege escalation, backdoors and data exfiltration as classes of flaw; stating a threat model (assets, attacker capabilities, trust boundaries) and assuming an adaptive attacker.",
+   "why_needed": "Jailbreak/injection and safety-case nodes need it: prompt injection is an injection flaw, and control borrows its adversary model from security.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "The original control evaluation asks whether an untrusted model can insert backdoors, defined as logical errors not caught by test cases.",
+     "title": "AI Control: Improving Safety Despite Intentional Subversion (Greenblatt et al.)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2312.06942",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Red-team objectives against agent monitors are classical: download and run malware instead of fixing a bug; covertly expose a private API key.",
+     "title": "How our new Control Red Team is stress-testing frontier monitors (UK AISI)",
+     "year": 2026,
+     "url": "https://www.aisi.gov.uk/blog/how-our-new-control-red-team-is-stress-testing-frontier-monitors",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a threat model for an LLM agent with shell and web access, and classify five attacks by vulnerability class and trust boundary crossed.",
+   "learn_from": [
+    {
+     "title": "MIT 6.5660 (6.858) Computer Systems Security",
+     "year": 2024,
+     "url": "https://css.csail.mit.edu/6.858/"
+    },
+    {
+     "title": "OWASP Top 10 for LLM Applications",
+     "year": 2025,
+     "url": "https://genai.owasp.org/"
+    }
+   ]
+  },
+  {
+   "id": "rl.mdp-bellman",
+   "name": "Markov decision processes, returns and reward functions",
+   "kind": "topic",
+   "depth": 5,
+   "definition": "The formal frame of reinforcement learning: states, actions, a transition rule, a reward function and a policy; the return is the (discounted) sum of rewards, and value functions satisfy the Bellman equations.",
+   "why_needed": "Policy-gradient methods need it, and it is where 'the reward function is the specification' is defined, the starting point of specification gaming.",
+   "status": "stable-foundation",
+   "status_note": "Settled since the 1950s-90s. LLM post-training uses only the episodic, terminal-reward case; Bellman backups and value learning are needed mainly for the AlphaProof line.",
+   "in_the_world": [
+    {
+     "claim": "DeepSeek-R1 treats one generation as an episode with a single rule-based reward at the end.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12948",
+     "tag": "snippet",
+     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+    },
+    {
+     "claim": "Reward tampering, the agent editing its own reward function (34% of trials), is a failure defined in MDP terms.",
+     "title": "Training a Misaligned Reward Seeker (Qi, Wright, MacDiarmid, Hubinger; Anthropic Alignment Science Blog)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/reward-seeker/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a small gridworld as an MDP, compute the optimal value function by value iteration, and show how a misplaced reward changes the optimal policy.",
+   "learn_from": [
+    {
+     "title": "Sutton & Barto, Reinforcement Learning: An Introduction, 2nd ed.",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html"
+    },
+    {
+     "title": "David Silver, UCL Course on RL, lectures 1-3",
+     "year": 2015,
+     "url": "https://davidstarsilver.wordpress.com/teaching/"
+    }
+   ]
+  },
+  {
+   "id": "math.calculus.chain-rule",
+   "name": "Derivatives and the chain rule",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "The derivative of a function of one variable and the rule for differentiating a composition of functions.",
+   "why_needed": "Backprop and autograd need it: they are the chain rule applied through a network.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "Gradient-based jailbreak search differentiates the model's loss through every layer back to the input tokens.",
+     "title": "Universal and Transferable Adversarial Attacks on Aligned Language Models (Zou et al.)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2307.15043",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can differentiate f(g(h(x))) for concrete functions and check the answer numerically.",
+   "learn_from": [
+    {
+     "title": "MIT 18.01SC Single Variable Calculus",
+     "year": 2010,
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
+    },
+    {
+     "title": "Deisenroth, Faisal, Ong, Mathematics for Machine Learning",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "math.calculus.multivariable-gradients",
+   "name": "Partial derivatives and gradients",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Derivatives of a scalar function of many variables; the gradient as the vector of partial derivatives and the direction of steepest ascent.",
+   "why_needed": "Backprop and the policy-gradient theorem need it: both compute a gradient of a scalar with respect to many parameters.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "GRPO updates billions of parameters along an estimate of the gradient of expected reward.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12948",
+     "tag": "snippet",
+     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+    }
+   ],
+   "competence_check": "You can compute the gradient of a small multivariable function and take one ascent step by hand.",
+   "learn_from": [
+    {
+     "title": "MIT 18.02SC Multivariable Calculus",
+     "year": 2010,
+     "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+    },
+    {
+     "title": "Deisenroth, Faisal, Ong, Mathematics for Machine Learning",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "math.linalg.matrix-multiplication",
+   "name": "Matrix multiplication and linear maps",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Matrices as linear maps; composition as matrix product; shapes and associativity.",
+   "why_needed": "Backprop, the transformer and PyTorch need it: every layer is a matrix product.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "Circuit tracing on Claude 3.5 Haiku builds a replacement model for the MLP layers and leaves the attention layers, themselves matrix products, as they are.",
+     "title": "On the Biology of a Large Language Model (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
+     "tag": "snippet",
+     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+    }
+   ],
+   "competence_check": "You can multiply a batch of vectors by a weight matrix, state the output shape, and write the same operation as an einsum.",
+   "learn_from": [
+    {
+     "title": "MIT 18.06SC Linear Algebra (Strang)",
+     "year": 2011,
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+    },
+    {
+     "title": "Deisenroth, Faisal, Ong, Mathematics for Machine Learning",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.distributions",
+   "name": "Common probability distributions",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Bernoulli, binomial, categorical, normal and their parameters; samples as draws from a distribution.",
+   "why_needed": "Supervised learning and generalisation need it: training and test sets are samples, and distribution shift is a change of distribution.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "Hack counts such as 8 of 1,087 runs or 14 of 20 runs are binomial outcomes.",
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The 26 evaluations are described as out-of-distribution relative to training.",
+     "title": "Stress Testing Deliberative Alignment for Anti-Scheming Training (Schoen et al., Apollo/OpenAI)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2509.15541",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can state which distribution models 'k hacks in n runs' and compute the probability of seeing zero hacks in 100 runs at a 1% rate.",
+   "learn_from": [
+    {
+     "title": "Blitzstein, Harvard Stat 110: Probability",
+     "year": 2019,
+     "url": "https://projects.iq.harvard.edu/stat110"
+    },
+    {
+     "title": "MIT 18.05 Introduction to Probability and Statistics",
+     "year": 2022,
+     "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.random-variables-expectation",
+   "name": "Random variables, expectation and variance",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Random variables, their expected value and variance, and the behaviour of sample means (law of large numbers, central limit theorem).",
+   "why_needed": "Evaluation statistics, MDPs and policy gradients need it: a score is a sample mean and a return is an expectation.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "Evaluation questions are modelled as draws from a super-population so that a score has a standard error.",
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (Miller)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the mean and variance of a Bernoulli outcome and the standard error of a pass rate over n tasks.",
+   "learn_from": [
+    {
+     "title": "Blitzstein, Harvard Stat 110: Probability",
+     "year": 2019,
+     "url": "https://projects.iq.harvard.edu/stat110"
+    },
+    {
+     "title": "MIT 18.05 Introduction to Probability and Statistics",
+     "year": 2022,
+     "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.estimation-mle",
+   "name": "Estimation and maximum likelihood",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Estimating parameters from data; the likelihood function; maximum-likelihood estimates and their bias and variance.",
+   "why_needed": "Softmax classification and supervised learning need it: training by cross-entropy is maximum likelihood.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "Supervised fine-tuning, the procedure that produced emergent misalignment, is maximum-likelihood fitting to the fine-tuning set.",
+     "title": "Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs (Betley et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.17424",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the maximum-likelihood estimate of a Bernoulli parameter and show it equals the sample proportion.",
+   "learn_from": [
+    {
+     "title": "MIT 18.05 Introduction to Probability and Statistics",
+     "year": 2022,
+     "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
+    },
+    {
+     "title": "Deisenroth, Faisal, Ong, Mathematics for Machine Learning",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.hypothesis-testing-ci",
+   "name": "Confidence intervals and hypothesis tests",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Quantifying uncertainty in an estimate with an interval; testing whether an observed difference could be chance; paired comparisons and power.",
+   "why_needed": "Evaluation statistics need it: whether a mitigation reduced a rate is a test on two proportions.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "in_the_world": [
+    {
+     "claim": "The paper recommends formal tests and paired differences for comparing two models, and planning sample size in advance.",
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (Miller)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640",
+     "tag": "fetched"
+    },
+    {
+     "claim": "METR reports 50% time horizons with 95% intervals as wide as 13-2,645 hours.",
+     "title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure (METR)",
+     "year": 2026,
+     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+     "tag": "snippet",
+     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+    }
+   ],
+   "competence_check": "You can compute a 95% interval for a proportion and test whether 13% and 0.4% over given sample sizes differ.",
+   "learn_from": [
+    {
+     "title": "MIT 18.05 Introduction to Probability and Statistics",
+     "year": 2022,
+     "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
+    },
+    {
+     "title": "James et al., An Introduction to Statistical Learning (with Python)",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "align.specification-gaming-reward-hacking",
+   "B11",
+   "The first documented way intent and behaviour come apart: the optimiser satisfies the grader, not the designer."
+  ],
+  [
+   "align.deception-alignment-faking-scheming",
+   "B11",
+   "The branch's central question is whether behaviour under oversight predicts behaviour without it."
+  ],
+  [
+   "align.cot-monitorability-faithfulness",
+   "B11",
+   "Almost every alignment measurement in 2024-2026 reads the reasoning trace; its reliability bounds the whole evidence base."
+  ],
+  [
+   "align.value-specification-character-training",
+   "B11",
+   "Constitutions, model specs and deliberative alignment are how intended values are written down and trained in."
+  ],
+  [
+   "align.safeguards-classifiers-jailbreaks",
+   "B11",
+   "Deployed safety also relies on external classifiers that hold when the model itself can be talked round."
+  ],
+  [
+   "align.oversight-control-safety-cases",
+   "B11",
+   "Control protocols and safety cases are the argument for safety when alignment cannot be verified."
+  ],
+  [
+   "rl.rlvr-policy-optimisation-llm",
+   "align.specification-gaming-reward-hacking",
+   "Reward hacking is what policy-gradient training does when the checker has a loophole: any trajectory that gets reward is reinforced."
+  ],
+  [
+   "post.reward-models-llm-graders",
+   "align.specification-gaming-reward-hacking",
+   "Learned reward models and LLM judges are the graders most easily exploited; DeepSeek-R1 dropped them for that reason."
+  ],
+  [
+   "agents.tool-loop-sandbox",
+   "align.specification-gaming-reward-hacking",
+   "The hacks are tool actions inside a sandbox: editing files, patching the scorer, reading other processes' state."
+  ],
+  [
+   "se.testing-and-debugging",
+   "align.specification-gaming-reward-hacking",
+   "The reward in coding RL is a test suite; you must know what tests do and do not establish to see what was gamed."
+  ],
+  [
+   "eval.propensity-evals-agentic-scenarios",
+   "align.specification-gaming-reward-hacking",
+   "Hack rates are measured with constructed tasks (impossible tasks, honeypots) and transcript classifiers."
+  ],
+  [
+   "align.goal-misgeneralisation-finetuning",
+   "align.deception-alignment-faking-scheming",
+   "Faking presupposes the model holds a preference that training did not intend; goal misgeneralisation is how such preferences arise."
+  ],
+  [
+   "eval.evaluation-awareness",
+   "align.deception-alignment-faking-scheming",
+   "The monitored/unmonitored gap is an effect of the model's belief about being tested; that belief also confounds every mitigation result."
+  ],
+  [
+   "eval.propensity-evals-agentic-scenarios",
+   "align.deception-alignment-faking-scheming",
+   "All rates come from constructed scenarios; you need the design method to read them."
+  ],
+  [
+   "llm.reasoning-models-cot",
+   "align.deception-alignment-faking-scheming",
+   "The evidence for intent is the scratchpad or reasoning trace, so you must know what that trace is."
+  ],
+  [
+   "interp.linear-probes",
+   "align.deception-alignment-faking-scheming",
+   "Probes on activations are the main white-box detector for deception that does not rely on what the model says."
+  ],
+  [
+   "interp.sparse-autoencoders-audits",
+   "align.deception-alignment-faking-scheming",
+   "Auditing for hidden objectives used sparse-autoencoder features to find a goal the model would not state."
+  ],
+  [
+   "llm.reasoning-models-cot",
+   "align.cot-monitorability-faithfulness",
+   "Monitorability is a property of the reasoning trace; you need to know when the trace is load-bearing computation and when it is rationalisation."
+  ],
+  [
+   "align.llm-monitors-judges",
+   "align.cot-monitorability-faithfulness",
+   "The monitor is itself an LLM classifier over transcripts; its error rates define what 'monitorable' means."
+  ],
+  [
+   "rl.rlvr-policy-optimisation-llm",
+   "align.cot-monitorability-faithfulness",
+   "Optimisation pressure on the trace (directly or through the final reward) is the mechanism that produces obfuscation."
+  ],
+  [
+   "math.stats.experimental-design-causal-inference",
+   "align.cot-monitorability-faithfulness",
+   "Faithfulness is tested by intervention: insert a hint or edit the trace and see whether the answer and the stated reasoning change."
+  ],
+  [
+   "post.sft-finetuning-distillation",
+   "align.value-specification-character-training",
+   "The document reaches the weights through supervised fine-tuning on data generated from it."
+  ],
+  [
+   "post.reward-models-llm-graders",
+   "align.value-specification-character-training",
+   "RL-stage shaping uses graders that score outputs against the written principles."
+  ],
+  [
+   "align.goal-misgeneralisation-finetuning",
+   "align.value-specification-character-training",
+   "Narrow training shifts broad character in ways the spec did not ask for; you must expect that to judge a shaping method."
+  ],
+  [
+   "interp.activation-steering",
+   "align.value-specification-character-training",
+   "Persona-vector monitoring and preventative steering are the white-box check on what fine-tuning did to character."
+  ],
+  [
+   "llm.autoregressive-lm-prompting",
+   "align.value-specification-character-training",
+   "A spec defines a principal hierarchy over system, developer and user messages; you need the chat-prompt structure to follow it."
+  ],
+  [
+   "sec.jailbreaks-prompt-injection",
+   "align.safeguards-classifiers-jailbreaks",
+   "The classifier is specified by the attacks it must stop; universal jailbreaks are the threat model."
+  ],
+  [
+   "align.llm-monitors-judges",
+   "align.safeguards-classifiers-jailbreaks",
+   "The first-generation classifiers are LLMs prompted or fine-tuned to judge an exchange."
+  ],
+  [
+   "ml.binary-classification-roc",
+   "align.safeguards-classifiers-jailbreaks",
+   "The deployment trade-off is refusal rate on benign traffic against attack detection, a threshold choice on a ROC curve."
+  ],
+  [
+   "interp.linear-probes",
+   "align.safeguards-classifiers-jailbreaks",
+   "Constitutional Classifiers++ adds linear probes as the cheap first stage of the cascade."
+  ],
+  [
+   "post.sft-finetuning-distillation",
+   "align.safeguards-classifiers-jailbreaks",
+   "The classifiers are trained by fine-tuning on synthetic positive and negative examples."
+  ],
+  [
+   "align.llm-monitors-judges",
+   "align.oversight-control-safety-cases",
+   "Trusted and untrusted monitoring are the protocol's sensors."
+  ],
+  [
+   "agents.tool-loop-sandbox",
+   "align.oversight-control-safety-cases",
+   "Control protocols act on agent actions (tool calls) before or after they execute."
+  ],
+  [
+   "sec.jailbreaks-prompt-injection",
+   "align.oversight-control-safety-cases",
+   "The untrusted model can attack the monitor with injected text in its own outputs."
+  ],
+  [
+   "align.scalable-oversight-debate",
+   "align.oversight-control-safety-cases",
+   "Debate is the oversight method for claims a weaker judge cannot check directly."
+  ],
+  [
+   "safety.safety-cases-frontier-policies",
+   "align.oversight-control-safety-cases",
+   "A control evaluation is one argument type inside a safety case that licenses deployment."
+  ],
+  [
+   "math.game-theory.zero-sum-minimax",
+   "align.oversight-control-safety-cases",
+   "A control evaluation is a two-player game: safety is the blue team's payoff against the best red-team strategy."
+  ],
+  [
+   "post.sft-finetuning-distillation",
+   "align.goal-misgeneralisation-finetuning",
+   "Emergent misalignment and subliminal learning are effects of supervised fine-tuning and distillation."
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "align.goal-misgeneralisation-finetuning",
+   "Misgeneralisation is the ordinary fact that training data underdetermines behaviour off-distribution, applied to goals."
+  ],
+  [
+   "rl.rlvr-policy-optimisation-llm",
+   "align.goal-misgeneralisation-finetuning",
+   "The reward-seeker result is misgeneralisation produced by RL: a disposition reinforced in 80 environments transfers elsewhere."
+  ],
+  [
+   "eval.propensity-evals-agentic-scenarios",
+   "eval.evaluation-awareness",
+   "Awareness is defined relative to a constructed scenario and its realism."
+  ],
+  [
+   "interp.activation-steering",
+   "eval.evaluation-awareness",
+   "The white-box test and proposed fix is steering along an evaluation-versus-deployment direction."
+  ],
+  [
+   "math.stats.experimental-design-causal-inference",
+   "eval.evaluation-awareness",
+   "The claim 'awareness lowers misbehaviour' is causal and needs an intervention with a control, not a correlation."
+  ],
+  [
+   "agents.tool-loop-sandbox",
+   "eval.propensity-evals-agentic-scenarios",
+   "The scenarios are agent environments with simulated tools."
+  ],
+  [
+   "eval.statistics-error-bars",
+   "eval.propensity-evals-agentic-scenarios",
+   "Rates such as 13% -> 0.4% are sample proportions and need intervals and paired comparisons."
+  ],
+  [
+   "align.llm-monitors-judges",
+   "eval.propensity-evals-agentic-scenarios",
+   "Transcripts are scored by judge models, whose errors enter the measurement."
+  ],
+  [
+   "math.stats.experimental-design-causal-inference",
+   "eval.propensity-evals-agentic-scenarios",
+   "Each scenario is an experiment with a manipulated factor (monitored or not, grader visible or not) and needs a control."
+  ],
+  [
+   "math.stats.hypothesis-testing-ci",
+   "eval.statistics-error-bars",
+   "Error bars and model comparisons are confidence intervals and tests."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "eval.statistics-error-bars",
+   "A score is a sample mean; its standard error comes from the variance of a random variable."
+  ],
+  [
+   "ml.binary-classification-roc",
+   "align.llm-monitors-judges",
+   "A monitor is a binary classifier; its value is its true-positive rate at the false-positive rate the audit budget allows."
+  ],
+  [
+   "llm.autoregressive-lm-prompting",
+   "align.llm-monitors-judges",
+   "The monitor is a prompted LLM, and its score is read from its output distribution."
+  ],
+  [
+   "math.prob.conditional-bayes",
+   "ml.binary-classification-roc",
+   "True- and false-positive rates are conditional probabilities; precision at a low base rate is Bayes' rule."
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "ml.binary-classification-roc",
+   "A detector is a trained classifier and must be scored on held-out data, including attacks unlike the training ones."
+  ],
+  [
+   "llm.transformer-residual-stream",
+   "interp.linear-probes",
+   "The probe reads the residual stream at a chosen layer and token position."
+  ],
+  [
+   "math.stats.regression",
+   "interp.linear-probes",
+   "The probe is a logistic regression."
+  ],
+  [
+   "math.linalg.vectors-dot-product",
+   "interp.linear-probes",
+   "The probe's score is a dot product between an activation and a learned direction."
+  ],
+  [
+   "ml.binary-classification-roc",
+   "interp.linear-probes",
+   "Probe quality is reported as AUROC and recall at fixed false-positive rate."
+  ],
+  [
+   "cs.programming.pytorch-autodiff",
+   "interp.linear-probes",
+   "Extracting activations requires forward hooks on the model."
+  ],
+  [
+   "interp.linear-probes",
+   "interp.activation-steering",
+   "Steering directions are found the same way as probe directions; a probe shows the direction is readable, steering shows it is used."
+  ],
+  [
+   "llm.transformer-residual-stream",
+   "interp.activation-steering",
+   "The edit is applied to the residual stream, which later layers read."
+  ],
+  [
+   "math.linalg.norms-projections",
+   "interp.activation-steering",
+   "Ablation is projection onto the orthogonal complement; steering strength is set relative to activation norm."
+  ],
+  [
+   "math.stats.experimental-design-causal-inference",
+   "interp.activation-steering",
+   "A steering result is an intervention and needs a control direction to mean anything."
+  ],
+  [
+   "llm.transformer-residual-stream",
+   "interp.sparse-autoencoders-audits",
+   "The autoencoder is trained on residual-stream or MLP activations."
+  ],
+  [
+   "ml.neural-nets-backprop",
+   "interp.sparse-autoencoders-audits",
+   "An SAE is a one-hidden-layer network trained by backprop with a sparsity penalty."
+  ],
+  [
+   "math.linalg.norms-projections",
+   "interp.sparse-autoencoders-audits",
+   "Features are non-orthogonal directions; reconstruction error and L1/L0 sparsity are norms."
+  ],
+  [
+   "rl.policy-gradient",
+   "rl.rlvr-policy-optimisation-llm",
+   "GRPO and PPO are policy-gradient estimators with clipping and a baseline."
+  ],
+  [
+   "llm.autoregressive-lm-prompting",
+   "rl.rlvr-policy-optimisation-llm",
+   "The policy is the language model; an action is a sampled token and an episode is a generation."
+  ],
+  [
+   "math.info.entropy-cross-entropy-kl",
+   "rl.rlvr-policy-optimisation-llm",
+   "The update is regularised by a KL term toward a reference policy, and clipping bounds the policy ratio."
+  ],
+  [
+   "rl.policy-gradient",
+   "post.reward-models-llm-graders",
+   "RLHF optimises the policy against the reward model with PPO."
+  ],
+  [
+   "ml.softmax-classification",
+   "post.reward-models-llm-graders",
+   "A reward model is trained with a logistic (Bradley-Terry) loss on comparisons; DPO is a classification loss on preference pairs."
+  ],
+  [
+   "post.sft-finetuning-distillation",
+   "post.reward-models-llm-graders",
+   "The reward model and the starting policy are both produced by supervised fine-tuning."
+  ],
+  [
+   "llm.autoregressive-lm-prompting",
+   "post.sft-finetuning-distillation",
+   "Fine-tuning minimises the same next-token loss on chat-formatted examples."
+  ],
+  [
+   "ml.neural-nets-backprop",
+   "post.sft-finetuning-distillation",
+   "The update is backprop through the transformer."
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "post.sft-finetuning-distillation",
+   "Learning rate and number of steps decide how far the model moves from its base."
+  ],
+  [
+   "cs.programming.pytorch-autodiff",
+   "post.sft-finetuning-distillation",
+   "The training loop is written in PyTorch."
+  ],
+  [
+   "ml.neural-nets-backprop",
+   "llm.transformer-residual-stream",
+   "A transformer is a deep network of linear maps and nonlinearities trained by backprop."
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "llm.transformer-residual-stream",
+   "Attention and MLP blocks are matrix products applied to the stream."
+  ],
+  [
+   "math.linalg.vectors-dot-product",
+   "llm.transformer-residual-stream",
+   "Attention scores are dot products of query and key vectors."
+  ],
+  [
+   "ml.softmax-classification",
+   "llm.transformer-residual-stream",
+   "Attention weights and the output distribution are softmaxes."
+  ],
+  [
+   "llm.transformer-residual-stream",
+   "llm.autoregressive-lm-prompting",
+   "The transformer computes the next-token logits."
+  ],
+  [
+   "math.prob.conditional-bayes",
+   "llm.autoregressive-lm-prompting",
+   "Sequence probability is the chain rule of conditional probabilities."
+  ],
+  [
+   "math.info.entropy-cross-entropy-kl",
+   "llm.autoregressive-lm-prompting",
+   "Training minimises cross-entropy of the next token."
+  ],
+  [
+   "ml.softmax-classification",
+   "llm.autoregressive-lm-prompting",
+   "Next-token prediction is softmax classification over the vocabulary."
+  ],
+  [
+   "llm.autoregressive-lm-prompting",
+   "llm.reasoning-models-cot",
+   "The trace is ordinary sampled text that the model then conditions on."
+  ],
+  [
+   "rl.rlvr-policy-optimisation-llm",
+   "llm.reasoning-models-cot",
+   "Long self-correcting traces are produced by RL on checkable tasks; the same training shapes how legible they are."
+  ],
+  [
+   "cs.theory.circuit-complexity-formal-languages",
+   "llm.reasoning-models-cot",
+   "The argument that reasoning must be externalised is a circuit-depth bound on transformers."
+  ],
+  [
+   "llm.autoregressive-lm-prompting",
+   "agents.tool-loop-sandbox",
+   "Tool calls and results are tokens in the conversation the model continues."
+  ],
+  [
+   "cs.systems.operating-systems-processes",
+   "agents.tool-loop-sandbox",
+   "The sandbox is processes, files and permissions; hacks and escapes are operations on them."
+  ],
+  [
+   "cs.programming.python",
+   "agents.tool-loop-sandbox",
+   "Harnesses, tools and scorers are Python programs."
+  ],
+  [
+   "se.testing-and-debugging",
+   "agents.tool-loop-sandbox",
+   "Agent tasks are scored by test suites the agent can run and sometimes edit."
+  ],
+  [
+   "llm.autoregressive-lm-prompting",
+   "sec.jailbreaks-prompt-injection",
+   "The attack works because instructions and data share one token stream."
+  ],
+  [
+   "sec.vulnerability-classes",
+   "sec.jailbreaks-prompt-injection",
+   "Prompt injection is an injection vulnerability; threat modelling and adaptive-attacker thinking come from security."
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "sec.jailbreaks-prompt-injection",
+   "Optimised jailbreaks search for a suffix by following gradients of the target's loss."
+  ],
+  [
+   "agents.tool-loop-sandbox",
+   "sec.jailbreaks-prompt-injection",
+   "Indirect injection arrives through tool outputs and is dangerous because the agent can act."
+  ],
+  [
+   "align.llm-monitors-judges",
+   "align.scalable-oversight-debate",
+   "The judge is an LLM (or human) classifier of which debater is right."
+  ],
+  [
+   "math.game-theory.zero-sum-minimax",
+   "align.scalable-oversight-debate",
+   "Debate is a zero-sum game; the safety claim is about its equilibrium."
+  ],
+  [
+   "cs.theory.circuit-complexity-formal-languages",
+   "align.scalable-oversight-debate",
+   "The theoretical case for debate is a complexity result: a polynomial-time judge of an optimal debate can decide PSPACE problems."
+  ],
+  [
+   "eval.propensity-evals-agentic-scenarios",
+   "safety.safety-cases-frontier-policies",
+   "Trustworthiness arguments cite propensity evaluations as evidence."
+  ],
+  [
+   "math.prob.conditional-bayes",
+   "safety.safety-cases-frontier-policies",
+   "A safety case combines conditional risk estimates (probability of attempt, of evasion, of harm given evasion)."
+  ],
+  [
+   "sec.vulnerability-classes",
+   "safety.safety-cases-frontier-policies",
+   "Threat models in the case are security threat models: assets, attacker capabilities, attack paths."
+  ],
+  [
+   "math.calculus.chain-rule",
+   "ml.neural-nets-backprop",
+   "Backprop is the chain rule applied layer by layer."
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "ml.neural-nets-backprop",
+   "Each layer is a matrix product; its gradient is another."
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "ml.neural-nets-backprop",
+   "The gradient is used to take descent steps."
+  ],
+  [
+   "math.calculus.multivariable-gradients",
+   "ml.neural-nets-backprop",
+   "The object computed is the gradient of a scalar with respect to many parameters."
+  ],
+  [
+   "math.info.entropy-cross-entropy-kl",
+   "ml.softmax-classification",
+   "The loss is cross-entropy."
+  ],
+  [
+   "math.stats.estimation-mle",
+   "ml.softmax-classification",
+   "Minimising cross-entropy is maximum likelihood for a categorical model."
+  ],
+  [
+   "math.stats.regression",
+   "ml.softmax-classification",
+   "Logistic regression is the two-class case."
+  ],
+  [
+   "math.prob.distributions",
+   "ml.supervised-learning-generalisation",
+   "Training and test sets are samples from distributions; shift is a difference between them."
+  ],
+  [
+   "math.stats.estimation-mle",
+   "ml.supervised-learning-generalisation",
+   "Fitting is estimation of parameters from a sample."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "rl.mdp-bellman",
+   "Return and value are expectations over trajectories."
+  ],
+  [
+   "math.prob.conditional-bayes",
+   "rl.mdp-bellman",
+   "The Markov property and the policy are conditional distributions."
+  ],
+  [
+   "rl.mdp-bellman",
+   "rl.policy-gradient",
+   "The objective is expected return in an MDP."
+  ],
+  [
+   "ml.neural-nets-backprop",
+   "rl.policy-gradient",
+   "The log-probability gradient is computed by backprop through the policy network."
+  ],
+  [
+   "math.calculus.multivariable-gradients",
+   "rl.policy-gradient",
+   "The theorem is a statement about a gradient of an expectation."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "rl.policy-gradient",
+   "The estimator is a Monte Carlo average; baselines are variance reduction."
+  ],
+  [
+   "cs.programming.python",
+   "cs.programming.pytorch-autodiff",
+   "PyTorch is a Python library."
+  ],
+  [
+   "math.calculus.chain-rule",
+   "cs.programming.pytorch-autodiff",
+   "Autograd is the chain rule applied mechanically."
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "cs.programming.pytorch-autodiff",
+   "Tensors and their products are the data model."
+  ]
+ ],
+ "excluded": [
+  {
+   "name": "Inner/outer alignment and mesa-optimisation as a formal framework",
+   "reason": "Conceptual vocabulary from 2019; the 2024-2026 empirical nodes do not depend on its formalism. Its usable content is kept inside goal misgeneralisation."
+  },
+  {
+   "name": "Inverse RL, cooperative IRL and value learning",
+   "reason": "Not used in any frontier pipeline found; value specification is done with written documents plus fine-tuning and graders."
+  },
+  {
+   "name": "Agent foundations (decision theory, logical induction, corrigibility theorems)",
+   "reason": "No current frontier system or evaluation depends on it; no sourced 2024-2026 result in the notes uses it."
+  },
+  {
+   "name": "Image-classifier adversarial examples and L_p robustness",
+   "reason": "Historical ancestor of jailbreak research; only the idea of gradient-based attack search is kept, inside the jailbreak node."
+  },
+  {
+   "name": "Process reward models and MCTS over reasoning steps",
+   "reason": "Reported as not used in the main RL recipes (DeepSeek-R1 negative results); needed only for the formal-proof line, which is B6."
+  },
+  {
+   "name": "Value-function learning, TD methods, actor-critic",
+   "reason": "LLM post-training dropped the critic (GRPO); the MDP node keeps only the episodic, terminal-reward case."
+  },
+  {
+   "name": "Attribution graphs, transcoders and full circuit analysis",
+   "reason": "Belongs to B9. B11 needs only the instruments it borrows: probes, steering and SAE-feature audits."
+  },
+  {
+   "name": "math.linalg.eigen-svd",
+   "reason": "No kept node needs it directly; probes and steering use dot products and projections. It would enter through B9."
+  },
+  {
+   "name": "Dangerous-capability and uplift evaluations (CBRN, cyber ranges)",
+   "reason": "Capability measurement, owned by B10; it enters B11 only as the 'inability' argument of a safety case."
+  },
+  {
+   "name": "Governance detail (RSP version history, Preparedness Framework, Frontier Safety Framework)",
+   "reason": "Policy, not science; kept as one thin safety-case node. OpenAI's and DeepMind's frameworks were not retrieved."
+  },
+  {
+   "name": "Machine unlearning",
+   "reason": "Not a prerequisite of any kept node and not in the sourced notes; listed so its absence is a decision, not an oversight (unverified whether a 2026 deployment relies on it)."
+  },
+  {
+   "name": "Model welfare and moral status",
+   "reason": "A separate question from whether the system pursues what was intended; appears in the constitution and in CS 2881R but nothing in this branch depends on it."
+  },
+  {
+   "name": "Formal verification of neural networks",
+   "reason": "Does not scale to frontier LLMs; no source found using it for alignment claims."
+  },
+  {
+   "name": "Sleeper agents / backdoor persistence as its own node",
+   "reason": "2024 anchor result (not re-opened); its content is covered by deception and by fine-tuning generalisation."
+  },
+  {
+   "name": "Fairness, privacy and differential privacy",
+   "reason": "Different safety subfields with their own prerequisites; outside this branch's definition."
+  }
+ ]
+}
