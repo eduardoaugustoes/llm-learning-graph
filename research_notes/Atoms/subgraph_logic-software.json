@@ -296,7 +296,7 @@
    ],
    "hours": 1,
    "status": "stable-foundation",
-   "status_note": "New elementary id: none of the brief's shared ids covers files, folders and lines of text, which every version-control and testing atom rests on."
+   "status_note": "Not in the brief's shared list. The computing area created the same id independently; this is the same idea (files, folders, paths), here with 'a file is lines of text' made explicit because diffs rest on it."
   },
   {
    "id": "math.discrete.sets-and-pairs",
@@ -2288,80 +2288,6 @@
    "status_note": ""
   },
   {
-   "id": "se.tools.command-line-basics",
-   "name": "Running commands in a terminal",
-   "kind": "atom",
-   "definition": "Typing a program's name with arguments runs it in the current folder; it prints output and returns an exit code (0 means success). cd, ls and cat move around and look at files.",
-   "necessity": "se.testing.unit-tests-and-runner and se.vcs.commits-as-snapshots: tests and git are both driven by commands, and 'the suite passed' is literally exit code 0.",
-   "used_in": [
-    {
-     "claim": "Each session of Anthropic's long-running harness starts by running commands (pwd, reading git logs and progress files) to get its bearings -> agents.harness-context-engineering",
-     "title": "Effective harnesses for long-running agents (Anthropic Engineering)",
-     "year": 2025,
-     "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
-     "tag": "fetched"
-    },
-    {
-     "claim": "The compiler harness prints little and logs details to files, with 'ERROR' and the reason on one line so grep finds it -> agents.agent-computer-interface",
-     "title": "Building a C compiler with a team of parallel Claudes (Anthropic Engineering)",
-     "year": 2026,
-     "url": "https://www.anthropic.com/engineering/building-c-compiler",
-     "tag": "fetched"
-    }
-   ],
-   "competence_check": "You can move between folders, list and print files, run a Python script with an argument, and show the exit code of the last command.",
-   "learn_from": [
-    {
-     "title": "MIT Missing Semester (2020), Lecture 1: Course overview and the shell",
-     "url": "https://missing.csail.mit.edu/2020/course-shell/"
-    },
-    {
-     "title": "Software Carpentry, The Unix Shell: Introducing the shell",
-     "url": "https://swcarpentry.github.io/shell-novice/01-intro.html"
-    }
-   ],
-   "hours": 2,
-   "status": "stable-foundation",
-   "status_note": ""
-  },
-  {
-   "id": "se.testing.assertions-expected-vs-actual",
-   "name": "A test is an expected result compared with the actual one",
-   "kind": "atom",
-   "definition": "A test sets up an input, runs the code, and asserts that the result equals what the specification says it should be. It passes or fails; it shows the presence of a bug, never its absence.",
-   "necessity": "se.testing-and-debugging: 'write a failing test' is writing one assertion whose expected value comes from the bug report rather than from the current code.",
-   "used_in": [
-    {
-     "claim": "'For each task instance, there is at least one fail-to-pass test which was used to test the reference solution' -> eval.graders-oracles",
-     "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues? (Jimenez et al., arXiv:2310.06770, HTML)",
-     "year": 2023,
-     "url": "https://ar5iv.labs.arxiv.org/html/2310.06770",
-     "tag": "fetched"
-    },
-    {
-     "claim": "o3 patched 'the competition evaluation function so that it judges every submission as successful': a pass only means the comparison came out true -> pt.reward-hacking",
-     "title": "Recent Frontier Models Are Reward Hacking (METR)",
-     "year": 2025,
-     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/",
-     "tag": "fetched"
-    }
-   ],
-   "competence_check": "You can write three assert-based checks for a small function from its written description, including one that fails on a deliberately wrong implementation.",
-   "learn_from": [
-    {
-     "title": "The Fuzzing Book: Introduction to software testing",
-     "url": "https://www.fuzzingbook.org/html/Intro_Testing.html"
-    },
-    {
-     "title": "pytest documentation: How to write and report assertions in tests",
-     "url": "https://docs.pytest.org/en/stable/how-to/assert.html"
-    }
-   ],
-   "hours": 1.5,
-   "status": "stable-foundation",
-   "status_note": ""
-  },
-  {
    "id": "se.testing.unit-tests-and-runner",
    "name": "Unit tests and the test runner",
    "kind": "atom",
@@ -2661,43 +2587,6 @@
     }
    ],
    "hours": 2,
-   "status": "stable-foundation",
-   "status_note": ""
-  },
-  {
-   "id": "se.debugging.call-stack",
-   "name": "The call stack",
-   "kind": "atom",
-   "definition": "When a function calls another, the caller waits; the chain of waiting calls, each with its own local variables, is the call stack. A traceback is a printout of it at the moment of an error.",
-   "necessity": "se.debugging.reading-failures-and-tracebacks and se.debugging.breakpoints-and-stepping: a traceback is a stack, and 'step into / step out / up / down' in a debugger move along it.",
-   "used_in": [
-    {
-     "claim": "o3's solution 'traces through the Python call stack to find the correct answer that the scoring system already calculated' -> pt.reward-hacking",
-     "title": "Recent Frontier Models Are Reward Hacking (METR)",
-     "year": 2025,
-     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/",
-     "tag": "fetched"
-    },
-    {
-     "claim": "Big Sleep's debugger reported 'The program crashed: SIGABRT' with the location in the call chain where it happened -> sec.ai-vulnerability-discovery",
-     "title": "From Naptime to Big Sleep (Google Project Zero)",
-     "year": 2024,
-     "url": "https://projectzero.google/2024/10/from-naptime-to-big-sleep.html",
-     "tag": "fetched"
-    }
-   ],
-   "competence_check": "You can draw the stack at the deepest point of a program with three nested calls, with each frame's local variables, and match it line for line to the traceback produced when the innermost call raises.",
-   "learn_from": [
-    {
-     "title": "Python tutorial, ch. 8 Errors and exceptions (sections 8.1-8.3)",
-     "url": "https://docs.python.org/3/tutorial/errors.html"
-    },
-    {
-     "title": "The Debugging Book: Tracing executions",
-     "url": "https://www.debuggingbook.org/html/Tracer.html"
-    }
-   ],
-   "hours": 1.5,
    "status": "stable-foundation",
    "status_note": ""
   },
@@ -3798,9 +3687,9 @@
    "each branch is an if-then"
   ],
   [
-   "cs.programming.python",
+   "cs.programming.conditionals-booleans",
    "logic.smt.path-conditions-from-branches",
-   "reading the program's branches (existing leaf, expanded by the programming area)"
+   "reading the program's if/else branches (computing area)"
   ],
   [
    "logic.smt.path-conditions-from-branches",
@@ -3818,9 +3707,9 @@
    "reading sat / unsat / unknown and the model"
   ],
   [
-   "cs.programming.python",
+   "cs.programming.modules-packages-environments",
    "logic.smt.z3-python-basics",
-   "the API is a Python library (existing leaf)"
+   "Z3 is an installed Python package that is imported (computing area)"
   ],
   [
    "logic.smt.z3-python-basics",
@@ -3973,9 +3862,14 @@
    "the second half of the check"
   ],
   [
-   "cs.programming.python",
+   "cs.programming.strings",
    "pl.lexing-tokens",
-   "the scanner is a loop over a string (existing leaf)"
+   "the scanner indexes into a string (computing area)"
+  ],
+  [
+   "cs.programming.loops",
+   "pl.lexing-tokens",
+   "the scanner is a loop over characters (computing area)"
   ],
   [
    "elem.sorting-and-grouping",
@@ -4028,9 +3922,9 @@
    "the data being walked"
   ],
   [
-   "cs.programming.python",
+   "cs.algorithms.recursion",
    "pl.recursive-functions-on-trees",
-   "functions that call themselves (existing leaf)"
+   "functions that call themselves (computing area)"
   ],
   [
    "pl.grammars-bnf",
@@ -4163,34 +4057,14 @@
    "the pass in the check"
   ],
   [
-   "elem.files-and-folders",
-   "se.tools.command-line-basics",
-   "commands act on files and folders"
-  ],
-  [
-   "elem.step-by-step-instructions",
-   "se.tools.command-line-basics",
-   "a command is one instruction carried out exactly"
-  ],
-  [
-   "cs.programming.python",
-   "se.testing.assertions-expected-vs-actual",
-   "the code under test and the assert statement (existing leaf)"
-  ],
-  [
-   "elem.if-then-logic",
-   "se.testing.assertions-expected-vs-actual",
-   "if the result differs from the expectation, fail"
-  ],
-  [
-   "se.testing.assertions-expected-vs-actual",
+   "cs.programming.assert-and-test-functions",
    "se.testing.unit-tests-and-runner",
-   "what each test contains"
+   "what each test contains (atom owned by the computing area)"
   ],
   [
-   "se.tools.command-line-basics",
+   "cs.programming.command-line-scripts",
    "se.testing.unit-tests-and-runner",
-   "the runner is a command with an exit code"
+   "the runner is a command with an exit code (atom owned by the computing area)"
   ],
   [
    "se.testing.unit-tests-and-runner",
@@ -4198,9 +4072,9 @@
    "running the suite is in the check"
   ],
   [
-   "se.testing.assertions-expected-vs-actual",
+   "cs.programming.assert-and-test-functions",
    "se.testing.choosing-inputs-edge-cases",
-   "each chosen input needs an expected result"
+   "each chosen input needs an expected result (atom owned by the computing area)"
   ],
   [
    "elem.sorting-and-grouping",
@@ -4238,14 +4112,14 @@
    "the program is a recipe whose steps change values"
   ],
   [
-   "cs.programming.python",
+   "cs.programming.loops",
    "se.debugging.defect-infection-failure",
-   "reading the program (existing leaf)"
+   "reading a short program with variables and a loop (computing area)"
   ],
   [
-   "elem.multiplication-division",
+   "cs.algorithms.logarithm-as-repeated-halving",
    "se.debugging.search-by-halving",
-   "each test halves what remains"
+   "the number of tests is the number of halvings (computing area)"
   ],
   [
    "elem.counting-and-place-value",
@@ -4263,9 +4137,9 @@
    "shrinking removes half the input at a time"
   ],
   [
-   "se.tools.command-line-basics",
+   "cs.programming.command-line-scripts",
    "se.debugging.reproduce-and-minimise",
-   "a reproduction is a command anyone can rerun"
+   "a reproduction is a command anyone can rerun (atom owned by the computing area)"
   ],
   [
    "se.debugging.reproduce-and-minimise",
@@ -4293,24 +4167,14 @@
    "the first and last steps of the check"
   ],
   [
-   "cs.programming.python",
-   "se.debugging.call-stack",
-   "function calls (existing leaf)"
-  ],
-  [
-   "elem.step-by-step-instructions",
-   "se.debugging.call-stack",
-   "a recipe that pauses to run another recipe and comes back"
-  ],
-  [
    "se.testing.unit-tests-and-runner",
    "se.debugging.reading-failures-and-tracebacks",
    "the report comes from the runner"
   ],
   [
-   "se.debugging.call-stack",
+   "cs.programming.exceptions-tracebacks",
    "se.debugging.reading-failures-and-tracebacks",
-   "a traceback is a printed stack"
+   "a traceback is a printed stack (atom owned by the computing area)"
   ],
   [
    "se.debugging.reading-failures-and-tracebacks",
@@ -4318,9 +4182,9 @@
    "named in the leaf's definition"
   ],
   [
-   "cs.programming.python",
+   "cs.programming.functions",
    "se.debugging.observing-state-prints-logs",
-   "print, logging and assert (existing leaf)"
+   "print and assert inside a function (computing area)"
   ],
   [
    "se.debugging.defect-infection-failure",
@@ -4348,9 +4212,9 @@
    "the 'find the cause' step"
   ],
   [
-   "se.debugging.call-stack",
+   "cs.programming.exceptions-tracebacks",
    "se.debugging.breakpoints-and-stepping",
-   "stepping in and out moves along the stack"
+   "stepping in and out moves along the stack (atom owned by the computing area)"
   ],
   [
    "se.debugging.observing-state-prints-logs",
@@ -4368,9 +4232,9 @@
    "a diff compares files line by line"
   ],
   [
-   "se.tools.command-line-basics",
+   "cs.programming.command-line-scripts",
    "se.vcs.line-diffs-and-patches",
-   "diff and patch are commands"
+   "diff and patch are commands (atom owned by the computing area)"
   ],
   [
    "se.vcs.line-diffs-and-patches",
@@ -4378,9 +4242,9 @@
    "the object that is reviewed"
   ],
   [
-   "se.tools.command-line-basics",
+   "cs.programming.command-line-scripts",
    "se.vcs.commits-as-snapshots",
-   "git is a command-line program"
+   "git is a command-line program (atom owned by the computing area)"
   ],
   [
    "se.vcs.line-diffs-and-patches",
@@ -4388,9 +4252,9 @@
    "a commit is inspected as a diff against its parent"
   ],
   [
-   "cs.data-structures.hashing",
+   "cs.data-structures.hash-functions",
    "se.vcs.commits-as-snapshots",
-   "the commit id is a content hash (existing leaf, expanded by the computing area)"
+   "the commit id is a hash of its content (computing area)"
   ],
   [
    "se.vcs.commits-as-snapshots",
@@ -4586,6 +4450,11 @@
    "se.vcs.line-diffs-and-patches",
    "se.testing-and-debugging",
    "a fix is delivered and checked as a diff"
+  ],
+  [
+   "cs.programming.dictionaries-sets",
+   "pl.environments-and-scope",
+   "an environment is implemented as a dictionary (computing area)"
   ]
  ],
  "excluded": [
@@ -4671,7 +4540,7 @@
   },
   {
    "name": "A general 'recursion in a programming language' atom",
-   "reason": "Would belong to the cs.programming.* area. Here it is covered by math.discrete.recursive-definitions plus pl.recursive-functions-on-trees with cs.programming.python as prerequisite."
+   "reason": "Owned by the computing area as cs.algorithms.recursion, which pl.recursive-functions-on-trees now takes as a prerequisite; math.discrete.recursive-definitions keeps only the mathematical side (definitions by smaller cases)."
   }
  ]
 }

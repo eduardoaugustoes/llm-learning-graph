@@ -10,8 +10,9 @@
  "B11": "verified",
  "B8": "verified",
  "B4": "verified",
- "linalg": "running",
+ "linalg": "done",
  "calculus": "done",
  "probability": "done",
- "computing": "done"
+ "computing": "done",
+ "layout": "done"
 }

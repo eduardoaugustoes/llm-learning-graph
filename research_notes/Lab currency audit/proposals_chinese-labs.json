@@ -1,0 +1,884 @@
+{
+ "lab": "chinese-labs",
+ "proposals": [
+  {
+   "action": "missing",
+   "node": "rl.train-inference-mismatch-correction",
+   "summary": "Every one of the five labs now publishes an explicit mechanism for the gap between the rollout engine's and the trainer's token probabilities (different kernels/precision, stale policies in asynchronous RL, MoE routing that differs between engines). The graph has GRPO and PPO clipping but no node for this; without it the 2025-2026 RL sections of V3.2, GLM-5, MiniMax-M1 and Qwen's GSPO are unreadable.",
+   "replaced_by": "",
+   "still_used_by": "DeepSeek (V3.2 Keep Routing since V3-0324, off-policy sequence masking), Zhipu (GLM-5 double-sided IS masking, IcePop), MiniMax (M1 FP32 LM head, CISPO), Qwen (GSPO, motivated by MoE RL stability), Moonshot (K2.5 log-ratio masking regardless of advantage sign).",
+   "evidence": [
+    {
+     "claim": "Keep Routing replays sampled expert routes in training because of 'inconsistent expert routing during inference and training even for identical inputs' (used since V3-0324); Off-Policy Sequence Masking drops negative-advantage sequences whose sampler/current-policy KL exceeds a threshold; Keep Sampling Mask reapplies top-p/top-k masks to keep importance sampling valid (sec. 3.1).",
+     "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (arXiv 2512.02556v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2512.02556v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "GLM-5 asynchronous RL (slime): 'direct double-sided importance sampling' with rollout log-probs as behaviour proxy, masking tokens outside the trust region; stale samples (w'-w0 > tau) discarded; reasoning RL uses GRPO plus IcePop-style masking with beta = 2; routing replay judged impractical for the DSA indexer, so a deterministic topk is used and the indexer frozen in RL (sec. 3.2, 4.1.2).",
+     "title": "GLM-5: from Vibe Coding to Agentic Engineering",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.15763v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Training- and inference-mode token probabilities diverged from kernel precision mismatch, traced to the LM head; raising the LM head to FP32 lifted their correlation from about 0.9 to 0.99 (sec. 3.2).",
+     "title": "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.13585v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "GSPO defines the importance ratio on sequence likelihood and 'notably stabilizes Mixture-of-Experts (MoE) RL training'; credited for improvements in the latest Qwen3 models.",
+     "title": "Group Sequence Policy Optimization (GSPO; abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.18071",
+     "tag": "fetched"
+    },
+    {
+     "claim": "K2.5's RL objective zeroes gradients for tokens whose log-ratio falls outside [alpha, beta], bounding drift 'regardless of the sign of the advantages', a departure from PPO clipping (sec. 4.4.2).",
+     "title": "Kimi K2.5: Visual Agentic Intelligence",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.02276v1",
+     "tag": "fetched"
+    }
+   ],
+   "new_node": {
+    "name": "Off-policy and train-inference mismatch correction in LLM RL",
+    "definition": "In LLM RL the sampler (an inference engine, often lower precision, often several policy versions behind in asynchronous setups) and the trainer compute different probabilities for the same tokens, and an MoE may route the same token to different experts in each. Corrections: importance-sampling ratios computed against the sampler's log-probs, truncated or masked when outside a band (token-level, sequence-level as in GSPO, or clipped weights as in CISPO); discarding stale or highly off-policy samples; replaying the sampler's expert routing and sampling masks in the trainer; raising precision of the LM head.",
+    "parent": "rl.grpo-critic-free",
+    "prerequisites": [
+     "rl.ppo-clipped-surrogate",
+     "math.prob.monte-carlo-importance-sampling",
+     "sys.low-precision-numerics",
+     "arch.moe.routing-load-balancing"
+    ],
+    "competence_check": "You can run GRPO with a vLLM sampler in BF16 and an FP32 trainer, plot the per-token log-prob gap between them, show training destabilise as rollouts are made k policy versions stale, and fix it with a truncated importance weight and stale-sample rejection; and you can explain why an MoE needs routing replay or a sequence-level ratio.",
+    "learn_from": [
+     {
+      "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (arXiv 2512.02556v1), section 3.1",
+      "url": "https://arxiv.org/html/2512.02556v1"
+     },
+     {
+      "title": "GLM-5: from Vibe Coding to Agentic Engineering, sections 3.2 and 4.1.2",
+      "url": "https://arxiv.org/html/2602.15763v2"
+     },
+     {
+      "title": "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention, sections 3.1-3.2",
+      "url": "https://arxiv.org/html/2506.13585v1"
+     }
+    ]
+   }
+  },
+  {
+   "action": "missing",
+   "node": "arch.objective.multi-token-prediction",
+   "summary": "Multi-token prediction (extra heads/modules trained to predict tokens t+2..t+k, reused as the speculative-decoding draft) is in the current recipe of all five labs, but the graph mentions it only inside status notes. sys.speculative-decoding has only the 2022-23 separate-draft-model sources.",
+   "replaced_by": "",
+   "still_used_by": "DeepSeek V3/V3.2/V4, Zhipu GLM-4.5 and GLM-5, Qwen3-Next and Qwen3.5, MiniMax M2/M2.5/M2.7 (Moonshot K2 not checked).",
+   "evidence": [
+    {
+     "claim": "GLM-4.5 adds an MoE layer as the MTP layer 'to support speculative decoding during inference'; MTP loss weight 0.3 for the first 15T tokens, then 0.1 (sec. 2.1, 2.4).",
+     "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2508.06471",
+     "tag": "fetched"
+    },
+    {
+     "claim": "GLM-5 shares parameters across 3 MTP layers in training; accept length 2.76 versus 2.55 for DeepSeek-V3.2 at 4 speculative steps; MTP also used in RL rollouts to cut tail latency (sec. 2.1, 3.6.2).",
+     "title": "GLM-5: from Vibe Coding to Agentic Engineering",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.15763v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MiniMax-M2 pretrains with one MTP module (weight 0.3 annealed to 0.1), expands to K=3 by weight copying in the decay phase; drafts are verified by the main model in one forward pass; in Forge the MTP modules are co-trained during RL with a top-K KL loss so acceptance stays high as the policy moves (sec. 2.3, 6.2.6).",
+     "title": "The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence (v2)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2605.26494v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Qwen3-Next lists Multi-Token Prediction as a highlight that 'boosts pretraining model performance and accelerates inference'; vLLM serving config uses 2 speculative tokens.",
+     "title": "Qwen/Qwen3-Next-80B-A3B-Instruct model card (Hugging Face)",
+     "year": 2025,
+     "url": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Qwen3.5 architecture: 'MTP: trained with multi-steps'; serving commands enable MTP speculative decoding.",
+     "title": "Qwen/Qwen3.5-397B-A17B model card (Hugging Face)",
+     "year": 2026,
+     "url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
+     "tag": "fetched"
+    }
+   ],
+   "new_node": {
+    "name": "Multi-token prediction and self-speculative drafting",
+    "definition": "Auxiliary modules (DeepSeek-V3 style: a small sequential block per extra depth sharing embedding and output head) trained to predict one or more tokens beyond the next, with a down-weighted loss; at inference the same modules propose draft tokens that the main model verifies in one forward pass, replacing a separate draft model.",
+    "parent": "arch.objective.autoregressive-next-token",
+    "prerequisites": [
+     "arch.objective.autoregressive-next-token",
+     "arch.embedding.token-embedding-unembedding",
+     "arch.transformer.decoder-block",
+     "sys.speculative-decoding"
+    ],
+    "competence_check": "You can add a depth-1 MTP module to a small transformer, report its effect on next-token loss, use it as a draft with the speculative-decoding acceptance rule, and measure mean accepted length and speed-up against a separate small draft model.",
+    "learn_from": [
+     {
+      "title": "DeepSeek-V3 Technical Report (MTP section)",
+      "url": "https://arxiv.org/html/2412.19437v2"
+     },
+     {
+      "title": "GLM-5: from Vibe Coding to Agentic Engineering, section 2.1",
+      "url": "https://arxiv.org/html/2602.15763v2"
+     }
+    ]
+   }
+  },
+  {
+   "action": "missing",
+   "node": "pt.on-policy-distillation",
+   "summary": "On-policy distillation (student samples, teacher scores every token, minimise reverse KL) has become a stage of its own: DeepSeek-V4 replaced its whole mixed RL stage with multi-teacher OPD, GLM-5 uses it across RL stages to stop forgetting, and Qwen3 builds its small models with it at a tenth of RL's GPU hours. pt.distillation's definition (training on teacher outputs) covers only the off-policy form.",
+   "replaced_by": "For merging specialists: DeepSeek-V4 replaced the mixed RL stage of V3.2 with OPD.",
+   "still_used_by": "Off-policy SFT distillation remains the cold-start/first phase (Qwen3, DeepSeek V3.2 specialist distillation).",
+   "evidence": [
+    {
+     "claim": "Post-training 'largely mirrored that of DeepSeek-V3.2' but 'the mixed Reinforcement Learning (RL) stage was entirely replaced by On-Policy Distillation (OPD)'; the unified student optimises reverse KL to each expert on student-sampled trajectories, with full-vocabulary logit distillation, from 'more than ten teacher models' (sec. 5.1).",
+     "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (HF papers mirror of arXiv 2606.19348)",
+     "year": 2026,
+     "url": "https://huggingface.co/papers/2606.19348.md",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Strong-to-weak distillation: off-policy phase on teacher outputs, then on-policy phase 'aligning its logits with those of a teacher model ... to minimize the KL divergence'; 1/10 of the GPU hours of the four-stage method (Table 21: 17,920 RL vs 1,800 OPD GPU-hours) (sec. 4.5).",
+     "title": "Qwen3 Technical Report",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2505.09388v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "On-policy cross-stage distillation: advantage replaced by a stop-gradient teacher/student log-ratio, teachers are final checkpoints of earlier stages, to counter 'cumulative degradation of previously acquired capabilities' (sec. 3.5).",
+     "title": "GLM-5: from Vibe Coding to Agentic Engineering",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.15763v2",
+     "tag": "fetched"
+    }
+   ],
+   "new_node": {
+    "name": "On-policy distillation (reverse-KL distillation on student samples)",
+    "definition": "The student generates trajectories; one or more teacher models score each generated token; the student minimises the reverse KL to the teacher on those tokens (equivalently, policy gradient with a per-token reward of teacher log-prob minus student log-prob). Dense per-token signal like SFT, on the student's own state distribution like RL.",
+    "parent": "pt.distillation",
+    "prerequisites": [
+     "pt.distillation",
+     "math.info.entropy-cross-entropy-kl",
+     "rl.grpo-critic-free"
+    ],
+    "competence_check": "You can distil a 7B reasoning teacher into a 1B student both by SFT on teacher samples and by on-policy reverse KL, compare accuracy per GPU-hour, and explain why reverse KL on student samples is mode-seeking and avoids the compounding-error problem of SFT.",
+    "learn_from": [
+     {
+      "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (HF papers mirror of arXiv 2606.19348), section 5.1",
+      "url": "https://huggingface.co/papers/2606.19348.md"
+     },
+     {
+      "title": "Qwen3 Technical Report, section 4.5",
+      "url": "https://arxiv.org/html/2505.09388v1"
+     }
+    ]
+   }
+  },
+  {
+   "action": "missing",
+   "node": "agents.interleaved-preserved-thinking",
+   "summary": "Reasoning interleaved with tool calls, and kept in context across tool turns instead of being stripped (R1's practice), is now the documented agent mode of DeepSeek V3.2/V4, GLM-5, MiniMax M2 and Kimi K2 Thinking; it changes both the harness (what goes back into context) and the RL rollout format. No node covers it; agents.tool-loop and agents.context-compaction-memory are adjacent.",
+   "replaced_by": "R1-style dropping of earlier reasoning at every new round (DeepSeek-R1 -> V3.2 -> V4).",
+   "still_used_by": "Reasoning still dropped at new user messages in general chat (V3.2, V4).",
+   "evidence": [
+    {
+     "claim": "Unlike R1, V3.2 discards historical reasoning 'only when a new user message is introduced'; tool-only messages keep it (sec. 3.2.1).",
+     "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (arXiv 2512.02556v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2512.02556v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "In tool-calling scenarios 'all reasoning content is fully preserved throughout the entire conversation', now also across user-message boundaries.",
+     "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (HF papers mirror of arXiv 2606.19348)",
+     "year": 2026,
+     "url": "https://huggingface.co/papers/2606.19348.md",
+     "tag": "fetched"
+    },
+    {
+     "claim": "GLM-5 has interleaved thinking (before every response and tool call), preserved thinking (all blocks kept across turns in coding agents), and turn-level toggling; footnotes credit Anthropic's Claude for introducing the first two (sec. 3.1).",
+     "title": "GLM-5: from Vibe Coding to Agentic Engineering",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.15763v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Sec. 7.1: stripping prior-turn reasoning forces the model to re-derive context each turn, causing 'cumulative state drift and degraded self-correction'; reports gains on deep search and SWE from keeping it. (The ablation sentence is ambiguously worded; Raschka's notes read it as removal hurting.)",
+     "title": "The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence (v2)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2605.26494v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "K2 Thinking: 'End-to-end trained to interleave chain-of-thought reasoning with function calls'; stable across 200-300 sequential tool calls.",
+     "title": "moonshotai/Kimi-K2-Thinking model card (Hugging Face)",
+     "year": 2025,
+     "url": "https://huggingface.co/moonshotai/Kimi-K2-Thinking",
+     "tag": "fetched"
+    }
+   ],
+   "new_node": {
+    "name": "Interleaved and preserved thinking in agent loops",
+    "definition": "The model reasons before each tool call and after each observation, and the harness keeps those reasoning blocks in the context for later turns instead of deleting them, so the plan and partial conclusions survive across many tool calls; trained end-to-end in RL rollouts in that format.",
+    "parent": "agents.tool-loop",
+    "prerequisites": [
+     "agents.tool-loop",
+     "lm.chain-of-thought",
+     "agents.context-compaction-memory"
+    ],
+    "competence_check": "You can run the same open reasoning model on a multi-step tool task with prior reasoning stripped versus preserved, measure success and token cost, and explain why preserved reasoning interacts with prompt caching and context limits.",
+    "learn_from": [
+     {
+      "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (arXiv 2512.02556v1), section 3.2.1",
+      "url": "https://arxiv.org/html/2512.02556v1"
+     },
+     {
+      "title": "GLM-5: from Vibe Coding to Agentic Engineering, section 3.1",
+      "url": "https://arxiv.org/html/2602.15763v2"
+     }
+    ]
+   }
+  },
+  {
+   "action": "contests",
+   "node": "arch.mixers.linear-time-hybrids",
+   "summary": "Evidence on both sides that the node's status_note lacks. For: Kimi Linear (Oct 2025) claims a KDA/MLA hybrid beats full MLA under an identical recipe; Qwen3-Next and Qwen3.5 are 3:1 Gated DeltaNet hybrids; MiniMax-M1 shipped a 7:1 lightning:softmax hybrid. Against: MiniMax, the first lab to ship a large linear-attention hybrid, reverted M2 to full attention citing multi-hop reasoning deficits at scale, precision sensitivity and immature infrastructure; DeepSeek and Zhipu chose learned sparse attention (DSA) instead. Kimi K2.5 itself did not adopt Kimi Linear. Balance: still contested; split now runs inside labs, not only across them.",
+   "evidence": [
+    {
+     "claim": "MiniMax-M1 (456B total / 45.9B active, 1M context): 'a transformer block with softmax attention follows every seven transnormer blocks'.",
+     "title": "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.13585v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "M2 reverted to full attention: the hybrid 'had clear deficits in complex, multi-hop reasoning tasks' at larger scale; linear attention is 'far more sensitive to numerical precision'; infrastructure 'much less mature'; they say they are 'always working on it'.",
+     "title": "Why Did MiniMax M2 End Up as a Full Attention Model? (MiniMax, 30 Oct 2025)",
+     "year": 2025,
+     "url": "https://huggingface.co/blog/MiniMax-AI/why-did-m2-end-up-as-a-full-attention-model",
+     "tag": "fetched"
+    },
+    {
+     "claim": "M2 uses full GQA attention in all layers; a sliding-window variant scored 72.0 vs 90.0 on RULER 128K CWE and 21.0 vs 32.5 on tau2-Bench telecom (Tables 2-3).",
+     "title": "The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence (v2)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2605.26494v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Kimi Linear (48B total / 3B active): KDA extends Gated DeltaNet; under 'an identical training recipe' it 'outperforms full MLA with a sizeable margin'; up to 75% less KV cache, up to 6x decoding throughput at 1M.",
+     "title": "Kimi Linear: An Expressive, Efficient Attention Architecture (abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2510.26692",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Qwen3-Next-80B-A3B: 48 layers as 12 x (3 x Gated DeltaNet + 1 x Gated Attention); base model beats Qwen3-32B-Base 'with 10% of the total training cost' and has 10x throughput above 32K context.",
+     "title": "Qwen/Qwen3-Next-80B-A3B-Instruct model card (Hugging Face)",
+     "year": 2025,
+     "url": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Kimi K2.5 is built on the Kimi K2 trillion-parameter MoE (not on Kimi Linear) (sec. 4.1).",
+     "title": "Kimi K2.5: Visual Agentic Intelligence",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.02276v1",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "pt.process-vs-outcome-supervision",
+   "summary": "Across all five labs' 2025-26 policy-RL recipes, no learned step-level PRM appears; where 'process reward' appears (MiniMax-M2, GLM-4.5) it means rule penalties for format and language mixing. Qwen's own PRM study finds PRMs drift toward judging the final answer. But DeepSeekMath-V2 shows outcome-only answer checking is insufficient for proofs and trains a whole-proof LLM verifier as the reward: the live alternative to PRMs is a generative verifier of the full solution, not step labels. Recommend recasting the node around 'answer-check vs whole-solution verifier', with step-PRMs as history plus test-time reranking.",
+   "still_used_by": "PRMs as test-time re-rankers (Snell et al.; DeepSeek-R1 says useful for reranking); Qwen released Qwen2.5-Math-PRM models.",
+   "evidence": [
+    {
+     "claim": "MC-estimated step labels 'typically yields inferior performance and generalization' versus LLM-as-judge or human labels; BoN evaluation inflated because PRMs tolerate right answers with flawed reasoning; many PRMs put their minimum score on the final-answer step, a drift 'from process verification toward outcome assessment'.",
+     "title": "The Lessons of Developing Process Reward Models in Mathematical Reasoning (abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.07301",
+     "tag": "fetched"
+    },
+    {
+     "claim": "'Correct answers don't guarantee correct reasoning'; for theorem proving final-answer rewards are inapplicable; trains an LLM verifier of proof rigour and uses it 'as the reward model', scaling verification compute to label new hard proofs; gold-level IMO 2025 and 118/120 Putnam 2024.",
+     "title": "DeepSeekMath-V2: Towards Self-Verifiable Mathematical Reasoning (abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2511.22570",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MiniMax-M2's composite reward r = alpha r_process + beta r_speed + r_perf, where r_process is dense penalties for language mixing and tool-format errors (sec. 6.1.5).",
+     "title": "The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence (v2)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2605.26494v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "GLM-4.5 agentic RL: 'process format penalty' gives zero reward for an invalid tool format (sec. 3.2).",
+     "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2508.06471",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MiniMax-M1 rewards: rule-based verifiers for maths/logic/code and generative reward models for general tasks; no PRM.",
+     "title": "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.13585v1",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "pt.learned-reward-models",
+   "summary": "For non-verifiable tasks the Chinese open recipes have moved from scalar Bradley-Terry heads to generative reward models that write a critique or rubric judgement, sometimes trained by RL themselves. Not a field-wide supersession (Llama 3 used scalar RMs; frontier closed labs undisclosed), but the node's status_note 'still used for general data' should say that the documented 2025-26 open recipes use generative RMs there.",
+   "replaced_by": "Generative / rubric reward models (see pt.llm-judges).",
+   "still_used_by": "Llama 3 (2024) scalar RM; not seen in any 2025-26 report from these five labs.",
+   "evidence": [
+    {
+     "claim": "DeepSeek-GRM: pointwise generative reward modelling trained with Self-Principled Critique Tuning via online RL; parallel sampling plus a meta RM for inference-time scaling; claims inference-time scaling can beat training-time scaling of the RM.",
+     "title": "Inference-Time Scaling for Generalist Reward Modeling (DeepSeek-GRM / SPCT; abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2504.02495",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-V4 uses rubric-guided RL data and a GRM to score trajectories, and applies 'RL optimization directly to the GRM itself', with the actor serving as GRM.",
+     "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (HF papers mirror of arXiv 2606.19348)",
+     "year": 2026,
+     "url": "https://huggingface.co/papers/2606.19348.md",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MiniMax-M1 uses generative reward models (five-grade scale with reference; pairwise -1/0/1 without) for general tasks, with explicit length-bias mitigation (sec. 4.2).",
+     "title": "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.13585v1",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "rl.kl-regularised-rl",
+   "summary": "The KL-to-reference anchor of the RLHF objective is now dropped by most published reasoning-RL recipes from these labs: GLM-4.5 and GLM-5 remove it, CISPO has none, and DeepSeek-V3.2 keeps it only after fixing the K3 estimator, noting maths may need weak or no KL. Kimi K2.5 keeps a squared log-ratio penalty to the old policy (trust region, not a reference anchor). The objective stays a foundation (DPO derivation), but the node's implication that reasoning RL is KL-regularised to a reference is outdated for these recipes.",
+   "still_used_by": "DeepSeek-V3.2 (unbiased KL estimate, domain-dependent strength); DPO-style preference optimisation.",
+   "evidence": [
+    {
+     "claim": "GLM-4.5 reasoning RL 'is built on GRPO with the KL loss term removed' (sec. 3.2).",
+     "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2508.06471",
+     "tag": "fetched"
+    },
+    {
+     "claim": "GLM-5 reasoning RL: GRPO + IcePop masking, KL term removed, eps_low 0.2 / eps_high 0.28 (sec. 3.2).",
+     "title": "GLM-5: from Vibe Coding to Agentic Engineering",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.15763v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "'There is no KL penalty term in CISPO' (sec. 3.1).",
+     "title": "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.13585v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "V3.2 corrects the K3 KL estimator with an importance ratio because it gives 'disproportionately large, unbounded weights'; notes maths may benefit from a weak KL or none (sec. 3.1).",
+     "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (arXiv 2512.02556v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2512.02556v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "K2.5 objective: group-mean baseline with a squared log-ratio penalty of coefficient tau, builds on k1.5 (sec. 4.4.2).",
+     "title": "Kimi K2.5: Visual Agentic Intelligence",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.02276v1",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "agents.multi-agent-orchestration",
+   "summary": "Kimi K2.5 trains the orchestrator itself with RL (PARL) over frozen sub-agents and reports large gains on breadth-first search, which strengthens the 'helps on breadth-first work' side and adds a trained (not prompted) variant the node does not mention. Evidence remains on search tasks only, self-reported.",
+   "evidence": [
+    {
+     "claim": "PARL: a trainable orchestrator with frozen sub-agents (frozen because of credit-assignment ambiguity); reward r = l1 r_parallel + l2 r_finish + r_perf with l1, l2 annealed to 0 to avoid 'serial collapse' and 'spurious parallelism'; BrowseComp 60.6 -> 78.4, WideSearch item-F1 72.7 -> 79.0, 3-4.5x faster to target (sec. 3, 5.2).",
+     "title": "Kimi K2.5: Visual Agentic Intelligence",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.02276v1",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "opt.lr-schedules-warmup",
+   "summary": "The status_note says practice has converged on warmup-stable-decay. Zhipu's GLM-4.5 deliberately chose cosine decay because WSD-trained models underfit in their tests. One lab; Kimi K2 and DeepSeek-V4 do use WSD-like schedules. Soften 'converged' to 'most'.",
+   "evidence": [
+    {
+     "claim": "GLM-4.5 uses cosine decay instead of warmup-stable-decay 'because WSD-trained models underfit in early tests' (sec. 2.4).",
+     "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2508.06471",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "rl.grpo-critic-free",
+   "summary": "All five labs' 2025-26 reasoning RL is critic-free group-baseline policy gradient, so the node stays current. The variants now in use go beyond DAPO/k1.5 and should be named: GSPO (Qwen3, sequence-level ratio), CISPO (MiniMax M1 and M2, clipped IS weights with stop-gradient), GRPO + IcePop (GLM-5), GRPO with V3.2's corrections (DeepSeek V3.2 and V4 specialists), the k1.5-derived log-ratio objective (Kimi K2.5).",
+   "evidence": [
+    {
+     "claim": "GSPO reports better training efficiency and performance than GRPO and underlies 'remarkable improvements in the latest Qwen3 models'.",
+     "title": "Group Sequence Policy Optimization (GSPO; abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.18071",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CISPO clips the importance-sampling weight rather than dropping token updates, because PPO/GRPO clipping removed rare reflective tokens ('However', 'Recheck', 'Wait'); matches DAPO with 50% of the steps on Qwen2.5-32B (sec. 3.1).",
+     "title": "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.13585v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MiniMax-M2 keeps CISPO, IS ratio clipped to [0, 1+eps_high], advantage = reward-to-go minus a trajectory baseline (sec. 6.1).",
+     "title": "The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence (v2)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2605.26494v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-V4 specialist training: 'we implemented the Group Relative Policy Optimization (GRPO) algorithm, maintaining hyper-parameters closely aligned with our prior research' (sec. 5.1.1).",
+     "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (HF papers mirror of arXiv 2606.19348)",
+     "year": 2026,
+     "url": "https://huggingface.co/papers/2606.19348.md",
+     "tag": "fetched"
+    },
+    {
+     "claim": "GLM-5 reasoning RL: GRPO + IcePop, fully on-policy, group size 32 (sec. 3.2).",
+     "title": "GLM-5: from Vibe Coding to Agentic Engineering",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.15763v2",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "rl.value-functions-td",
+   "summary": "Strengthens the 'dropped for LLM RL' side: none of the five labs' 2025-26 reports uses a learned critic for policy RL (group or trajectory baselines only). Node is contested for other reasons (AlphaProof, agentic credit assignment), so leave status, add evidence.",
+   "evidence": [
+    {
+     "claim": "MiniMax-M2 advantage: reward-to-go minus a trajectory-level baseline (Eq. 4), no value network.",
+     "title": "The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence (v2)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2605.26494v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Kimi K2.5 RL uses a group-mean baseline (Eq. 1).",
+     "title": "Kimi K2.5: Visual Agentic Intelligence",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.02276v1",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "pt.distillation",
+   "summary": "Specialist-then-distil is the consolidation step at DeepSeek (V3.2) and Zhipu (GLM-4.5 expert model iteration); add as current sources. See the new pt.on-policy-distillation proposal for the on-policy form.",
+   "evidence": [
+    {
+     "claim": "Six domain specialists (maths, programming, logic, general agent, agentic coding, search) fine-tuned from the V3.2 base, their outputs train the final checkpoint; distilled model trails specialists slightly and RL closes the gap (sec. 3).",
+     "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (arXiv 2512.02556v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2512.02556v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Expert training (reasoning, agent, chat experts), then unified training that self-distils them into one hybrid-reasoning model; RL outputs replace cold-start SFT data iteratively (sec. 3.1, 3.3.2).",
+     "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2508.06471",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "inf.long-cot-thinking-budgets",
+   "summary": "Current, with one nuance worth recording: Qwen dropped the one-model thinking/non-thinking switch in July 2025 (separate Instruct-2507 and Thinking-2507 models), then brought it back in Qwen3.5 (thinking by default, API toggle, Qwen3's /think soft switch no longer supported). DeepSeek-V4 trains distinct reasoning-effort modes with different length penalties; Kimi K2.5 trains budget control with 'Toggle'. The Qwen3 report alone is no longer the best source.",
+   "evidence": [
+    {
+     "claim": "Qwen3-235B-A22B-Instruct-2507 'supports only non-thinking mode and does not generate <think></think> blocks'.",
+     "title": "Qwen/Qwen3-235B-A22B-Instruct-2507 model card (Hugging Face)",
+     "year": 2025,
+     "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507",
+     "tag": "fetched"
+    },
+    {
+     "claim": "'Qwen3.5 models operate in thinking mode by default'; non-thinking via enable_thinking=False; 'does not officially support the soft switch of Qwen3, i.e., /think and /nothink'.",
+     "title": "Qwen/Qwen3.5-397B-A17B model card (Hugging Face)",
+     "year": 2026,
+     "url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-V4: 'we trained distinct specialist models under divergent RL configurations' with different length penalties and context windows per reasoning mode; Pro and Flash each support three modes (sec. 5.1.1).",
+     "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (HF papers mirror of arXiv 2606.19348)",
+     "year": 2026,
+     "url": "https://huggingface.co/papers/2606.19348.md",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Toggle alternates budget-limited and standard phases (budget = a percentile of correct-response lengths); on K2 Thinking it cut output tokens about 25-30% with little loss (sec. 4.4.2).",
+     "title": "Kimi K2.5: Visual Agentic Intelligence",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.02276v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Qwen team statement on stopping hybrid thinking (quoted by Nebius cookbook and press)",
+     "title": 2025,
+     "year": "https://docs.studio.nebius.com/cookbook/models/qwen3-235b-a22b-2507",
+     "url": "After talking with the community ... we decided to stop using hybrid thinking mode. Instead, we'll train Instruct and Thinking models separately.",
+     "tag": "snippet"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "opt.muon-orthogonalised-updates",
+   "summary": "Adoption list should include GLM-4.5 (Aug 2025, Muon for all parameters except embeddings, biases, norms) and Kimi K2.5 (MuonClip in pre-training and RL). Does not change the contested gain size.",
+   "evidence": [
+    {
+     "claim": "Muon for all parameters except word embeddings, biases and RMSNorm weights; 5 Newton-Schulz steps, momentum 0.95, update RMS scaled to 0.2 (sec. 2.4).",
+     "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2508.06471",
+     "tag": "fetched"
+    },
+    {
+     "claim": "K2.5 uses MuonClip with QK-Clip as in K2, and MuonClip to minimise its RL objective (sec. 4.4.2).",
+     "title": "Kimi K2.5: Visual Agentic Intelligence",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.02276v1",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "arch.attention.kv-compression-gqa-mla",
+   "summary": "Replace the secondary (Raschka) source for MiniMax with the primary M2 report, and add GLM-4.5/GLM-5 primary evidence: Zhipu itself moved GQA -> MLA between 4.5 and 5, needing Muon Split to make MLA match GQA-8.",
+   "evidence": [
+    {
+     "claim": "MiniMax-M2: full attention, 48 query heads and 8 KV heads (GQA) in all layers (sec. 2.1).",
+     "title": "The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence (v2)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2605.26494v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "GLM-4.5: GQA with 96 heads (2.5x the usual for hidden size 5120) and 8 KV heads, partial RoPE, QK-Norm (sec. 2.1).",
+     "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2508.06471",
+     "tag": "fetched"
+    },
+    {
+     "claim": "GLM-5: MLA 'matches the effectiveness of GQA but offers superior GPU memory savings'; with Muon, plain MLA lagged GQA-8 until per-head Muon Split (sec. 2.1).",
+     "title": "GLM-5: from Vibe Coding to Agentic Engineering",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.15763v2",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "arch.attention.sparse-windowed-attention",
+   "summary": "Add primary sources for DSA (V3.2) and its adoption by GLM-5 (now cited only via Raschka), plus MiniMax's negative SWA result, which qualifies the node's claim that sliding windows are a production default: converting a full-attention model to SWA hurt long-context and agent scores.",
+   "evidence": [
+    {
+     "claim": "DSA: lightning indexer (few ReLU heads, FP8) scores keys, top-k = 2,048 entries attended; introduced by continued pre-training of V3.1-Terminus: 1,000-step dense warm-up training only the indexer by KL to main attention (2.1B tokens), then 943.7B tokens sparse (sec. 2.1).",
+     "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (arXiv 2512.02556v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2512.02556v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "GLM-5 adopts DSA via a 1,000-step indexer warm-up plus 20B-token sparse adaptation; DSA 'reduces the attention computation by roughly 1.5-2x for long sequences' (sec. 2.1.1).",
+     "title": "GLM-5: from Vibe Coding to Agentic Engineering",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.15763v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MiniMax-M2 SWA ablation: RULER 128K CWE 72.0 vs 90.0 for full attention; tau2-Bench telecom 21.0 vs 32.5 (Tables 2-3).",
+     "title": "The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence (v2)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2605.26494v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "An attempt to convert to hybrid SWA during CPT 'dropped as context grew', 'unacceptable in agentic scenarios'.",
+     "title": "Why Did MiniMax M2 End Up as a Full Attention Model? (MiniMax, 30 Oct 2025)",
+     "year": 2025,
+     "url": "https://huggingface.co/blog/MiniMax-AI/why-did-m2-end-up-as-a-full-attention-model",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "arch.stability.attention-logit-control",
+   "summary": "Add the Qwen gated-attention mechanism (head-wise sigmoid gate on the attention output, which mitigates attention sinks and tolerates larger learning rates) now in Qwen3-Next and Qwen3.5, and QK-Norm confirmations from GLM-4.5 and MiniMax-M2. Suggest extending the definition's list of fixes with output gating.",
+   "evidence": [
+    {
+     "claim": "A head-specific sigmoid gate after SDPA improves stability, tolerates larger learning rates and mitigates attention sink; tested over 30 variants of 15B MoE and 1.7B dense models on 3.5T tokens.",
+     "title": "Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free (abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2505.06708",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Qwen3-Next layout uses Gated Attention layers and 'zero-centered, weight-decayed layernorm' among its stability optimisations.",
+     "title": "Qwen/Qwen3-Next-80B-A3B-Instruct model card (Hugging Face)",
+     "year": 2025,
+     "url": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
+     "tag": "fetched"
+    },
+    {
+     "claim": "GLM-4.5 uses QK-Norm 'to stabilize the range of attention logits' (sec. 2.1).",
+     "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2508.06471",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "sys.speculative-decoding",
+   "summary": "Current; the drafts in today's open frontier serving are MTP modules of the model itself rather than separate draft models. Add GLM-5/MiniMax-M2 numbers; see arch.objective.multi-token-prediction proposal.",
+   "evidence": [
+    {
+     "claim": "Accept length 2.76 (GLM-5) vs 2.55 (DeepSeek-V3.2) with 4 speculative steps (Table 2).",
+     "title": "GLM-5: from Vibe Coding to Agentic Engineering",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.15763v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Draft tokens from 3 MTP modules 'are verified by the main model in a single forward pass' (sec. 2.3).",
+     "title": "The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence (v2)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2605.26494v2",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "sys.quantisation-block-scaling",
+   "summary": "Add Kimi K2 Thinking as a second lab shipping QAT'd low-bit MoE weights (INT4 weight-only, not a block-float format), and GLM-4.5's FP8 rollouts in RL.",
+   "evidence": [
+    {
+     "claim": "'Quantization-Aware Training (QAT) is employed in post-training stage to achieve lossless 2x speed-up in low-latency mode'; INT4 weight-only on MoE components.",
+     "title": "moonshotai/Kimi-K2-Thinking model card (Hugging Face)",
+     "year": 2025,
+     "url": "https://huggingface.co/moonshotai/Kimi-K2-Thinking",
+     "tag": "fetched"
+    },
+    {
+     "claim": "slime: training in BF16, rollouts with block-wise FP8 quantisation reapplied at each policy update (sec. 3.5).",
+     "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2508.06471",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "pt.rl-environments",
+   "summary": "The 'largely unpublished' note is now too strong for open labs: DeepSeek, MiniMax and Zhipu publish environment counts, construction pipelines and infrastructure.",
+   "evidence": [
+    {
+     "claim": "Agentic RL data: 24,667 code-agent, 50,275 search, 4,417 general-agent tasks over 1,827 synthesised environments, 5,908 code-interpreter: 'over 1,800 distinct environments and 85,000 complex prompts' (sec. 3.2.3, Table 1).",
+     "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (arXiv 2512.02556v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2512.02556v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Runnable Docker environments built from merged GitHub PRs with tests, extended by bug injection, commit merging, test writing and code review across 10+ languages.",
+     "title": "The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence (v2)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2605.26494v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DSec sandbox platform 'manages hundreds of thousands of concurrent sandbox instances'.",
+     "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (HF papers mirror of arXiv 2606.19348)",
+     "year": 2026,
+     "url": "https://huggingface.co/papers/2606.19348.md",
+     "tag": "fetched"
+    },
+    {
+     "claim": "'Reinforcement learning scaled across million-agent environments'; 'asynchronous RL frameworks supporting massive-scale agent scaffolds and environment orchestration'.",
+     "title": "Qwen/Qwen3.5-397B-A17B model card (Hugging Face)",
+     "year": 2026,
+     "url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "agents.rollout-infrastructure",
+   "summary": "Add published designs: Zhipu's slime (colocated synchronous for reasoning, disaggregated asynchronous for agents) and MiniMax's Forge (asynchronous data pool, windowed-FIFO scheduling, prefix-tree merging).",
+   "evidence": [
+    {
+     "claim": "slime: Megatron training, SGLang rollouts, shared buffer; synchronous colocated for reasoning/general RL, disaggregated asynchronous for agentic tasks; Docker runtime (sec. 3.5).",
+     "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2508.06471",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Forge: data pool 'asynchronously collects rollout data, fully decoupling the generation and training pipelines'; windowed FIFO (W = 0.3N); prefix-tree merging 'mathematically equivalent to independent-sample training' with up to 40x training speed-up (sec. 6.2).",
+     "title": "The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence (v2)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2605.26494v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "GLM-5: training and inference engines on separate GPUs coordinated by a Multi-Task Rollout Orchestrator; token-ID-preserving gateway (sec. 3.3, 4.1).",
+     "title": "GLM-5: from Vibe Coding to Agentic Engineering",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.15763v2",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "pt.rl-compute-scaling",
+   "summary": "Primary data points on RL's share of compute from open labs.",
+   "evidence": [
+    {
+     "claim": "Post-training budget exceeds 10% of pre-training cost; gains correlate with the growing RL budget (Introduction, sec. 4.1).",
+     "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (arXiv 2512.02556v1)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2512.02556v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Full RL run on 512 H800s in three weeks, rental cost $534,700 (abstract).",
+     "title": "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.13585v1",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "pt.llm-judges",
+   "summary": "Generative judges are now a trained reward component at DeepSeek and MiniMax; add as sources.",
+   "evidence": [
+    {
+     "claim": "DeepSeek-GRM: generative pointwise reward model generating principles and critiques, trained by online RL (SPCT).",
+     "title": "Inference-Time Scaling for Generalist Reward Modeling (DeepSeek-GRM / SPCT; abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2504.02495",
+     "tag": "fetched"
+    },
+    {
+     "claim": "V4 scores trajectories with a rubric-guided GRM that is itself optimised by RL (sec. 5.1.1).",
+     "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (HF papers mirror of arXiv 2606.19348)",
+     "year": 2026,
+     "url": "https://huggingface.co/papers/2606.19348.md",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeekMath-V2 uses a trained LLM proof verifier as the reward model.",
+     "title": "DeepSeekMath-V2: Towards Self-Verifiable Mathematical Reasoning (abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2511.22570",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "formal.lean-verification",
+   "summary": "Add DeepSeek-Prover-V2 as a current open recipe (Lean 4, subgoal decomposition by a general model, RL), complementing AlphaProof. Note DeepSeekMath-V2 shows the informal route (LLM verifier) reaching IMO gold too, so Lean is not the only verifier for olympiad maths.",
+   "evidence": [
+    {
+     "claim": "Lean 4 prover; cold start from a recursive subgoal-decomposition pipeline powered by DeepSeek-V3, then RL; 88.9% MiniF2F-test, 49/658 PutnamBench.",
+     "title": "DeepSeek-Prover-V2: Advancing Formal Mathematical Reasoning via RL for Subgoal Decomposition (abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2504.21801",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Informal self-verified proofs reach gold-level IMO 2025 and 118/120 Putnam 2024 without a formal checker.",
+     "title": "DeepSeekMath-V2: Towards Self-Verifiable Mathematical Reasoning (abstract)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2511.22570",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "pt.rlhf-ppo",
+   "summary": "Supports the existing 'declining' status: none of the five labs' 2025-26 reports uses PPO with a learned critic; all use critic-free group or trajectory baselines (see rl.grpo-critic-free). No proposal to remove; the node is kept for defining the objective.",
+   "evidence": [
+    {
+     "claim": "CISPO replaces PPO/GRPO token clipping; no KL, no critic (sec. 3.1).",
+     "title": "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.13585v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "GLM-5 reasoning and agentic RL both use group-wise baselines (sec. 3.2, 4.1).",
+     "title": "GLM-5: from Vibe Coding to Agentic Engineering",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.15763v2",
+     "tag": "fetched"
+    }
+   ]
+  }
+ ]
+}

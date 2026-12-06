@@ -120,7 +120,7 @@
    "competence_check": "You can compute the time to move 80 GB at 3.3 TB/s and at 50 GB/s, and say for a 1 KB message with 7 microseconds of latency which term dominates.",
    "learn_from": [
     {
-     "title": "Dive into Deep Learning 13.2.1.1 Bandwidth and Latency",
+     "title": "Dive into Deep Learning, Hardware: The Memory Hierarchy, Bandwidth and Latency",
      "url": "https://d2l.ai/chapter_computational-performance/hardware.html"
     },
     {
@@ -228,7 +228,7 @@
    "competence_check": "You can add 1011 and 0110 by hand, showing each carry, and check the result in decimal.",
    "learn_from": [
     {
-     "title": "Dive into Systems 4.4.1 Addition",
+     "title": "Dive into Systems ch. 4, Binary Integer Arithmetic: Addition",
      "url": "https://diveintosystems.org/book/C4-Binary/arithmetic_addition.html"
     },
     {
@@ -269,7 +269,7 @@
      "url": "https://www.youtube.com/watch?v=1I5ZMmrOfnA"
     },
     {
-     "title": "Dive into Systems 5.4.1 Arithmetic and Logic Circuits",
+     "title": "Dive into Systems ch. 5, Circuits: Arithmetic and Logic Circuits",
      "url": "https://diveintosystems.org/book/C5-Arch/arithlogiccircs.html"
     },
     {
@@ -299,7 +299,7 @@
    "competence_check": "You can multiply 1101 by 101 by hand as shifted additions and count how many adders a 4x4-bit multiplier needs.",
    "learn_from": [
     {
-     "title": "Dive into Systems 4.4.3 Multiplication and Division",
+     "title": "Dive into Systems ch. 4, Binary Integer Arithmetic: Multiplication and Division",
      "url": "https://diveintosystems.org/book/C4-Binary/arithmetic_mult_div.html"
     }
    ],
@@ -336,7 +336,7 @@
      "url": "https://www.youtube.com/watch?v=fpnE6UAfbtU"
     },
     {
-     "title": "Dive into Systems 5.4.3 Storage Circuits",
+     "title": "Dive into Systems ch. 5, Circuits: Storage Circuits",
      "url": "https://diveintosystems.org/book/C5-Arch/storagecircs.html"
     },
     {
@@ -377,7 +377,7 @@
      "url": "https://en.wikipedia.org/wiki/Multiply%E2%80%93accumulate_operation"
     },
     {
-     "title": "Dive into Deep Learning 13.2.3.2 Tensor Cores and Number Formats",
+     "title": "Dive into Deep Learning, Hardware: The GPU, Tensor Cores and Number Formats",
      "url": "https://d2l.ai/chapter_computational-performance/hardware.html"
     }
    ],
@@ -552,7 +552,7 @@
      "url": "https://en.wikipedia.org/wiki/Dynamic_frequency_scaling"
     },
     {
-     "title": "Dive into Deep Learning 13.2.2.3 Energy per Operation",
+     "title": "Dive into Deep Learning, Hardware: Compute and Memory Bandwidth, Energy per Operation",
      "url": "https://d2l.ai/chapter_computational-performance/hardware.html"
     }
    ],
@@ -1266,7 +1266,7 @@
      "url": "https://en.algorithmica.org/hpc/external-memory/hierarchy/"
     },
     {
-     "title": "Dive into Deep Learning 13.2.1 The Memory Hierarchy",
+     "title": "Dive into Deep Learning, Hardware: The Memory Hierarchy",
      "url": "https://d2l.ai/chapter_computational-performance/hardware.html"
     }
    ],
@@ -1322,7 +1322,7 @@
    "competence_check": "You can give the position of element (2, 3) in a 4x5 matrix and list the positions touched when reading column 1.",
    "learn_from": [
     {
-     "title": "Dive into Systems 2.5.2 Two-Dimensional Arrays",
+     "title": "Dive into Systems 2.5 Arrays in C (two-dimensional arrays)",
      "url": "https://diveintosystems.org/book/C2-C_depth/arrays.html"
     },
     {
@@ -1918,7 +1918,7 @@
      "url": "https://linuxcommand.org/lc3_lts0090.php"
     },
     {
-     "title": "Dive into Systems Appendix 2: File Permissions",
+     "title": "Dive into Systems 17.7 Viewing and Changing File Permissions",
      "url": "https://diveintosystems.org/book/Appendix2/chmod.html"
     }
    ],
@@ -2080,7 +2080,7 @@
      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf"
     },
     {
-     "title": "Dive into Systems Appendix 2: I/O Redirection",
+     "title": "Dive into Systems 17.12 I/O Redirection",
      "url": "https://diveintosystems.org/book/Appendix2/ioredirect.html"
     }
    ],
@@ -2117,7 +2117,7 @@
      "url": "https://beej.us/guide/bgipc/html/split/pipes.html"
     },
     {
-     "title": "Dive into Systems Appendix 2: Pipes",
+     "title": "Dive into Systems 17.13 Pipes",
      "url": "https://diveintosystems.org/book/Appendix2/pipe.html"
     }
    ],
@@ -2154,7 +2154,7 @@
      "url": "https://missing.csail.mit.edu/2020/course-shell/"
     },
     {
-     "title": "Dive into Systems Appendix 2: Unix Command Line and File System",
+     "title": "Dive into Systems 17.1 Unix Command Line and the Unix File System",
      "url": "https://diveintosystems.org/book/Appendix2/cmdln_basics.html"
     }
    ],
@@ -2376,7 +2376,7 @@
      "url": "https://pdos.csail.mit.edu/6.824/papers/mapreduce.pdf"
     },
     {
-     "title": "Dive into Systems 15.1 Heterogeneous Computing: GPUs",
+     "title": "Dive into Systems 15.1 Heterogeneous Computing: Hardware Accelerators, GPGPU Computing, and CUDA",
      "url": "https://diveintosystems.org/book/C15-Parallel/gpu.html"
     }
    ],
@@ -2494,7 +2494,7 @@
      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf"
     },
     {
-     "title": "Dive into Systems 14.3.1 Mutual Exclusion",
+     "title": "Dive into Systems ch. 14, Synchronizing Threads: Mutual Exclusion",
      "url": "https://diveintosystems.org/book/C14-SharedMemory/mutex.html"
     }
    ],

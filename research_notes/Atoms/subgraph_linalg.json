@@ -1,0 +1,4007 @@
+{
+ "area": "linalg",
+ "expands": [
+  "math.linalg.matrix-multiplication",
+  "math.linalg.norms-projections",
+  "math.linalg.vectors-dot-product",
+  "math.complex.rotations-sinusoids",
+  "math.signals.linear-recurrences-state-space"
+ ],
+ "nodes": [
+  {
+   "id": "math.linalg.index-notation-and-sums",
+   "name": "Subscripts and the summation sign",
+   "kind": "atom",
+   "definition": "A subscript names one item of a list (x_3 is the third number of x; A_23 is row 2, column 3 of a table). The sign Σ means 'add up the expression for every value of the index'.",
+   "necessity": "Every formula in the five leaves is written this way: the dot product is Σ a_i b_i, a matrix product is C_ik = Σ_j A_ij B_jk, the unrolled recurrence is Σ_k a^k b x_{t-k}. Without reading subscripts and Σ you cannot do the dot-product, matrix-product, einsum or unrolling checks from their definitions.",
+   "used_in": [
+    {
+     "claim": "The sinusoidal position encoding is defined with two subscripts, PE(pos, 2i) = sin(pos / 10000^(2i/d_model)); reading it requires index notation.",
+     "title": "Attention Is All You Need (Vaswani et al.)",
+     "year": 2017,
+     "url": "https://arxiv.org/html/1706.03762v7",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can expand Σ_{i=1..4} a_i b_i into its four terms and evaluate it for two given lists, and read entry A_23 from a 3-by-4 table.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: Sigma Notation",
+     "url": "https://www.mathsisfun.com/algebra/sigma-notation.html"
+    },
+    {
+     "title": "Khan Academy: Summation notation (video)",
+     "url": "https://www.khanacademy.org/math/ap-calculus-ab/ab-integration-new/ab-6-3/v/sigma-notation-sum"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.algebra.distributive-law",
+   "name": "Distributive law and expanding a product of sums",
+   "kind": "atom",
+   "definition": "a(b + c) = ab + ac, and so (a + b)(c + d) = ac + ad + bc + bd: each term of one bracket multiplies each term of the other.",
+   "necessity": "Needed to multiply two complex numbers (a+bi)(c+di), to show (10q)·k = 10(q·k) and q·(k1+k2) = q·k1 + q·k2, and to unroll h_t = a(a h_{t-2} + b x_{t-1}) + b x_t. None of those checks can be done without expanding brackets.",
+   "used_in": [
+    {
+     "claim": "chain: distributive law -> complex multiplication -> multiplying adds angles -> math.complex.rotations-sinusoids; distributive law -> dot-product properties -> math.linalg.vectors-dot-product; distributive law -> unrolling a recurrence -> math.signals.linear-recurrences-state-space",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can expand 3(x + 2) and (a + b)(c + d) into separate terms and confirm each expansion by plugging in numbers.",
+   "learn_from": [
+    {
+     "title": "Khan Academy 6th grade: The distributive property (video)",
+     "url": "https://www.khanacademy.org/math/cc-sixth-grade-math/cc-6th-expressions-and-variables/cc-6th-distributive-property/v/the-distributive-property"
+    },
+    {
+     "title": "Math is Fun: Expanding",
+     "url": "https://www.mathsisfun.com/algebra/expanding.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.geometry.pythagorean-theorem",
+   "name": "Pythagorean theorem",
+   "kind": "atom",
+   "definition": "In a right-angled triangle the square of the longest side equals the sum of the squares of the other two: c² = a² + b².",
+   "necessity": "The length of a vector is defined by it (length of (3,4) is √(3²+4²)), so the norm, cosine-similarity and modulus checks all rest on it; the Cauchy-Schwarz proof uses it for the split 'part along b plus part across b'.",
+   "used_in": [
+    {
+     "claim": "chain: Pythagorean theorem -> Euclidean length -> math.linalg.norms-projections (RMSNorm, gradient clipping, unit-norm decoder columns)",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can find the longest side of a triangle with short sides 3 and 4, and the diagonal of a 1-by-2 rectangle (√5 ≈ 2.24).",
+   "learn_from": [
+    {
+     "title": "Khan Academy 8th grade: Pythagorean theorem (lesson group)",
+     "url": "https://www.khanacademy.org/math/cc-eighth-grade-math/cc-8th-geometry/cc-8th-pythagorean-theorem"
+    },
+    {
+     "title": "Math is Fun: Pythagoras' Theorem",
+     "url": "https://www.mathsisfun.com/pythagoras.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.geometry.circumference-and-pi",
+   "name": "Circumference and π",
+   "kind": "atom",
+   "definition": "The distance around any circle is π ≈ 3.14 times its diameter, i.e. 2π ≈ 6.28 times its radius.",
+   "necessity": "Radians measure an angle by arc length, and one full turn is 2π radians because the circumference is 2π radii. The RoPE wavelength check ('2π/θ tokens per full rotation') has a 2π in it for this reason only.",
+   "used_in": [
+    {
+     "claim": "chain: circumference and π -> radians -> sinusoid wavelength 2π/θ -> math.complex.rotations-sinusoids (RoPE, YaRN)",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can compute the circumference of a circle of radius 2 (about 12.57) and say how many radius-lengths fit around any circle (about 6.28).",
+   "learn_from": [
+    {
+     "title": "Khan Academy 7th grade: Area and circumference of circles",
+     "url": "https://www.khanacademy.org/math/cc-seventh-grade-math/cc-7th-geometry/cc-7th-area-circumference"
+    },
+    {
+     "title": "Math is Fun: Circle",
+     "url": "https://www.mathsisfun.com/geometry/circle.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.vector-as-list",
+   "name": "A vector is an ordered list of numbers",
+   "kind": "atom",
+   "definition": "A vector is a list of numbers in a fixed order; the count of numbers is its dimension, and each position means one thing (a feature, a coordinate).",
+   "necessity": "Every check in all three linear-algebra leaves starts from 'given two vectors…'. Without knowing what a vector and its dimension are you cannot compute a dot product, a norm or a matrix product.",
+   "used_in": [
+    {
+     "claim": "Attention maps a query and a set of key-value pairs to an output, 'where the query, keys, values, and output are all vectors'.",
+     "title": "Attention Is All You Need (Vaswani et al.)",
+     "year": 2017,
+     "url": "https://arxiv.org/html/1706.03762v7",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can describe an object by four numbers written as a vector, state its dimension, and pick out its third component.",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown: Vectors (Essence of Linear Algebra, ch. 1)",
+     "url": "https://www.3blue1brown.com/lessons/vectors"
+    },
+    {
+     "title": "Boyd & Vandenberghe, VMLS §1.1 Vectors",
+     "url": "https://web.stanford.edu/~boyd/vmls/vmls.pdf"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.vector-as-arrow",
+   "name": "A vector as an arrow (direction and length)",
+   "kind": "atom",
+   "definition": "A 2-D or 3-D vector can be drawn as an arrow from the origin to the point with those coordinates; it then has a direction and a length.",
+   "necessity": "The vectors leaf asks you to explain what positive, zero and negative dot products mean geometrically; that explanation is about arrows and the angle between them, so it cannot be given from lists alone.",
+   "used_in": [
+    {
+     "claim": "The linear representation hypothesis says high-level concepts are represented linearly 'as directions in some representation space' — a direction is the arrow picture of a vector.",
+     "title": "The Linear Representation Hypothesis and the Geometry of Large Language Models (Park et al.), abstract",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2311.03658",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can draw (3, −2) as an arrow from the origin and read the components of an arrow drawn on grid paper.",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown: Vectors (Essence of Linear Algebra, ch. 1)",
+     "url": "https://www.3blue1brown.com/lessons/vectors"
+    },
+    {
+     "title": "Khan Academy: Vector intro for linear algebra (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/vectors-and-spaces/vectors/v/vector-introduction-linear-algebra"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.vector-addition-scaling",
+   "name": "Adding vectors and multiplying a vector by a number",
+   "kind": "atom",
+   "definition": "Vectors of the same dimension add entry by entry (arrows: tip to tail); multiplying by a number multiplies every entry (arrows: stretch, shrink or flip).",
+   "necessity": "The vectors leaf's definition is 'addition, scaling, dot product'. Projection (x − (x·r)r), steering (x + αv) and the state update A h + B x are all one addition and one scaling; none of their checks can be computed without it.",
+   "used_in": [
+    {
+     "claim": "'Activation addition' adds a difference-in-means vector to the residual-stream activations at a layer to induce refusal: one vector addition with a scaling.",
+     "title": "Refusal in Language Models Is Mediated by a Single Direction (Arditi et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2406.11717",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute 2a − 3b for two 3-D vectors by hand and draw a + b tip-to-tail for two 2-D arrows.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Adding vectors algebraically & graphically (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/vectors-and-spaces/vectors/v/adding-vectors"
+    },
+    {
+     "title": "Boyd & Vandenberghe, VMLS §1.2–1.3 Vector addition, scalar-vector multiplication",
+     "url": "https://web.stanford.edu/~boyd/vmls/vmls.pdf"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.linear-combinations",
+   "name": "Linear combinations (weighted sums of vectors)",
+   "kind": "atom",
+   "definition": "A linear combination scales several vectors by chosen weights and adds the results: w1·v1 + w2·v2 + … .",
+   "necessity": "A matrix-vector product is a linear combination of the matrix's columns, and the attention output is a weighted sum of value vectors; the matrix-product check ('multiply by hand') and the span/rank atoms cannot be understood without it.",
+   "used_in": [
+    {
+     "claim": "'The output is computed as a weighted sum of the values, where the weight assigned to each value is computed by a compatibility function of the query with the corresponding key.'",
+     "title": "Attention Is All You Need (Vaswani et al.)",
+     "year": 2017,
+     "url": "https://arxiv.org/html/1706.03762v7",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute 0.5·v1 + 0.3·v2 + 0.2·v3 for three given vectors, and find the weights that build (3, 5) out of (1, 1) and (1, 2).",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown: Linear combinations, span, and basis vectors (ch. 2)",
+     "url": "https://www.3blue1brown.com/lessons/span"
+    },
+    {
+     "title": "Khan Academy: Linear combinations and span (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/vectors-and-spaces/linear-combinations/v/linear-combinations-and-span"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.dot-product-computation",
+   "name": "Computing a dot product",
+   "kind": "atom",
+   "definition": "The dot product of two vectors of the same dimension is one number: multiply matching entries and add the products, a·b = Σ a_i b_i.",
+   "necessity": "It is the first verb of the vectors leaf's check ('compute dot products'), and the unit operation inside every matrix product, attention score, probe score and logit.",
+   "used_in": [
+    {
+     "claim": "Scaled dot-product attention: 'We compute the dot products of the query with all keys, divide each by √d_k, and apply a softmax'.",
+     "title": "Attention Is All You Need (Vaswani et al.)",
+     "year": 2017,
+     "url": "https://arxiv.org/html/1706.03762v7",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute a·b by hand for two 4-D vectors that include negative entries.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: Dot Product",
+     "url": "https://www.mathsisfun.com/algebra/vectors-dot-product.html"
+    },
+    {
+     "title": "Khan Academy: Vector dot product and vector length (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/vectors-and-spaces/dot-cross-products/v/vector-dot-product-and-vector-length"
+    },
+    {
+     "title": "Boyd & Vandenberghe, VMLS §1.4 Inner product",
+     "url": "https://web.stanford.edu/~boyd/vmls/vmls.pdf"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.dot-product-properties",
+   "name": "Dot product rules: order, scaling and sums",
+   "kind": "atom",
+   "definition": "a·b = b·a; (c·a)·b = c·(a·b); a·(b + c) = a·b + a·c. The dot product is linear in each argument.",
+   "necessity": "The vectors leaf (branch B3's check) asks you to show that scaling a query by 10 scales every attention logit by 10; the projection formula and the Cauchy-Schwarz proof are derived by these three rules.",
+   "used_in": [
+    {
+     "claim": "The logits are divided by √d_k because 'for large values of d_k, the dot products grow large in magnitude'; rescaling a vector rescales its dot products by the same factor.",
+     "title": "Attention Is All You Need (Vaswani et al.)",
+     "year": 2017,
+     "url": "https://arxiv.org/html/1706.03762v7",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can show with algebra and with numbers that (10q)·k = 10(q·k) and q·(k1 + k2) = q·k1 + q·k2.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Proving vector dot product properties (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/vectors-and-spaces/dot-cross-products/v/proving-vector-dot-product-properties"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.euclidean-length",
+   "name": "Length of a vector (Euclidean norm)",
+   "kind": "atom",
+   "definition": "The length ‖x‖ of a vector is the square root of the sum of its squared entries; equivalently ‖x‖² = x·x. In 2-D this is the Pythagorean theorem.",
+   "necessity": "The norms leaf is about 'length of a vector'; cosine similarity divides by two lengths. Neither leaf's check can be started without computing ‖x‖.",
+   "used_in": [
+    {
+     "claim": "In nGPT 'all vectors forming the embeddings, MLP, attention matrices and hidden states are unit norm normalized' — a statement about the Euclidean length of each vector.",
+     "title": "nGPT: Normalized Transformer with Representation Learning on the Hypersphere (Loshchilov et al.)",
+     "year": 2024,
+     "url": "https://ar5iv.labs.arxiv.org/html/2410.01131",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute ‖(3, 4)‖ = 5 and ‖(1, 2, 2)‖ = 3, and explain the 3-D case as the Pythagorean theorem used twice.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Vector dot product and vector length (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/vectors-and-spaces/dot-cross-products/v/vector-dot-product-and-vector-length"
+    },
+    {
+     "title": "Boyd & Vandenberghe, VMLS §3.1 Norm",
+     "url": "https://web.stanford.edu/~boyd/vmls/vmls.pdf"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.unit-vectors-normalisation",
+   "name": "Unit vectors and normalising",
+   "kind": "atom",
+   "definition": "A unit vector has length 1. Dividing a non-zero vector by its length gives the unit vector in the same direction (normalising).",
+   "necessity": "The norms leaf's check says 'normalise a vector'; the ablation formula x − (x·r̂)r̂ and cosine similarity only work as written when r̂ has length 1.",
+   "used_in": [
+    {
+     "claim": "The sparse autoencoder's decoder weights have 'columns of unit norm'; dictionary vectors are reset to unit norm during training.",
+     "title": "Towards Monosemanticity: Decomposing Language Models With Dictionary Learning (Anthropic)",
+     "year": 2023,
+     "url": "https://transformer-circuits.pub/2023/monosemantic-features/index.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The refusal direction r is used through 'its corresponding unit-norm vector r̂'.",
+     "title": "Refusal in Language Models Is Mediated by a Single Direction (Arditi et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2406.11717",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can normalise (3, 4) to (0.6, 0.8), verify its length is 1, and say what normalising changes (length) and keeps (direction).",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Unit vectors (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/matrix-transformations/lin-trans-examples/v/unit-vectors"
+    },
+    {
+     "title": "Boyd & Vandenberghe, VMLS §3.1 Norm (normalising) and §3.4 Angle",
+     "url": "https://web.stanford.edu/~boyd/vmls/vmls.pdf"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.trig.radians",
+   "name": "Angles in degrees and radians",
+   "kind": "atom",
+   "definition": "An angle can be measured in degrees (a full turn is 360°) or in radians, the arc length it cuts on a circle of radius 1 (a full turn is 2π ≈ 6.28).",
+   "necessity": "RoPE's angles m·θ are in radians, and the leaf's check 'wavelength in tokens = 2π/θ' is the number of steps of size θ radians that make one full turn. Without radians the 2π has no meaning.",
+   "used_in": [
+    {
+     "claim": "YaRN defines the wavelength of a RoPE dimension as λ_d = 2π/θ_d, 'the length of tokens needed in order for the RoPE embedding at dimension d to perform a full rotation (2π)'.",
+     "title": "YaRN: Efficient Context Window Extension of Large Language Models (Peng et al.)",
+     "year": 2023,
+     "url": "https://ar5iv.labs.arxiv.org/html/2309.00071",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can convert 90°, 180° and 45° to radians, and say how many steps of 0.1 radian make one full turn (about 63).",
+   "learn_from": [
+    {
+     "title": "Khan Academy Algebra 2: Intro to radians (video)",
+     "url": "https://www.khanacademy.org/math/algebra2/x2ec2f6f830c9fb89:trig/x2ec2f6f830c9fb89:radians/v/introduction-to-radians"
+    },
+    {
+     "title": "BetterExplained: Intuitive Guide to Angles, Degrees and Radians",
+     "url": "https://betterexplained.com/articles/intuitive-guide-to-angles-degrees-and-radians/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.trig.right-triangle-sine-cosine",
+   "name": "Sine and cosine in a right triangle",
+   "kind": "atom",
+   "definition": "For an angle in a right triangle, cosine = adjacent side ÷ longest side and sine = opposite side ÷ longest side. So a stick of length L tilted at angle θ casts a 'shadow' of length L·cos θ.",
+   "necessity": "The scalar projection (the amount of one vector along another) is exactly this shadow, ‖a‖cos θ; without the ratio definition the phrase 'component along a direction' in the projection checks has no meaning.",
+   "used_in": [
+    {
+     "claim": "chain: right-triangle sine and cosine -> unit-circle definition -> dot-product angle formula -> math.linalg.vectors-dot-product; -> scalar projection -> math.linalg.norms-projections",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can give sine and cosine of both acute angles of a 3-4-5 triangle, and use cos 60° = 0.5 to find the shadow of a 10-unit stick tilted at 60° (5 units).",
+   "learn_from": [
+    {
+     "title": "Khan Academy Geometry: Triangle similarity & the trigonometric ratios (video)",
+     "url": "https://www.khanacademy.org/math/geometry/hs-geo-trig/hs-geo-trig-ratios-intro/v/basic-trigonometry"
+    },
+    {
+     "title": "Math is Fun: Sine, Cosine, Tangent",
+     "url": "https://www.mathsisfun.com/sine-cosine-tangent.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.trig.unit-circle-sine-cosine",
+   "name": "Sine and cosine on the unit circle",
+   "kind": "atom",
+   "definition": "For any angle θ, the point reached by turning θ around a circle of radius 1 has coordinates (cos θ, sin θ). This extends sine and cosine to all angles, with signs, and gives cos² θ + sin² θ = 1.",
+   "necessity": "The dot-product angle formula needs cos θ for obtuse angles (negative dot products); the rotation matrix and e^{iθ} are written with cos θ and sin θ for arbitrary θ. The complex leaf's check ('write the 2-by-2 rotation matrix') is impossible without it.",
+   "used_in": [
+    {
+     "claim": "RoPE's rotation matrix for position m has entries cos mθ_i and ± sin mθ_i for each coordinate pair.",
+     "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al.)",
+     "year": 2021,
+     "url": "https://ar5iv.labs.arxiv.org/html/2104.09864",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can give (cos θ, sin θ) for θ = 0, π/2, π, 3π/2 and 2π/3 with the right signs, and explain why cos² θ + sin² θ = 1.",
+   "learn_from": [
+    {
+     "title": "Khan Academy Algebra 2: Unit circle definition of trig functions (video)",
+     "url": "https://www.khanacademy.org/math/algebra2/x2ec2f6f830c9fb89:trig/x2ec2f6f830c9fb89:unit-circle/v/unit-circle-definition-of-trig-functions-1"
+    },
+    {
+     "title": "3Blue1Brown: Trigonometry fundamentals (Lockdown math)",
+     "url": "https://www.3blue1brown.com/lessons/ldm-trigonometry"
+    },
+    {
+     "title": "Math is Fun: Unit Circle",
+     "url": "https://www.mathsisfun.com/geometry/unit-circle.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.trig.angle-addition-formulas",
+   "name": "Angle-addition formulas",
+   "kind": "atom",
+   "definition": "cos(a + b) = cos a cos b − sin a sin b and sin(a + b) = sin a cos b + cos a sin b.",
+   "necessity": "The complex leaf's check 'show that multiplying two complex numbers adds their angles' is a direct application: expand the product and recognise these two formulas. Rotation matrices composing as R(a)R(b) = R(a+b) is the same identity.",
+   "used_in": [
+    {
+     "claim": "Sinusoids were chosen because 'for any fixed offset k, PE_{pos+k} can be represented as a linear function of PE_pos' — the angle-addition formulas are that linear function.",
+     "title": "Attention Is All You Need (Vaswani et al.)",
+     "year": 2017,
+     "url": "https://arxiv.org/html/1706.03762v7",
+     "tag": "fetched"
+    },
+    {
+     "claim": "RoPE's relative-position property R_{n−m} = R_m^T R_n is the angle-addition identity for rotation matrices.",
+     "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al.)",
+     "year": 2021,
+     "url": "https://ar5iv.labs.arxiv.org/html/2104.09864",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can state both formulas and check them numerically for a = 30°, b = 60°.",
+   "learn_from": [
+    {
+     "title": "Math is Fun: Trigonometric Identities (angle sum and difference)",
+     "url": "https://www.mathsisfun.com/algebra/trigonometric-identities.html"
+    },
+    {
+     "title": "Khan Academy Precalculus: Trigonometry unit (angle addition identities lesson)",
+     "url": "https://www.khanacademy.org/math/precalculus/x9e81a4f98389efdf:trig"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.dot-product-angle-formula",
+   "name": "The dot product measures alignment: a·b = ‖a‖‖b‖cos θ",
+   "kind": "atom",
+   "definition": "The dot product equals the product of the two lengths and the cosine of the angle between the arrows. It is positive when they point the same way (angle under 90°), zero when perpendicular, negative when they point opposite ways.",
+   "necessity": "This is the second half of the vectors leaf's check: 'explain what a large positive, zero and negative value mean geometrically' and 'why a larger dot product means more attention'.",
+   "used_in": [
+    {
+     "claim": "nGPT normalises vectors so that 'matrix-vector multiplications [are] dot products representing cosine similarities bounded in [-1,1]'.",
+     "title": "nGPT: Normalized Transformer with Representation Learning on the Hypersphere (Loshchilov et al.)",
+     "year": 2024,
+     "url": "https://ar5iv.labs.arxiv.org/html/2410.01131",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can predict the sign of the dot product of two drawn 2-D arrows from the angle between them, confirm it by computing, and recover the 45° angle between (1, 0) and (1, 1).",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown: Dot products and duality (ch. 9)",
+     "url": "https://www.3blue1brown.com/lessons/dot-products"
+    },
+    {
+     "title": "Khan Academy: Defining the angle between vectors (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/vectors-and-spaces/dot-cross-products/v/defining-the-angle-between-vectors"
+    },
+    {
+     "title": "BetterExplained: Understanding the Dot Product",
+     "url": "https://betterexplained.com/articles/vector-calculus-understanding-the-dot-product/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.cosine-similarity",
+   "name": "Cosine similarity",
+   "kind": "atom",
+   "definition": "cos θ = a·b / (‖a‖‖b‖): the dot product after both vectors are normalised. It runs from −1 to 1 and ignores the lengths of the vectors.",
+   "necessity": "The vectors leaf's check says 'compute cosine similarity by hand' and (branch B4) 'explain why it ignores document length'; ranking documents against a query (B8) is this number.",
+   "used_in": [
+    {
+     "claim": "The paper plots the 'cosine similarity between last token residual stream activations and refusal direction' to show adversarial suffixes suppress that direction.",
+     "title": "Refusal in Language Models Is Mediated by a Single Direction (Arditi et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2406.11717",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Superposition relies on there being exponentially many 'almost orthogonal' vectors, defined by small cosine similarity.",
+     "title": "Toy Models of Superposition (Elhage et al.)",
+     "year": 2022,
+     "url": "https://transformer-circuits.pub/2022/toy_model/index.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the cosine similarity of (1, 2, 2) with (2, 4, 4) and of (1, 0) with (0, 3), explain why doubling a vector does not change it, and rank three document vectors against a query by it.",
+   "learn_from": [
+    {
+     "title": "Boyd & Vandenberghe, VMLS §3.4 Angle",
+     "url": "https://web.stanford.edu/~boyd/vmls/vmls.pdf"
+    },
+    {
+     "title": "Khan Academy: Defining the angle between vectors (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/vectors-and-spaces/dot-cross-products/v/defining-the-angle-between-vectors"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.orthogonality",
+   "name": "Orthogonal (perpendicular) vectors",
+   "kind": "atom",
+   "definition": "Two vectors are orthogonal when their dot product is zero: neither has any component along the other.",
+   "necessity": "The norms leaf's check 'verify the result has zero component along the removed direction' is an orthogonality test; the vectors leaf (branch B11) asks what a zero dot product means for a probe.",
+   "used_in": [
+    {
+     "claim": "'Although it's only possible to have n orthogonal vectors in an n-dimensional space, it's possible to have exp(n) many almost orthogonal vectors' — the starting point of superposition.",
+     "title": "Toy Models of Superposition (Elhage et al.)",
+     "year": 2022,
+     "url": "https://transformer-circuits.pub/2022/toy_model/index.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can test pairs of vectors for orthogonality, build a vector orthogonal to (2, 1), and say what a zero dot product between an activation and a probe direction means.",
+   "learn_from": [
+    {
+     "title": "MIT 18.06SC: Orthogonal Vectors and Subspaces",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/orthogonal-vectors-and-subspaces/"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.distance-between-vectors",
+   "name": "Distance between two vectors",
+   "kind": "atom",
+   "definition": "The distance between a and b is the length of their difference, ‖a − b‖.",
+   "necessity": "The norms leaf's definition includes distance, and its dependents measure reconstruction and quantisation error as ‖x − x̂‖; the relative-error check (branch B7) cannot be computed without it.",
+   "used_in": [
+    {
+     "claim": "The sparse autoencoder is trained with an 'L2 reconstruction' (MSE) loss, the squared distance between an activation and its reconstruction.",
+     "title": "Towards Monosemanticity: Decomposing Language Models With Dictionary Learning (Anthropic)",
+     "year": 2023,
+     "url": "https://transformer-circuits.pub/2023/monosemantic-features/index.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute ‖a − b‖ for two 3-D vectors and the squared error between a vector and its rounded copy.",
+   "learn_from": [
+    {
+     "title": "Boyd & Vandenberghe, VMLS §3.2 Distance",
+     "url": "https://web.stanford.edu/~boyd/vmls/vmls.pdf"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.l1-max-and-l0-norms",
+   "name": "Other ways to measure size: L1, max and the count of non-zeros",
+   "kind": "atom",
+   "definition": "L1 norm: sum of absolute values. Max norm: largest absolute value. 'L0': how many entries are non-zero. Each measures the size of a vector differently from the Euclidean (L2) norm.",
+   "necessity": "The norms leaf's definition says 'Euclidean and other norms' and branch B3's check asks for the max norm; sparse-autoencoder sparsity is an L1 or L0 quantity, so those dependents cannot be read without it.",
+   "used_in": [
+    {
+     "claim": "The autoencoder loss is 'L2 reconstruction + L1 on hidden layer activation'; the L1 penalty 'encourage[s] sparsity'.",
+     "title": "Towards Monosemanticity: Decomposing Language Models With Dictionary Learning (Anthropic)",
+     "year": 2023,
+     "url": "https://transformer-circuits.pub/2023/monosemantic-features/index.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the L1 norm (7), L2 norm (5), max norm (4) and number of non-zeros (2) of (3, −4, 0, 0), and say which of them a sparsity penalty uses.",
+   "learn_from": [
+    {
+     "title": "Deisenroth, Faisal & Ong, Mathematics for Machine Learning §3.1 Norms",
+     "url": "https://mml-book.github.io/book/mml-book.pdf"
+    },
+    {
+     "title": "Math is Fun: Absolute Value",
+     "url": "https://www.mathsisfun.com/numbers/absolute-value.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.rms-norm",
+   "name": "Root-mean-square (RMS) of a vector",
+   "kind": "atom",
+   "definition": "RMS(x) = √(mean of the squared entries) = ‖x‖ / √d. It is the typical size of one entry, so it does not grow just because the vector has more entries.",
+   "necessity": "Branch B3's check on the norms leaf asks for the RMS norm, and its dependent RMSNorm divides each vector by exactly this number.",
+   "used_in": [
+    {
+     "claim": "RMSNorm 'regularizes the summed inputs to a neuron in one layer according to root mean square (RMS)'.",
+     "title": "Root Mean Square Layer Normalization (Zhang & Sennrich), abstract",
+     "year": 2019,
+     "url": "https://arxiv.org/abs/1910.07467",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the RMS of (3, −4, 0, 0) (2.5), show it equals ‖x‖/√d, and rescale the vector so its RMS is 1.",
+   "learn_from": [
+    {
+     "title": "Boyd & Vandenberghe, VMLS §3.1 Norm (root-mean-square value)",
+     "url": "https://web.stanford.edu/~boyd/vmls/vmls.pdf"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.scalar-projection",
+   "name": "Component of a vector along a direction",
+   "kind": "atom",
+   "definition": "For a unit vector u, the number a·u is how far a reaches in the direction of u (its 'shadow' on the line of u), equal to ‖a‖cos θ.",
+   "necessity": "It is the meaning of 'a dot product with a unit vector' (vectors leaf, branch B9) and the first step of every projection in the norms leaf's check; a probe score and 'shift along a persona direction' are this number.",
+   "used_in": [
+    {
+     "claim": "Directional ablation 'zeroes out the component along r̂ for every residual stream activation'; that component is the scalar r̂·x.",
+     "title": "Refusal in Language Models Is Mediated by a Single Direction (Arditi et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2406.11717",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the component of (3, 4) along the direction of (1, 0) and along the direction of (1, 1) (normalising first), and describe each as a shadow length.",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown: Dot products and duality (ch. 9)",
+     "url": "https://www.3blue1brown.com/lessons/dot-products"
+    },
+    {
+     "title": "Khan Academy: Introduction to projections (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/matrix-transformations/lin-trans-examples/v/introduction-to-projections"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.projection-onto-vector",
+   "name": "Projecting a vector onto another vector",
+   "kind": "atom",
+   "definition": "The projection of a onto b is the vector along b closest to a: proj = (a·b / b·b)·b. For a unit vector u it is (a·u)u.",
+   "necessity": "The norms leaf's check says 'compute the projection of one vector onto another'.",
+   "used_in": [
+    {
+     "claim": "Directional ablation subtracts r̂ r̂ᵀ x, the projection of the activation x onto the unit direction r̂.",
+     "title": "Refusal in Language Models Is Mediated by a Single Direction (Arditi et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2406.11717",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can project (2, 3) onto (1, 1) and get (2.5, 2.5).",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Introduction to projections (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/matrix-transformations/lin-trans-examples/v/introduction-to-projections"
+    },
+    {
+     "title": "MIT 18.06SC: Projections onto Subspaces (first part: onto a line)",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/projections-onto-subspaces/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.projecting-out-a-direction",
+   "name": "Removing a direction (orthogonal decomposition)",
+   "kind": "atom",
+   "definition": "Any vector splits as a = (part along u) + (part orthogonal to u). Subtracting the projection, a − (a·u)u, leaves the part with zero component along u. The squared lengths add: ‖a‖² = ‖along‖² + ‖across‖².",
+   "necessity": "It is the norms leaf's check in branches B9 and B11 word for word: 'remove a given direction from a set of activation vectors by projection and verify the result has zero component along it'.",
+   "used_in": [
+    {
+     "claim": "Directional ablation: x′ ← x − r̂ r̂ᵀ x, applied to every residual-stream activation, removes refusal behaviour.",
+     "title": "Refusal in Language Models Is Mediated by a Single Direction (Arditi et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2406.11717",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can remove the direction (1, 1)/√2 from three given vectors, verify each result has zero dot product with it, and check ‖a‖² = ‖along‖² + ‖across‖² for one of them.",
+   "learn_from": [
+    {
+     "title": "Arditi et al. 2024, §2.4 Model interventions: Directional ablation",
+     "url": "https://arxiv.org/html/2406.11717"
+    },
+    {
+     "title": "Deisenroth, Faisal & Ong, Mathematics for Machine Learning §3.8 Orthogonal Projections",
+     "url": "https://mml-book.github.io/book/mml-book.pdf"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.cauchy-schwarz",
+   "name": "Cauchy-Schwarz inequality: |a·b| ≤ ‖a‖‖b‖",
+   "kind": "atom",
+   "definition": "A dot product can never be larger in size than the product of the two lengths, with equality only when the vectors are parallel. Equivalently, cosine similarity always lies between −1 and 1.",
+   "necessity": "Branch B2's check on the norms leaf asks you to prove it; its dependent 'attention-logit control' rests on it (normalised queries and keys give logits bounded by 1).",
+   "used_in": [
+    {
+     "claim": "With unit-norm vectors, dot products are 'cosine similarities bounded in [-1,1]' — the Cauchy-Schwarz bound.",
+     "title": "nGPT: Normalized Transformer with Representation Learning on the Hypersphere (Loshchilov et al.)",
+     "year": 2024,
+     "url": "https://ar5iv.labs.arxiv.org/html/2410.01131",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can prove |a·b| ≤ ‖a‖‖b‖ from the split 'a = part along b + part orthogonal to b' and say when equality holds.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Proof of the Cauchy-Schwarz inequality (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/vectors-and-spaces/dot-cross-products/v/proof-of-the-cauchy-schwarz-inequality"
+    },
+    {
+     "title": "Boyd & Vandenberghe, VMLS §3.4 (Cauchy-Schwarz inequality)",
+     "url": "https://web.stanford.edu/~boyd/vmls/vmls.pdf"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.span-and-subspace",
+   "name": "Span and subspaces",
+   "kind": "atom",
+   "definition": "The span of some vectors is everything you can build from them by linear combinations: a line, a plane, or a higher-dimensional flat sheet through the origin. Such a set is called a subspace.",
+   "necessity": "The norms leaf's check says 'project a vector onto a subspace'; rank and null space (matrix leaf, minimum-norm check) are subspaces. You cannot state those checks without the word.",
+   "used_in": [
+    {
+     "claim": "LoRA writes the update as ΔW = BA with B ∈ R^{d×r}; every column of ΔW is a combination of B's r columns, i.e. lies in their span.",
+     "title": "LoRA: Low-Rank Adaptation of Large Language Models (Hu et al.)",
+     "year": 2021,
+     "url": "https://ar5iv.labs.arxiv.org/html/2106.09685",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can decide whether (3, 5) is in the span of (1, 1) and (1, 2), whether (1, 2, 3) is in the span of (1, 0, 0) and (0, 1, 0), and describe the span of two non-parallel 3-D vectors.",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown: Linear combinations, span, and basis vectors (ch. 2)",
+     "url": "https://www.3blue1brown.com/lessons/span"
+    },
+    {
+     "title": "Khan Academy: Linear subspaces (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/vectors-and-spaces/subspace-basis/v/linear-subspaces"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.linear-independence",
+   "name": "Linear independence",
+   "kind": "atom",
+   "definition": "A set of vectors is independent when none of them can be built from the others; each one adds a new direction to the span.",
+   "necessity": "Rank is 'the number of independent columns'; the matrix leaf's check in branch B9 (why rank(AB) ≤ min(rank A, rank B)) cannot be stated without it.",
+   "used_in": [
+    {
+     "claim": "LoRA's update BA has 'rank r ≪ min(d, k)': at most r independent columns.",
+     "title": "LoRA: Low-Rank Adaptation of Large Language Models (Hu et al.)",
+     "year": 2021,
+     "url": "https://ar5iv.labs.arxiv.org/html/2106.09685",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can decide whether three given 3-D vectors are independent by finding, or failing to find, a combination of two that gives the third.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Introduction to linear independence (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/vectors-and-spaces/linear-independence/v/linear-algebra-introduction-to-linear-independence"
+    },
+    {
+     "title": "MIT 18.06SC: Independence, Basis and Dimension",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/independence-basis-and-dimension/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.orthonormal-basis",
+   "name": "Orthonormal basis",
+   "kind": "atom",
+   "definition": "A set of unit vectors that are all orthogonal to each other. In such a basis the coordinate of a vector along each basis vector is just a dot product.",
+   "necessity": "Projection onto a subspace is the sum of projections onto the vectors of an orthonormal basis; branch B9's definition of the norms leaf names orthonormal bases, and an orthogonal matrix is one whose columns form such a basis.",
+   "used_in": [
+    {
+     "claim": "A model with n dimensions can give n features their own orthogonal direction (a basis); superposition is what happens when there are more features than that.",
+     "title": "Toy Models of Superposition (Elhage et al.)",
+     "year": 2022,
+     "url": "https://transformer-circuits.pub/2022/toy_model/index.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can verify that two given vectors are an orthonormal basis of a plane and find a vector's coordinates in it with two dot products.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Introduction to orthonormal bases (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/alternate-bases/orthonormal-basis/v/linear-algebra-introduction-to-orthonormal-bases"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.projection-onto-subspace",
+   "name": "Projecting onto a subspace with an orthonormal basis",
+   "kind": "atom",
+   "definition": "The projection of a vector onto a subspace is the closest point of the subspace. With an orthonormal basis q1…qk it is the sum (a·q1)q1 + … + (a·qk)qk, or QQᵀa with the basis as the columns of Q; what is left over is orthogonal to the whole subspace.",
+   "necessity": "The norms leaf's check in branch B1: 'project a vector onto a subspace'.",
+   "used_in": [
+    {
+     "claim": "'If one projects a vector into a lower-dimensional space, one can't reconstruct the original vector' in general — the setting superposition and sparse recovery start from.",
+     "title": "Toy Models of Superposition (Elhage et al.)",
+     "year": 2022,
+     "url": "https://transformer-circuits.pub/2022/toy_model/index.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can project (1, 2, 3) onto the plane spanned by the orthonormal vectors (1, 1, 0)/√2 and (0, 0, 1), and verify the remainder is orthogonal to both.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Projections onto subspaces (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/alternate-bases/orthogonal-projections/v/linear-algebra-projections-onto-subspaces"
+    },
+    {
+     "title": "Deisenroth, Faisal & Ong, Mathematics for Machine Learning §3.8 Orthogonal Projections",
+     "url": "https://mml-book.github.io/book/mml-book.pdf"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.projection-via-normal-equations",
+   "name": "Projecting onto a subspace given any spanning vectors (normal equations)",
+   "kind": "atom",
+   "definition": "When the subspace is the span of the columns of A (not orthonormal), the projection of b is A x̂ where x̂ solves AᵀA x̂ = Aᵀb. The condition says the leftover b − A x̂ is orthogonal to every column. This is least squares.",
+   "necessity": "The norms leaf's check 'project a vector onto a subspace' for a subspace handed to you as arbitrary vectors; the leaf's dependent math.stats.regression is this projection ('least squares is orthogonal projection onto the column space').",
+   "used_in": [
+    {
+     "claim": "Benign-overfitting theory studies linear regression, where the fitted values are the projection of the targets onto the span of the features; the paper characterises when the minimum-norm interpolating rule predicts well.",
+     "title": "Benign Overfitting in Linear Regression (Bartlett et al.), abstract",
+     "year": 2019,
+     "url": "https://arxiv.org/abs/1906.11300",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can project b = (1, 2, 2) onto the column space of a given 3-by-2 matrix A by solving AᵀA x̂ = Aᵀb, and check the remainder b − A x̂ is orthogonal to both columns.",
+   "learn_from": [
+    {
+     "title": "MIT 18.06SC: Projections onto Subspaces",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/projections-onto-subspaces/"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.null-space-and-solution-sets",
+   "name": "Systems with many solutions and the null space",
+   "kind": "atom",
+   "definition": "When there are fewer equations than unknowns, Ax = b usually has infinitely many solutions: one particular solution plus any vector that A sends to zero. Those vectors form the null space of A.",
+   "necessity": "The norms leaf's check in branch B1, 'find the minimum-norm solution of an under-determined linear system', presupposes knowing that such a system has a whole family of solutions and what that family looks like.",
+   "used_in": [
+    {
+     "claim": "In the overparameterised regime many parameter vectors fit the training data perfectly; theory singles out 'the minimum norm interpolating prediction rule' among them.",
+     "title": "Benign Overfitting in Linear Regression (Bartlett et al.), abstract",
+     "year": 2019,
+     "url": "https://arxiv.org/abs/1906.11300",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write every solution of x1 + x2 + x3 = 3 as one particular solution plus a combination of two null-space vectors.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Introduction to the null space of a matrix (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/vectors-and-spaces/null-column-space/v/introduction-to-the-null-space-of-a-matrix"
+    },
+    {
+     "title": "MIT 18.06SC: Solving Ax = b: Row Reduced Form R",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/solving-ax-b-row-reduced-form-r/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.minimum-norm-solution",
+   "name": "Minimum-norm solution of an under-determined system",
+   "kind": "atom",
+   "definition": "Among all solutions of Ax = b, the shortest is the one with no null-space component; it is x = Aᵀ(AAᵀ)⁻¹b. Any other solution is this one plus a null-space vector, which is orthogonal to it and so only adds length.",
+   "necessity": "It is the norms leaf's check in branch B1 verbatim: 'find the minimum-norm solution of an under-determined linear system'.",
+   "used_in": [
+    {
+     "claim": "'We give a characterization of linear regression problems for which the minimum norm interpolating prediction rule has near-optimal prediction accuracy.'",
+     "title": "Benign Overfitting in Linear Regression (Bartlett et al.), abstract",
+     "year": 2019,
+     "url": "https://arxiv.org/abs/1906.11300",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can find the minimum-norm solution of x1 + 2·x2 = 5 (it is (1, 2)), compute x = Aᵀ(AAᵀ)⁻¹b for a given 2-by-3 system, and explain why adding a null-space vector makes any solution longer.",
+   "learn_from": [
+    {
+     "title": "Stanford EE263 lecture slides: Least-norm solutions of underdetermined equations",
+     "url": "https://ee263.stanford.edu/lectures/min-norm.pdf"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.frobenius-norm",
+   "name": "Size of a matrix: the Frobenius norm",
+   "kind": "atom",
+   "definition": "Treat the matrix as one long vector and take its Euclidean length: ‖A‖_F = √(sum of all squared entries). The relative error of an approximation Â is ‖A − Â‖_F / ‖A‖_F.",
+   "necessity": "Branch B7's check on the norms leaf: 'compute the relative Frobenius error of a quantised matrix'.",
+   "used_in": [
+    {
+     "claim": "Muon's orthogonalisation is defined as the nearest (semi-)orthogonal matrix in Frobenius norm: argmin_O ‖O − G‖_F.",
+     "title": "Muon: An optimizer for hidden layers in neural networks (Keller Jordan)",
+     "year": 2024,
+     "url": "https://kellerjordan.github.io/posts/muon/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute ‖A‖_F for a 2-by-2 matrix and the relative error ‖A − Â‖_F/‖A‖_F after rounding its entries to whole numbers.",
+   "learn_from": [
+    {
+     "title": "Boyd & Vandenberghe, VMLS §6.3 Transpose, addition, and norm (matrix norm)",
+     "url": "https://web.stanford.edu/~boyd/vmls/vmls.pdf"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.orthogonal-matrices",
+   "name": "Orthogonal matrices keep lengths and dot products",
+   "kind": "atom",
+   "definition": "A square matrix Q whose columns are an orthonormal basis satisfies QᵀQ = I. Multiplying by it changes no length and no dot product: ‖Qx‖ = ‖x‖ and (Qx)·(Qy) = x·y. Rotations are the main example.",
+   "necessity": "Branch B7's check on the norms leaf: 'show an orthogonal transform preserves the product while spreading outliers'. It is also why rotating query and key by the same rotation leaves their dot product unchanged.",
+   "used_in": [
+    {
+     "claim": "NVFP4 training applies random Hadamard transforms (orthogonal matrices) to the inputs of matrix products to spread outliers before 4-bit quantisation.",
+     "title": "Pretraining Large Language Models with NVFP4 (NVIDIA), v2",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2509.25149v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "'R is an orthogonal matrix, which ensures stability during the process of encoding position information.'",
+     "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al.)",
+     "year": 2021,
+     "url": "https://ar5iv.labs.arxiv.org/html/2104.09864",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can verify QᵀQ = I for a 2-by-2 rotation and for the 2-by-2 Hadamard matrix divided by √2, and show with numbers that ‖Qx‖ = ‖x‖ and (Qx)·(Qy) = x·y.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Orthogonal matrices preserve angles and lengths (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/alternate-bases/orthonormal-basis/v/lin-alg-orthogonal-matrices-preserve-angles-and-lengths"
+    },
+    {
+     "title": "MIT 18.06SC: Orthogonal Matrices and Gram-Schmidt (first half)",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/orthogonal-matrices-and-gram-schmidt/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.matrix-as-table",
+   "name": "A matrix is a table of numbers with a shape",
+   "kind": "atom",
+   "definition": "A matrix is a rectangular table of numbers with m rows and n columns (shape m × n). Each row and each column is a vector; A_ij is the entry in row i, column j.",
+   "necessity": "Every clause of the matrix leaf's check (multiply by hand, predict shapes) needs rows, columns, entries and shapes.",
+   "used_in": [
+    {
+     "claim": "LoRA states its matrices by shape: W0 ∈ R^{d×k}, B ∈ R^{d×r}, A ∈ R^{r×k}.",
+     "title": "LoRA: Low-Rank Adaptation of Large Language Models (Hu et al.)",
+     "year": 2021,
+     "url": "https://ar5iv.labs.arxiv.org/html/2106.09685",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can state the shape of a given table of numbers, read entry A_23, and list its rows and its columns as vectors.",
+   "learn_from": [
+    {
+     "title": "Khan Academy Precalculus: Intro to matrices (video)",
+     "url": "https://www.khanacademy.org/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:mat-intro/v/introduction-to-the-matrix"
+    },
+    {
+     "title": "Math is Fun: Matrices",
+     "url": "https://www.mathsisfun.com/algebra/matrix-introduction.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.matrix-vector-product",
+   "name": "Matrix times vector",
+   "kind": "atom",
+   "definition": "A x is a vector with one entry per row of A: the dot product of that row with x. The same result is the linear combination of A's columns with the entries of x as weights.",
+   "necessity": "A matrix-matrix product is matrix-vector products done column by column, so the leaf's 'multiply matrices by hand' rests on this; a layer's forward pass y = Wx and a logit vector are exactly this product.",
+   "used_in": [
+    {
+     "claim": "nGPT lets one 'view matrix-vector multiplications as dot products representing cosine similarities': each output entry is a row of the matrix dotted with the input.",
+     "title": "nGPT: Normalized Transformer with Representation Learning on the Hypersphere (Loshchilov et al.)",
+     "year": 2024,
+     "url": "https://ar5iv.labs.arxiv.org/html/2410.01131",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute a 2-by-3 matrix times a 3-vector two ways — as two row dot products and as a combination of three columns — and get the same answer.",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown: Linear transformations and matrices (ch. 3)",
+     "url": "https://www.3blue1brown.com/lessons/linear-transformations"
+    },
+    {
+     "title": "MIT 18.06SC: The Geometry of Linear Equations (row and column pictures)",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/the-geometry-of-linear-equations/"
+    },
+    {
+     "title": "Eli Bendersky: Visualizing matrix multiplication as a linear combination",
+     "url": "https://eli.thegreenplace.net/2015/visualizing-matrix-multiplication-as-a-linear-combination/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.linear-maps",
+   "name": "A matrix is a linear map",
+   "kind": "atom",
+   "definition": "Multiplying by a matrix is a function from vectors to vectors that respects adding and scaling: A(x + y) = Ax + Ay and A(cx) = c·Ax. The columns of A are where the map sends the basic vectors (1,0,…), (0,1,…), ….",
+   "necessity": "The matrix leaf's definition opens with 'matrices as linear maps'; understanding a product as 'do one map, then another' and the rank bound both need the map view.",
+   "used_in": [
+    {
+     "claim": "The framework paper treats each part of a transformer as a linear map on the residual stream and describes a zero-layer model as the single map T = W_U W_E.",
+     "title": "A Mathematical Framework for Transformer Circuits (Elhage et al.)",
+     "year": 2021,
+     "url": "https://transformer-circuits.pub/2021/framework/index.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write the matrix of a map from where it sends (1, 0) and (0, 1), predict where it sends (2, 3), and explain why f(x, y) = (x + 1, y) is not linear.",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown: Linear transformations and matrices (ch. 3)",
+     "url": "https://www.3blue1brown.com/lessons/linear-transformations"
+    },
+    {
+     "title": "Khan Academy: Linear transformations (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/matrix-transformations/linear-transformations/v/linear-transformations"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.matrix-matrix-product",
+   "name": "Matrix times matrix (row-by-column rule)",
+   "kind": "atom",
+   "definition": "For A of shape m × n and B of shape n × p, AB has shape m × p and its entry (i, k) is the dot product of row i of A with column k of B. The inner sizes must match.",
+   "necessity": "'You can multiply matrices by hand' is the first clause of the matrix leaf's check in almost every branch.",
+   "used_in": [
+    {
+     "claim": "Dot-product attention 'is much faster and more space-efficient in practice, since it can be implemented using highly optimized matrix multiplication code'.",
+     "title": "Attention Is All You Need (Vaswani et al.)",
+     "year": 2017,
+     "url": "https://arxiv.org/html/1706.03762v7",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can multiply a 2-by-3 matrix by a 3-by-2 matrix by hand, and explain why a 2-by-3 times a 2-by-3 is not defined.",
+   "learn_from": [
+    {
+     "title": "Khan Academy Precalculus: Intro to matrix multiplication (video)",
+     "url": "https://www.khanacademy.org/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:multiplying-matrices-by-matrices/v/matrix-multiplication-intro"
+    },
+    {
+     "title": "Math is Fun: How to Multiply Matrices",
+     "url": "https://www.mathsisfun.com/algebra/matrix-multiplying.html"
+    },
+    {
+     "title": "MIT 18.06SC: Multiplication and Inverse Matrices",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/multiplication-and-inverse-matrices/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.shape-rule-for-chains",
+   "name": "Shape bookkeeping for chains of products",
+   "kind": "atom",
+   "definition": "(m × n)(n × p) gives m × p: inner sizes must agree and disappear, outer sizes survive. In a chain, apply the rule link by link.",
+   "necessity": "'Predict output shapes of a chain of products' is a clause of the matrix leaf's check in branches B1, B2, B4, B6 and B8.",
+   "used_in": [
+    {
+     "claim": "LoRA's product BA has B ∈ R^{d×r} and A ∈ R^{r×k}: the inner size r cancels and the result is d × k, the shape of the frozen weight.",
+     "title": "LoRA: Low-Rank Adaptation of Large Language Models (Hu et al.)",
+     "year": 2021,
+     "url": "https://ar5iv.labs.arxiv.org/html/2106.09685",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can give the output shape of (4×8)(8×8)(8×2)(2×1) and find the illegal link in a second chain.",
+   "learn_from": [
+    {
+     "title": "Khan Academy Precalculus: Properties of matrix multiplication (article)",
+     "url": "https://www.khanacademy.org/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:properties-of-matrix-multiplication/a/properties-of-matrix-multiplication"
+    },
+    {
+     "title": "Boyd & Vandenberghe, VMLS §10.1 Matrix-matrix multiplication",
+     "url": "https://web.stanford.edu/~boyd/vmls/vmls.pdf"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.matrix-product-as-composition",
+   "name": "A matrix product is 'do one map, then the other'",
+   "kind": "atom",
+   "definition": "(AB)x = A(Bx): the product AB is the single map that applies B first and then A. So order matters (AB ≠ BA in general) but grouping does not ((AB)C = A(BC)).",
+   "necessity": "The matrix leaf's definition says 'multiplication as composition … associativity'. Its dependents use both facts: circuit paths are products of weight matrices, and the low-rank trick is (qᵀU)(W x) = qᵀ(U W x).",
+   "used_in": [
+    {
+     "claim": "Paths through a transformer are written as products of weight matrices applied right to left, starting from T = W_U W_E for the zero-layer model.",
+     "title": "A Mathematical Framework for Transformer Circuits (Elhage et al.)",
+     "year": 2021,
+     "url": "https://transformer-circuits.pub/2021/framework/index.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "LoRA computes W0 x + B(Ax): associativity lets it apply the two small matrices in turn instead of forming the d × k product BA.",
+     "title": "LoRA: Low-Rank Adaptation of Large Language Models (Hu et al.)",
+     "year": 2021,
+     "url": "https://ar5iv.labs.arxiv.org/html/2106.09685",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute RS and SR for a 90° rotation R and a stretch S, show they differ, apply them to a vector as (RS)x and as R(Sx), and explain why (AB)C = A(BC).",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown: Matrix multiplication as composition (ch. 4)",
+     "url": "https://www.3blue1brown.com/lessons/matrix-multiplication"
+    },
+    {
+     "title": "Khan Academy: Compositions of linear transformations 1 (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/matrix-transformations/composition-of-transformations/v/compositions-of-linear-transformations-1"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.transpose",
+   "name": "Transpose",
+   "kind": "atom",
+   "definition": "Aᵀ swaps rows and columns: (Aᵀ)_ij = A_ji. A dot product is a·b = aᵀb, and (AB)ᵀ = BᵀAᵀ.",
+   "necessity": "The matrix leaf's definition lists the transpose; 'express a batch of dot products as one matrix product' is Q Kᵀ, which cannot be written without it; backward passes multiply by Wᵀ.",
+   "used_in": [
+    {
+     "claim": "Attention(Q, K, V) = softmax(Q Kᵀ / √d_k) V.",
+     "title": "Attention Is All You Need (Vaswani et al.)",
+     "year": 2017,
+     "url": "https://arxiv.org/html/1706.03762v7",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can transpose a 2-by-3 matrix, write a·b as aᵀb, and verify (AB)ᵀ = BᵀAᵀ on a small example.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Transpose of a matrix (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/matrix-transformations/matrix-transpose/v/linear-algebra-transpose-of-a-matrix"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.batched-dot-products-as-matmul",
+   "name": "Many dot products at once: Q Kᵀ",
+   "kind": "atom",
+   "definition": "Stack n query vectors as the rows of Q and m key vectors as the rows of K. Then Q Kᵀ is an n × m table whose entry (i, j) is q_i · k_j: all pairwise dot products in one matrix product.",
+   "necessity": "It is the matrix leaf's check in branch B1 ('express a batch of dot products as one matrix product') and B8 ('write attention scores as a product of query and key matrices').",
+   "used_in": [
+    {
+     "claim": "'We compute the attention function on a set of queries simultaneously, packed together into a matrix Q. The keys and values are also packed together into matrices K and V.'",
+     "title": "Attention Is All You Need (Vaswani et al.)",
+     "year": 2017,
+     "url": "https://arxiv.org/html/1706.03762v7",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can stack 3 queries and 4 keys as rows, compute Q Kᵀ by hand for small numbers, state its shape (3 × 4), and point to the entry that holds q2 · k3.",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown: Attention in transformers, step-by-step",
+     "url": "https://www.3blue1brown.com/lessons/attention"
+    },
+    {
+     "title": "Jay Alammar: The Illustrated Transformer (section 'Matrix Calculation of Self-Attention')",
+     "url": "https://jalammar.github.io/illustrated-transformer/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.matmul-operation-count",
+   "name": "Counting the work in a matrix product",
+   "kind": "atom",
+   "definition": "An (m × n)(n × p) product has m·p entries, each a dot product of length n: m·n·p multiplications and about as many additions, so about 2·m·n·p floating-point operations (FLOPs).",
+   "necessity": "The matrix leaf's check in branches B2, B3, B5, B6, B7: 'count the scalar multiplications in an m-by-n times n-by-p product' and 'state the FLOP count'.",
+   "used_in": [
+    {
+     "claim": "The forward pass costs about 2N + 2·n_layer·n_ctx·d_model add-multiply operations, 'where the factor of two comes from the multiply-accumulate operation used in matrix multiplication'.",
+     "title": "Scaling Laws for Neural Language Models (Kaplan et al.), Sec. 2.1",
+     "year": 2020,
+     "url": "https://ar5iv.labs.arxiv.org/html/2001.08361",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can count the multiplications in a 2×3 by 3×2 product (12), state the general count m·n·p and FLOPs ≈ 2·m·n·p, and estimate the FLOPs for a 4096×4096 weight applied to 1000 vectors (about 3 × 10^10).",
+   "learn_from": [
+    {
+     "title": "Boyd & Vandenberghe, VMLS §10.1 Matrix-matrix multiplication (complexity)",
+     "url": "https://web.stanford.edu/~boyd/vmls/vmls.pdf"
+    },
+    {
+     "title": "Stanford CS336 Spring 2026, lecture 2: PyTorch, resource accounting (FLOPs)",
+     "url": "https://cs336.stanford.edu/"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.block-matrices",
+   "name": "Multiplying matrices in blocks",
+   "kind": "atom",
+   "definition": "A matrix can be cut into sub-matrices (blocks). If the cuts line up, the product follows the ordinary row-by-column rule with blocks in place of numbers, e.g. [X1 X2]·[A1; A2] = X1A1 + X2A2.",
+   "necessity": "Branch B7's check on the matrix leaf: 'multiply block-partitioned matrices by hand'; its dependent (tensor parallelism) splits a weight matrix across GPUs this way.",
+   "used_in": [
+    {
+     "claim": "Megatron-LM parallelises the MLP's matrix product either by splitting 'the weight matrix A along its rows and input X along its columns', giving Y = GeLU(X1A1 + X2A2), or by splitting A along its columns so each part is computed independently.",
+     "title": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism (Shoeybi et al.)",
+     "year": 2019,
+     "url": "https://ar5iv.labs.arxiv.org/html/1909.08053",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can split a 2×4 matrix X into [X1 X2] and a 4×2 matrix A into [A1; A2], verify XA = X1A1 + X2A2, and verify that splitting A by columns gives XA = [XA1 XA2].",
+   "learn_from": [
+    {
+     "title": "Wikipedia: Block matrix (section 'Multiplication')",
+     "url": "https://en.wikipedia.org/wiki/Block_matrix"
+    },
+    {
+     "title": "Boyd & Vandenberghe, VMLS §6.1 Matrices (block matrices and submatrices)",
+     "url": "https://web.stanford.edu/~boyd/vmls/vmls.pdf"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.solving-two-equations-two-unknowns",
+   "name": "Solving two equations in two unknowns",
+   "kind": "atom",
+   "definition": "Two linear equations in x and y can be solved by eliminating one unknown: add or subtract multiples of the equations so one letter disappears, solve, then substitute back.",
+   "necessity": "Gaussian elimination is this move repeated; without it you cannot find a matrix inverse or solve the normal equations, which the inverse and minimum-norm checks require.",
+   "used_in": [
+    {
+     "claim": "chain: two equations, two unknowns -> Gaussian elimination -> identity and inverse -> math.linalg.matrix-multiplication; -> minimum-norm solution -> math.linalg.norms-projections",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can solve x + y = 5, 2x − y = 1 by elimination and check the answer in both equations.",
+   "learn_from": [
+    {
+     "title": "Khan Academy 8th grade: Systems of equations",
+     "url": "https://www.khanacademy.org/math/cc-eighth-grade-math/cc-8th-systems-topic"
+    },
+    {
+     "title": "Math is Fun: Systems of Linear Equations",
+     "url": "https://www.mathsisfun.com/algebra/systems-linear-equations.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.linear-systems-as-matrix-equation",
+   "name": "A system of linear equations is Ax = b",
+   "kind": "atom",
+   "definition": "Several linear equations in several unknowns can be written as one matrix equation Ax = b: the rows of A hold the coefficients. Solving it asks 'which combination of A's columns gives b?'.",
+   "necessity": "The norms leaf's minimum-norm check is phrased as 'an under-determined linear system'; the inverse is defined as the thing that solves Ax = b. Both need the translation between equations and matrices.",
+   "used_in": [
+    {
+     "claim": "chain: Ax = b -> null space and solution sets -> minimum-norm solution -> math.linalg.norms-projections (benign overfitting); Ax = b -> Gaussian elimination -> identity and inverse -> math.linalg.matrix-multiplication",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can rewrite a system of two or three equations as Ax = b and back, and restate it as a question about combining the columns of A.",
+   "learn_from": [
+    {
+     "title": "MIT 18.06SC: The Geometry of Linear Equations",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/the-geometry-of-linear-equations/"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.gaussian-elimination",
+   "name": "Solving Ax = b by elimination",
+   "kind": "atom",
+   "definition": "Subtract multiples of earlier equations from later ones until the system is triangular, then solve from the bottom up. The same steps show when there is no solution or a whole family of solutions.",
+   "necessity": "You cannot compute a matrix inverse by hand (matrix leaf's definition), solve the normal equations, or describe the solution family of an under-determined system (norms leaf, branch B1) without it.",
+   "used_in": [
+    {
+     "claim": "chain: Gaussian elimination -> identity and inverse -> math.linalg.matrix-multiplication; -> projection via normal equations / null space -> math.linalg.norms-projections. No frontier system in the graph runs elimination itself (Muon, for instance, replaces a factorisation by Newton-Schulz matrix products); it is here as the hand method.",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can solve a 3-by-3 system by elimination and back-substitution, and recognise from the eliminated form a system with no solution and one with infinitely many.",
+   "learn_from": [
+    {
+     "title": "MIT 18.06SC: Elimination with Matrices",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/elimination-with-matrices/"
+    },
+    {
+     "title": "Khan Academy: Solving a system of 3 equations and 4 variables using reduced row echelon form (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/vectors-and-spaces/matrices-elimination/v/matrices-reduced-row-echelon-form-1"
+    },
+    {
+     "title": "Math is Fun: Solving Systems of Linear Equations Using Matrices",
+     "url": "https://www.mathsisfun.com/algebra/systems-linear-equations-matrices.html"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.identity-and-inverse",
+   "name": "Identity matrix and matrix inverse",
+   "kind": "atom",
+   "definition": "The identity I leaves every vector unchanged (ones on the diagonal, zeros elsewhere). The inverse A⁻¹ undoes A: A⁻¹A = AA⁻¹ = I. Only square matrices that squash no direction to zero have one.",
+   "necessity": "The matrix leaf's definition lists 'identity, inverse'; the minimum-norm formula Aᵀ(AAᵀ)⁻¹b and the zero-order-hold formula contain an inverse.",
+   "used_in": [
+    {
+     "claim": "Mamba's zero-order-hold rule is Ā = exp(ΔA), B̄ = (ΔA)⁻¹(exp(ΔA) − I)·ΔB: an inverse and an identity matrix.",
+     "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (Gu & Dao)",
+     "year": 2023,
+     "url": "https://ar5iv.labs.arxiv.org/html/2312.00752",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can verify AI = A, find the inverse of [[2, 1], [1, 1]] and check AA⁻¹ = I, and give a 2-by-2 matrix with no inverse with the reason.",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown: Inverse matrices, column space, and null space (ch. 7)",
+     "url": "https://www.3blue1brown.com/lessons/inverse-matrices"
+    },
+    {
+     "title": "Math is Fun: Inverse of a Matrix",
+     "url": "https://www.mathsisfun.com/algebra/matrix-inverse.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.rank-and-column-space",
+   "name": "Column space and rank",
+   "kind": "atom",
+   "definition": "The column space of A is the span of its columns: every output Ax lies in it. The rank is its dimension, the number of independent columns. A product can never have higher rank than either factor: rank(AB) ≤ min(rank A, rank B).",
+   "necessity": "Branch B9's check on the matrix leaf: 'explain why rank(AB) is at most min(rank A, rank B)'; the dependent low-rank-projection node is about this bound.",
+   "used_in": [
+    {
+     "claim": "'We constrain its update by representing the latter with a low-rank decomposition W0 + ΔW = W0 + BA, where B ∈ R^{d×r}, A ∈ R^{r×k}, and the rank r ≪ min(d, k).'",
+     "title": "LoRA: Low-Rank Adaptation of Large Language Models (Hu et al.)",
+     "year": 2021,
+     "url": "https://ar5iv.labs.arxiv.org/html/2106.09685",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can find the rank of a 3-by-3 matrix whose third column is the sum of the first two, and explain why a product B·A with B of shape d × r and A of shape r × k has rank at most r.",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown: Inverse matrices, column space, and null space (ch. 7)",
+     "url": "https://www.3blue1brown.com/lessons/inverse-matrices"
+    },
+    {
+     "title": "Khan Academy: Dimension of the column space or rank (video)",
+     "url": "https://www.khanacademy.org/math/linear-algebra/vectors-and-spaces/null-column-space/v/dimension-of-the-column-space-or-rank"
+    },
+    {
+     "title": "MIT 18.06SC: Column Space and Nullspace",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/column-space-and-nullspace/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.tensors-and-batch-axes",
+   "name": "Arrays with more than two axes and the batch axis",
+   "kind": "atom",
+   "definition": "A tensor is a block of numbers with several axes, e.g. batch × position × feature. A matrix product applied to it acts on the last axis (or last two) and repeats unchanged over the others.",
+   "necessity": "Branch B11's check on the matrix leaf: 'multiply a batch of vectors by a weight matrix, state the output shape'. Real model code only ever multiplies batched arrays.",
+   "used_in": [
+    {
+     "claim": "CS336 (Spring 2026) spends lecture 2 on 'PyTorch (einops), resource accounting': naming and tracking tensor axes before any architecture is taught.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can give the shape of the result when a 32 × 10 × 64 array (batch, position, feature) is multiplied by a 64 × 128 weight, and say which axis the product acted on.",
+   "learn_from": [
+    {
+     "title": "CS231n: Python Numpy Tutorial (sections 'Arrays' and 'Broadcasting')",
+     "url": "https://cs231n.github.io/python-numpy-tutorial/"
+    },
+    {
+     "title": "Einops tutorial, part 1: basics",
+     "url": "https://einops.rocks/1-einops-basics/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.linalg.einsum-notation",
+   "name": "Writing products with index letters (einsum)",
+   "kind": "atom",
+   "definition": "Name each axis with a letter; an output entry is the sum, over every letter missing from the output, of the product of input entries. 'ij,jk->ik' is the matrix product; 'bd,od->bo' applies a weight to a batch of vectors.",
+   "necessity": "Branch B11's check on the matrix leaf: 'write the same operation as an einsum'.",
+   "used_in": [
+    {
+     "claim": "CS336 (Spring 2026) teaches einops-style named-axis operations in lecture 2 as the way to write tensor products.",
+     "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a dot product, a matrix product and a batched matrix-vector product as einsum strings ('i,i->', 'ij,jk->ik', 'bd,od->bo') and predict each output shape.",
+   "learn_from": [
+    {
+     "title": "Tim Rocktäschel: Einsum is All you Need",
+     "url": "https://rockt.ai/2018/04/30/einsum"
+    },
+    {
+     "title": "Einops documentation: einsum",
+     "url": "https://einops.rocks/api/einsum/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.complex.imaginary-unit",
+   "name": "The number i and complex numbers",
+   "kind": "atom",
+   "definition": "i is a new number with i² = −1. A complex number a + bi has a real part a and an imaginary part b; complex numbers add part by part.",
+   "necessity": "The complex leaf's check is about multiplying complex numbers; you cannot begin without i and the form a + bi.",
+   "used_in": [
+    {
+     "claim": "chain: i and a + bi -> complex multiplication -> multiplying adds angles -> math.complex.rotations-sinusoids (RoPE's e^{imθ})",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can simplify i², i³ and i⁴, and add (2 + 3i) + (1 − 5i).",
+   "learn_from": [
+    {
+     "title": "Khan Academy Algebra 2: Intro to the imaginary numbers (video)",
+     "url": "https://www.khanacademy.org/math/algebra2/x2ec2f6f830c9fb89:complex/x2ec2f6f830c9fb89:imaginary/v/introduction-to-i-and-imaginary-numbers"
+    },
+    {
+     "title": "BetterExplained: A Visual, Intuitive Guide to Imaginary Numbers",
+     "url": "https://betterexplained.com/articles/a-visual-intuitive-guide-to-imaginary-numbers/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.complex.complex-plane",
+   "name": "Complex numbers as points in the plane",
+   "kind": "atom",
+   "definition": "a + bi is the point (a, b). Its distance from the origin is the modulus √(a² + b²); the angle of its arrow from the positive real axis is the argument.",
+   "necessity": "The complex leaf's definition starts 'complex numbers as points in the plane', and 'adds their angles' in its check refers to this angle.",
+   "used_in": [
+    {
+     "claim": "RoPE treats each pair of embedding coordinates as one complex number — a point in the plane — so that position can be encoded by turning it.",
+     "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al.)",
+     "year": 2021,
+     "url": "https://ar5iv.labs.arxiv.org/html/2104.09864",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can plot 3 + 4i and −2i, give the modulus of 3 + 4i (5) and the angle of 1 + i (π/4).",
+   "learn_from": [
+    {
+     "title": "Khan Academy Precalculus: Plotting numbers on the complex plane (video)",
+     "url": "https://www.khanacademy.org/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-plane/v/plotting-complex-numbers-on-the-complex-plane"
+    },
+    {
+     "title": "Math is Fun: Complex Plane",
+     "url": "https://www.mathsisfun.com/algebra/complex-plane.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.complex.complex-multiplication",
+   "name": "Multiplying complex numbers",
+   "kind": "atom",
+   "definition": "(a + bi)(c + di) = (ac − bd) + (ad + bc)i: expand the brackets and replace i² by −1.",
+   "necessity": "The complex leaf's check asks you to show what multiplying two complex numbers does; you must be able to carry out the multiplication.",
+   "used_in": [
+    {
+     "claim": "In two dimensions RoPE's query is f_q(x_m, m) = (W_q x_m)·e^{imθ}: a complex number multiplied by another complex number.",
+     "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al.)",
+     "year": 2021,
+     "url": "https://ar5iv.labs.arxiv.org/html/2104.09864",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can multiply (1 + 2i)(3 − i) to get 5 + 5i, and show that multiplying any a + bi by i turns its arrow a quarter turn.",
+   "learn_from": [
+    {
+     "title": "Khan Academy Algebra 2: Multiplying complex numbers (video)",
+     "url": "https://www.khanacademy.org/math/algebra2/x2ec2f6f830c9fb89:complex/x2ec2f6f830c9fb89:complex-mul/v/multiplying-complex-numbers"
+    },
+    {
+     "title": "Math is Fun: Complex Number Multiplication",
+     "url": "https://www.mathsisfun.com/algebra/complex-number-multiply.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.complex.polar-form",
+   "name": "Polar form of a complex number",
+   "kind": "atom",
+   "definition": "Any complex number can be written from its modulus r and angle θ as r(cos θ + i sin θ), instead of from its two coordinates.",
+   "necessity": "'Multiplying adds the angles' can only be stated and shown for numbers written with their angles, i.e. in polar form.",
+   "used_in": [
+    {
+     "claim": "chain: polar form -> multiplying adds angles -> math.complex.rotations-sinusoids (RoPE rotates each coordinate pair by the angle mθ)",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can convert 1 + i to √2(cos π/4 + i sin π/4) and 2(cos π/2 + i sin π/2) back to 2i.",
+   "learn_from": [
+    {
+     "title": "Khan Academy Precalculus: Complex numbers unit (polar form lessons)",
+     "url": "https://www.khanacademy.org/math/precalculus/x9e81a4f98389efdf:complex"
+    },
+    {
+     "title": "BetterExplained: Intuitive Arithmetic With Complex Numbers",
+     "url": "https://betterexplained.com/articles/intuitive-arithmetic-with-complex-numbers/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.complex.multiplication-adds-angles",
+   "name": "Multiplying complex numbers multiplies lengths and adds angles",
+   "kind": "atom",
+   "definition": "(cos a + i sin a)(cos b + i sin b) = cos(a + b) + i sin(a + b). So multiplying by a number of modulus 1 and angle θ rotates the plane by θ.",
+   "necessity": "It is the first clause of the complex leaf's check: 'show that multiplying two complex numbers adds their angles'.",
+   "used_in": [
+    {
+     "claim": "RoPE multiplies the complex form of each query pair by e^{imθ}, turning it by an angle proportional to its position m.",
+     "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al.)",
+     "year": 2021,
+     "url": "https://ar5iv.labs.arxiv.org/html/2104.09864",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can expand (cos a + i sin a)(cos b + i sin b), use the angle-addition formulas to get cos(a + b) + i sin(a + b), and check it numerically for 30° and 60°.",
+   "learn_from": [
+    {
+     "title": "Khan Academy Precalculus: Visualizing complex number multiplication (article)",
+     "url": "https://www.khanacademy.org/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-mul-div-polar/a/visualizing-complex-multiplication"
+    },
+    {
+     "title": "3Blue1Brown: Complex number fundamentals (Lockdown math)",
+     "url": "https://www.3blue1brown.com/lessons/ldm-complex-numbers"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.complex.eulers-formula",
+   "name": "Euler's formula as shorthand: e^{iθ} = cos θ + i sin θ",
+   "kind": "atom",
+   "definition": "e^{iθ} names the point at angle θ on the unit circle. Because multiplying adds angles, it obeys the exponent rule e^{ia}·e^{ib} = e^{i(a+b)}; multiplying by e^{iθ} is a rotation by θ, and e^{imθ} is m such rotations.",
+   "necessity": "The complex leaf's definition says 'multiplication by e^{iθ} as rotation; Euler's formula', and RoPE is written in this notation; the formula in the paper cannot be read without it.",
+   "used_in": [
+    {
+     "claim": "RoPE's 2-D solution is f_q(x_m, m) = (W_q x_m) e^{imθ}.",
+     "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al.)",
+     "year": 2021,
+     "url": "https://ar5iv.labs.arxiv.org/html/2104.09864",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write e^{iπ/2} and e^{iπ} as a + bi, rotate 1 + i by 90° by multiplying by e^{iπ/2}, and explain e^{imθ} as m steps of angle θ.",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown: What is Euler's formula actually saying? (Lockdown math)",
+     "url": "https://www.3blue1brown.com/lessons/ldm-eulers-formula"
+    },
+    {
+     "title": "BetterExplained: Intuitive Understanding of Euler's Formula",
+     "url": "https://betterexplained.com/articles/intuitive-understanding-of-eulers-formula/"
+    },
+    {
+     "title": "MIT 18.03SC: Complex Arithmetic and Exponentials",
+     "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-i-first-order-differential-equations/complex-arithmetic-and-exponentials/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.complex.conjugate-and-relative-angle",
+   "name": "Conjugates and the angle between two complex numbers",
+   "kind": "atom",
+   "definition": "The conjugate of a + bi is a − bi (same length, opposite angle). So z·conj(w) has angle (angle of z − angle of w), and its real part equals the 2-D dot product of the two arrows.",
+   "necessity": "The leaf's one dependent, RoPE, needs 'relative position falls out of angle subtraction': rotating q by mθ and k by nθ and taking the dot product leaves only (m − n)θ. That step is this identity.",
+   "used_in": [
+    {
+     "claim": "RoPE requires the query-key inner product to depend only on the relative position m − n, and gets g = Re[(W_q x_m)(W_k x_n)* e^{i(m−n)θ}], where * is the complex conjugate.",
+     "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al.)",
+     "year": 2021,
+     "url": "https://ar5iv.labs.arxiv.org/html/2104.09864",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute z·conj(w) for z = e^{i·5θ} and w = e^{i·3θ} and show it depends only on 5 − 3, and check that Re(z·conj(w)) equals the dot product for z = 1 + 2i, w = 3 + i (both give 5).",
+   "learn_from": [
+    {
+     "title": "RoFormer (Su et al. 2021), §3.2.1 'A 2D case' and §3.4.1",
+     "url": "https://ar5iv.labs.arxiv.org/html/2104.09864"
+    },
+    {
+     "title": "Khan Academy Algebra 2: Complex numbers unit (complex conjugates lesson)",
+     "url": "https://www.khanacademy.org/math/algebra2/x2ec2f6f830c9fb89:complex"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.complex.rotation-matrix-2d",
+   "name": "The 2-by-2 rotation matrix",
+   "kind": "atom",
+   "definition": "R(θ) = [[cos θ, −sin θ], [sin θ, cos θ]] turns every 2-D vector by θ. It does to (x, y) exactly what multiplying x + iy by e^{iθ} does, and R(a)R(b) = R(a + b).",
+   "necessity": "Second clause of the complex leaf's check: 'write the 2-by-2 rotation matrix'.",
+   "used_in": [
+    {
+     "claim": "'RoPE encodes the absolute position with a rotation matrix': a block-diagonal matrix of 2-by-2 rotations by mθ_i, one per coordinate pair.",
+     "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al.)",
+     "year": 2021,
+     "url": "https://ar5iv.labs.arxiv.org/html/2104.09864",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write R(θ), rotate (1, 0) and (0, 1) by 90° and (1, 1) by 45°, confirm the last matches multiplying 1 + i by e^{iπ/4}, and check R(30°)R(60°) = R(90°).",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown: Linear transformations and matrices (ch. 3, rotation example)",
+     "url": "https://www.3blue1brown.com/lessons/linear-transformations"
+    },
+    {
+     "title": "RoFormer (Su et al. 2021), §3.2.2 'General form'",
+     "url": "https://ar5iv.labs.arxiv.org/html/2104.09864"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.signals.sinusoid-frequency-wavelength",
+   "name": "Sinusoids: frequency and wavelength",
+   "kind": "atom",
+   "definition": "As m steps through 0, 1, 2, …, the values cos(θ·m) and sin(θ·m) are the coordinates of a point going round the unit circle θ radians per step. θ is the (angular) frequency; the pattern repeats every 2π/θ steps, the wavelength.",
+   "necessity": "Third clause of the complex leaf's check ('compute the wavelength in tokens') and the leaf's definition ('frequency and wavelength of sinusoids').",
+   "used_in": [
+    {
+     "claim": "'λ_d = 2π/θ_d … The wavelength describes the length of tokens needed in order for the RoPE embedding at dimension d to perform a full rotation (2π).'",
+     "title": "YaRN: Efficient Context Window Extension of Large Language Models (Peng et al.)",
+     "year": 2023,
+     "url": "https://ar5iv.labs.arxiv.org/html/2309.00071",
+     "tag": "fetched"
+    },
+    {
+     "claim": "'Each dimension of the positional encoding corresponds to a sinusoid.'",
+     "title": "Attention Is All You Need (Vaswani et al.)",
+     "year": 2017,
+     "url": "https://arxiv.org/html/1706.03762v7",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the wavelength of sin(θ·m) for θ = 0.01 radian per token (about 628 tokens), sketch one period, and say what doubling θ does to the wavelength.",
+   "learn_from": [
+    {
+     "title": "Khan Academy Algebra 2: Midline, amplitude, and period review (article)",
+     "url": "https://www.khanacademy.org/math/algebra2/x2ec2f6f830c9fb89:trig/x2ec2f6f830c9fb89:amp-mid-period/a/midline-amplitude-and-period-review"
+    },
+    {
+     "title": "BetterExplained: Intuitive Understanding of Sine Waves",
+     "url": "https://betterexplained.com/articles/intuitive-understanding-of-sine-waves/"
+    },
+    {
+     "title": "MIT 18.03SC: Sinusoidal Functions",
+     "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-i-first-order-differential-equations/sinusoidal-functions/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.signals.geometric-frequency-ladder",
+   "name": "A ladder of frequencies in geometric progression",
+   "kind": "atom",
+   "definition": "Position encodings use many frequencies at once, each a fixed factor slower than the last: θ_i = base^(−2i/d) for i = 0 … d/2 − 1. The wavelengths 2π/θ_i then run from 2π tokens up to almost 2π·base tokens.",
+   "necessity": "Third clause of the complex leaf's check: 'compute the wavelength in tokens of RoPE's slowest pair for a given base'. The leaf's why-needed says YaRN and base changes rescale exactly these frequencies.",
+   "used_in": [
+    {
+     "claim": "'The wavelengths form a geometric progression from 2π to 10000·2π.'",
+     "title": "Attention Is All You Need (Vaswani et al.)",
+     "year": 2017,
+     "url": "https://arxiv.org/html/1706.03762v7",
+     "tag": "fetched"
+    },
+    {
+     "claim": "YaRN writes the per-dimension wavelength as λ_d = 2π·b^(2d/|D|) and rescales the frequencies by dimension to extend the context window.",
+     "title": "YaRN: Efficient Context Window Extension of Large Language Models (Peng et al.)",
+     "year": 2023,
+     "url": "https://ar5iv.labs.arxiv.org/html/2309.00071",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can list θ_i = 10000^(−2i/8) for i = 0, 1, 2, 3 (1, 0.1, 0.01, 0.001) and compute the slowest pair's wavelength (2π·1000 ≈ 6283 tokens).",
+   "learn_from": [
+    {
+     "title": "Attention Is All You Need, §3.5 Positional Encoding",
+     "url": "https://arxiv.org/html/1706.03762v7"
+    },
+    {
+     "title": "YaRN (Peng et al. 2023), §3 Methodology, eq. 13 (wavelength)",
+     "url": "https://ar5iv.labs.arxiv.org/html/2309.00071"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.signals.geometric-sequences",
+   "name": "Geometric sequences: repeated multiplication by the same number",
+   "kind": "atom",
+   "definition": "Start at 1 and multiply by a at every step: 1, a, a², a³, …. If a is between −1 and 1 the terms shrink to zero; if a is 1 they stay; if a is bigger than 1 (or below −1) they blow up; a negative a flips sign each step.",
+   "necessity": "The recurrence leaf's check 'say for which a the state forgets or explodes' is a question about a^t; the unrolled weights are b·a^k.",
+   "used_in": [
+    {
+     "claim": "'The wavelengths form a geometric progression from 2π to 10000·2π.'",
+     "title": "Attention Is All You Need (Vaswani et al.)",
+     "year": 2017,
+     "url": "https://arxiv.org/html/1706.03762v7",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Mamba's transition Ā_t = exp(ΔA) comes out as a sigmoid, a number between 0 and 1, so repeated multiplication by it shrinks the old state.",
+     "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (Gu & Dao)",
+     "year": 2023,
+     "url": "https://ar5iv.labs.arxiv.org/html/2312.00752",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write the first six terms of a^t for a = 0.5, 1, 2 and −0.9, say which shrink, stay, explode or alternate, and find how many steps it takes 0.9^t to fall below 0.5 (7).",
+   "learn_from": [
+    {
+     "title": "Khan Academy Algebra 1: Intro to geometric sequences (video)",
+     "url": "https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:sequences/x2f8bb11595b61c86:introduction-to-geometric-sequences/v/geometric-sequences-introduction"
+    },
+    {
+     "title": "Math is Fun: Geometric Sequences and Sums",
+     "url": "https://www.mathsisfun.com/algebra/sequences-sums-geometric.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.signals.first-order-recurrence",
+   "name": "A recurrence: the next state from the current state and the new input",
+   "kind": "atom",
+   "definition": "h_t = a·h_{t−1} + b·x_t: keep a fraction a of what you had, add b times what just arrived. Starting from h_0, the rule produces the states one step at a time.",
+   "necessity": "First clause of the recurrence leaf's check: 'simulate h_t = a h_{t−1} + b x_t'.",
+   "used_in": [
+    {
+     "claim": "After discretisation a state space model 'can be computed in two ways, either as a linear recurrence or a global convolution'; generation runs in recurrent mode, one step per token.",
+     "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (Gu & Dao)",
+     "year": 2023,
+     "url": "https://ar5iv.labs.arxiv.org/html/2312.00752",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fill in a table of h_1 … h_4 for h_t = 0.5·h_{t−1} + x_t with h_0 = 0 and inputs 4, 0, 0, 2 (4, 2, 1, 2.5).",
+   "learn_from": [
+    {
+     "title": "Khan Academy Algebra 1: Recursive formulas for arithmetic sequences (video)",
+     "url": "https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:sequences/x2f8bb11595b61c86:constructing-arithmetic-sequences/v/recursive-formula-for-arithmetic-sequence"
+    },
+    {
+     "title": "MIT 6.003 Signals and Systems, Lecture 2: Discrete-Time (DT) Systems (difference equations)",
+     "url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/lecture-2-discrete-time-dt-systems/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.signals.unrolling-a-recurrence",
+   "name": "Unrolling a recurrence into a weighted sum of past inputs",
+   "kind": "atom",
+   "definition": "Substituting the rule into itself gives h_t = b·x_t + a·b·x_{t−1} + a²·b·x_{t−2} + … + a^t·h_0: the input from k steps ago carries weight b·a^k.",
+   "necessity": "Third clause of the recurrence leaf's check: 'unroll the recurrence into a closed-form weighted sum of past inputs'.",
+   "used_in": [
+    {
+     "claim": "The same model 'can be computed … either as a linear recurrence or a global convolution'; the convolution form is the unrolled weighted sum over past inputs, used for parallel training.",
+     "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (Gu & Dao)",
+     "year": 2023,
+     "url": "https://ar5iv.labs.arxiv.org/html/2312.00752",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can unroll h_3 for h_t = a·h_{t−1} + b·x_t into b(x_3 + a·x_2 + a²·x_1) + a³·h_0 and state the weight on the input from k steps ago.",
+   "learn_from": [
+    {
+     "title": "MIT 6.003 Signals and Systems, Lecture 2: Discrete-Time (DT) Systems (step-by-step solution, unit-sample response)",
+     "url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/lecture-2-discrete-time-dt-systems/"
+    },
+    {
+     "title": "Sasha Rush & Sidd Karamcheti: The Annotated S4 (Part 1, 'Tangent: A Mechanics Example' and 'SSMs as convolutions')",
+     "url": "https://srush.github.io/annotated-s4/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.signals.scalar-stability",
+   "name": "Forgetting, remembering and exploding",
+   "kind": "atom",
+   "definition": "In h_t = a·h_{t−1} + b·x_t an old input's weight is b·a^k. If |a| < 1 it fades (the state forgets, faster for smaller |a|); if a = 1 it is kept forever (a running sum); if |a| > 1 it grows without limit.",
+   "necessity": "Second clause of the recurrence leaf's check: 'say for which a the state forgets or explodes'.",
+   "used_in": [
+    {
+     "claim": "With input-dependent parameters the model can 'selectively propagate or forget information along the sequence length dimension depending on the current token'; a large step Δ means 'forgetting its current state'.",
+     "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (Gu & Dao)",
+     "year": 2023,
+     "url": "https://ar5iv.labs.arxiv.org/html/2312.00752",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can say for a = 0.9, 1, 1.1 and −0.5 whether an old input is forgotten, kept or blown up, compute how many steps halve its weight at a = 0.9 (7), and say what a = 0 does.",
+   "learn_from": [
+    {
+     "title": "MIT 6.003 Signals and Systems, Lecture 3: Feedback, Poles, and Fundamental Modes",
+     "url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/lecture-3-feedback-poles-and-fundamental-modes/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.signals.state-space-form",
+   "name": "State-space form: a vector state with matrices A, B, C",
+   "kind": "atom",
+   "definition": "The state is a vector h of fixed size N. Each step: h_t = A·h_{t−1} + B·x_t, and the output is read off as y_t = C·h_t. The state is the only memory, and its size does not grow with the length of the sequence.",
+   "necessity": "The recurrence leaf's definition is this system ('h_t = A h_{t−1} + B x_t, y_t = C h_t'); its why-needed ('fixed-size state is the alternative to a KV cache') is a statement about the vector state.",
+   "used_in": [
+    {
+     "claim": "A structured state space model maps input to output 'through an implicit latent state h(t) ∈ R^N', with A ∈ R^{N×N}, B ∈ R^{N×1}, C ∈ R^{1×N}.",
+     "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (Gu & Dao)",
+     "year": 2023,
+     "url": "https://ar5iv.labs.arxiv.org/html/2312.00752",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can simulate three steps of h_t = A h_{t−1} + B x_t, y_t = C h_t for a given 2×2 A, 2×1 B and 1×2 C, state every shape, and explain why memory use is the same at step 3 and step 3000.",
+   "learn_from": [
+    {
+     "title": "Maarten Grootendorst: A Visual Guide to Mamba and State Space Models (section 'What is a State Space?')",
+     "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-mamba-and-state"
+    },
+    {
+     "title": "Stanford EE263, Lecture 1: Overview (linear dynamical systems)",
+     "url": "https://ee263.stanford.edu/lectures/overview.pdf"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.signals.diagonal-systems-and-matrix-powers",
+   "name": "Powers of A: when a vector state forgets",
+   "kind": "atom",
+   "definition": "Unrolling the vector recurrence gives h_t = Σ_k A^k·B·x_{t−k}: old inputs are weighted by powers of A. If A is diagonal the system is N separate one-number recurrences and A^k just raises each diagonal entry to the k-th power, so each channel forgets at its own rate.",
+   "necessity": "The leaf's definition says 'stability via the size of A'. For the diagonal A that Mamba-style layers actually use, this atom is that statement in full; the general case needs eigenvalues (math.linalg.eigen-svd, already in the graph).",
+   "used_in": [
+    {
+     "claim": "'The most popular form of structure is diagonal, which we also use', so A, B, C 'can all be represented by N numbers' and the model is applied independently to each channel.",
+     "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (Gu & Dao)",
+     "year": 2023,
+     "url": "https://ar5iv.labs.arxiv.org/html/2312.00752",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can show for A = diag(0.9, 0.5) that the vector recurrence is two separate scalar recurrences, compute A³, say which channel forgets faster, and write h_3 as a sum over A^k·B·x_{3−k}.",
+   "learn_from": [
+    {
+     "title": "Boyd & Vandenberghe, VMLS §9.1 Linear dynamical systems and §10.3 Matrix power",
+     "url": "https://web.stanford.edu/~boyd/vmls/vmls.pdf"
+    },
+    {
+     "title": "Mamba (Gu & Dao 2023), §2 State Space Models ('Structure and dimensions')",
+     "url": "https://ar5iv.labs.arxiv.org/html/2312.00752"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.signals.continuous-time-linear-system",
+   "name": "A linear system in continuous time",
+   "kind": "atom",
+   "definition": "Instead of a rule for the next step, give the rate of change at every instant: h′(t) = a·h(t) + b·x(t). With a negative a the state leaks away on its own and is pushed back up by the input.",
+   "necessity": "Discretising 'a continuous-time system' (leaf's definition) presupposes knowing what such a system is. Note: the leaf's competence check itself can be done without this atom; it is included because the definition and the dependent arch.mixers.linear-time-hybrids (Mamba) start from the continuous form.",
+   "used_in": [
+    {
+     "claim": "State space models 'are inspired by a particular continuous system that maps a 1-dimensional function or sequence x(t) ↦ y(t) through an implicit latent state h(t)'.",
+     "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (Gu & Dao)",
+     "year": 2023,
+     "url": "https://ar5iv.labs.arxiv.org/html/2312.00752",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can say, for h′ = −2h + x with constant input x = 4, whether h is rising or falling at h = 1 and at h = 3, and what value it settles at (2).",
+   "learn_from": [
+    {
+     "title": "Khan Academy AP Calculus AB: Differential equations unit (intro lessons)",
+     "url": "https://www.khanacademy.org/math/ap-calculus-ab/ab-differential-equations-new"
+    },
+    {
+     "title": "Sasha Rush & Sidd Karamcheti: The Annotated S4 (Part 1: State Space Models)",
+     "url": "https://srush.github.io/annotated-s4/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.signals.discretisation",
+   "name": "Turning a continuous-time system into a recurrence (discretisation)",
+   "kind": "atom",
+   "definition": "Choose a step size Δ and hold the input constant over each step. Euler's rule gives ā = 1 + Δ·a, b̄ = Δ·b; the exact 'zero-order hold' rule gives ā = e^{Δ·a}, b̄ = (e^{Δ·a} − 1)·b/a. The result is the recurrence h_t = ā·h_{t−1} + b̄·x_t. A larger Δ makes ā smaller, so more of the old state is forgotten in one step.",
+   "necessity": "The leaf's definition ends 'discretising a continuous-time system'. Note: the leaf's competence check can be done without it; it is kept because in the dependent arch.mixers.linear-time-hybrids the recurrence's a and b are produced by this rule, and Mamba's selection mechanism is an input-dependent Δ.",
+   "used_in": [
+    {
+     "claim": "Mamba discretises with the zero-order hold, Ā = exp(ΔA), B̄ = (ΔA)⁻¹(exp(ΔA) − I)·ΔB, and reads Δ as a gate: large Δ means 'focusing on the current input for longer … and forgetting its current state'.",
+     "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (Gu & Dao)",
+     "year": 2023,
+     "url": "https://ar5iv.labs.arxiv.org/html/2312.00752",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can discretise h′ = −h + x with Δ = 0.1 by Euler (ā = 0.9, b̄ = 0.1) and by zero-order hold (ā ≈ 0.905, b̄ ≈ 0.095), and explain why Δ = 2 forgets more of the old state than Δ = 0.1.",
+   "learn_from": [
+    {
+     "title": "Wikipedia: Discretization (sections 'Discretization of linear state space models' and 'Approximations')",
+     "url": "https://en.wikipedia.org/wiki/Discretization"
+    },
+    {
+     "title": "Mamba (Gu & Dao 2023), §2 'Discretization' and §3.5.2 'Interpretation of Selection Mechanisms'",
+     "url": "https://ar5iv.labs.arxiv.org/html/2312.00752"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.addition-subtraction",
+   "name": "Addition and subtraction",
+   "kind": "elementary",
+   "definition": "Combining amounts and taking amounts away.",
+   "necessity": "Bottom of the graph. Needed directly by: Computing a dot product; Subscripts and the summation sign; Adding vectors and multiplying a vector by a number.",
+   "used_in": [
+    {
+     "claim": "chain: elem.addition-subtraction -> math.linalg.dot-product-computation -> … -> one of the five expanded leaves",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can add a column of four numbers and subtract one number from another.",
+   "learn_from": [
+    {
+     "title": "Khan Academy 3rd grade: Addition, subtraction, and estimation",
+     "url": "https://www.khanacademy.org/math/cc-third-grade-math/imp-addition-and-subtraction"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.averages",
+   "name": "Averages",
+   "kind": "elementary",
+   "definition": "The mean: add the values and divide by how many there are.",
+   "necessity": "Bottom of the graph. Needed directly by: Root-mean-square (RMS) of a vector.",
+   "used_in": [
+    {
+     "claim": "chain: elem.averages -> math.linalg.rms-norm -> … -> one of the five expanded leaves",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can find the mean of 9, 16, 0 and 0.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Statistics intro: Mean, median, & mode (video)",
+     "url": "https://www.khanacademy.org/math/statistics-probability/summarizing-quantitative-data/mean-median-basics/v/statistics-intro-mean-median-and-mode"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.coordinate-plane",
+   "name": "The coordinate plane",
+   "kind": "elementary",
+   "definition": "Locating a point by two numbers: how far across and how far up.",
+   "necessity": "Bottom of the graph. Needed directly by: Complex numbers as points in the plane; A vector as an arrow (direction and length); Sine and cosine on the unit circle.",
+   "used_in": [
+    {
+     "claim": "chain: elem.coordinate-plane -> math.complex.complex-plane -> … -> one of the five expanded leaves",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can plot (3, −2) and read the coordinates of a plotted point.",
+   "learn_from": [
+    {
+     "title": "Khan Academy 6th grade: Coordinate plane",
+     "url": "https://www.khanacademy.org/math/cc-sixth-grade-math/x0267d782:coordinate-plane"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.counting-and-place-value",
+   "name": "Counting and place value",
+   "kind": "elementary",
+   "definition": "Counting things one by one and reading numbers by the value of each digit's place.",
+   "necessity": "Bottom of the graph. Needed directly by: A vector is an ordered list of numbers.",
+   "used_in": [
+    {
+     "claim": "chain: elem.counting-and-place-value -> math.linalg.vector-as-list -> … -> one of the five expanded leaves",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can count the entries in a list of numbers and read a number such as 4,096 aloud.",
+   "learn_from": [
+    {
+     "title": "Khan Academy 4th grade: Place value",
+     "url": "https://www.khanacademy.org/math/cc-fourth-grade-math/cc-4th-place-value-rounding"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.decimals-and-rounding",
+   "name": "Decimals and rounding",
+   "kind": "elementary",
+   "definition": "Numbers with digits after the point, and shortening them to a chosen number of places.",
+   "necessity": "Bottom of the graph. Needed directly by: Circumference and π; A vector is an ordered list of numbers.",
+   "used_in": [
+    {
+     "claim": "chain: elem.decimals-and-rounding -> math.geometry.circumference-and-pi -> … -> one of the five expanded leaves",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can add 0.6 and 0.25 and round 3.14159 to two places.",
+   "learn_from": [
+    {
+     "title": "Khan Academy 5th grade: Decimal place value",
+     "url": "https://www.khanacademy.org/math/cc-fifth-grade-math/imp-place-value-and-decimals"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.estimation-and-orders-of-magnitude",
+   "name": "Estimation and orders of magnitude",
+   "kind": "elementary",
+   "definition": "Rounding to a power of ten to judge roughly how big a result is.",
+   "necessity": "Bottom of the graph. Needed directly by: Counting the work in a matrix product.",
+   "used_in": [
+    {
+     "claim": "chain: elem.estimation-and-orders-of-magnitude -> math.linalg.matmul-operation-count -> … -> one of the five expanded leaves",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can estimate 4,096 × 4,096 × 1,000 as roughly 1.6 × 10^10.",
+   "learn_from": [
+    {
+     "title": "Khan Academy 5th grade: Powers of ten",
+     "url": "https://www.khanacademy.org/math/cc-fifth-grade-math/powers-of-ten"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.fractions-ratios-percentages",
+   "name": "Fractions, ratios and percentages",
+   "kind": "elementary",
+   "definition": "Parts of a whole and comparisons of two amounts by division.",
+   "necessity": "Bottom of the graph. Needed directly by: Unit vectors and normalising; Geometric sequences: repeated multiplication by the same number; Angles in degrees and radians; Sine and cosine in a right triangle.",
+   "used_in": [
+    {
+     "claim": "chain: elem.fractions-ratios-percentages -> math.linalg.unit-vectors-normalisation -> … -> one of the five expanded leaves",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can say what fraction 3 is of 5, and find half and a tenth of a number.",
+   "learn_from": [
+    {
+     "title": "Khan Academy 5th grade: Add and subtract fractions",
+     "url": "https://www.khanacademy.org/math/cc-fifth-grade-math/imp-fractions-3"
+    },
+    {
+     "title": "Khan Academy 6th grade: Ratios",
+     "url": "https://www.khanacademy.org/math/cc-sixth-grade-math/cc-6th-ratios-prop-topic"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.functions-as-rules",
+   "name": "Functions as rules",
+   "kind": "elementary",
+   "definition": "A rule that turns each input into exactly one output.",
+   "necessity": "Bottom of the graph. Needed directly by: A matrix is a linear map; A matrix product is 'do one map, then the other'; A linear system in continuous time; Sinusoids: frequency and wavelength.",
+   "used_in": [
+    {
+     "claim": "chain: elem.functions-as-rules -> math.linalg.linear-maps -> … -> one of the five expanded leaves",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can apply the rule 'double it and add one' to several inputs and tabulate the outputs.",
+   "learn_from": [
+    {
+     "title": "Khan Academy 8th grade: Linear equations and functions",
+     "url": "https://www.khanacademy.org/math/cc-eighth-grade-math/cc-8th-linear-equations-functions"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.multiplication-division",
+   "name": "Multiplication and division",
+   "kind": "elementary",
+   "definition": "Repeated addition, and sharing into equal parts.",
+   "necessity": "Bottom of the graph. Needed directly by: Distributive law and expanding a product of sums; Circumference and π; Computing a dot product; Counting the work in a matrix product; Adding vectors and multiplying a vector by a number; Geometric sequences: repeated multiplication by the same number.",
+   "used_in": [
+    {
+     "claim": "chain: elem.multiplication-division -> math.algebra.distributive-law -> … -> one of the five expanded leaves",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can multiply two two-digit numbers and divide one number by another.",
+   "learn_from": [
+    {
+     "title": "Khan Academy 3rd grade: Intro to multiplication",
+     "url": "https://www.khanacademy.org/math/cc-third-grade-math/intro-to-multiplication"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.negative-numbers",
+   "name": "Negative numbers",
+   "kind": "elementary",
+   "definition": "Numbers below zero; adding, subtracting and multiplying with them; absolute value as distance from zero.",
+   "necessity": "Bottom of the graph. Needed directly by: The number i and complex numbers; Computing a dot product; Other ways to measure size: L1, max and the count of non-zeros; Solving two equations in two unknowns; Adding vectors and multiplying a vector by a number; A vector is an ordered list of numbers; Geometric sequences: repeated multiplication by the same number; Sine and cosine on the unit circle.",
+   "used_in": [
+    {
+     "claim": "chain: elem.negative-numbers -> math.complex.imaginary-unit -> … -> one of the five expanded leaves",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can compute 3 − 5, (−2) × 4 and (−2) × (−3), and give the absolute value of −7.",
+   "learn_from": [
+    {
+     "title": "Khan Academy 6th grade: Negative numbers",
+     "url": "https://www.khanacademy.org/math/cc-sixth-grade-math/cc-6th-negative-number-topic"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.order-of-operations",
+   "name": "Order of operations",
+   "kind": "elementary",
+   "definition": "Brackets first, then powers, then multiplying and dividing, then adding and subtracting.",
+   "necessity": "Bottom of the graph. Needed directly by: Distributive law and expanding a product of sums.",
+   "used_in": [
+    {
+     "claim": "chain: elem.order-of-operations -> math.algebra.distributive-law -> … -> one of the five expanded leaves",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can evaluate 2 + 3 × (4 − 1)² correctly.",
+   "learn_from": [
+    {
+     "title": "Khan Academy 6th grade: Intro to order of operations (video)",
+     "url": "https://www.khanacademy.org/math/cc-sixth-grade-math/cc-6th-arithmetic-operations/cc-6th-order-of-operations/v/introduction-to-order-of-operations"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.patterns-and-sequences",
+   "name": "Patterns and sequences",
+   "kind": "elementary",
+   "definition": "Lists of numbers made by a rule, where each term comes from its position or from the term before.",
+   "necessity": "Bottom of the graph. Needed directly by: Subscripts and the summation sign; A recurrence: the next state from the current state and the new input; Geometric sequences: repeated multiplication by the same number.",
+   "used_in": [
+    {
+     "claim": "chain: elem.patterns-and-sequences -> math.linalg.index-notation-and-sums -> … -> one of the five expanded leaves",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can continue 3, 6, 12, 24, … and state the rule.",
+   "learn_from": [
+    {
+     "title": "Khan Academy 4th grade: Factors, multiples and patterns",
+     "url": "https://www.khanacademy.org/math/cc-fourth-grade-math/imp-factors-multiples-and-patterns"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.powers-and-roots",
+   "name": "Powers and roots",
+   "kind": "elementary",
+   "definition": "Multiplying a number by itself several times (3² = 9, 2³ = 8), and the reverse (√9 = 3).",
+   "necessity": "Bottom of the graph. Needed directly by: The number i and complex numbers; Pythagorean theorem; Length of a vector (Euclidean norm); Root-mean-square (RMS) of a vector; Geometric sequences: repeated multiplication by the same number.",
+   "used_in": [
+    {
+     "claim": "chain: elem.powers-and-roots -> math.complex.imaginary-unit -> … -> one of the five expanded leaves",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can compute 3², 2⁵ and √25, and estimate √5 between 2 and 3.",
+   "learn_from": [
+    {
+     "title": "Khan Academy 6th grade: Arithmetic operations (exponents lessons)",
+     "url": "https://www.khanacademy.org/math/cc-sixth-grade-math/cc-6th-arithmetic-operations"
+    },
+    {
+     "title": "Khan Academy 8th grade: Intro to square roots (video)",
+     "url": "https://www.khanacademy.org/math/cc-eighth-grade-math/cc-8th-numbers-operations/cc-8th-roots/v/introduction-to-square-roots"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.reading-graphs-and-tables",
+   "name": "Reading graphs and tables",
+   "kind": "elementary",
+   "definition": "Finding a value in a table by its row and column, and reading values off a graph.",
+   "necessity": "Bottom of the graph. Needed directly by: A matrix is a table of numbers with a shape; A vector is an ordered list of numbers; A recurrence: the next state from the current state and the new input; Sinusoids: frequency and wavelength.",
+   "used_in": [
+    {
+     "claim": "chain: elem.reading-graphs-and-tables -> math.linalg.matrix-as-table -> … -> one of the five expanded leaves",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can read the entry in row 2, column 3 of a table and the height of a curve at a given point.",
+   "learn_from": [
+    {
+     "title": "Khan Academy 3rd grade: Represent and interpret data",
+     "url": "https://www.khanacademy.org/math/cc-third-grade-math/represent-and-interpret-data"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.shapes-angles-area",
+   "name": "Shapes, angles and area",
+   "kind": "elementary",
+   "definition": "Triangles, rectangles and circles; right angles and degrees; the area of a square.",
+   "necessity": "Bottom of the graph. Needed directly by: Circumference and π; Pythagorean theorem; Angles in degrees and radians; Sine and cosine in a right triangle.",
+   "used_in": [
+    {
+     "claim": "chain: elem.shapes-angles-area -> math.geometry.circumference-and-pi -> … -> one of the five expanded leaves",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can spot the right angle in a triangle, say that a full turn is 360°, and find the area of a 3-by-3 square.",
+   "learn_from": [
+    {
+     "title": "Khan Academy 4th grade: Plane figures",
+     "url": "https://www.khanacademy.org/math/cc-fourth-grade-math/imp-geometry-2"
+    },
+    {
+     "title": "Khan Academy 4th grade: Measuring angles",
+     "url": "https://www.khanacademy.org/math/cc-fourth-grade-math/imp-measurement-and-data-2"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.solving-simple-equations",
+   "name": "Solving simple equations",
+   "kind": "elementary",
+   "definition": "Finding the number that makes an equation such as 3x + 1 = 10 true.",
+   "necessity": "Bottom of the graph. Needed directly by: Solving two equations in two unknowns.",
+   "used_in": [
+    {
+     "claim": "chain: elem.solving-simple-equations -> math.linalg.solving-two-equations-two-unknowns -> … -> one of the five expanded leaves",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can solve 3x + 1 = 10 and check the answer.",
+   "learn_from": [
+    {
+     "title": "Khan Academy 6th grade: Equations & inequalities",
+     "url": "https://www.khanacademy.org/math/cc-sixth-grade-math/cc-6th-equations-and-inequalities"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.step-by-step-instructions",
+   "name": "Following step-by-step instructions",
+   "kind": "elementary",
+   "definition": "Carrying out a recipe of steps in order, repeating a step when told to.",
+   "necessity": "Bottom of the graph. Needed directly by: Solving Ax = b by elimination; A recurrence: the next state from the current state and the new input.",
+   "used_in": [
+    {
+     "claim": "chain: elem.step-by-step-instructions -> math.linalg.gaussian-elimination -> … -> one of the five expanded leaves",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can follow a five-step written procedure and repeat one of its steps a given number of times.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: What is an algorithm and why should you care? (video)",
+     "url": "https://www.khanacademy.org/computing/computer-science/algorithms/intro-to-algorithms/v/what-are-algorithms"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.variables-and-expressions",
+   "name": "Variables and expressions",
+   "kind": "elementary",
+   "definition": "Letters standing for numbers, and formulas built from them that you evaluate by plugging numbers in.",
+   "necessity": "Bottom of the graph. Needed directly by: Distributive law and expanding a product of sums; The number i and complex numbers; Subscripts and the summation sign; Solving two equations in two unknowns; A recurrence: the next state from the current state and the new input.",
+   "used_in": [
+    {
+     "claim": "chain: elem.variables-and-expressions -> math.algebra.distributive-law -> … -> one of the five expanded leaves",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can evaluate 2a + b for a = 3, b = −1.",
+   "learn_from": [
+    {
+     "title": "Khan Academy 6th grade: Variables & expressions",
+     "url": "https://www.khanacademy.org/math/cc-sixth-grade-math/cc-6th-expressions-and-variables"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  }
+ ],
+ "edges": [
+  [
+   "elem.variables-and-expressions",
+   "math.linalg.index-notation-and-sums",
+   "a subscripted letter is a variable; the summand is an expression"
+  ],
+  [
+   "elem.addition-subtraction",
+   "math.linalg.index-notation-and-sums",
+   "Σ is repeated addition"
+  ],
+  [
+   "elem.patterns-and-sequences",
+   "math.linalg.index-notation-and-sums",
+   "the index steps through a list in order"
+  ],
+  [
+   "elem.variables-and-expressions",
+   "math.algebra.distributive-law",
+   "the things being multiplied are letters"
+  ],
+  [
+   "elem.multiplication-division",
+   "math.algebra.distributive-law",
+   "each term multiplies each term"
+  ],
+  [
+   "elem.order-of-operations",
+   "math.algebra.distributive-law",
+   "brackets say what is done first"
+  ],
+  [
+   "elem.shapes-angles-area",
+   "math.geometry.pythagorean-theorem",
+   "right angles, triangles, squares on the sides"
+  ],
+  [
+   "elem.powers-and-roots",
+   "math.geometry.pythagorean-theorem",
+   "squaring and taking a square root"
+  ],
+  [
+   "elem.shapes-angles-area",
+   "math.geometry.circumference-and-pi",
+   "circle, radius, diameter"
+  ],
+  [
+   "elem.multiplication-division",
+   "math.geometry.circumference-and-pi",
+   "circumference = 2 × π × radius"
+  ],
+  [
+   "elem.decimals-and-rounding",
+   "math.geometry.circumference-and-pi",
+   "π ≈ 3.14"
+  ],
+  [
+   "elem.counting-and-place-value",
+   "math.linalg.vector-as-list",
+   "counting the entries gives the dimension"
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "math.linalg.vector-as-list",
+   "a vector is one row or column of a table"
+  ],
+  [
+   "elem.negative-numbers",
+   "math.linalg.vector-as-list",
+   "entries can be negative"
+  ],
+  [
+   "elem.decimals-and-rounding",
+   "math.linalg.vector-as-list",
+   "entries are usually decimals"
+  ],
+  [
+   "math.linalg.vector-as-list",
+   "math.linalg.vectors-dot-product",
+   "the leaf's objects are vectors as lists of numbers"
+  ],
+  [
+   "math.linalg.vector-as-list",
+   "math.linalg.vector-as-arrow",
+   "the arrow's tip is the list read as coordinates"
+  ],
+  [
+   "elem.coordinate-plane",
+   "math.linalg.vector-as-arrow",
+   "plotting a point from two numbers"
+  ],
+  [
+   "math.linalg.vector-as-arrow",
+   "math.linalg.vectors-dot-product",
+   "the geometric reading of the dot product needs arrows"
+  ],
+  [
+   "math.linalg.vector-as-list",
+   "math.linalg.vector-addition-scaling",
+   "operations act entry by entry"
+  ],
+  [
+   "math.linalg.vector-as-arrow",
+   "math.linalg.vector-addition-scaling",
+   "tip-to-tail and stretching pictures"
+  ],
+  [
+   "elem.addition-subtraction",
+   "math.linalg.vector-addition-scaling",
+   "entries are added"
+  ],
+  [
+   "elem.multiplication-division",
+   "math.linalg.vector-addition-scaling",
+   "entries are multiplied by the scalar"
+  ],
+  [
+   "elem.negative-numbers",
+   "math.linalg.vector-addition-scaling",
+   "subtracting and flipping direction"
+  ],
+  [
+   "math.linalg.vector-addition-scaling",
+   "math.linalg.vectors-dot-product",
+   "addition and scaling are half of the leaf's definition"
+  ],
+  [
+   "math.linalg.vector-addition-scaling",
+   "math.linalg.linear-combinations",
+   "a linear combination is scalings followed by additions"
+  ],
+  [
+   "math.linalg.linear-combinations",
+   "math.linalg.vectors-dot-product",
+   "several branch checks list linear combinations as part of the leaf"
+  ],
+  [
+   "math.linalg.vector-as-list",
+   "math.linalg.dot-product-computation",
+   "matching entries are paired"
+  ],
+  [
+   "math.linalg.index-notation-and-sums",
+   "math.linalg.dot-product-computation",
+   "the definition is Σ a_i b_i"
+  ],
+  [
+   "elem.multiplication-division",
+   "math.linalg.dot-product-computation",
+   "pairwise products"
+  ],
+  [
+   "elem.addition-subtraction",
+   "math.linalg.dot-product-computation",
+   "the products are summed"
+  ],
+  [
+   "elem.negative-numbers",
+   "math.linalg.dot-product-computation",
+   "products of negative entries"
+  ],
+  [
+   "math.linalg.dot-product-computation",
+   "math.linalg.vectors-dot-product",
+   "the leaf's check begins with computing dot products"
+  ],
+  [
+   "math.linalg.dot-product-computation",
+   "math.linalg.dot-product-properties",
+   "the rules are about this operation"
+  ],
+  [
+   "math.linalg.vector-addition-scaling",
+   "math.linalg.dot-product-properties",
+   "the rules say how it interacts with adding and scaling"
+  ],
+  [
+   "math.algebra.distributive-law",
+   "math.linalg.dot-product-properties",
+   "each rule is the distributive law applied entry by entry"
+  ],
+  [
+   "math.linalg.dot-product-properties",
+   "math.linalg.vectors-dot-product",
+   "needed to show that scaling a query scales all its logits"
+  ],
+  [
+   "math.linalg.vector-as-arrow",
+   "math.linalg.euclidean-length",
+   "length is the arrow's length"
+  ],
+  [
+   "math.linalg.dot-product-computation",
+   "math.linalg.euclidean-length",
+   "‖x‖² is x·x"
+  ],
+  [
+   "math.geometry.pythagorean-theorem",
+   "math.linalg.euclidean-length",
+   "the formula is the Pythagorean theorem"
+  ],
+  [
+   "elem.powers-and-roots",
+   "math.linalg.euclidean-length",
+   "squares and a square root"
+  ],
+  [
+   "math.linalg.euclidean-length",
+   "math.linalg.norms-projections",
+   "the Euclidean norm is the leaf's first object"
+  ],
+  [
+   "math.linalg.euclidean-length",
+   "math.linalg.vectors-dot-product",
+   "cosine similarity divides by lengths"
+  ],
+  [
+   "math.linalg.euclidean-length",
+   "math.linalg.unit-vectors-normalisation",
+   "you divide by the length"
+  ],
+  [
+   "math.linalg.vector-addition-scaling",
+   "math.linalg.unit-vectors-normalisation",
+   "dividing by a number is a scaling"
+  ],
+  [
+   "elem.fractions-ratios-percentages",
+   "math.linalg.unit-vectors-normalisation",
+   "each entry becomes a fraction of the length"
+  ],
+  [
+   "math.linalg.unit-vectors-normalisation",
+   "math.linalg.norms-projections",
+   "'normalise a vector' is part of the leaf's check"
+  ],
+  [
+   "math.geometry.circumference-and-pi",
+   "math.trig.radians",
+   "a full turn is 2π because the circumference is 2π radii"
+  ],
+  [
+   "elem.shapes-angles-area",
+   "math.trig.radians",
+   "what an angle is, degrees"
+  ],
+  [
+   "elem.fractions-ratios-percentages",
+   "math.trig.radians",
+   "an angle as a fraction of a full turn"
+  ],
+  [
+   "elem.shapes-angles-area",
+   "math.trig.right-triangle-sine-cosine",
+   "right triangles and angles"
+  ],
+  [
+   "elem.fractions-ratios-percentages",
+   "math.trig.right-triangle-sine-cosine",
+   "sine and cosine are ratios of sides"
+  ],
+  [
+   "math.geometry.pythagorean-theorem",
+   "math.trig.right-triangle-sine-cosine",
+   "the three sides are tied by the Pythagorean theorem"
+  ],
+  [
+   "math.trig.right-triangle-sine-cosine",
+   "math.trig.unit-circle-sine-cosine",
+   "the unit-circle definition extends the triangle ratios"
+  ],
+  [
+   "math.trig.radians",
+   "math.trig.unit-circle-sine-cosine",
+   "angles on the unit circle are measured as arc length"
+  ],
+  [
+   "elem.coordinate-plane",
+   "math.trig.unit-circle-sine-cosine",
+   "cos and sin are the x and y coordinates of a point"
+  ],
+  [
+   "elem.negative-numbers",
+   "math.trig.unit-circle-sine-cosine",
+   "signs in the other three quadrants"
+  ],
+  [
+   "math.trig.unit-circle-sine-cosine",
+   "math.trig.angle-addition-formulas",
+   "the formulas are about cos and sin of general angles"
+  ],
+  [
+   "math.linalg.dot-product-computation",
+   "math.linalg.dot-product-angle-formula",
+   "the left-hand side"
+  ],
+  [
+   "math.linalg.euclidean-length",
+   "math.linalg.dot-product-angle-formula",
+   "the two lengths on the right-hand side"
+  ],
+  [
+   "math.trig.unit-circle-sine-cosine",
+   "math.linalg.dot-product-angle-formula",
+   "cos θ for any angle, including obtuse ones"
+  ],
+  [
+   "math.linalg.vector-as-arrow",
+   "math.linalg.dot-product-angle-formula",
+   "the angle is between arrows"
+  ],
+  [
+   "math.linalg.dot-product-angle-formula",
+   "math.linalg.vectors-dot-product",
+   "the geometric meaning the leaf's check asks for"
+  ],
+  [
+   "math.linalg.dot-product-angle-formula",
+   "math.linalg.cosine-similarity",
+   "it is the cos θ of that formula, solved for"
+  ],
+  [
+   "math.linalg.unit-vectors-normalisation",
+   "math.linalg.cosine-similarity",
+   "it is the dot product of the two normalised vectors"
+  ],
+  [
+   "math.linalg.dot-product-properties",
+   "math.linalg.cosine-similarity",
+   "scaling either vector cancels, so length is ignored"
+  ],
+  [
+   "math.linalg.cosine-similarity",
+   "math.linalg.vectors-dot-product",
+   "'compute cosine similarity' is in the leaf's check"
+  ],
+  [
+   "math.linalg.dot-product-angle-formula",
+   "math.linalg.orthogonality",
+   "zero dot product means cos θ = 0, a right angle"
+  ],
+  [
+   "math.linalg.orthogonality",
+   "math.linalg.norms-projections",
+   "orthogonality is in the leaf's definition and is how ablation is verified"
+  ],
+  [
+   "math.linalg.orthogonality",
+   "math.linalg.vectors-dot-product",
+   "meaning of a zero dot product"
+  ],
+  [
+   "math.linalg.euclidean-length",
+   "math.linalg.distance-between-vectors",
+   "distance is the length of a difference"
+  ],
+  [
+   "math.linalg.vector-addition-scaling",
+   "math.linalg.distance-between-vectors",
+   "forming a − b"
+  ],
+  [
+   "math.linalg.distance-between-vectors",
+   "math.linalg.norms-projections",
+   "distance is part of the leaf's definition"
+  ],
+  [
+   "math.linalg.vector-as-list",
+   "math.linalg.l1-max-and-l0-norms",
+   "norms are computed from the entries"
+  ],
+  [
+   "math.linalg.euclidean-length",
+   "math.linalg.l1-max-and-l0-norms",
+   "the L2 norm they are compared with"
+  ],
+  [
+   "elem.negative-numbers",
+   "math.linalg.l1-max-and-l0-norms",
+   "absolute value drops the sign"
+  ],
+  [
+   "math.linalg.l1-max-and-l0-norms",
+   "math.linalg.norms-projections",
+   "'other norms' in the leaf's definition; sparsity penalties"
+  ],
+  [
+   "math.linalg.euclidean-length",
+   "math.linalg.rms-norm",
+   "RMS is the length divided by √d"
+  ],
+  [
+   "elem.averages",
+   "math.linalg.rms-norm",
+   "the 'mean' in root-mean-square"
+  ],
+  [
+   "elem.powers-and-roots",
+   "math.linalg.rms-norm",
+   "squares and a square root"
+  ],
+  [
+   "math.linalg.rms-norm",
+   "math.linalg.norms-projections",
+   "RMS is one of the norms the leaf's check asks for"
+  ],
+  [
+   "math.linalg.dot-product-angle-formula",
+   "math.linalg.scalar-projection",
+   "a·u = ‖a‖cos θ when ‖u‖ = 1"
+  ],
+  [
+   "math.linalg.unit-vectors-normalisation",
+   "math.linalg.scalar-projection",
+   "the direction must be a unit vector"
+  ],
+  [
+   "math.trig.right-triangle-sine-cosine",
+   "math.linalg.scalar-projection",
+   "the shadow is the adjacent side of a right triangle"
+  ],
+  [
+   "math.linalg.scalar-projection",
+   "math.linalg.norms-projections",
+   "first step of projecting onto a direction"
+  ],
+  [
+   "math.linalg.scalar-projection",
+   "math.linalg.vectors-dot-product",
+   "what a dot product with a unit vector measures"
+  ],
+  [
+   "math.linalg.scalar-projection",
+   "math.linalg.projection-onto-vector",
+   "the projection is the component times the unit direction"
+  ],
+  [
+   "math.linalg.vector-addition-scaling",
+   "math.linalg.projection-onto-vector",
+   "the result is a scaled copy of b"
+  ],
+  [
+   "math.linalg.dot-product-properties",
+   "math.linalg.projection-onto-vector",
+   "the formula for a non-unit b follows from the scaling rule"
+  ],
+  [
+   "math.linalg.projection-onto-vector",
+   "math.linalg.norms-projections",
+   "'project one vector onto another' is the leaf's check"
+  ],
+  [
+   "math.linalg.projection-onto-vector",
+   "math.linalg.projecting-out-a-direction",
+   "the part that is subtracted"
+  ],
+  [
+   "math.linalg.orthogonality",
+   "math.linalg.projecting-out-a-direction",
+   "the remainder is orthogonal to the direction"
+  ],
+  [
+   "math.linalg.vector-addition-scaling",
+   "math.linalg.projecting-out-a-direction",
+   "the subtraction"
+  ],
+  [
+   "math.geometry.pythagorean-theorem",
+   "math.linalg.projecting-out-a-direction",
+   "the lengths of the two parts add in squares"
+  ],
+  [
+   "math.linalg.projecting-out-a-direction",
+   "math.linalg.norms-projections",
+   "'project a vector out of a direction and verify orthogonality' is the leaf's check"
+  ],
+  [
+   "math.linalg.projecting-out-a-direction",
+   "math.linalg.cauchy-schwarz",
+   "the proof: the part along b is no longer than a itself"
+  ],
+  [
+   "math.linalg.dot-product-angle-formula",
+   "math.linalg.cauchy-schwarz",
+   "it says |cos θ| ≤ 1"
+  ],
+  [
+   "math.linalg.cauchy-schwarz",
+   "math.linalg.norms-projections",
+   "'prove |a·b| ≤ |a||b|' is in the leaf's check"
+  ],
+  [
+   "math.linalg.linear-combinations",
+   "math.linalg.span-and-subspace",
+   "a span is the set of all linear combinations"
+  ],
+  [
+   "math.linalg.vector-as-arrow",
+   "math.linalg.span-and-subspace",
+   "lines and planes through the origin"
+  ],
+  [
+   "math.linalg.span-and-subspace",
+   "math.linalg.linear-independence",
+   "independent means not in the span of the others"
+  ],
+  [
+   "math.linalg.orthogonality",
+   "math.linalg.orthonormal-basis",
+   "the basis vectors are mutually orthogonal"
+  ],
+  [
+   "math.linalg.unit-vectors-normalisation",
+   "math.linalg.orthonormal-basis",
+   "each has length 1"
+  ],
+  [
+   "math.linalg.span-and-subspace",
+   "math.linalg.orthonormal-basis",
+   "a basis spans the subspace"
+  ],
+  [
+   "math.linalg.scalar-projection",
+   "math.linalg.orthonormal-basis",
+   "coordinates are components along each basis vector"
+  ],
+  [
+   "math.linalg.orthonormal-basis",
+   "math.linalg.norms-projections",
+   "orthonormal bases are in the leaf's definition (branch B9)"
+  ],
+  [
+   "math.linalg.orthonormal-basis",
+   "math.linalg.projection-onto-subspace",
+   "the formula sums over an orthonormal basis"
+  ],
+  [
+   "math.linalg.projection-onto-vector",
+   "math.linalg.projection-onto-subspace",
+   "each term is a projection onto one basis vector"
+  ],
+  [
+   "math.linalg.projecting-out-a-direction",
+   "math.linalg.projection-onto-subspace",
+   "the remainder is orthogonal to the subspace"
+  ],
+  [
+   "math.linalg.matrix-vector-product",
+   "math.linalg.projection-onto-subspace",
+   "the compact form QQᵀa"
+  ],
+  [
+   "math.linalg.transpose",
+   "math.linalg.projection-onto-subspace",
+   "Qᵀ in QQᵀa"
+  ],
+  [
+   "math.linalg.projection-onto-subspace",
+   "math.linalg.norms-projections",
+   "'project a vector onto a subspace' is the leaf's check"
+  ],
+  [
+   "math.linalg.projection-onto-subspace",
+   "math.linalg.projection-via-normal-equations",
+   "the orthonormal case, which this generalises"
+  ],
+  [
+   "math.linalg.transpose",
+   "math.linalg.projection-via-normal-equations",
+   "Aᵀ appears in the equations"
+  ],
+  [
+   "math.linalg.gaussian-elimination",
+   "math.linalg.projection-via-normal-equations",
+   "solving AᵀA x̂ = Aᵀb"
+  ],
+  [
+   "math.linalg.linear-systems-as-matrix-equation",
+   "math.linalg.projection-via-normal-equations",
+   "the normal equations are a linear system"
+  ],
+  [
+   "math.linalg.orthogonality",
+   "math.linalg.projection-via-normal-equations",
+   "the condition is 'remainder orthogonal to every column'"
+  ],
+  [
+   "math.linalg.projection-via-normal-equations",
+   "math.linalg.norms-projections",
+   "projection onto a subspace given by arbitrary vectors; least squares"
+  ],
+  [
+   "math.linalg.linear-systems-as-matrix-equation",
+   "math.linalg.null-space-and-solution-sets",
+   "the system Ax = b"
+  ],
+  [
+   "math.linalg.gaussian-elimination",
+   "math.linalg.null-space-and-solution-sets",
+   "elimination reveals the free unknowns"
+  ],
+  [
+   "math.linalg.span-and-subspace",
+   "math.linalg.null-space-and-solution-sets",
+   "the null space is a subspace"
+  ],
+  [
+   "math.linalg.null-space-and-solution-sets",
+   "math.linalg.minimum-norm-solution",
+   "the family of solutions being searched"
+  ],
+  [
+   "math.linalg.projecting-out-a-direction",
+   "math.linalg.minimum-norm-solution",
+   "orthogonal parts add in squared length, so removing the null-space part shortens"
+  ],
+  [
+   "math.linalg.euclidean-length",
+   "math.linalg.minimum-norm-solution",
+   "'minimum norm' means shortest"
+  ],
+  [
+   "math.linalg.transpose",
+   "math.linalg.minimum-norm-solution",
+   "Aᵀ in the formula"
+  ],
+  [
+   "math.linalg.identity-and-inverse",
+   "math.linalg.minimum-norm-solution",
+   "(AAᵀ)⁻¹ in the formula"
+  ],
+  [
+   "math.linalg.minimum-norm-solution",
+   "math.linalg.norms-projections",
+   "'minimum-norm solution of an under-determined system' is the leaf's check"
+  ],
+  [
+   "math.linalg.euclidean-length",
+   "math.linalg.frobenius-norm",
+   "it is the Euclidean length of the entries"
+  ],
+  [
+   "math.linalg.matrix-as-table",
+   "math.linalg.frobenius-norm",
+   "the entries of a matrix"
+  ],
+  [
+   "math.linalg.distance-between-vectors",
+   "math.linalg.frobenius-norm",
+   "error is the norm of a difference"
+  ],
+  [
+   "math.linalg.frobenius-norm",
+   "math.linalg.norms-projections",
+   "relative Frobenius error is in the leaf's check (branch B7)"
+  ],
+  [
+   "math.linalg.orthonormal-basis",
+   "math.linalg.orthogonal-matrices",
+   "the columns form one"
+  ],
+  [
+   "math.linalg.transpose",
+   "math.linalg.orthogonal-matrices",
+   "the defining equation uses Qᵀ"
+  ],
+  [
+   "math.linalg.matrix-matrix-product",
+   "math.linalg.orthogonal-matrices",
+   "QᵀQ is a matrix product"
+  ],
+  [
+   "math.linalg.identity-and-inverse",
+   "math.linalg.orthogonal-matrices",
+   "the product equals the identity; Qᵀ is the inverse"
+  ],
+  [
+   "math.linalg.orthogonal-matrices",
+   "math.linalg.norms-projections",
+   "orthogonal transforms are in the leaf's check (branch B7)"
+  ],
+  [
+   "math.linalg.vector-as-list",
+   "math.linalg.matrix-as-table",
+   "rows and columns are vectors"
+  ],
+  [
+   "math.linalg.index-notation-and-sums",
+   "math.linalg.matrix-as-table",
+   "the two-subscript entry A_ij"
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "math.linalg.matrix-as-table",
+   "reading a cell by row and column"
+  ],
+  [
+   "math.linalg.matrix-as-table",
+   "math.linalg.matrix-vector-product",
+   "rows, columns and shape"
+  ],
+  [
+   "math.linalg.dot-product-computation",
+   "math.linalg.matrix-vector-product",
+   "each output entry is a row dot product"
+  ],
+  [
+   "math.linalg.linear-combinations",
+   "math.linalg.matrix-vector-product",
+   "the column picture"
+  ],
+  [
+   "math.linalg.matrix-vector-product",
+   "math.linalg.matrix-multiplication",
+   "matrix-vector products are the leaf's first operation"
+  ],
+  [
+   "math.linalg.matrix-vector-product",
+   "math.linalg.linear-maps",
+   "the map is x ↦ Ax"
+  ],
+  [
+   "math.linalg.vector-addition-scaling",
+   "math.linalg.linear-maps",
+   "linearity is stated with adding and scaling"
+  ],
+  [
+   "elem.functions-as-rules",
+   "math.linalg.linear-maps",
+   "a map is a rule from inputs to outputs"
+  ],
+  [
+   "math.linalg.linear-maps",
+   "math.linalg.matrix-multiplication",
+   "'matrices as linear maps' opens the leaf's definition"
+  ],
+  [
+   "math.linalg.matrix-vector-product",
+   "math.linalg.matrix-matrix-product",
+   "AB is A applied to each column of B"
+  ],
+  [
+   "math.linalg.matrix-as-table",
+   "math.linalg.matrix-matrix-product",
+   "rows of A, columns of B, shapes"
+  ],
+  [
+   "math.linalg.matrix-matrix-product",
+   "math.linalg.matrix-multiplication",
+   "'multiply matrices by hand' is the leaf's check"
+  ],
+  [
+   "math.linalg.matrix-matrix-product",
+   "math.linalg.shape-rule-for-chains",
+   "the rule comes from the definition of the product"
+  ],
+  [
+   "math.linalg.shape-rule-for-chains",
+   "math.linalg.matrix-multiplication",
+   "'predict output shapes of a chain' is the leaf's check"
+  ],
+  [
+   "math.linalg.matrix-matrix-product",
+   "math.linalg.matrix-product-as-composition",
+   "the product being interpreted"
+  ],
+  [
+   "math.linalg.linear-maps",
+   "math.linalg.matrix-product-as-composition",
+   "each factor is a map"
+  ],
+  [
+   "elem.functions-as-rules",
+   "math.linalg.matrix-product-as-composition",
+   "composition is feeding one rule's output to the next"
+  ],
+  [
+   "math.linalg.matrix-product-as-composition",
+   "math.linalg.matrix-multiplication",
+   "composition and associativity are in the leaf's definition"
+  ],
+  [
+   "math.linalg.matrix-as-table",
+   "math.linalg.transpose",
+   "rows become columns"
+  ],
+  [
+   "math.linalg.matrix-matrix-product",
+   "math.linalg.transpose",
+   "the rule (AB)ᵀ = BᵀAᵀ"
+  ],
+  [
+   "math.linalg.dot-product-computation",
+   "math.linalg.transpose",
+   "a·b written as aᵀb"
+  ],
+  [
+   "math.linalg.transpose",
+   "math.linalg.matrix-multiplication",
+   "transpose is in the leaf's definition"
+  ],
+  [
+   "math.linalg.matrix-matrix-product",
+   "math.linalg.batched-dot-products-as-matmul",
+   "entry (i, j) is row i of Q dotted with column j of Kᵀ"
+  ],
+  [
+   "math.linalg.transpose",
+   "math.linalg.batched-dot-products-as-matmul",
+   "Kᵀ turns key rows into columns"
+  ],
+  [
+   "math.linalg.dot-product-computation",
+   "math.linalg.batched-dot-products-as-matmul",
+   "what each entry is"
+  ],
+  [
+   "math.linalg.batched-dot-products-as-matmul",
+   "math.linalg.matrix-multiplication",
+   "'a batch of dot products as one matrix product' is the leaf's check"
+  ],
+  [
+   "math.linalg.matrix-matrix-product",
+   "math.linalg.matmul-operation-count",
+   "the count follows from the row-by-column rule"
+  ],
+  [
+   "elem.multiplication-division",
+   "math.linalg.matmul-operation-count",
+   "m × n × p"
+  ],
+  [
+   "elem.estimation-and-orders-of-magnitude",
+   "math.linalg.matmul-operation-count",
+   "the answers are powers of ten"
+  ],
+  [
+   "math.linalg.matmul-operation-count",
+   "math.linalg.matrix-multiplication",
+   "the operation count is in the leaf's check"
+  ],
+  [
+   "math.linalg.matrix-matrix-product",
+   "math.linalg.block-matrices",
+   "the same rule applied to blocks"
+  ],
+  [
+   "math.linalg.shape-rule-for-chains",
+   "math.linalg.block-matrices",
+   "the cuts must make every block product legal"
+  ],
+  [
+   "math.linalg.block-matrices",
+   "math.linalg.matrix-multiplication",
+   "block-partitioned products are in the leaf's check (branch B7)"
+  ],
+  [
+   "elem.solving-simple-equations",
+   "math.linalg.solving-two-equations-two-unknowns",
+   "after elimination one simple equation remains"
+  ],
+  [
+   "elem.variables-and-expressions",
+   "math.linalg.solving-two-equations-two-unknowns",
+   "the unknowns are letters"
+  ],
+  [
+   "elem.negative-numbers",
+   "math.linalg.solving-two-equations-two-unknowns",
+   "subtracting one equation from another"
+  ],
+  [
+   "math.linalg.matrix-vector-product",
+   "math.linalg.linear-systems-as-matrix-equation",
+   "the left side Ax"
+  ],
+  [
+   "math.linalg.solving-two-equations-two-unknowns",
+   "math.linalg.linear-systems-as-matrix-equation",
+   "the object being rewritten"
+  ],
+  [
+   "math.linalg.linear-systems-as-matrix-equation",
+   "math.linalg.gaussian-elimination",
+   "the system being solved"
+  ],
+  [
+   "math.linalg.solving-two-equations-two-unknowns",
+   "math.linalg.gaussian-elimination",
+   "the elimination move, repeated"
+  ],
+  [
+   "elem.step-by-step-instructions",
+   "math.linalg.gaussian-elimination",
+   "it is a fixed recipe of steps"
+  ],
+  [
+   "math.linalg.matrix-product-as-composition",
+   "math.linalg.identity-and-inverse",
+   "the inverse is the map that undoes A"
+  ],
+  [
+   "math.linalg.gaussian-elimination",
+   "math.linalg.identity-and-inverse",
+   "finding A⁻¹ is solving AX = I"
+  ],
+  [
+   "math.linalg.linear-systems-as-matrix-equation",
+   "math.linalg.identity-and-inverse",
+   "x = A⁻¹b solves Ax = b"
+  ],
+  [
+   "math.linalg.identity-and-inverse",
+   "math.linalg.matrix-multiplication",
+   "identity and inverse are in the leaf's definition"
+  ],
+  [
+   "math.linalg.span-and-subspace",
+   "math.linalg.rank-and-column-space",
+   "the column space is a span"
+  ],
+  [
+   "math.linalg.linear-independence",
+   "math.linalg.rank-and-column-space",
+   "rank counts independent columns"
+  ],
+  [
+   "math.linalg.matrix-vector-product",
+   "math.linalg.rank-and-column-space",
+   "Ax is a combination of columns, so it lies in the column space"
+  ],
+  [
+   "math.linalg.matrix-product-as-composition",
+   "math.linalg.rank-and-column-space",
+   "outputs of AB pass through B then A, so they are limited by both"
+  ],
+  [
+   "math.linalg.rank-and-column-space",
+   "math.linalg.matrix-multiplication",
+   "the rank bound is in the leaf's check (branch B9)"
+  ],
+  [
+   "math.linalg.matrix-as-table",
+   "math.linalg.tensors-and-batch-axes",
+   "a tensor is a stack of tables"
+  ],
+  [
+   "math.linalg.shape-rule-for-chains",
+   "math.linalg.tensors-and-batch-axes",
+   "the rule applies to the last axes"
+  ],
+  [
+   "math.linalg.matrix-matrix-product",
+   "math.linalg.tensors-and-batch-axes",
+   "the operation being repeated over the batch"
+  ],
+  [
+   "math.linalg.tensors-and-batch-axes",
+   "math.linalg.matrix-multiplication",
+   "batched products and their shapes are in the leaf's check (branch B11)"
+  ],
+  [
+   "math.linalg.index-notation-and-sums",
+   "math.linalg.einsum-notation",
+   "einsum is Σ notation with the Σ left out"
+  ],
+  [
+   "math.linalg.matrix-matrix-product",
+   "math.linalg.einsum-notation",
+   "the operation being rewritten"
+  ],
+  [
+   "math.linalg.tensors-and-batch-axes",
+   "math.linalg.einsum-notation",
+   "letters name axes of batched arrays"
+  ],
+  [
+   "math.linalg.einsum-notation",
+   "math.linalg.matrix-multiplication",
+   "'write the same operation as an einsum' is the leaf's check (branch B11)"
+  ],
+  [
+   "elem.negative-numbers",
+   "math.complex.imaginary-unit",
+   "i² is a negative number"
+  ],
+  [
+   "elem.powers-and-roots",
+   "math.complex.imaginary-unit",
+   "i is a square root of −1"
+  ],
+  [
+   "elem.variables-and-expressions",
+   "math.complex.imaginary-unit",
+   "a + bi is handled like an expression in the letter i"
+  ],
+  [
+   "math.complex.imaginary-unit",
+   "math.complex.complex-plane",
+   "the numbers being plotted"
+  ],
+  [
+   "elem.coordinate-plane",
+   "math.complex.complex-plane",
+   "a + bi sits at the point (a, b)"
+  ],
+  [
+   "math.geometry.pythagorean-theorem",
+   "math.complex.complex-plane",
+   "the modulus"
+  ],
+  [
+   "math.trig.unit-circle-sine-cosine",
+   "math.complex.complex-plane",
+   "the angle of a point"
+  ],
+  [
+   "math.complex.complex-plane",
+   "math.complex.rotations-sinusoids",
+   "'complex numbers as points in the plane' opens the leaf's definition"
+  ],
+  [
+   "math.complex.imaginary-unit",
+   "math.complex.complex-multiplication",
+   "i² = −1"
+  ],
+  [
+   "math.algebra.distributive-law",
+   "math.complex.complex-multiplication",
+   "expanding (a + bi)(c + di) into four terms"
+  ],
+  [
+   "math.complex.complex-plane",
+   "math.complex.polar-form",
+   "modulus and angle of a point"
+  ],
+  [
+   "math.trig.unit-circle-sine-cosine",
+   "math.complex.polar-form",
+   "the point at angle θ is (cos θ, sin θ)"
+  ],
+  [
+   "math.complex.polar-form",
+   "math.complex.multiplication-adds-angles",
+   "both factors written with their angles"
+  ],
+  [
+   "math.complex.complex-multiplication",
+   "math.complex.multiplication-adds-angles",
+   "expanding the product"
+  ],
+  [
+   "math.trig.angle-addition-formulas",
+   "math.complex.multiplication-adds-angles",
+   "recognising cos(a + b) and sin(a + b) in the result"
+  ],
+  [
+   "math.complex.multiplication-adds-angles",
+   "math.complex.rotations-sinusoids",
+   "'multiplying two complex numbers adds their angles' is the leaf's check"
+  ],
+  [
+   "math.complex.multiplication-adds-angles",
+   "math.complex.eulers-formula",
+   "the fact the notation records"
+  ],
+  [
+   "math.trig.radians",
+   "math.complex.eulers-formula",
+   "θ is in radians"
+  ],
+  [
+   "math.calculus.exponentials-logarithms",
+   "math.complex.eulers-formula",
+   "the exponent rule e^x·e^y = e^{x+y} that the notation borrows"
+  ],
+  [
+   "math.complex.eulers-formula",
+   "math.complex.rotations-sinusoids",
+   "e^{iθ} and Euler's formula are in the leaf's definition"
+  ],
+  [
+   "math.complex.multiplication-adds-angles",
+   "math.complex.conjugate-and-relative-angle",
+   "conjugating flips the angle, so the product subtracts angles"
+  ],
+  [
+   "math.complex.eulers-formula",
+   "math.complex.conjugate-and-relative-angle",
+   "written as e^{imθ}·e^{−inθ} = e^{i(m−n)θ}"
+  ],
+  [
+   "math.complex.complex-plane",
+   "math.complex.conjugate-and-relative-angle",
+   "conjugate as a mirror image"
+  ],
+  [
+   "math.linalg.dot-product-computation",
+   "math.complex.conjugate-and-relative-angle",
+   "the real part is the 2-D dot product"
+  ],
+  [
+   "math.complex.conjugate-and-relative-angle",
+   "math.complex.rotations-sinusoids",
+   "angle subtraction is what the leaf's dependent (RoPE) uses"
+  ],
+  [
+   "math.trig.unit-circle-sine-cosine",
+   "math.complex.rotation-matrix-2d",
+   "the entries; (1, 0) is sent to (cos θ, sin θ)"
+  ],
+  [
+   "math.linalg.linear-maps",
+   "math.complex.rotation-matrix-2d",
+   "the columns are where the basic vectors land"
+  ],
+  [
+   "math.linalg.matrix-vector-product",
+   "math.complex.rotation-matrix-2d",
+   "applying the matrix"
+  ],
+  [
+   "math.linalg.matrix-product-as-composition",
+   "math.complex.rotation-matrix-2d",
+   "R(a)R(b) is one rotation after another"
+  ],
+  [
+   "math.complex.multiplication-adds-angles",
+   "math.complex.rotation-matrix-2d",
+   "the same rotation in complex form"
+  ],
+  [
+   "math.complex.rotation-matrix-2d",
+   "math.complex.rotations-sinusoids",
+   "'write the 2-by-2 rotation matrix' is the leaf's check"
+  ],
+  [
+   "math.trig.unit-circle-sine-cosine",
+   "math.signals.sinusoid-frequency-wavelength",
+   "a sinusoid is a coordinate of a point going round the circle"
+  ],
+  [
+   "math.trig.radians",
+   "math.signals.sinusoid-frequency-wavelength",
+   "one period is 2π radians"
+  ],
+  [
+   "elem.functions-as-rules",
+   "math.signals.sinusoid-frequency-wavelength",
+   "position in, value out"
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "math.signals.sinusoid-frequency-wavelength",
+   "reading period and height off a wave graph"
+  ],
+  [
+   "math.signals.sinusoid-frequency-wavelength",
+   "math.complex.rotations-sinusoids",
+   "'frequency and wavelength of sinusoids' is in the leaf's definition"
+  ],
+  [
+   "math.signals.sinusoid-frequency-wavelength",
+   "math.signals.geometric-frequency-ladder",
+   "each rung is one sinusoid with wavelength 2π/θ"
+  ],
+  [
+   "math.signals.geometric-sequences",
+   "math.signals.geometric-frequency-ladder",
+   "the frequencies are a geometric sequence"
+  ],
+  [
+   "math.calculus.exponentials-logarithms",
+   "math.signals.geometric-frequency-ladder",
+   "base^(−2i/d) is a fractional, negative power"
+  ],
+  [
+   "math.signals.geometric-frequency-ladder",
+   "math.complex.rotations-sinusoids",
+   "'wavelength of RoPE's slowest pair for a given base' is the leaf's check"
+  ],
+  [
+   "elem.patterns-and-sequences",
+   "math.signals.geometric-sequences",
+   "a sequence built by a fixed rule"
+  ],
+  [
+   "elem.powers-and-roots",
+   "math.signals.geometric-sequences",
+   "a^t is a power"
+  ],
+  [
+   "elem.multiplication-division",
+   "math.signals.geometric-sequences",
+   "each term is the previous one times a"
+  ],
+  [
+   "elem.fractions-ratios-percentages",
+   "math.signals.geometric-sequences",
+   "a ratio below 1 shrinks"
+  ],
+  [
+   "elem.negative-numbers",
+   "math.signals.geometric-sequences",
+   "negative ratios alternate in sign"
+  ],
+  [
+   "elem.patterns-and-sequences",
+   "math.signals.first-order-recurrence",
+   "each term is made from the one before"
+  ],
+  [
+   "elem.step-by-step-instructions",
+   "math.signals.first-order-recurrence",
+   "the rule is applied once per step"
+  ],
+  [
+   "elem.variables-and-expressions",
+   "math.signals.first-order-recurrence",
+   "a, b, h and x are letters in an expression"
+  ],
+  [
+   "math.linalg.index-notation-and-sums",
+   "math.signals.first-order-recurrence",
+   "h_t and h_{t−1} are subscripted"
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "math.signals.first-order-recurrence",
+   "the simulation is a table with one row per step"
+  ],
+  [
+   "math.signals.first-order-recurrence",
+   "math.signals.linear-recurrences-state-space",
+   "'simulate h_t = a h_{t−1} + b x_t' is the leaf's check"
+  ],
+  [
+   "math.signals.first-order-recurrence",
+   "math.signals.unrolling-a-recurrence",
+   "the rule being substituted into itself"
+  ],
+  [
+   "math.signals.geometric-sequences",
+   "math.signals.unrolling-a-recurrence",
+   "the weights b·a^k"
+  ],
+  [
+   "math.algebra.distributive-law",
+   "math.signals.unrolling-a-recurrence",
+   "expanding a(a·h + b·x) + b·x"
+  ],
+  [
+   "math.linalg.index-notation-and-sums",
+   "math.signals.unrolling-a-recurrence",
+   "writing the result as Σ_k a^k b x_{t−k}"
+  ],
+  [
+   "math.signals.unrolling-a-recurrence",
+   "math.signals.linear-recurrences-state-space",
+   "'unroll into a closed-form weighted sum of past inputs' is the leaf's check"
+  ],
+  [
+   "math.signals.geometric-sequences",
+   "math.signals.scalar-stability",
+   "the behaviour of a^k"
+  ],
+  [
+   "math.signals.unrolling-a-recurrence",
+   "math.signals.scalar-stability",
+   "the weight of an old input is b·a^k"
+  ],
+  [
+   "math.signals.scalar-stability",
+   "math.signals.linear-recurrences-state-space",
+   "'for which a the state forgets or explodes' is the leaf's check"
+  ],
+  [
+   "math.signals.first-order-recurrence",
+   "math.signals.state-space-form",
+   "the one-number version"
+  ],
+  [
+   "math.linalg.matrix-vector-product",
+   "math.signals.state-space-form",
+   "A·h, B·x and C·h"
+  ],
+  [
+   "math.linalg.vector-addition-scaling",
+   "math.signals.state-space-form",
+   "adding A·h and B·x"
+  ],
+  [
+   "math.signals.state-space-form",
+   "math.signals.linear-recurrences-state-space",
+   "the state-space system is the leaf's definition"
+  ],
+  [
+   "math.signals.state-space-form",
+   "math.signals.diagonal-systems-and-matrix-powers",
+   "the vector recurrence being unrolled"
+  ],
+  [
+   "math.signals.unrolling-a-recurrence",
+   "math.signals.diagonal-systems-and-matrix-powers",
+   "the same substitution, with matrices"
+  ],
+  [
+   "math.signals.scalar-stability",
+   "math.signals.diagonal-systems-and-matrix-powers",
+   "each diagonal entry obeys the one-number rule"
+  ],
+  [
+   "math.linalg.matrix-product-as-composition",
+   "math.signals.diagonal-systems-and-matrix-powers",
+   "A^k is A applied k times"
+  ],
+  [
+   "math.signals.diagonal-systems-and-matrix-powers",
+   "math.signals.linear-recurrences-state-space",
+   "'stability via the size of A' is in the leaf's definition"
+  ],
+  [
+   "math.calculus.derivatives",
+   "math.signals.continuous-time-linear-system",
+   "h′ is a rate of change"
+  ],
+  [
+   "math.signals.first-order-recurrence",
+   "math.signals.continuous-time-linear-system",
+   "the step-by-step analogue it is compared with"
+  ],
+  [
+   "elem.functions-as-rules",
+   "math.signals.continuous-time-linear-system",
+   "h and x are functions of time"
+  ],
+  [
+   "math.signals.continuous-time-linear-system",
+   "math.signals.discretisation",
+   "the system being discretised"
+  ],
+  [
+   "math.signals.first-order-recurrence",
+   "math.signals.discretisation",
+   "the form of the result"
+  ],
+  [
+   "math.signals.scalar-stability",
+   "math.signals.discretisation",
+   "why a smaller ā forgets more"
+  ],
+  [
+   "math.calculus.exponentials-logarithms",
+   "math.signals.discretisation",
+   "e^{Δ·a} in the zero-order-hold rule"
+  ],
+  [
+   "math.signals.discretisation",
+   "math.signals.linear-recurrences-state-space",
+   "'discretising a continuous-time system' is in the leaf's definition"
+  ]
+ ],
+ "excluded": [
+  {
+   "name": "Determinants",
+   "reason": "No check of the five leaves uses a determinant; invertibility is explained as 'squashes no direction' instead."
+  },
+  {
+   "name": "Cross product",
+   "reason": "3-D only; no dependent of the leaves uses it."
+  },
+  {
+   "name": "Eigenvalues, eigenvectors, SVD",
+   "reason": "Already a node (math.linalg.eigen-svd) that depends on these leaves, not a prerequisite of them. Stability of a general (non-diagonal) A needs it; the diagonal case used by Mamba-style layers does not."
+  },
+  {
+   "name": "Gram-Schmidt / QR factorisation",
+   "reason": "One can project onto a subspace given by arbitrary vectors through the normal equations, so the check can be done without it; no dependent of the leaves uses it by hand."
+  },
+  {
+   "name": "Law of cosines (proof of a·b = |a||b|cos θ)",
+   "reason": "The check asks to compute and interpret, not to prove the identity; the 2-D case follows from the angle-subtraction formula already included."
+  },
+  {
+   "name": "Abstract vector spaces and axioms",
+   "reason": "Everything in the leaves is about lists of real numbers; the axioms add nothing needed for the checks."
+  },
+  {
+   "name": "Change of basis",
+   "reason": "Belongs under math.linalg.eigen-svd; not needed to multiply matrices or project."
+  },
+  {
+   "name": "Outer product and the gradient of y = Wx",
+   "reason": "Branch B6's check adds 'write the backward pass of y = Wx'; that needs the chain rule and is owned by the calculus area (math.calculus.jacobians / chain-rule). Flagged in the notes for that area."
+  },
+  {
+   "name": "Strassen and other fast multiplication algorithms",
+   "reason": "Not used by any frontier system in the graph; the cost model everywhere is 2mnp."
+  },
+  {
+   "name": "Taylor-series proof of Euler's formula",
+   "reason": "e^{iθ} is used only as notation for the unit-circle point with the angle-adding rule; the series proof needs calculus and is not needed for RoPE."
+  },
+  {
+   "name": "Roots of unity, De Moivre's theorem, complex division",
+   "reason": "RoPE only multiplies by unit complex numbers and conjugates."
+  },
+  {
+   "name": "Tangent and the other trigonometric functions; inverse trig",
+   "reason": "Only sine and cosine appear in rotations and the dot-product formula. Recovering an angle from its cosine is done by table or calculator in the one check that asks for it."
+  },
+  {
+   "name": "Fourier series and transforms",
+   "reason": "The leaf needs single sinusoids and their wavelengths, not decomposition of signals."
+  },
+  {
+   "name": "Geometric series sum 1/(1 − a)",
+   "reason": "Gives the steady state under constant input, which the leaf's check does not ask for; the unrolled weighted sum and a^k suffice."
+  },
+  {
+   "name": "Exponential moving average and Adam's bias correction",
+   "reason": "A special case (a = β, b = 1 − β) that belongs to the optimisation branch, not a prerequisite of the leaf."
+  },
+  {
+   "name": "z-transform, transfer functions, poles in the complex plane",
+   "reason": "Classical signal-processing tools for the same recurrences; the leaf's check is done in the time domain."
+  },
+  {
+   "name": "Controllability, observability, Kalman filter",
+   "reason": "Control-theory uses of state space; no dependent in the graph uses them."
+  },
+  {
+   "name": "HiPPO initialisation of A",
+   "reason": "History of S4; Mamba found simple real diagonal initialisations work as well for language."
+  },
+  {
+   "name": "Matrix exponential for a general matrix",
+   "reason": "With diagonal A the zero-order hold is the scalar exponential applied per channel, which is what the atom teaches."
+  },
+  {
+   "name": "Input-dependent (selective) recurrence and gating",
+   "reason": "This is the parent topic arch.mixers.linear-time-hybrids itself, not a prerequisite of the leaf."
+  },
+  {
+   "name": "Matrix (operator/spectral) norms",
+   "reason": "Already a node (math.linalg.matrix-norms-duality) that depends on the norms leaf; only the Frobenius norm is asked for by a check."
+  }
+ ]
+}

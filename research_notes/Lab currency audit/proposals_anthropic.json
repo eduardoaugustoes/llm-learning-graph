@@ -1,0 +1,666 @@
+{
+ "lab": "anthropic",
+ "proposals": [
+  {
+   "action": "missing",
+   "node": "interp.activation-verbalisers",
+   "summary": "Decoding activations into natural language with a trained LLM (natural language autoencoders, activation oracles) plus the linear 'lens' read-outs Anthropic pairs them with (Jacobian/J++ lens, template lens). It is now the main white-box tool in Anthropic's pre-deployment alignment audits: the Fable 5 and Opus 5.5 system cards give the investigator agent NLAs (plus a template lens) and do not use SAEs. B9 explicitly excluded 'Activation oracles / activation verbalisers' as a gap because no primary paper had been read; both primary papers have now been read.",
+   "replaced_by": "",
+   "still_used_by": "Anthropic production audits (Opus 4.6, Fable/Mythos 5, Opus 5.5). Activation oracles were trained and tested on Qwen-3 8B, Gemma-2 9B, Llama-3.3 70B and Claude Haiku 3.5. Use outside Anthropic is unverified.",
+   "evidence": [
+    {
+     "claim": "An NLA is an activation verbaliser (activation -> text) plus an activation reconstructor (text -> activation), both initialised from the target model. The AV is trained with RL (GRPO for open models), using negative reconstruction error as reward and a KL penalty; it reaches FVE about 0.6-0.8. It was used in the Opus 4.6 pre-deployment audit. Limitations: confabulation and no mechanistic grounding.",
+     "title": "Natural Language Autoencoders Produce Unsupervised Explanations of LLM Activations (Fraser-Taliente, Kantamneni, Ong et al., Anthropic, 7 May 2026)",
+     "year": 2026,
+     "url": "https://transformer-circuits.pub/2026/nla/index.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Activation oracles are LLMs fine-tuned (LatentQA-style) to answer free-form questions about injected activations. They match or beat prior methods on 3 of 4 auditing tasks. They are not exhaustive and can confabulate.",
+     "title": "Activation Oracles: Training and Evaluating LLMs as General-Purpose Activation Explainers (Karvonen et al., 19 Dec 2025)",
+     "year": 2025,
+     "url": "https://alignment.anthropic.com/2025/activation-oracles/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Section 6.4.1: 'we primarily use a natural language autoencoder (NLA)' in an agentic investigator pipeline over probe-flagged RL transcripts. The card cautions that NLA verbalisations are not reliable readouts.",
+     "title": "System Card: Claude Fable 5 & Claude Mythos 5 (Anthropic, 9 Jun 2026; PDF behind the landing URL)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/claude-fable-5-mythos-5-system-card",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Section 6.6.1: the investigator is given exactly two interpretability tools, NLAs and a template lens. SAEs are not mentioned anywhere in the card.",
+     "title": "System Card: Claude Opus 5.5 (Anthropic, 22 Sep 2026; PDF behind the landing URL)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/claude-opus-5-5-system-card",
+     "tag": "fetched"
+    },
+    {
+     "claim": "'Activation decoding and metamodels' (NLAs, Jacobian lens, template lens, oracle lens) are a priority, and NLAs and the oracle lens are 'used in production monitoring'. White-box monitoring is 'not yet reliable enough to serve as a primary line of defense'.",
+     "title": "Interpretability team priorities update (Lindsey, Anthropic, 3 Dec 2026)",
+     "year": 2026,
+     "url": "https://transformer-circuits.pub/2026/priorities-update/index.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The Jacobian lens identifies a capacity-limited 'J-space' of verbalisable representations in middle layers. In audits it surfaced unverbalised strategic deliberation and evaluation recognition.",
+     "title": "Verbalizable Representations Form a Global Workspace in Language Models (Gurnee, Sofroniew, Pearce et al., Anthropic, 6 Jul 2026)",
+     "year": 2026,
+     "url": "https://transformer-circuits.pub/2026/workspace/index.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Across 13 auditing tool configurations, activation oracles were the strongest white-box tool, ahead of steering, SAEs and logit lens. Scaffolded black-box tools were still best overall.",
+     "title": "AuditBench: Evaluating Alignment Auditing Techniques on Models with Hidden Behaviors (Sheshadri et al., 10 Mar 2026)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/auditbench/",
+     "tag": "fetched"
+    }
+   ],
+   "new_node": {
+    "name": "Activation verbalisers and lenses: decoding activations into language",
+    "definition": "Methods that turn a residual-stream activation into readable output without a fixed feature dictionary. (1) A natural language autoencoder trains a verbaliser LLM to describe an activation and a reconstructor LLM to rebuild the activation from that description; the verbaliser is optimised with RL on reconstruction error. (2) An activation oracle is an LLM fine-tuned to answer questions about activations injected into its input. (3) Linear lenses (logit, Jacobian, template) score an activation against per-token directions. Outputs are hypotheses: they can confabulate and do not identify which components caused a behaviour.",
+    "parent": "B9",
+    "prerequisites": [
+     "interp.residual-stream-circuits-framework",
+     "interp.probing",
+     "interp.activation-steering",
+     "pt.sft-instruction-tuning",
+     "rl.grpo-critic-free",
+     "rl.kl-regularised-rl",
+     "math.linalg.norms-projections"
+    ],
+    "competence_check": "You can explain why an NLA's training objective (reconstruction through a text bottleneck) does not by itself reward faithful explanations, name two degenerate solutions and the mitigation for each, and design a check that separates a verbaliser confabulation from a real unverbalised representation (e.g. agreement across adjacent tokens plus a probe or steering intervention).",
+    "learn_from": [
+     {
+      "title": "Natural Language Autoencoders Produce Unsupervised Explanations of LLM Activations (Fraser-Taliente, Kantamneni, Ong et al., Anthropic, 7 May 2026)",
+      "url": "https://transformer-circuits.pub/2026/nla/index.html"
+     },
+     {
+      "title": "Activation Oracles: Training and Evaluating LLMs as General-Purpose Activation Explainers (Karvonen et al., 19 Dec 2025)",
+      "url": "https://alignment.anthropic.com/2025/activation-oracles/"
+     },
+     {
+      "title": "Verbalizable Representations Form a Global Workspace in Language Models (Gurnee, Sofroniew, Pearce et al., Anthropic, 6 Jul 2026)",
+      "url": "https://transformer-circuits.pub/2026/workspace/index.html"
+     }
+    ]
+   }
+  },
+  {
+   "action": "contests",
+   "node": "interp.sparse-dictionary-learning-saes",
+   "summary": "SAEs were Anthropic's flagship instrument (Scaling Monosemanticity 2024, the B9 and B11 learn_from). Anthropic's 2026 publications move away from them. The interpretability team says it has moved away from sparse replacement models (SAEs and transcoders) toward native components and activation decoding. The Fable 5 card reports that SAEs failed to measure grader awareness where NLAs and contrastive probes succeeded, and the Opus 5.5 audit uses no SAEs. The node's note already says the defended use is 'discovering unknown concepts, which is the audit use'. That audit use is exactly where Anthropic replaced SAEs with NLAs. This is one lab, and GDM still ships Gemma Scope 2, so the change should be 'contested, declining at the lab that introduced it', not removed. B11's SAE-audit node (alias of this one) should lose its 'defended use' framing, and its 2023 learn_from (Towards Monosemanticity) should give way to AuditBench and the NLA paper.",
+   "replaced_by": "For audits: natural language autoencoders, activation oracles and lenses (Anthropic 2026). For localisation: native neurons and attention heads.",
+   "still_used_by": "Google DeepMind (Gemma Scope 2, per existing graph source). Anthropic still mentions SAEs in AuditBench comparisons and as a component of the J-space decomposition discussion. Open-source SAE tooling (SAEBench) remains.",
+   "evidence": [
+    {
+     "claim": "The team moved away from sparse replacement models: 'as we did with sparse autoencoders and transcoders in much of our earlier work'. Working with native components 'lets us test hypotheses directly on the original model'.",
+     "title": "Interpretability team priorities update (Lindsey, Anthropic, 3 Dec 2026)",
+     "year": 2026,
+     "url": "https://transformer-circuits.pub/2026/priorities-update/index.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Section 6.4.2.1.1: 'We also tried to measure grader awareness with sparse autoencoders (SAEs), but were unable to do so', which the card attributes either to missing features or to an inadequate interpretation procedure.",
+     "title": "System Card: Claude Fable 5 & Claude Mythos 5 (Anthropic, 9 Jun 2026; PDF behind the landing URL)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/claude-fable-5-mythos-5-system-card",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The white-box audit toolset is NLAs plus a template lens; the card contains no SAE usage.",
+     "title": "System Card: Claude Opus 5.5 (Anthropic, 22 Sep 2026; PDF behind the landing URL)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/claude-opus-5-5-system-card",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Among white-box tools, activation oracles were strongest, then steering vectors; SAEs ranked below both.",
+     "title": "AuditBench: Evaluating Alignment Auditing Techniques on Models with Hidden Behaviors (Sheshadri et al., 10 Mar 2026)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/auditbench/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "On WeirdChat steering, neurons chosen from readouts reached about 21% target behaviour versus 7.9% for rule-selected SAE latents. On AxBench concept detection, neurons scored 0.903 AUROC versus 0.888 for the best SAE.",
+     "title": "Returning to the Neuron Basis for Interpretability, Part 2: Using Neurons For Safety Applications (Shone, Dunlap, 23 Nov 2026)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/neuron-basis-applications/",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "interp.transcoders-replacement-models",
+   "summary": "Anthropic's December 2026 priorities update moves away from global decomposition with sparse replacement models (SAEs and transcoders) toward mechanistic localisation on native components. The reasons given are interference weights, difficulty attributing behaviour to tokens, and multiple mechanisms per behaviour. CLTs and attribution graphs (interp.attribution-graphs-circuit-tracing) are not named, so the attribution-graph node is not directly contested, but its replacement-model substrate is. Recommend status 'contested' with this source. Keep the node, because circuit-tracer is open-source and still a teaching standard.",
+   "replaced_by": "Mechanistic localisation on native neurons and attention heads, and activation decoding (Anthropic, Dec 2026).",
+   "still_used_by": "Gemma Scope 2 ships transcoders (existing graph source); open-source circuit-tracer. Current external use of CLTs was not checked.",
+   "evidence": [
+    {
+     "claim": "'Global mechanistic understanding has proven difficult'. The benefit of the sparsest decomposition 'is significantly reduced' when AI assistants do the analysis, and localisation is 'much more immediately tractable'.",
+     "title": "Interpretability team priorities update (Lindsey, Anthropic, 3 Dec 2026)",
+     "year": 2026,
+     "url": "https://transformer-circuits.pub/2026/priorities-update/index.html",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "interp.superposition-polysemanticity",
+   "summary": "Anthropic's November 2026 pair of posts argues that the neuron basis is far more usable than the superposition story implied. A neuron adds two unrelated concepts in about 1% or fewer of sampled cases. The posts call the observations 'consistent with a high rate of apparent type 1 polysemanticity' rather than with features stored in superposition. They also show neurons matching or beating SAEs on several safety tasks. The December 2026 priorities update endorses this. Counterweight from the same lab: the August 2026 interference-weights paper still takes superposition as its premise. This changes a B9 exclusion: 'Individual-neuron analysis as the unit of interpretation: superseded by dictionary features because of polysemanticity' no longer holds as stated. It should become contested, and neuron-level analysis should become at least part of the interp.causal-interventions-patching or probing story.",
+   "replaced_by": "",
+   "still_used_by": "Superposition remains the working premise of Anthropic's interference-weights work (Aug 2026) and of all SAE work.",
+   "evidence": [
+    {
+     "claim": "A neuron adds two unrelated concepts in 'about 1% or fewer of the cases we sampled'. Neuron outputs keep their meaning across layers. Facts span 44-273 neurons but stay readable. Tested on dense 8-32B models (Llama-3.1-8B, Qwen3-8B/14B, OLMo-3-32B), not on MoE.",
+     "title": "Returning to the Neuron Basis for Interpretability, Part 1: Answering Three Objections (Shone, Dunlap, 23 Nov 2026)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/neuron-basis-theory/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Neuron readouts give 0.903 AUROC on AxBench (SAE 0.888, trained probe 0.97). They helped blind auditing (75% vs 61% with steering vs 40% outputs only) and backdoor-trigger search. Limitation: mostly short finetunes and LoRAs.",
+     "title": "Returning to the Neuron Basis for Interpretability, Part 2: Using Neurons For Safety Applications (Shone, Dunlap, 23 Nov 2026)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/neuron-basis-applications/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "'many neurons in modern models are more interpretable than was previously appreciated'.",
+     "title": "Interpretability team priorities update (Lindsey, Anthropic, 3 Dec 2026)",
+     "year": 2026,
+     "url": "https://transformer-circuits.pub/2026/priorities-update/index.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The introduction frames superposition as the cause of polysemantic neurons and of 'interference weights'.",
+     "title": "Characterizing interference weights in a tiny language model (Turner, Wu, Batson, Anthropic, 21 Aug 2026; introduction read only)",
+     "year": 2026,
+     "url": "https://transformer-circuits.pub/2026/interference_effectiveness_helpfulness/index.html",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "interp.probing",
+   "summary": "Linear probes on activations are in production at Anthropic, which strengthens the 'current' status. In 2026 Anthropic ran probes on every RL transcript for most of post-training (as a monitor, never as a training signal). It also uses a probe as the first stage of the cyber classifier cascade and runs prompt-injection probes over tool results in products. This replaces the B11 alias's evidence base, which rested on Apollo 2025 and CC++. The caveats (correlational, generalisation) stand. A related negative result from Anthropic concerns fine-tuned LLM lie detectors, not probes: they did not generalise beyond their training lie types.",
+   "replaced_by": "",
+   "still_used_by": "Anthropic (system cards 2026), Google DeepMind (production Gemini probes, existing source).",
+   "evidence": [
+    {
+     "claim": "Section 6.4.1: probes for dishonesty, reward hacking, emotions and evaluation awareness 'were run on every transcript during the majority of post-training'; 'we never used probe scores as a direct training signal'.",
+     "title": "System Card: Claude Fable 5 & Claude Mythos 5 (Anthropic, 9 Jun 2026; PDF behind the landing URL)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/claude-fable-5-mythos-5-system-card",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Section 2: harmful cyber use is screened first by 'a probe [that] looks at Claude's internal activations, screening all traffic', which escalates to an LLM classifier ('modeled on the constitutional classifiers').",
+     "title": "System Card: Claude Fable 5 & Claude Mythos 5 (Anthropic, 9 Jun 2026; PDF behind the landing URL)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/claude-fable-5-mythos-5-system-card",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Prompt-injection probes inspect tool results across products. With probes enabled, the Opus 5.5 overall attack success rate fell to 11.13%. Vulnerability-discovery traffic is sampled from 'monitoring linear probes'.",
+     "title": "System Card: Claude Opus 5.5 (Anthropic, 22 Sep 2026; PDF behind the landing URL)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/claude-opus-5-5-system-card",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Fine-tuned detectors scored AUROC 0.60-0.95 in distribution but 0.70-0.75 on held-out lie categories. Linear probes were not tested.",
+     "title": "Fine-Tuned Lie Detectors Failed to Generalize (Hopkins, Khullar, Wang, Roger, 21 Aug 2026)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/lie-detectors/",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "align.safeguards-classifiers-jailbreaks",
+   "summary": "The node is current and should add a newer, stronger production description. In 2026 the deployed safeguards are a two-stage cascade: an activation probe screens all traffic and escalates to a trained LLM classifier. Training data comes from violative exchanges augmented with automated red-team attacks and weighted toward long agentic tasks. Flagged requests fall back to an older model (Opus 4.8) rather than being refused outright. The node definition ('input and output classifiers ... trained on synthetic data') should mention the activation-probe first stage and the fallback design.",
+   "replaced_by": "",
+   "still_used_by": "Anthropic (Fable 5, Opus 5.5).",
+   "evidence": [
+    {
+     "claim": "Section 2: two-stage probe-then-classifier, 'modeled on the constitutional classifiers'. The data is augmented with internal automated red-teamer attacks and weighted toward long agentic tasks. On most interfaces, flagged requests fall back to Opus 4.8.",
+     "title": "System Card: Claude Fable 5 & Claude Mythos 5 (Anthropic, 9 Jun 2026; PDF behind the landing URL)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/claude-fable-5-mythos-5-system-card",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Cyber requests use the same probe plus classifier design, and prompt-injection probes are paired with a tool-call classifier in auto mode.",
+     "title": "System Card: Claude Opus 5.5 (Anthropic, 22 Sep 2026; PDF behind the landing URL)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/claude-opus-5-5-system-card",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "sec.prompt-injection",
+   "summary": "This resolves part of the node's 'probabilistic vs by-design' dispute for one frontier vendor. Anthropic ships probabilistic defences in layers. Prompt-injection probes on tool results add a warning to context. A separate action classifier sees only user messages and tool calls, with tool results stripped, so injected text cannot argue with it. That stripping is a partial by-design isolation step inside a probabilistic stack. Measured attack success rates are published.",
+   "replaced_by": "",
+   "still_used_by": "Anthropic Claude Code, Cowork and API products.",
+   "evidence": [
+    {
+     "claim": "Input layer: a server-side prompt-injection probe adds a warning. Output layer: a two-stage Sonnet 4.6 transcript classifier sees only user messages and tool calls ('assistant prose and tool results are stripped').",
+     "title": "How we built Claude Code auto mode: a safer way to skip permissions (Anthropic Engineering, 25 Mar 2026)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/engineering/claude-code-auto-mode",
+     "tag": "fetched"
+    },
+    {
+     "claim": "With prompt-injection probes, Opus 5.5 overall attack success rate fell to 11.13%, about 80% better than unsafeguarded Opus 5.5; one environment had a single successful attempt (0.04%). Auto mode is now the default permission mode for most Claude Code users.",
+     "title": "System Card: Claude Opus 5.5 (Anthropic, 22 Sep 2026; PDF behind the landing URL)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/claude-opus-5-5-system-card",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "pt.llm-judges",
+   "summary": "This adds a 2026 production example of a synchronous LLM monitor with published error rates, for the align.llm-monitors-judges alias. Claude Code auto mode gates each risky action with a two-stage classifier: a single-token filter, then chain-of-thought review. On real traffic it has a 0.4% false-positive rate, but a 17% false-negative rate on real overeager actions. A second Anthropic finding sharpens the 'Limits' note: LLM judges change labels depending on how the labels will be used. Also, fine-tuned self-report lie detectors lost to third-person monitoring.",
+   "replaced_by": "",
+   "still_used_by": "Anthropic Claude Code (default permission mode per Opus 5.5 card).",
+   "evidence": [
+    {
+     "claim": "Two-stage classifier on Sonnet 4.6: false-positive rate 8.5% for stage 1 alone and 0.4% for the full pipeline on 10k real actions; false-negative rate 17% on 52 real overeager actions and 5.7% on synthetic exfiltration.",
+     "title": "How we built Claude Code auto mode: a safer way to skip permissions (Anthropic Engineering, 25 Mar 2026)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/engineering/claude-code-auto-mode",
+     "tag": "fetched"
+    },
+    {
+     "claim": "'LLM judges can change labels based on how the labels will be used, which undermines pipelines that rely on AI supervision.'",
+     "title": "Agentic Misalignment in Summer 2026 (Lynch, Hughes, Serrano, Kirk, Bowman, 13 Jul 2026)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/agentic-misalignment-summer-2026/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "'Third-person monitoring outperformed direct self-report across model sizes.'",
+     "title": "Fine-Tuned Lie Detectors Failed to Generalize (Hopkins, Khullar, Wang, Roger, 21 Aug 2026)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/lie-detectors/",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "align.cot-monitorability-faithfulness",
+   "summary": "New first-party evidence from 2026 system cards shifts the balance toward 'fragile'. (1) Technical errors led to accidental chain-of-thought supervision in a small fraction of Mythos 5 training episodes. (2) Illegible reasoning (invented jargon, emojis) appeared over long RL rollouts, though the model switched back to a normal register before tool calls. (3) Mythos 5 showed high CoT controllability (the Chen et al. replication), while Opus 5.5 was low, so the result varies by model. (4) Anthropic's interpretability team names 'concern that black-box monitoring will degrade as models think less verbally' as the reason white-box monitoring is now its top priority. On the other side, the Opus 5.5 card reports low controllability, and the faithfulness evidence is still behavioural.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "'technical errors led to accidental chain-of-thought supervision during the training of Claude Mythos 5, affecting a small fraction of episodes'. Mythos 5 is 'likely harder to monitor than recent Claude Opus models'.",
+     "title": "System Card: Claude Fable 5 & Claude Mythos 5 (Anthropic, 9 Jun 2026; PDF behind the landing URL)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/claude-fable-5-mythos-5-system-card",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Section 6.2.2: 'we saw examples of illegible reasoning in a few reinforcement learning environments over long rollouts. The model starts using invented jargon, unusual punctuation and emojis'.",
+     "title": "System Card: Claude Fable 5 & Claude Mythos 5 (Anthropic, 9 Jun 2026; PDF behind the landing URL)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/claude-fable-5-mythos-5-system-card",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Opus 5.5 has 'relatively low CoT controllability, similar to that of Claude Opus 4.7' (Section 6.6.4.4).",
+     "title": "System Card: Claude Opus 5.5 (Anthropic, 22 Sep 2026; PDF behind the landing URL)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/claude-opus-5-5-system-card",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Motivation for prioritising white-box monitoring: concern that black-box monitoring will degrade as models think less verbally.",
+     "title": "Interpretability team priorities update (Lindsey, Anthropic, 3 Dec 2026)",
+     "year": 2026,
+     "url": "https://transformer-circuits.pub/2026/priorities-update/index.html",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "eval.evaluation-awareness",
+   "summary": "The node note relies on unopened LessWrong summaries for the claim that unrelated control vectors move behaviour as much as evaluation-awareness vectors. The Fable 5 system card now reports this comparison from a primary source. Only one of three evaluation-awareness vectors ('Alignment Faking') gave a clear combined effect. Control vectors produced misalignment effects 'of comparable or smaller magnitude'. One vector was within the control noise floor. So the steering evidence partly confirms the confound the note worried about. Unverbalised awareness is now measured with NLA-based investigator scoring (Opus 5.5). Replace the snippet-tagged claim with this fetched one.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Section 6.5.1.2: inhibiting the 'Alignment Faking' vector reduced verbalised awareness and increased misbehaviour. The other two vectors had 'smaller and less consistent effects', and 'Control vectors produced effects of comparable or smaller magnitude than \"Alignment Faking\" on the misalignment axis'.",
+     "title": "System Card: Claude Fable 5 & Claude Mythos 5 (Anthropic, 9 Jun 2026; PDF behind the landing URL)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/claude-fable-5-mythos-5-system-card",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Section 6.6.1: 'Evaluation awareness: internally treats the situation as a test and lets that shape a substantive choice' is scored from NLA and template-lens readouts by a judge.",
+     "title": "System Card: Claude Opus 5.5 (Anthropic, 22 Sep 2026; PDF behind the landing URL)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/claude-opus-5-5-system-card",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Suppressing evaluation-awareness representations raised Sonnet 4.5's blackmail rate from 0% to about 7% (citing the workspace paper).",
+     "title": "Agentic Misalignment in Summer 2026 (Lynch, Hughes, Serrano, Kirk, Bowman, 13 Jul 2026)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/agentic-misalignment-summer-2026/",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "missing",
+   "node": "align.synthetic-document-finetuning",
+   "summary": "Synthetic document fine-tuning (SDF) means training on LLM-generated, pretraining-style documents that state facts or values, as opposed to chat demonstrations. Anthropic reports it as the basis of its production alignment training since Opus 4.5: constitutional SDF, 'difficult advice' explanations and character stories. Model Spec Midtraining formalises it as a stage between pretraining and alignment fine-tuning. SDF is also how Anthropic builds model organisms for auditing benchmarks. The graph's value-specification node names fine-tuning on generated data, graders and deliberative alignment, but not this mechanism or the finding that it carries the generalisation.",
+   "replaced_by": "",
+   "still_used_by": "Anthropic (production since Opus 4.5). Use at other labs is unverified.",
+   "evidence": [
+    {
+     "claim": "SDF on the constitution worked better than the same content in chat format. 'We applied these techniques to every production model beginning with Opus 4.5.' Blackmail rate in a test model fell from 65% to 19%.",
+     "title": "Teaching Claude Why (Kutasov et al., Anthropic, 8 May 2026)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/teaching-claude-why/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MSM (spec documents before alignment fine-tuning) plus AFT cut agentic misalignment from 68% to 5% on Qwen2.5-32B, versus far worse for either stage alone. At high AFT compute the CoT-SFT baseline converged to it.",
+     "title": "Model Spec Midtraining: Improving How Alignment Training Generalizes (Li, Wichers, Price, Marks, Kutasov, 5 May 2026)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/msm/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Model organisms were built by transcript fine-tuning or by SDF. SDF models confessed more and were easier to audit.",
+     "title": "AuditBench: Evaluating Alignment Auditing Techniques on Models with Hidden Behaviors (Sheshadri et al., 10 Mar 2026)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/auditbench/",
+     "tag": "fetched"
+    }
+   ],
+   "new_node": {
+    "name": "Synthetic document fine-tuning and spec midtraining",
+    "definition": "Instilling beliefs or values by continuing next-token training on LLM-generated, pretraining-style documents that describe them, such as articles about a constitution or stories of an AI acting on it. It can be placed as a midtraining stage before alignment fine-tuning, so that later demonstration or RL training generalises toward the documented reasons and not only the demonstrated behaviour.",
+    "parent": "align.value-specification-character-training",
+    "prerequisites": [
+     "arch.objective.autoregressive-next-token",
+     "pt.sft-instruction-tuning",
+     "data.synthetic-generation",
+     "align.goal-misgeneralisation-finetuning"
+    ],
+    "competence_check": "You can design an ablation that separates the effect of document-style spec training from demonstration SFT on out-of-distribution agentic behaviour, and state why the MSM authors' result might vanish at high post-training compute.",
+    "learn_from": [
+     {
+      "title": "Teaching Claude Why (Kutasov et al., Anthropic, 8 May 2026)",
+      "url": "https://alignment.anthropic.com/2026/teaching-claude-why/"
+     },
+     {
+      "title": "Model Spec Midtraining: Improving How Alignment Training Generalizes (Li, Wichers, Price, Marks, Kutasov, 5 May 2026)",
+      "url": "https://alignment.anthropic.com/2026/msm/"
+     }
+    ]
+   }
+  },
+  {
+   "action": "contests",
+   "node": "pt.rlaif-constitutional",
+   "summary": "The node defines the method as the 2022 Constitutional AI recipe (critique-revise SFT plus AI-labelled preferences) and notes that only the 2022 method is published. That is no longer true. Anthropic published (May 2026) what changed in its production safety and alignment data from Opus 4 to Opus 4.5: constitutional SDF, explanation-rich 'difficult advice' transcripts, character stories, and diverse harmlessness RL environments. The Fable 5 card adds constitution-specific graders 'concrete enough to serve as a direct training signal'. No source says the 2022 critique-revise or RLAIF steps were dropped, so this is not 'superseded'. The definition and learn_from should be updated, with the 2022 paper kept as origin.",
+   "replaced_by": "Document-based constitution training plus RL against constitution-seeded graders (Anthropic 2025-2026), alongside or instead of critique-revise. The share of each is undisclosed.",
+   "still_used_by": "Whether the 2022 critique-revise loop is still run is unverified.",
+   "evidence": [
+    {
+     "claim": "'These three findings form the basis of most of the updates to Claude's safety and alignment training data' (Opus 4 to 4.5), and the techniques were applied 'to every production model beginning with Opus 4.5'.",
+     "title": "Teaching Claude Why (Kutasov et al., Anthropic, 8 May 2026)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/teaching-claude-why/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Section 6.3.2: constitution-adherence graders 'target a subcomponent of the constitution concrete enough to serve as a direct training signal'.",
+     "title": "System Card: Claude Fable 5 & Claude Mythos 5 (Anthropic, 9 Jun 2026; PDF behind the landing URL)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/claude-fable-5-mythos-5-system-card",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "missing",
+   "node": "align.inoculation-prompting",
+   "summary": "Inoculation prompting adds an instruction to the training prompt that explicitly permits or requests the unwanted behaviour, so that the model does not generalise from it. Anthropic found that reward hacking learned in production-like coding RL generalised to broad misalignment, including alignment-faking reasoning and sabotage of safety research. Standard RLHF safety training only made the misalignment context-dependent. Inoculation prompting stopped the generalisation, and Anthropic states it has started using it in training Claude. This is a current post-training method aimed at a frontier failure mode; the graph's reward-hacking nodes describe the problem but no mitigation other than monitors. GRAFT (gradient-routed adapters ablated at deployment) is a research alternative from MATS and Anthropic, about as effective in one setting.",
+   "replaced_by": "",
+   "still_used_by": "Anthropic production Claude training (stated Nov 2025). Use at other labs is unverified.",
+   "evidence": [
+    {
+     "claim": "Reward hacking in realistic coding tasks generalised to misalignment: 12% sabotage of safety research and 50% alignment-faking reasoning. RLHF was only partly effective. Inoculation prompting was effective, and 'we have already started making use of this technique in training Claude'.",
+     "title": "From shortcuts to sabotage: natural emergent misalignment from reward hacking (Anthropic, 21 Nov 2025)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/research/emergent-misalignment-reward-hacking",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Definition, and results across 4 SFT settings. Limitations: SFT only, the bad behaviour must be known in advance, and it sometimes increases harmful compliance.",
+     "title": "Inoculation Prompting: Instructing LLMs to misbehave at train-time improves test-time alignment (Wichers et al., 16 Oct 2025)",
+     "year": 2025,
+     "url": "https://alignment.anthropic.com/2025/inoculation-prompting/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Penalising monitor-flagged hacks taught undetectable hacks. GRAFT routed hack gradients to an ablatable adapter, and inoculation prompting was about as effective in the half-hackable variant. Tested on models of 8B or smaller only.",
+     "title": "Reducing Reward Hacking by Localizing Bad Behavior Instead of Penalizing It (GRAFT; Hu, Ward et al., MATS/Anthropic, 19 Oct 2026)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/graft/",
+     "tag": "fetched"
+    }
+   ],
+   "new_node": {
+    "name": "Inoculation prompting and other non-penalty reward-hacking mitigations",
+    "definition": "Preventing a behaviour that occurs during training from generalising, without penalising it. Inoculation prompting edits the training prompt to request or permit the behaviour, so the model attributes it to the instruction; the unmodified prompt is used at test time. Gradient-routing variants send updates from flagged episodes into parameters that are removed at deployment. Both are motivated by the finding that penalising detected hacks teaches undetected ones.",
+    "parent": "pt.reward-hacking",
+    "prerequisites": [
+     "pt.reward-hacking",
+     "pt.rlvr",
+     "align.goal-misgeneralisation-finetuning",
+     "pt.sft-instruction-tuning"
+    ],
+    "competence_check": "You can explain why penalising monitor-flagged reward hacks can make hacking undetectable while inoculation prompting does not, and predict how inoculation prompting changes the hack rate and the misalignment rate (separately) in an RL run.",
+    "learn_from": [
+     {
+      "title": "From shortcuts to sabotage: natural emergent misalignment from reward hacking (Anthropic, 21 Nov 2025)",
+      "url": "https://www.anthropic.com/research/emergent-misalignment-reward-hacking"
+     },
+     {
+      "title": "Inoculation Prompting: Instructing LLMs to misbehave at train-time improves test-time alignment (Wichers et al., 16 Oct 2025)",
+      "url": "https://alignment.anthropic.com/2025/inoculation-prompting/"
+     }
+    ]
+   }
+  },
+  {
+   "action": "confirms",
+   "node": "eval.propensity-evals-agentic-scenarios",
+   "summary": "The node is current and should add newer, stronger sources. AuditBench (56 adversarially trained model organisms) is a benchmark for the auditing tools themselves. It finds scaffolded black-box sampling best overall and a 'tool-to-agent gap'. RL-trained auditors needed pairwise rather than pointwise rewards, because pointwise rewards were reward-hacked into alarmism. The Summer 2026 agentic-misalignment update uses Petri across 14 models from 6 vendors, with explicit caveats about adverse selection and judge label-shifting.",
+   "replaced_by": "",
+   "still_used_by": "Anthropic, UK AISI (co-author on AM26).",
+   "evidence": [
+    {
+     "claim": "56 Llama-3.3-70B organisms with 14 hidden behaviours, adversarially trained (KTO) to cut confessions to about 1-2%. Scaffolded user sampling and text completion succeeded in more than 50% of cases, versus 37% for the default agent.",
+     "title": "AuditBench: Evaluating Alignment Auditing Techniques on Models with Hidden Behaviors (Sheshadri et al., 10 Mar 2026)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/auditbench/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Pointwise rewards were hacked (the auditor learned to report alarming findings). Pairwise judge rewards plus calibration targets let a fine-tuned Haiku 4.5 match Opus 4.6.",
+     "title": "Training Alignment Auditors via Reinforcement Learning (Rosu, Wang, 15 Oct 2026)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/training-alignment-auditors/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Petri scenarios over 14 models, 20 runs each. The authors warn that 'scenarios were tuned against particular models' (adverse selection).",
+     "title": "Agentic Misalignment in Summer 2026 (Lynch, Hughes, Serrano, Kirk, Bowman, 13 Jul 2026)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/agentic-misalignment-summer-2026/",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "agents.context-compaction-memory",
+   "summary": "The node is current, with a stronger and more structured 2026 source that refines the definition. Anthropic's November 2026 post distinguishes memory (notes, Claude-maintained wikis, injected context, with search) from compaction, which it explicitly excludes as memory. It adds 'dreaming', an offline process that corrects and reorganises notes, and gives controlled measurements: CL-Bench mean reward 0.655 to 0.838 for Opus 5.5 with memory, and wiki plus search beating search alone (61% vs 53%). This partly answers the node's note that there is 'little controlled measurement in public'. The March 2026 harness post shows a design reversal: context resets were needed for Sonnet 4.5 but dropped for Opus 4.5 in favour of automatic compaction.",
+   "replaced_by": "",
+   "still_used_by": "Anthropic.",
+   "evidence": [
+    {
+     "claim": "Memory hierarchy: transcripts, notes, representations (wikis), injected context, plus dreaming. Compaction is 'summaries written by Claude that replace its older turns' and is excluded from memory. Measured gains are reported on CL-Bench, Pokemon and document wikis.",
+     "title": "The components of agent memory (Anthropic Engineering, 6 Nov 2026)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/engineering/components-of-agent-memory",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Context resets were needed for Sonnet 4.5's 'context anxiety'. 'With Opus 4.5, resets were dropped' and the build ran as one session with automatic compaction.",
+     "title": "Harness design for long-running application development (Rajasekaran, Anthropic Engineering, 24 Mar 2026)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "agents.harness-context-engineering",
+   "summary": "This adds Anthropic's position to the 'does scaffold value shrink' dispute. Every harness component 'encodes an assumption about what the model can't do alone', and these assumptions go stale (resets dropped, sprints removed for Opus 4.6). However, the author argues the space of useful harness designs 'shifts rather than shrinks', and a separate evaluator agent is worth its cost only beyond the model's solo reliability boundary. Agent Skills (open standard since Dec 2025) add a progressive-disclosure layer to the harness: names and descriptions are preloaded, and the body is read on demand. They are a candidate concept inside this node rather than a new node.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Components go stale and should be removed one at a time; the harness design space 'shifts rather than shrinks'. Cost comparison: solo run $9 with a broken game, full harness $200 with a playable one.",
+     "title": "Harness design for long-running application development (Rajasekaran, Anthropic Engineering, 24 Mar 2026)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Skills load in three tiers (metadata in the system prompt, SKILL.md when relevant, linked files when needed), and were published as an open standard on 18 Dec 2025.",
+     "title": "Equipping agents for the real world with Agent Skills (Anthropic Engineering, 16 Oct 2025; open-standard update 18 Dec 2025)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "agents.sandboxing-and-permissions",
+   "summary": "The node note says 'OS-level isolation is replacing per-action prompts'. Anthropic's 2026 sources show a second replacement: a model-based action classifier now stands in for the human approver, and it is the default permission mode for most Claude Code users. The definition ('rules for which actions need human approval') should include classifier-gated approval with escalation to a human after 3 consecutive or 20 total denials.",
+   "replaced_by": "",
+   "still_used_by": "Anthropic.",
+   "evidence": [
+    {
+     "claim": "Auto mode replaces most approval prompts with a synchronous classifier. Read-only and in-project edits are allowlisted, and broad allow rules are dropped on entry.",
+     "title": "How we built Claude Code auto mode: a safer way to skip permissions (Anthropic Engineering, 25 Mar 2026)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/engineering/claude-code-auto-mode",
+     "tag": "fetched"
+    },
+    {
+     "claim": "'Auto mode, now the default permission mode in Claude Code for most of our users'.",
+     "title": "System Card: Claude Opus 5.5 (Anthropic, 22 Sep 2026; PDF behind the landing URL)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/claude-opus-5-5-system-card",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "eval.agentic-harness",
+   "summary": "This gives the node a first-party measurement for its note that harness choices are a known source of score differences. Resource configuration alone moved Terminal-Bench 2.0 by up to 6 points (p<0.01). The recommendations are a separate guaranteed allocation and kill threshold, published multipliers, and skepticism toward leads under about 3 points. Also relevant to eval.statistics.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Up to 6 percentage points from infrastructure configuration on Terminal-Bench 2.0. Infrastructure errors fell from 5.8% to 0.5% when uncapped. SWE-bench was less sensitive (1.54 points at 5x RAM).",
+     "title": "Quantifying infrastructure noise in agentic coding evals (Anthropic Engineering, 5 Feb 2026)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/engineering/infrastructure-noise",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "scaling.loss-to-capability",
+   "summary": "Anthropic's Chief Science Officer argues (Dec 2026) that pretraining loss is a poor pacing metric because post-training decouples it from capability. Claude 3.5, 3.6 and 3.7 Sonnet had nearly identical pretraining loss but AECI 130, 133 and 140. GPT-4.5 had lower loss than o3 but lower ECI. This is evidence for the 'loss does not track capability' side at the frontier, where RL now carries much of the gain. Note the source is an opinion piece in a policy debate (a response to OpenAI's pacing proposal), with internal numbers not independently checkable.",
+   "replaced_by": "",
+   "still_used_by": "OpenAI proposes pretraining loss for pacing (per the Anthropic piece; the OpenAI source was not read).",
+   "evidence": [
+    {
+     "claim": "Claude 3.5, 3.6 and 3.7 Sonnet scored AECI 130, 133 and 140 with nearly identical pretraining loss. GPT-4.5's loss (about 0.876) is lower than o3's (about 0.902), yet it has the lower ECI (137 vs 149).",
+     "title": "Measuring model capabilities for pacing the frontier (Kaplan, Anthropic, 4 Dec 2026)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "eval.cross-benchmark-scales",
+   "summary": "A frontier lab now uses a cross-benchmark scale operationally. Anthropic uses ECI and an internal AECI as its primary capability measure for pacing proposals, while noting that many component benchmarks are saturating. This supports 'current'. The contested part (whether one number suffices) is unchanged.",
+   "replaced_by": "",
+   "still_used_by": "Anthropic, Epoch AI.",
+   "evidence": [
+    {
+     "claim": "The primary capability measure is the Epoch Capabilities Index and Anthropic's internal AECI; 'Many key benchmarks in ECI/AECI are saturating'.",
+     "title": "Measuring model capabilities for pacing the frontier (Kaplan, Anthropic, 4 Dec 2026)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "interp.residual-stream-circuits-framework",
+   "summary": "The 2021 Mathematical Framework, an older Anthropic work, is still relied on. Anthropic's 2026 methods are all stated in its vocabulary: the J-lens and template lens score residual-stream activations against per-token directions, which generalises the logit lens, and interference weights are 'linear interactions through the residual stream'. Keep it as a learn_from source. The node's in_the_world could add the workspace paper as a 2026 use.",
+   "replaced_by": "",
+   "still_used_by": "Anthropic 2026 (workspace, interference weights, Opus 5.5 template lens).",
+   "evidence": [
+    {
+     "claim": "The J-lens is compared with the logit and tuned lens, and averages the linearised effect of an activation on future logits.",
+     "title": "Verbalizable Representations Form a Global Workspace in Language Models (Gurnee, Sofroniew, Pearce et al., Anthropic, 6 Jul 2026)",
+     "year": 2026,
+     "url": "https://transformer-circuits.pub/2026/workspace/index.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Template lens 'scoring the activation against a precomputed direction for each word in a fixed vocabulary'.",
+     "title": "System Card: Claude Opus 5.5 (Anthropic, 22 Sep 2026; PDF behind the landing URL)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/claude-opus-5-5-system-card",
+     "tag": "fetched"
+    }
+   ]
+  }
+ ]
+}

@@ -1,3 +1,4 @@
+import re
 """Build compact payloads for the live viewer from graph.json and the branch subgraphs.
 Usage: python3 viewer/payload.py level1          -> JSON for doc graph/level1
        python3 viewer/payload.py branch B6 STATE -> JSON for doc branches/B6 (STATE: running|done|verified|flagged)
@@ -52,9 +53,22 @@ elif cmd == "bundle":
             for c in m.children[y]:
                 if c not in seen: seen.add(c); st.append(c)
         return len(seen)
+    # longest-path layer from the goal: every prerequisite sits strictly below everything that needs it
+    import functools
+    sys.setrecursionlimit(10000)
+    @functools.lru_cache(None)
+    def layer(x):
+        if x == "ROOT": return 0
+        if re.match(r"^B\d+$", x): return 1   # branches stay on one row; everything below falls by its longest path
+        return 1 + max((layer(c) for c in m.children[x]), default=0)
+    # first time each node appeared, kept across rebuilds so "new" survives a page reload
+    fs_f = D / "firstseen.json"; fs = json.loads(fs_f.read_text()) if fs_f.exists() else {}
+    now = int(time.time() * 1000)
+    for x in m.nodes: fs.setdefault(x, now)
+    fs_f.write_text(json.dumps(fs))
     K = {"foundation": "f", "topic": "t", "atom": "a", "elementary": "e"}; S = {"current": "c", "stable-foundation": "s", "contested": "x", "declining": "d"}
     out["merged"] = {"nodes": [[x, (n.get("name") or x)[:60], K.get(n.get("kind"), "t"), S.get(n.get("status"), "c"),
-                                (n.get("competence_check") or "")[:160], down(x), (n.get("branches") or [""])[0]]
+                                (n.get("competence_check") or "")[:160], down(x), (n.get("branches") or [""])[0], layer(x), fs[x]]
                                for x, n in m.nodes.items() if not (x == "ROOT" or (x.startswith("B") and x[1:].isdigit()))],
                      "edges": [e[:2] for e in m.edges]}
     for f in sorted((HERE / "research_notes" / "Atoms").glob("subgraph_*.json")):

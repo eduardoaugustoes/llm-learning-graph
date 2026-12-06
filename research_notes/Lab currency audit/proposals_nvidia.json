@@ -1,0 +1,732 @@
+{
+ "lab": "nvidia",
+ "proposals": [
+  {
+   "action": "contests",
+   "node": "arch.mixers.linear-time-hybrids",
+   "summary": "Moves the balance toward 'frontier ingredient': NVIDIA's entire 2025-2026 flagship line, up to a 550B-A55B model (Nemotron 3 Ultra, Jun 2026) and its Oct 2026 successors, is a Mamba-2/attention hybrid with only a few attention layers, and NVIDIA reports 1.6-5.9x throughput over attention-only peers at matched accuracy. Caveats: throughput and 'on-par accuracy' are self-reported on NVIDIA hardware and stacks; DeepSeek-V4, Kimi K2.6 and GLM-5.1 (the comparators) remain attention-only, so the field is split, not converted. Suggest the status note add Nemotron 3 Super/Ultra as the second main-line hybrid after Qwen3.5 and keep status contested.",
+   "replaced_by": "",
+   "still_used_by": "Attention-only: DeepSeek-V4, Kimi K2.x, GLM-5.x (per the graph's existing note and Ultra's comparison set).",
+   "evidence": [
+    {
+     "claim": "Ultra is a 550B total / 55B active MoE hybrid Mamba-Attention model; reports 5.9x, 4.8x and 1.6x higher throughput than GLM-5.1-754B-A40B, Kimi-K2.6-1T-A32B and Qwen-3.5-397B-17B at 8K in / 64K out 'while also attaining on-par accuracy' (sec. 1).",
+     "title": "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning (NVIDIA, dated 2026-06-09)",
+     "year": 2026,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Nemotron 3 family: most layers interleave MoE with Mamba-2, only a few self-attention layers; motivation is that attention's KV cache grows with generation length while Mamba-2 keeps a constant state (sec. 2.1).",
+     "title": "NVIDIA Nemotron 3: Efficient and Open Intelligence (white paper, arXiv 2512.20856v1, 24 Dec 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2512.20856v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Nemotron 3.5 Super (120B-A12B) and Lightning (30B-A3B), Oct 2026, keep the MoE hybrid Mamba-Transformer design; abstract reports 2.34x and 1.90x throughput over Qwen3.5 and Qwen3.8 Flash-Next on an interactive agentic workload.",
+     "title": "Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI (arXiv 2610.38095v1, 28 Oct 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2610.38095",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Nemotron-H (Apr 2025) replaces the majority of self-attention layers with Mamba layers at 8B and 56B and reports up to 3x faster inference at parity with Qwen-2.5/Llama-3.1.",
+     "title": "Nemotron-H: A Family of Accurate and Efficient Hybrid Mamba-Transformer Models (arXiv 2504.03624, v1 Apr 2025, v4 Sep 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2504.03624",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "sys.low-precision-numerics",
+   "summary": "The status note says FP4 pretraining is 'claimed in no frontier pretraining report' and cites a 12B NVFP4 run losing ~3 points on code. That is out of date: Nemotron 3 Super (120B, 25T tokens) and Nemotron 3 Ultra (550B, 20T tokens) were pretrained with native NVFP4 GEMMs for fprop/dgrad/wgrad, with ~15% of layers and sensitive projections kept in BF16/MXFP8; Ultra reports a relative train-loss gap to BF16 branches below 0.4%. FP4 pretraining is now production at one lab (NVIDIA, which sells the FP4 hardware); no other lab's report claims it, so it stays contested rather than settled.",
+   "replaced_by": "",
+   "still_used_by": "BF16/FP8 pretraining: DeepSeek-V3/V4 (FP8), Llama 3 (BF16), per the node's existing sources.",
+   "evidence": [
+    {
+     "claim": "Ultra pretrained in NVFP4 on 20T tokens; BF16 ablation branches from 5T/10T/16T checkpoints show relative train loss gap 'below 0.4% on average'; 'the largest-scale demonstration of stable and accurate NVFP4 training to date' (sec. 2.2). Switching to BF16 did not cure a late divergence (sec. 2.2, 2.7).",
+     "title": "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning (NVIDIA, dated 2026-06-09)",
+     "year": 2026,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Super: NVFP4 for most linear layers; final 15% of the network, latent projections, MTP, QKV/attention projections and embeddings in BF16, Mamba output projection in MXFP8; 2D block scaling for weights, Random Hadamard Transform on wgrad inputs, stochastic rounding on gradients; switching to MXFP8 at 19T gave no downstream gain so the run stayed NVFP4.",
+     "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2604.12374",
+     "tag": "fetched"
+    },
+    {
+     "claim": "White paper: native NVFP4 GEMMs up to 25T tokens; loss gap under 1% (Nano A3B) and under 0.6% (8B-active MoE) vs BF16; Mamba output projections moved to MXFP8 because up to 40% of values flushed to zero in NVFP4 (sec. 2.4).",
+     "title": "NVIDIA Nemotron 3: Efficient and Open Intelligence (white paper, arXiv 2512.20856v1, 24 Dec 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2512.20856v1",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "sys.mixed-precision-training",
+   "summary": "(Covers the alias opt.low-precision-training, whose note still says 'BF16 is the settled default' and that an independent study finds FP8 not robust enough.) NVIDIA trained Nemotron-H 56B and Nemotron Nano 2 12B (20T tokens) with an FP8 recipe it reports matching BF16, then moved to NVFP4 for the Nemotron 3 line. Combined with DeepSeek's FP8, sub-BF16 GEMMs are now used by at least two labs in released models; BF16 remains the most common default but is no longer 'settled'. Recommend the alias node's note be reconciled with the canonical node.",
+   "replaced_by": "",
+   "still_used_by": "BF16: Llama 3; Trinity Large fell back to BF16 (existing graph sources).",
+   "evidence": [
+    {
+     "claim": "Introduces an FP8-based training recipe that matches BF16 results; used to train the 56B model.",
+     "title": "Nemotron-H: A Family of Accurate and Efficient Hybrid Mamba-Transformer Models (arXiv 2504.03624, v1 Apr 2025, v4 Sep 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2504.03624",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Nemotron-Nano-12B-v2-Base pretrained on 20 trillion tokens with an FP8 training recipe.",
+     "title": "NVIDIA Nemotron Nano 2 (arXiv 2508.14444, v4 Sep 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2508.14444",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Nemotron 3 Ultra pretrained in NVFP4 with selected layers in higher precision; <0.4% relative loss gap to BF16 branches (sec. 2.2).",
+     "title": "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning (NVIDIA, dated 2026-06-09)",
+     "year": 2026,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "sys.quantisation-block-scaling",
+   "summary": "Confirms block-scaled FP4 as the deployment direction and adds a method the node lacks: quantisation-aware distillation (QAD), i.e. PTQ initialisation followed by KL distillation from the frozen BF16 model into the NVFP4 student, preferred by NVIDIA over QAT for models produced by multi-stage SFT+RL pipelines. Suggest adding QAD as a sub-point and Ultra/3.5 PTQ results as newer sources.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "QAD distills a full-precision teacher into a quantized student with a KL loss; claimed more stable than QAT for models built by multi-stage post-training (SFT, RL, merging); near-BF16 recovery on Nemotron 3 Nano, Nano V2, Nano V2 VL, AceReason Nemotron, Llama Nemotron Super v1.",
+     "title": "Quantization-Aware Distillation for NVFP4 Inference Accuracy Recovery (arXiv 2601.20088, Jan 2026, v3 Mar 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2601.20088",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Super NVFP4 (W4A4) checkpoint by PTQ only: MSE-minimising per-block weight scales, max-based dynamic activation scales, AutoQuantize layer promotion to FP8/BF16 at 4.75 effective bits; 99.8% median accuracy relative to BF16 (sec. 4).",
+     "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2604.12374",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Nemotron 3.5: QAD students initialised from PTQ checkpoints, KL-only objective, ~1024 GB200 GPU-hours per candidate; NVFP4 99.62% median accuracy recovery; NVFP4 2.43x BF16 throughput on an agentic workload (abstract, sec. 4.4).",
+     "title": "Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI (arXiv 2610.38095v1, 28 Oct 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2610.38095",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "missing",
+   "node": "pt.on-policy-distillation",
+   "summary": "On-policy (and multi-teacher on-policy) distillation is now a main post-training stage, not a footnote of pt.distillation: the student samples its own trajectories and is trained to minimise per-token reverse KL to a teacher's log-probabilities, which gives RL-style on-policy data with a dense token-level signal. NVIDIA's Ultra (Jun 2026) and 3.5 Super (Oct 2026) replace 'consecutive RL stages' with SFT -> RLVR -> specialised teachers -> MOPD; Qwen3 used it for small models and Thinking Machines reports ~10x lower compute than RL for a matched result. pt.distillation as written (train on teacher outputs or distributions) does not cover the on-policy, reverse-KL, policy-gradient form or its failure mode (weak when the student rarely samples the teacher's paths).",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Post-training 'substantially redesigned': instead of relying solely on consecutive RL stages, augmented with Multi-teacher On-Policy Distillation; >10 specialised teachers; objective is negative reverse KL on student-sampled prefixes; run asynchronously with PPO-style clipping around a proximal policy; two MOPD iterations (sec. 3, 3.3, 3.3.1).",
+     "title": "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning (NVIDIA, dated 2026-06-09)",
+     "year": 2026,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Limitations: logit (top-k/full-distribution) matching underperformed the sampled-token objective; MOPD gains are small on HLE because the student rarely samples the reasoning teacher's paths (sec. 3.3.4-3.3.5).",
+     "title": "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning (NVIDIA, dated 2026-06-09)",
+     "year": 2026,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "3.5 Super runs MOPD after RL, student minimises reverse KL at every position of its own responses with advantage A_t = sg[log pi_T - log pi_S] (sec. 3.6); 3.5 Lightning skips MOPD; pretraining-stage distillation from the next-larger model for 1T tokens with forward KL (Lightning) or skew reverse KL (Super) (sec. 2.2).",
+     "title": "Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI (arXiv 2610.38095v1, 28 Oct 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2610.38095",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Defines on-policy distillation as student-sampled trajectories graded per token by teacher reverse KL; cites Qwen3: 74.4% AIME'24 at 1,800 GPU-hours vs RL 67.6% at 17,920 GPU-hours.",
+     "title": "On-Policy Distillation (Kevin Lu et al., Thinking Machines Lab, 27 Oct 2025)",
+     "year": 2025,
+     "url": "https://thinkingmachines.ai/blog/on-policy-distillation/",
+     "tag": "fetched"
+    }
+   ],
+   "new_node": {
+    "name": "On-policy distillation (single- and multi-teacher)",
+    "definition": "The student generates complete responses or agent trajectories; at every token the teacher's log-probability of the sampled token is compared with the student's, and the student is updated by a policy-gradient step with per-token advantage log pi_teacher - log pi_student (minimising reverse KL on the student's own state distribution). Multi-teacher variants route each domain's prompts to a domain-specialised teacher so one student absorbs several RL-trained specialists.",
+    "parent": "pt.distillation",
+    "prerequisites": [
+     "pt.distillation",
+     "math.info.entropy-cross-entropy-kl",
+     "rl.policy-gradient",
+     "rl.grpo-critic-free",
+     "rl.ppo-clipped-surrogate"
+    ],
+    "competence_check": "You can derive why the per-token advantage log pi_T(y_t|s_t) - log pi_S(y_t|s_t) on student samples is a gradient estimator of reverse KL, contrast it with SFT on teacher samples (forward KL, off-policy), and predict when it fails (student rollouts outside the teacher's support, e.g. Ultra's small HLE gains).",
+    "learn_from": [
+     {
+      "title": "On-Policy Distillation (Thinking Machines Lab, 2025)",
+      "url": "https://thinkingmachines.ai/blog/on-policy-distillation/"
+     },
+     {
+      "title": "Nemotron 3 Ultra technical report, sec. 3.3 MOPD",
+      "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf"
+     }
+    ]
+   }
+  },
+  {
+   "action": "missing",
+   "node": "rl.async-rl-off-policy-correction",
+   "summary": "Frontier open RL recipes are asynchronous: rollouts are generated by an inference engine (vLLM) that lags the trainer and computes slightly different log-probs, so 'on-policy' GRPO is in fact off-policy. Recipes now include explicit corrections (masked/truncated importance-sampling ratios between trainer and rollout log-probs, a decoupled proximal policy as trust-region centre, MoE router replay, FP32 LM head). The graph has GRPO and rollout infrastructure but no node for this; without it a reader cannot follow why NVIDIA reports >10x lower trainer-inference KL error or why rollout staleness is bounded to one step.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Multi-environment RL uses GRPO with masked importance sampling to handle mismatch between training and rollout policies; asynchronous architecture decouples training from inference; MTP speeds rollouts (sec. 2.6).",
+     "title": "NVIDIA Nemotron 3: Efficient and Open Intelligence (white paper, arXiv 2512.20856v1, 24 Dec 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2512.20856v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Asynchronous GRPO on separate training/inference GPUs; inference may lag by at most one step; trajectories can mix tokens from different policy versions; IS ratio from training and inference log-probs is masked (sec. 3.2.4).",
+     "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2604.12374",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Asynchronous MOPD decouples behaviour policy from the proximal policy used as trust-region centre and clips the ratio around it (sec. 3.3.1); one-step off-policy asynchronous setup for RL and MOPD (sec. 3.6).",
+     "title": "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning (NVIDIA, dated 2026-06-09)",
+     "year": 2026,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Adds router replay and FP32 LM head to mitigate train-inference mismatch; 'together, these optimizations reduce the KL error between the training and inference engines by more than an order of magnitude' (sec. 3.2).",
+     "title": "Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI (arXiv 2610.38095v1, 28 Oct 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2610.38095",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Non-NVIDIA: rollout and training backends give different token probabilities for identical weights, making training silently off-policy; truncated importance sampling as remedy.",
+     "title": "On the Rollout-Training Mismatch in Modern RL Systems (NeurIPS 2025 poster page; search snippet only)",
+     "year": 2025,
+     "url": "https://neurips.cc/virtual/2025/124259",
+     "tag": "snippet"
+    }
+   ],
+   "new_node": {
+    "name": "Asynchronous RL and train-inference mismatch correction",
+    "definition": "Running rollout generation and gradient updates concurrently on separate engines, bounding policy staleness (e.g. one step), and correcting the resulting off-policy gap with importance ratios between trainer and behaviour log-probs (truncated or masked), a decoupled proximal policy for clipping, and numerical alignment (router replay for MoE, FP32 output head).",
+    "parent": "pt.rlvr",
+    "prerequisites": [
+     "rl.grpo-critic-free",
+     "rl.ppo-clipped-surrogate",
+     "math.prob.monte-carlo-importance-sampling",
+     "agents.rollout-infrastructure",
+     "sys.batching-serving-scheduling"
+    ],
+    "competence_check": "You can explain why identical weights in vLLM and in the trainer give different log-probs, write the token-level importance ratio between trainer and rollout policy, say what masking or truncating it trades off, and say why MoE routing makes the gap worse.",
+    "learn_from": [
+     {
+      "title": "NVIDIA Nemotron 3 Super technical report, sec. 3.2.4",
+      "url": "https://arxiv.org/html/2604.12374"
+     },
+     {
+      "title": "Nemotron 3.5 Super and Lightning, sec. 3.2",
+      "url": "https://arxiv.org/abs/2610.38095"
+     }
+    ]
+   }
+  },
+  {
+   "action": "missing",
+   "node": "sys.mtp-native-drafting",
+   "summary": "B1 excluded multi-token prediction as 'too small to stand alone'. By late 2026 MTP heads are the default speculative-decoding drafter in released flagships and a training-pipeline component: Nemotron 3 Super/Ultra/3.5 train shared-weight MTP heads during pretraining, 'heal' or 'boost' them after RL on on-policy data, use them to speed RL rollouts, and ship them for inference (Ultra: 2.89x single-user decode speedup at draft length 6). DeepSeek-V3/V4 and Step 3.5 (already cited in the graph) also use MTP. sys.speculative-decoding describes a separate draft model and misses this train-time/inference-time coupling.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Two shared-weight MTP heads (one attention + one MoE layer) for robust autoregressive drafting (sec. 2.1); MTP Boosting after MOPD on on-policy rollouts raises acceptance length, 3.15-5.82% speedup gains; decode throughput peaks at draft length 6 with 2.89x speedup on GB200 (Fig. 16).",
+     "title": "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning (NVIDIA, dated 2026-06-09)",
+     "year": 2026,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Two shared-weight MTP layers, loss scale 0.3, applied recursively; SPEED-Bench average acceptance length 3.45 at draft length 7 vs DeepSeek-R1 2.70 and Qwen3-Next 3.33; independent-offset heads replaced by shared-weight heads; final RL stage 'MTP healing' trains only MTP heads.",
+     "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2604.12374",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MTP gives ~2.4% average benchmark improvement in an 8B-active ablation and ~97% acceptance on the first two drafted tokens (sec. 2.3).",
+     "title": "NVIDIA Nemotron 3: Efficient and Open Intelligence (white paper, arXiv 2512.20856v1, 24 Dec 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2512.20856v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "3.5 consolidates into a single recursively shared MTP head; hidden-state mixing during a 100B-token MTP warmup fixes train-inference conditioning mismatch at deeper draft steps; MTP boosting improves acceptance length up to 21.8% (sec. 2.1, abstract).",
+     "title": "Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI (arXiv 2610.38095v1, 28 Oct 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2610.38095",
+     "tag": "fetched"
+    }
+   ],
+   "new_node": {
+    "name": "Multi-token prediction heads as native speculative drafters",
+    "definition": "Small extra prediction modules attached to the backbone's hidden states, trained with an auxiliary loss to predict tokens t+2, t+3,...; at inference they draft several tokens that the main model verifies in one pass (speculative decoding without a separate draft model), and the heads are re-trained on on-policy outputs after post-training to keep acceptance high.",
+    "parent": "sys.speculative-decoding",
+    "prerequisites": [
+     "sys.speculative-decoding",
+     "arch.objective.autoregressive-next-token",
+     "arch.transformer.decoder-block",
+     "sys.prefill-decode"
+    ],
+    "competence_check": "You can compute expected decode speedup from per-position acceptance rates and draft length, explain why shared-weight recursive heads degrade at deeper positions (train-inference conditioning mismatch) and why heads must be re-tuned after RL changes the output distribution.",
+    "learn_from": [
+     {
+      "title": "Nemotron 3 Super technical report (MTP and SPEED-Bench sections)",
+      "url": "https://arxiv.org/html/2604.12374"
+     },
+     {
+      "title": "DeepSeek-V3 Technical Report (MTP)",
+      "url": "https://arxiv.org/html/2412.19437v2"
+     }
+    ]
+   }
+  },
+  {
+   "action": "confirms",
+   "node": "sys.speculative-decoding",
+   "summary": "Still current; newer evidence that the drafter is now usually an MTP head (see proposal sys.mtp-native-drafting) and that speedup peaks at a finite draft length because verification overhead grows.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "NVFP4 Ultra decode throughput vs MTP draft length on a single-user 10K/16K workload: peak 2.89x at DL=6, then rolls off 'as verification overhead outweighs the marginal acceptance gain' (Fig. 16).",
+     "title": "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning (NVIDIA, dated 2026-06-09)",
+     "year": 2026,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "supersedes",
+   "node": "pt.rlhf-ppo",
+   "summary": "Strengthens 'declining'. NVIDIA's 2025-2026 line runs the human-preference stage as critic-free GRPO against a generative pairwise reward model (GenRM), inside multi-environment RL and in a final RLHF-only stage; no value network, no PPO critic, no DPO in the Nemotron 3 reports read. The RLHF objective (reward model + KL-anchored policy optimisation) survives; the PPO-with-critic solver does not appear in NVIDIA's recipe.",
+   "replaced_by": "GRPO-style critic-free RL with a generative (reasoning) reward model as the reward (NVIDIA Nemotron 3 Super, Apr 2026; Ultra, Jun 2026; 3.5, Oct 2026); DPO (Llama 3, existing graph source).",
+   "still_used_by": "Unverified for 2025-2026 frontier reports; the node's own note says R1's final stage uses reward-model RL (GRPO, not PPO). Keep the node for the objective, as the graph already does.",
+   "evidence": [
+    {
+     "claim": "RL stages: multi-environment RLVR, SWE-RL, RLHF, MTP healing; GenRM Qwen3-Nemotron-235B-A22B-GenRM used for RLHF; asynchronous GRPO; no critic or KL term mentioned.",
+     "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2604.12374",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Ultra-based GenRM evaluates a pair of candidate responses (optionally conditioned on principles), trained by RLVR; during RLHF only its overall scores are the reward; motivation: larger policies exploit weaker reward models (sec. 3.3.2 Chat Teacher).",
+     "title": "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning (NVIDIA, dated 2026-06-09)",
+     "year": 2026,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "RL stage applies RLVR and RLHF jointly, routing each environment's samples to its verifier or reward model, with the same training algorithm as Ultra (sec. 3.2).",
+     "title": "Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI (arXiv 2610.38095v1, 28 Oct 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2610.38095",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "pt.llm-judges",
+   "summary": "Confirms and strengthens: a reasoning LLM judge (generative reward model) is the RLHF reward in NVIDIA's flagship pipeline, chosen explicitly because scalar/smaller reward models are hacked by larger policies. Also suggests pt.learned-reward-models' note ('still used for general data') be qualified: at NVIDIA the Bradley-Terry scalar head has been replaced for RLHF by a pairwise generative judge trained with RLVR (one lab; others unverified).",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "'As policy models become larger and more capable, we observe an increasing tendency for them to exploit weaknesses in the reward model during RLHF, particularly when the reward model is smaller or less capable. Generative Reward Models (GenRM) with reasoning capabilities help mitigate such reward hacking behaviors, but substantial failure cases still remain.' (sec. 3.3.2)",
+     "title": "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning (NVIDIA, dated 2026-06-09)",
+     "year": 2026,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "40K+ human-annotated preference samples (CC-BY-4.0) used to train generative RMs reaching 82.4% RM-Bench and 73.7% JudgeBench, and to align policies with RLHF.",
+     "title": "HelpSteer3-Preference: Open Human-Annotated Preference Data across Diverse Tasks and Languages (arXiv 2505.11475, NeurIPS 2025 D&B)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2505.11475",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "pt.process-vs-outcome-supervision",
+   "summary": "Adds weight to the outcome side for policy training, with a twist: across 21+ RL environments NVIDIA uses only outcome checks (binary test rewards, answer match, GenRM scores) and no PRM; the dense per-token signal that PRMs were meant to provide now comes from a teacher's log-probabilities in on-policy distillation. Suggest the status note mention that dense supervision in 2026 open recipes is supplied by teacher reverse-KL, not step-level reward models.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "21 environments / 37 datasets; SWE-RL with ground-truth tests for a binary reward; no process reward model mentioned (sec. 3.2).",
+     "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2604.12374",
+     "tag": "fetched"
+    },
+    {
+     "claim": "'unlike mixed-environment RLVR, where the reward is typically sparse and environment dependent, MOPD provides a dense token-level learning signal from the relevant teacher distribution' (sec. 3.3.1).",
+     "title": "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning (NVIDIA, dated 2026-06-09)",
+     "year": 2026,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Competitive-programming environment: compiled C++ solutions receive binary reward 1 for full credit, 0 otherwise (sec. 3.2).",
+     "title": "Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI (arXiv 2610.38095v1, 28 Oct 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2610.38095",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "pt.rlvr",
+   "summary": "Evidence on the 'adds vs sharpens' dispute from the 'adds' side: ProRL (NVIDIA, May 2025) reports that prolonged RL (with KL control and periodic reference-policy reset) improves pass@k even at large k and on tasks where the base model fails at any number of samples. Limits: 1.5B model, single version, authors' own evaluation. Ultra's MOPD analysis is a related data point: gains from a teacher are small when the student rarely samples the teacher's reasoning paths, consistent with RL/distillation mostly reweighting what the student can already sample.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "RL-trained models 'consistently outperform base models' across pass@k, including where base models fail regardless of attempts; prolonged RL 'can uncover novel reasoning strategies that are inaccessible to base models'; uses KL control, reference policy resetting, diverse tasks; released model is Nemotron-Research-Reasoning-Qwen-1.5B.",
+     "title": "ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models (arXiv 2505.24864, May 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2505.24864",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MOPD 'learning signal is strongest when those trajectories lie within the teacher's support. When the missing capability requires reasoning paths that the student rarely samples, student rollouts become effectively out-of-distribution for the teacher' (sec. 3.3.4).",
+     "title": "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning (NVIDIA, dated 2026-06-09)",
+     "year": 2026,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "opt.muon-orthogonalised-updates",
+   "summary": "The note says adoption is 'not disputed' (K2, GLM-5, Trinity, DeepSeek-V4). Counter-evidence: NVIDIA's largest 2026 runs (Super 120B/25T, Ultra 550B/20T) and its 2026 distillation/QAD stages use AdamW; Muon does not appear. Adoption is therefore split by lab, not universal; does not bear on the size-of-gain dispute.",
+   "replaced_by": "",
+   "still_used_by": "AdamW: NVIDIA Nemotron 3 Super/Ultra (2026).",
+   "evidence": [
+    {
+     "claim": "Optimizer AdamW (weight decay 0.1, beta1 0.9, beta2 0.95); WSD schedule, 25T tokens.",
+     "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2604.12374",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Ultra follows Super's recipe and hyperparameters with a WSD schedule over 20T tokens, peak LR 2.5e-4 (sec. 2.4).",
+     "title": "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning (NVIDIA, dated 2026-06-09)",
+     "year": 2026,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "QAD optimisation uses distributed AdamW, beta1 0.9, beta2 0.95, weight decay 0.1 (sec. 4.4).",
+     "title": "Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI (arXiv 2610.38095v1, 28 Oct 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2610.38095",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "opt.adaptive-methods-adamw",
+   "summary": "Still current at frontier scale: AdamW trains a 550B-A55B model on 20T tokens in 2026 (NVIDIA).",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "AdamW (wd 0.1, betas 0.9/0.95) for 25T-token pretraining of a 120B-A12B model.",
+     "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2604.12374",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Ultra uses Super's recipe and hyperparameters (sec. 2.4).",
+     "title": "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning (NVIDIA, dated 2026-06-09)",
+     "year": 2026,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "opt.lr-schedules-warmup",
+   "summary": "Confirms convergence on WSD and adds two data points: a minus-sqrt decay over the final 5T tokens, and NVIDIA's finding that checkpoint merging during the stable phase helps (+2-4 points) but did not beat a real decay at 1T-1.5T horizons.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "WSD: 200B-token warmup to 4.5e-4, stable plateau, minus-sqrt decay over final 5T tokens to 4.5e-6; sliding-window checkpoint merging +2-4 points in stable phase; merging not better than decay at 1T/1.5T horizons.",
+     "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2604.12374",
+     "tag": "fetched"
+    },
+    {
+     "claim": "WSD over 20T tokens, 200B-token warmup to 2.5e-4, decay over final 5T (sec. 2.4).",
+     "title": "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning (NVIDIA, dated 2026-06-09)",
+     "year": 2026,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "opt.training-stability",
+   "summary": "New detailed frontier-scale case: Ultra's late divergence (~7.5T-11T tokens) was preceded by rising MoE imbalance (MaxVio in the first MoE layer 4.8 -> ~12) and 3-4 orders of magnitude of residual-norm spread across depth; switching all tensors to BF16 did not cure it, ruling out the FP4 precision as cause. Good worked example for the node's 'trace to a numerical cause' competence.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "MaxVio and residual-norm monitoring; early-layer residual norms spike around 11T tokens 'indicating poor signal propagation'; 'Switching all tensors to BF16 did not resolve the training divergence' (sec. 2.2, 2.7).",
+     "title": "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning (NVIDIA, dated 2026-06-09)",
+     "year": 2026,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "arch.context.long-context-design",
+   "summary": "Adds a third route to the 2024-25 vs 2026 split in the note: hybrid models whose attention layers use no positional encoding at all (NoPE), relying on Mamba layers for position, extended to 1M by plain continued pretraining at 1M length with no RoPE rescaling (no YaRN/ABF). Also relevant to arch.position.rope's note ('a few models drop it'): the whole Nemotron 3 family drops it. Usability caveat stands: Super's RULER falls from 92.3 (64K) to 71.0 (1M).",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Attention layers don't use RoPE since Mamba layers supply positional information, avoiding out-of-distribution RoPE issues during extension; Nano CPT at 512K with no staged ramp (sec. 2.5).",
+     "title": "NVIDIA Nemotron 3: Efficient and Open Intelligence (white paper, arXiv 2512.20856v1, 24 Dec 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2512.20856v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "No positional embeddings; 1M-context CPT 34B tokens + 17B alternating 1M/4K; RULER 92.26 (64K), 84.56 (256K), 71.00 (1M).",
+     "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2604.12374",
+     "tag": "fetched"
+    },
+    {
+     "claim": "LC-Phase: CPT at 1,048,576 tokens for 92% of iterations and 4K for 8%, 33B tokens, 32-way context parallelism; no RULER-style data in the blend (sec. 2.5).",
+     "title": "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning (NVIDIA, dated 2026-06-09)",
+     "year": 2026,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "arch.moe.routing-load-balancing",
+   "summary": "Adds NVIDIA's combination (sigmoid scores + DeepSeek-style aux-loss-free bias + small sequence balancing loss) as another data point for 'no convergence across labs', and MaxVio as the monitoring metric used in a 550B run.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Sigmoid score function with expert biasing; aux-loss-free balancing (update rate 1e-3) plus standard load-balancing loss (1e-4); 512 experts, top-22 in a 1024-d latent space.",
+     "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2604.12374",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MaxVio measured per checkpoint; Ultra's max-layer MaxVio rose to ~12 by 12T tokens and correlated with instability (sec. 2.7).",
+     "title": "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning (NVIDIA, dated 2026-06-09)",
+     "year": 2026,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "arch.lowrank.low-rank-projection",
+   "summary": "LatentMoE (already named in the note) is now in two released NVIDIA flagships with a published controlled ablation; add as source.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "LatentMoE projects tokens d=4096 -> l=1024 for routing and expert compute, cutting routed weight loads and all-to-all traffic by d/l; at ~8B active/73B total, 1T tokens: MMLU-Pro 48.30 -> 52.87, code 51.95 -> 55.14 vs standard MoE (Table 1).",
+     "title": "NVIDIA Nemotron 3: Efficient and Open Intelligence (white paper, arXiv 2512.20856v1, 24 Dec 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2512.20856v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "LatentMoE used for Ultra's MoE layers; 'better accuracy per parameter than standard Granular MoEs' (sec. 1, 2.1).",
+     "title": "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning (NVIDIA, dated 2026-06-09)",
+     "year": 2026,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "sys.expert-parallelism",
+   "summary": "Confirms and adds the current open reference implementation (Megatron Core MoE, Mar 2026) and a concrete 550B layout.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Megatron-Core MoE stack: Parallel Folding for multi-dimensional parallelism, optimised dispatchers with overlap, Grouped GEMM, FP8 and NVFP4; 1,233/1,048 TFLOPS/GPU for DeepSeek-V3-685B on GB300/GB200.",
+     "title": "Scalable Training of Mixture-of-Experts Models with Megatron Core (arXiv 2603.07685, Mar 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2603.07685",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Long-context phase on GB200 with 32-way context, 8-way tensor, 128-way expert and 2-way pipeline parallelism (sec. 2.5); routed-expert all-to-all is 15-20% of serving runtime on prefill-heavy loads (sec. 5).",
+     "title": "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning (NVIDIA, dated 2026-06-09)",
+     "year": 2026,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "sys.prefill-decode",
+   "summary": "Confirms the note that disaggregation's benefit is load-dependent and adds a hybrid-model wrinkle: Mamba SSM state must be transferred alongside the KV cache.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Prefill-decode disaggregation 'is the established response, and we adopt it'; hybrid models must transfer both KV cache and Mamba SSM state; 'up to roughly 10% throughput improvement from disaggregation ... on prefill-heavy workloads' (sec. 5).",
+     "title": "Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning (NVIDIA, dated 2026-06-09)",
+     "year": 2026,
+     "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "agents.rollout-infrastructure",
+   "summary": "The note says 'little is published beyond vendor posts'. NVIDIA now publishes a full open stack and its configuration: NeMo RL (trainer on Megatron-Core) + NeMo Gym (agents / models / resources servers) + vLLM on Ray, with containerised SWE rollouts. Suggest updating the note and adding these as sources.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "21 environments, 37 datasets, mostly open in NeMo Gym; NeMo RL controller on Megatron-Core, rollouts via NeMo Gym and vLLM on Ray; SWE-RL rollouts in Apptainer containers with OpenHands loops and hidden tests; harness diversity (OpenCode/Codex-style tool formats).",
+     "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2604.12374",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Agentic teacher: 64 prompts x 16 generations, max trajectory age one, up to 2 h timeout per rollout on executable Terminal, SWE and Search tasks (sec. 3.3.1).",
+     "title": "Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI (arXiv 2610.38095v1, 28 Oct 2026)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2610.38095",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "data.rephrasing-augmentation",
+   "summary": "Confirms with a peer-reviewed open study at 8B/15T and its continued use in a 2026 frontier-scale pretraining mix.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Classifier ensembling plus synthetic rephrasing; 6.3T-token dataset matches DCLM on MMLU with 4x more unique real tokens; an 8B model on 15T tokens (7.2T from Nemotron-CC) beats Llama 3.1 8B by +5 MMLU.",
+     "title": "Nemotron-CC: Transforming Common Crawl into a Refined Long-Horizon Pretraining Dataset (arXiv 2412.02595, Dec 2024, v2 May 2025, ACL 2025)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2412.02595",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Web data uses Nemotron-CC quality tiers including synthetic rephrased variants (syn-crawl-medium-high, syn-crawl-high).",
+     "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2604.12374",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "data.quality-filtering",
+   "summary": "Adds a counterpoint within the consensus: Nemotron-CC argues aggressive model-based filtering (DCLM/FineWeb-Edu remove ~90%) costs too many unique tokens for long (15T+) horizons, and ensembles classifiers into quality buckets instead of a single cutoff.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Contrasts with FineWeb-Edu and DCLM removing ~90% of data; uses classifier ensembling and reduced reliance on heuristic filters for 'better trade-offs between accuracy and data quantity'.",
+     "title": "Nemotron-CC: Transforming Common Crawl into a Refined Long-Horizon Pretraining Dataset (arXiv 2412.02595, Dec 2024, v2 May 2025, ACL 2025)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2412.02595",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "inf.long-cot-thinking-budgets",
+   "summary": "Confirms user-set token budgets as a shipped control in 2026 open flagships, implemented by forcing the end-of-thinking token, plus a low-effort mode trained with a length-aware reward.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Users set a maximum thinking-token budget; on reaching it the </think> token is appended and the model answers from the partial trace (sec. 2.7).",
+     "title": "NVIDIA Nemotron 3: Efficient and Open Intelligence (white paper, arXiv 2512.20856v1, 24 Dec 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2512.20856v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Low-effort reasoning mode with rewards depending on correctness and token count.",
+     "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2604.12374",
+     "tag": "fetched"
+    }
+   ]
+  }
+ ]
+}

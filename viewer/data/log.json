@@ -90,5 +90,13 @@
  {
   "t": 1796524828144,
   "text": "Computing atoms done: 76 atoms + 20 elementary ideas, 263 edges; hot spots: functions (13 dependents), list indexing (11), strings and dictionaries (9), loops (8); bits-and-bytes shared by text, hashing and floats."
+ },
+ {
+  "t": 1796524951343,
+  "text": "Linear algebra atoms done: 70 atoms + 18 elementary ideas, 272 edges; vectors-as-lists, dot product and linear combinations feed all five leaves; matrix-matrix product has 10 direct dependents."
+ },
+ {
+  "t": 1796524951564,
+  "text": "Layout: each node now sits at its longest path from the goal, so every prerequisite is strictly below what needs it; the graph has 31 levels instead of 4."
  }
 ]

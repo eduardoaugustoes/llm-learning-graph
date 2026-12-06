@@ -20,7 +20,7 @@ h1{font-weight:500;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 6p
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:20px;background:var(--plane)}
 .figs div{background:var(--bg);padding:12px 14px}.figs b{display:block;font-size:clamp(24px,3vw,34px);font-weight:500;line-height:1.1}
 .figs span{color:var(--mute);font-size:13px}
-.fig{position:relative;height:min(72vh,760px);min-height:420px;background:light-dark(#f6f6f4,#20201f);border-block:1px solid var(--line)}
+.fig{position:relative;min-height:420px;background:light-dark(#f6f6f4,#20201f);border-block:1px solid var(--line)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:10px 0 0}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
@@ -71,7 +71,7 @@ function merge(){
   for(const n of level1.nodes||[])nodes.set(n.id,{...n,br:new Set()});
   for(const e of level1.edges||[])edges.set(e[0]+"|"+e[1],{source:e[0],target:e[1]});
   if(merged){const KK={f:"foundation",t:"topic",a:"atom",e:"elementary"},SS={c:"current",s:"stable-foundation",x:"contested",d:"declining"};
-    for(const n of merged.nodes){if(!nodes.has(n[0]))nodes.set(n[0],{id:n[0],name:n[1],kind:KK[n[2]]||"topic",status:SS[n[3]]||"current",check:n[4]||"",heat:n[5]||0,br:new Set(n[6]?[n[6]]:[])})}
+    for(const n of merged.nodes){if(!nodes.has(n[0]))nodes.set(n[0],{id:n[0],name:n[1],kind:KK[n[2]]||"topic",status:SS[n[3]]||"current",check:n[4]||"",heat:n[5]||0,br:new Set(n[6]?[n[6]]:[]),layer:n[7],born:n[8]})}
     for(const e of merged.edges)edges.set(e[0]+"|"+e[1],{source:e[0],target:e[1]});
   }
   else for(const [b,sg] of Object.entries(branches)){
@@ -83,31 +83,34 @@ function merge(){
   const depth=new Map([["ROOT",0]]),q=["ROOT"];while(q.length){const x=q.shift();for(const p of par.get(x)||[])if(!depth.has(p)){depth.set(p,depth.get(x)+1);q.push(p)}}
   const feeds=id=>{const out=new Set(),st=[id],seen=new Set();while(st.length){const y=st.pop();for(const c of ch.get(y)||[]){if(seen.has(c))continue;seen.add(c);if(/^B\d+$/.test(c))out.add(c);else st.push(c)}}return out};
   const now=Date.now();
-  const N=[...nodes.values()].map(n=>{if(!firstSeen[n.id])firstSeen[n.id]=now;return{...n,depth:depth.get(n.id)??(n.id==="ROOT"?0:1),feeds:/^B\d+$/.test(n.id)?new Set([n.id]):feeds(n.id)}});
+  const N=[...nodes.values()].map(n=>{if(!firstSeen[n.id])firstSeen[n.id]=n.born||now;return{...n,depth:n.layer??(/^B\d+$/.test(n.id)?1:depth.get(n.id)??(n.id==="ROOT"?0:1)),feeds:/^B\d+$/.test(n.id)?new Set([n.id]):feeds(n.id)}});
   return{N,E,par,ch};
 }
 let G={N:[],E:[]};
 function draw(){
-  G=merge();const svg=d3.select("#svg"),W=$("svg").clientWidth,H=$("svg").clientHeight;
+  G=merge();{const L=Math.max(2,...G.N.map(n=>n.depth||0));$("fig").style.height=Math.max(520,Math.min(2400,L*46+60))+"px"}
+  const svg=d3.select("#svg"),W=$("svg").clientWidth,H=$("svg").clientHeight;
   $("wait").style.display=G.N.length?"none":"block";
   const maxD=Math.max(2,...G.N.map(n=>n.depth)),bIds=G.N.filter(n=>/^B\d+$/.test(n.id)).map(n=>n.id).sort((a,b)=>+a.slice(1)-+b.slice(1));
   const colX=new Map(bIds.map((b,i)=>[b,W*(i+.5)/bIds.length]));
-  const yOf=d=>28+(H-56)*d/maxD;
+  const yOf=d=>24+(H-48)*d/maxD;
   const old=new Map((sim?sim.nodes():[]).map(n=>[n.id,n]));
-  for(const n of G.N){const o=old.get(n.id);n.tx=n.id==="ROOT"?W/2:(n.feeds.size?d3.mean([...n.feeds],b=>colX.get(b)):W/2);n.ty=yOf(n.depth);n.x=o?o.x:n.tx+(Math.random()-.5)*30;n.y=o?o.y:n.ty;n.r=n.id==="ROOT"?9:/^B\d+$/.test(n.id)?7:Math.min(9,3+Math.sqrt(n.heat||0)/3)}
+  for(const n of G.N){const o=old.get(n.id);n.tx=n.id==="ROOT"?W/2:(n.feeds.size?d3.mean([...n.feeds],b=>colX.get(b)):W/2);n.ty=yOf(n.depth);n.x=o?o.x:n.tx+(Math.random()-.5)*30;n.y=o?o.y:n.ty;n.r=n.id==="ROOT"?8:/^B\d+$/.test(n.id)?6:2.2+Math.min(3.5,Math.log2(1+(n.heat||0))/2.4)}
   svg.selectAll("*").remove();
   const gE=svg.append("g").attr("stroke","var(--line)").attr("stroke-width",1);
   const gN=svg.append("g"),gL=svg.append("g").attr("font-size",12).attr("fill","var(--ink)");
   const line=gE.selectAll("line").data(G.E).join("line");
-  const fresh=n=>Date.now()-firstSeen[n.id]<90000;
+  const fresh=n=>Date.now()-firstSeen[n.id]<15*60000;
   const dot=gN.selectAll("g").data(G.N,d=>d.id).join("g").style("cursor","pointer");
-  dot.append("circle").attr("r",d=>d.r+5).attr("fill",d=>fresh(d)?"var(--hi)":"none").attr("opacity",.8);
+  dot.append("circle").attr("r",d=>d.r+3).attr("fill",d=>fresh(d)?"var(--hi)":"none").attr("opacity",.85);
   dot.each(function(d){const g=d3.select(this);if(d.kind==="foundation"||d.kind==="elementary")g.append("rect").attr("x",-d.r).attr("y",-d.r).attr("width",2*d.r).attr("height",2*d.r).attr("rx",1.5).attr("fill",colour(d)).attr("stroke","var(--bg)").attr("stroke-width",1.5);else g.append("circle").attr("r",d.r).attr("fill",colour(d)).attr("stroke","var(--bg)").attr("stroke-width",1.5)});
   const lab=gL.selectAll("text").data(G.N.filter(d=>d.id==="ROOT"||/^B\d+$/.test(d.id))).join("text").text(d=>d.id==="ROOT"?"Deep understanding of frontier LLMs":d.id).attr("text-anchor","middle").attr("dy",-12).attr("font-weight",500).attr("paint-order","stroke").attr("stroke","var(--bg)").attr("stroke-width",4);
   dot.on("mousemove",(ev,d)=>tip(ev,d)).on("mouseleave",()=>$("tip").style.display="none").on("click",(ev,d)=>{sel=sel===d.id?null:d.id;highlight()});
   if(sim)sim.stop();
-  sim=d3.forceSimulation(G.N).force("link",d3.forceLink(G.E).id(d=>d.id).strength(.04)).force("x",d3.forceX(d=>d.tx).strength(d=>/^B\d+$/.test(d.id)||d.id==="ROOT"?1:.12))
-   .force("y",d3.forceY(d=>d.ty).strength(1)).force("c",d3.forceCollide(d=>d.r+3)).alpha(old.size?.4:1)
+  {const rows=d3.group(G.N.filter(n=>n.id!=="ROOT"&&!/^B\d+$/.test(n.id)),n=>n.depth);
+   for(const r of rows.values()){r.sort((a,b)=>a.tx-b.tx);const m=40,w=W-2*m;r.forEach((n,i)=>{n.tx=m+w*(i+.5)/r.length;if(!old.get(n.id))n.x=n.tx})}}
+  sim=d3.forceSimulation(G.N).force("link",d3.forceLink(G.E).id(d=>d.id).strength(.04)).force("x",d3.forceX(d=>d.tx).strength(d=>/^B\d+$/.test(d.id)||d.id==="ROOT"?1:.35))
+   .force("y",d3.forceY(d=>d.ty).strength(1)).force("c",d3.forceCollide(d=>d.r+1.2)).force("q",d3.forceManyBody().strength(-6).distanceMax(60)).alpha(old.size?.4:1)
    .on("tick",()=>{for(const n of G.N){n.x=Math.max(10,Math.min(W-10,n.x))}line.attr("x1",d=>d.source.x).attr("y1",d=>d.source.y).attr("x2",d=>d.target.x).attr("y2",d=>d.target.y);dot.attr("transform",d=>`translate(${d.x},${d.y})`);lab.attr("x",d=>d.x).attr("y",d=>d.y)});
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<200;i++)sim.tick();sim.on("tick")()}
   highlight();figures();table();
@@ -143,7 +146,7 @@ function table(){const rowsT=G.N.filter(n=>n.id!=="ROOT").sort((a,b)=>a.depth-b.
   $("tbody").replaceChildren(...rowsT.map(n=>{const tr=document.createElement("tr");for(const v of[n.name||n.id,n.kind||"branch",n.status||"",[...(n.br||[])].join(", "),n.check||""]){const td=document.createElement("td");td.textContent=v;tr.append(td)}return tr}))}
 let pend=null;const redraw=()=>{clearTimeout(pend);pend=setTimeout(()=>{draw();rows();logView()},250)};
 new ResizeObserver(redraw).observe($("fig"));
-setInterval(()=>{if(G.N.some(n=>Date.now()-firstSeen[n.id]<95000))draw()},30000);
+setInterval(()=>{if(G.N.some(n=>Date.now()-firstSeen[n.id]<15*60000+60000))draw()},60000);
 let built=0;
 async function pull(){try{const r=await fetch("data/live.json",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();
   if(d.built===built)return;built=d.built;level1=d.level1||level1;branches=d.branches||{};merged=d.merged||null;events=d.log||[];redraw()}
