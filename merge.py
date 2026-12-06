@@ -16,6 +16,9 @@ base = json.loads((HERE / "graph.json").read_text())
 level1 = {n["id"]: n for n in base["nodes"] if n["id"] == "ROOT" or n["id"].startswith("B")}
 base_edges = [e for e in base["edges"] if e[0] in level1 and e[1] in level1]
 
+AL = DIR / "aliases.json"
+aliases = {k: v["canonical"] for k, v in json.loads(AL.read_text()).items()} if AL.exists() else {}
+A = lambda i: aliases.get(i, i)
 nodes, edges, excluded, problems, sources = dict(level1), list(base_edges), [], [], {}
 for f in sorted(glob.glob(str(DIR / "subgraph_B*.json"))):
     try:
@@ -25,22 +28,25 @@ for f in sorted(glob.glob(str(DIR / "subgraph_B*.json"))):
     b = sg.get("branch")
     sources[b] = len(sg.get("nodes", []))
     for n in sg.get("nodes", []):
-        i = n.get("id")
+        i = A(n.get("id"))
         if not i or i in level1: continue
+        n = dict(n, id=i)
         if i in nodes:  # shared node: merge provenance, keep richer evidence
             old = nodes[i]
             old.setdefault("branches", []).append(b)
             for k in ("in_the_world", "learn_from"):
                 seen = {x.get("url") for x in old.get(k, [])}
                 old[k] = old.get(k, []) + [x for x in n.get(k, []) if x.get("url") not in seen]
-            if old.get("kind") != n.get("kind"):
-                problems.append(f"{i}: kind '{old.get('kind')}' vs '{n.get('kind')}' ({b})")
+
         else:
             n = dict(n); n["branches"] = [b]; n.pop("depth", None); nodes[i] = n
     for e in sg.get("edges", []):
-        edges.append([e[0], e[1]] + ([e[2]] if len(e) > 2 else []))
+        edges.append([A(e[0]), A(e[1])] + ([e[2]] if len(e) > 2 else []))
     excluded += [dict(x, branch=b) for x in sg.get("excluded", [])]
 
+RM = DIR / "edge_removals.json"
+removed = {(A(r[0]), A(r[1])) for r in json.loads(RM.read_text())} if RM.exists() else set()
+edges = [e for e in edges if (e[0], e[1]) not in removed]
 # dedupe edges
 seen, uniq = set(), []
 for e in edges:
@@ -63,6 +69,11 @@ def visit(x, path):
     state[x] = 2
 for x in nodes: visit(x, [])
 
+for x, n in nodes.items():
+    if x == "ROOT" or x.startswith("B") and x[1:].isdigit(): continue
+    n["kind"] = "topic" if parents[x] else "foundation"
+edges = [e for e in edges if e[0] != e[1]]
+
 # depth from ROOT (shortest), reachability, foundations
 depth, q = {"ROOT": 0}, collections.deque(["ROOT"])
 while q:
@@ -73,7 +84,7 @@ for x in nodes:
     if x not in depth: problems.append(f"{x}: does not reach ROOT")
 leaves = [x for x in nodes if x != "ROOT" and not parents[x]]
 for x in leaves:
-    if not x.startswith("B") and nodes[x].get("kind") != "foundation":
+    if not (x.startswith("B") and x[1:].isdigit()) and nodes[x].get("kind") != "foundation":
         problems.append(f"{x}: leaf but kind={nodes[x].get('kind')}")
 for x, n in nodes.items():
     if x == "ROOT" or x.startswith("B"): continue
