@@ -42,5 +42,9 @@
  {
   "t": 1796523222588,
   "text": "B2 architecture researched: 49 nodes, 104 edges, 23 foundations; 2026 sources overturned earlier notes: hybrids (Qwen3.5) and compressed/sparse attention for 1M context (DeepSeek-V4) are now real, contested branches."
+ },
+ {
+  "t": 1796523229191,
+  "text": "B11 alignment researched: 52 nodes, 118 edges, 20 foundations; sceptical sources now found (Hopman et al. 2026: almost no scheming with realistic scaffolds), so deception is contested; alignment-faking figure is 14% in the paper abstract, 12% in the blog."
  }
 ]
