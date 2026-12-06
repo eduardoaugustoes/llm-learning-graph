@@ -28,12 +28,16 @@ for f in sorted(glob.glob(str(DIR / "subgraph_B*.json"))):
     b = sg.get("branch")
     sources[b] = len(sg.get("nodes", []))
     for n in sg.get("nodes", []):
-        i = A(n.get("id"))
+        orig = n.get("id"); i = A(orig)
         if not i or i in level1: continue
-        n = dict(n, id=i)
+        n = dict(n, id=i, canonical_text=(orig == i))
         if i in nodes:  # shared node: merge provenance, keep richer evidence
             old = nodes[i]
             old.setdefault("branches", []).append(b)
+            if n["canonical_text"] and not old.get("canonical_text"):  # the owner's own text wins
+                for k in ("name", "definition", "why_needed", "status", "status_note", "competence_check"):
+                    if n.get(k): old[k] = n[k]
+                old["canonical_text"] = True
             for k in ("in_the_world", "learn_from"):
                 seen = {x.get("url") for x in old.get(k, [])}
                 old[k] = old.get(k, []) + [x for x in n.get(k, []) if x.get("url") not in seen]

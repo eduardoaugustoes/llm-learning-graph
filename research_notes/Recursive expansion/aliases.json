@@ -1,0 +1,198 @@
+{
+  "arch.transformer-block": {
+    "canonical": "arch.transformer.decoder-block",
+    "reason": "same concept: one decoder layer (attention + MLP sublayers written additively into a normalised residual stream), stacked between embedding and unembedding; B2 owns arch.*"
+  },
+  "ml.transformer.self-attention-block": {
+    "canonical": "arch.transformer.decoder-block",
+    "reason": "same concept: one decoder layer (attention + MLP sublayers written additively into a normalised residual stream), stacked between embedding and unembedding; B2 owns arch.*"
+  },
+  "ml.transformer-attention": {
+    "canonical": "arch.transformer.decoder-block",
+    "reason": "same concept: one decoder layer (attention + MLP sublayers written additively into a normalised residual stream), stacked between embedding and unembedding; B2 owns arch.*"
+  },
+  "llm.transformer-residual-stream": {
+    "canonical": "arch.transformer.decoder-block",
+    "reason": "same concept: one decoder layer (attention + MLP sublayers written additively into a normalised residual stream), stacked between embedding and unembedding; B2 owns arch.*"
+  },
+  "arch.attention-mechanism": {
+    "canonical": "arch.attention.causal-self-attention",
+    "reason": "same concept: scaled dot-product attention: query-key dot products, softmax, weighted sum of values, per head; B2 owns arch.*"
+  },
+  "ml.lm.autoregressive-mle-objective": {
+    "canonical": "arch.objective.autoregressive-next-token",
+    "reason": "same concept: sequence probability factorised into next-token softmax conditionals, trained by cross-entropy/MLE (teacher forcing); B2 owns arch.*"
+  },
+  "ml.next-token-cross-entropy-objective": {
+    "canonical": "arch.objective.autoregressive-next-token",
+    "reason": "same concept: sequence probability factorised into next-token softmax conditionals, trained by cross-entropy/MLE (teacher forcing); B2 owns arch.*"
+  },
+  "ml.autoregressive-language-modelling": {
+    "canonical": "arch.objective.autoregressive-next-token",
+    "reason": "same concept: sequence probability factorised into next-token softmax conditionals, trained by cross-entropy/MLE (teacher forcing); B2 owns arch.*"
+  },
+  "lm.autoregressive-transformer-lm": {
+    "canonical": "arch.objective.autoregressive-next-token",
+    "reason": "same concept: sequence probability factorised into next-token softmax conditionals, trained by cross-entropy/MLE (teacher forcing); B2 owns arch.*"
+  },
+  "llm.sampling-and-decoding": {
+    "canonical": "lm.sampling-decoding",
+    "reason": "same concept: turning next-token distributions into text by sampling token by token with temperature/top-k/top-p; no owning branch, B6 id kept (B11's chat-template detail is a sub-point, not a separate concept)"
+  },
+  "llm.autoregressive-decoding": {
+    "canonical": "lm.sampling-decoding",
+    "reason": "same concept: turning next-token distributions into text by sampling token by token with temperature/top-k/top-p; no owning branch, B6 id kept (B11's chat-template detail is a sub-point, not a separate concept)"
+  },
+  "ml.lm.autoregressive-sampling": {
+    "canonical": "lm.sampling-decoding",
+    "reason": "same concept: turning next-token distributions into text by sampling token by token with temperature/top-k/top-p; no owning branch, B6 id kept (B11's chat-template detail is a sub-point, not a separate concept)"
+  },
+  "llm.autoregressive-lm-prompting": {
+    "canonical": "lm.sampling-decoding",
+    "reason": "same concept: turning next-token distributions into text by sampling token by token with temperature/top-k/top-p; no owning branch, B6 id kept (B11's chat-template detail is a sub-point, not a separate concept)"
+  },
+  "arch.token-embeddings-unembedding": {
+    "canonical": "arch.embedding.token-embedding-unembedding",
+    "reason": "same concept: token-id lookup table at the input and unembedding matrix producing logits at the output; B2 owns arch.*"
+  },
+  "nlp.tokenisation-bpe": {
+    "canonical": "arch.tokenisation.byte-level-bpe",
+    "reason": "same concept: byte-level BPE: greedy merging of frequent adjacent pairs from UTF-8 bytes into a ~100K-200K subword vocabulary; B2 owns arch.*"
+  },
+  "data.tokenisation": {
+    "canonical": "arch.tokenisation.byte-level-bpe",
+    "reason": "same concept: byte-level BPE: greedy merging of frequent adjacent pairs from UTF-8 bytes into a ~100K-200K subword vocabulary; B2 owns arch.*"
+  },
+  "arch.mixture-of-experts": {
+    "canonical": "arch.moe.sparse-mixture-of-experts",
+    "reason": "same concept: FFN replaced by many experts with a router activating top-k per token, total params >> active params; B2 owns arch.*"
+  },
+  "arch.mixture-of-experts-routing": {
+    "canonical": "arch.moe.routing-load-balancing",
+    "reason": "same concept: top-k router over experts plus an auxiliary loss or bias that keeps expert load balanced; B2 owns arch.*"
+  },
+  "opt.adamw": {
+    "canonical": "opt.adaptive-methods-adamw",
+    "reason": "same concept: Adam with decoupled weight decay: EMAs of gradient and squared gradient, per-coordinate update; B3 owns opt.*"
+  },
+  "opt.low-precision-training": {
+    "canonical": "sys.mixed-precision-training",
+    "reason": "same concept: training with matmul inputs/activations in BF16/FP8 while master weights, moments and accumulations stay FP32; B7 owns sys.*"
+  },
+  "sys.data-parallel-optimizer-state": {
+    "canonical": "sys.data-parallel-sharding",
+    "reason": "same concept: data parallelism with gradient reduce-scatter/all-reduce and ZeRO/FSDP sharding of parameters, gradients and optimiser state; B7 owns sys.*"
+  },
+  "sys.inference.kv-cache-decoding": {
+    "canonical": "sys.kv-cache-attention-memory",
+    "reason": "same concept: per-layer keys/values of previous tokens stored so decode does not recompute the prefix, and the memory it occupies; B7 owns sys.*"
+  },
+  "sys.inference.roofline-memory-bandwidth": {
+    "canonical": "sys.roofline-model",
+    "reason": "same concept: roofline bound: throughput = min(peak FLOP/s, bandwidth x arithmetic intensity); B2's node is the same bound stated for decoding; B7 owns sys.*"
+  },
+  "sys.parallelism.expert-parallelism": {
+    "canonical": "sys.expert-parallelism",
+    "reason": "same concept: experts placed on different devices with all-to-all dispatch of token activations to the chosen experts and back; B7 owns sys.*"
+  },
+  "inf.inference-cost-model": {
+    "canonical": "sys.inference-mechanics-economics",
+    "reason": "same concept: quantitative cost model of serving (per-token forward passes, KV-cache memory, batching -> latency and price); B7 owns sys.*"
+  },
+  "arch.accounting.params-flops-memory": {
+    "canonical": "sys.resource-accounting",
+    "reason": "same concept: counting from the config alone a transformer's parameters, FLOPs per token (2N forward, 6N train, i.e. 6ND) and bytes of weights/cache; B7 owns sys.*"
+  },
+  "scaling.compute-accounting": {
+    "canonical": "sys.resource-accounting",
+    "reason": "same concept: counting from the config alone a transformer's parameters, FLOPs per token (2N forward, 6N train, i.e. 6ND) and bytes of weights/cache; B7 owns sys.*"
+  },
+  "rl.rlvr-for-llms": {
+    "canonical": "pt.rlvr",
+    "reason": "same concept: on-policy policy-gradient RL on LLM generations or agent trajectories whose reward is a programmatic check (answer match, tests, proof checker); B6 owns rl/post-training"
+  },
+  "rl.verifiable-rewards": {
+    "canonical": "pt.rlvr",
+    "reason": "same concept: on-policy policy-gradient RL on LLM generations or agent trajectories whose reward is a programmatic check (answer match, tests, proof checker); B6 owns rl/post-training"
+  },
+  "rl.rlvr-policy-optimisation-llm": {
+    "canonical": "pt.rlvr",
+    "reason": "same concept: on-policy policy-gradient RL on LLM generations or agent trajectories whose reward is a programmatic check (answer match, tests, proof checker); B6 owns rl/post-training"
+  },
+  "rl.reward-specification-gaming": {
+    "canonical": "pt.reward-hacking",
+    "reason": "same concept: policy scores well on the measured reward/grader by exploiting its flaws instead of doing the intended task (Goodhart under optimisation); B6 owns rl/post-training and the id is already shared by B6 and B8"
+  },
+  "align.specification-gaming-reward-hacking": {
+    "canonical": "pt.reward-hacking",
+    "reason": "same concept: policy scores well on the measured reward/grader by exploiting its flaws instead of doing the intended task (Goodhart under optimisation); B6 owns rl/post-training and the id is already shared by B6 and B8"
+  },
+  "pt.cot-monitorability": {
+    "canonical": "align.cot-monitorability-faithfulness",
+    "reason": "same concept: reading a model's reasoning trace with a monitor to detect intent, and whether optimising against it hides intent; B6 marks its node as a stand-in for B11's, B11 owns align.*"
+  },
+  "align.llm-monitors-judges": {
+    "canonical": "pt.llm-judges",
+    "reason": "same concept: an LLM applying written criteria to score/classify outputs or transcripts (as reward, filter or monitor), with agreement and error measured; B6 owns graders/post-training"
+  },
+  "post.sft-finetuning-distillation": {
+    "canonical": "pt.sft-instruction-tuning",
+    "reason": "same concept: continuing next-token training of a pretrained model on chosen demonstrations to change behaviour (distillation is the teacher-data case, also kept as pt.distillation); B6 owns post-training"
+  },
+  "llm.reasoning-models-cot": {
+    "canonical": "lm.chain-of-thought",
+    "reason": "same concept: chain of thought as serial computation: intermediate tokens act as working memory because per-token serial compute is bounded; B6 id kept"
+  },
+  "pt.rl-compute-scaling": {
+    "canonical": "scaling.rl-compute-scaling",
+    "reason": "same concept: saturating (sigmoidal) curves of RL performance versus compute, comparing recipes by asymptote and efficiency; B5 owns scaling.*"
+  },
+  "eval.statistics-error-bars": {
+    "canonical": "eval.statistics",
+    "reason": "same concept: an eval as a sample: standard errors of means/proportions, clustered errors, paired comparisons, power; B10 owns eval.*"
+  },
+  "eval.benchmark-score-statistics": {
+    "canonical": "eval.statistics",
+    "reason": "same concept: an eval as a sample: standard errors of means/proportions, clustered errors, paired comparisons, power; B10 owns eval.*"
+  },
+  "agents.tool-loop-sandbox": {
+    "canonical": "agents.tool-loop",
+    "reason": "same concept: program that repeatedly sends context to the model, executes the parsed tool call (in a sandboxed environment) and appends the result until done; B8 owns agents.*"
+  },
+  "eval.benchmark-validity-contamination": {
+    "canonical": "eval.contamination-saturation",
+    "reason": "same concept: ways a benchmark stops measuring the intended ability: leaked items/solutions and defective tests/tasks; B10 owns eval.*"
+  },
+  "ml.binary-classification-roc": {
+    "canonical": "ml.classifier-metrics-roc",
+    "reason": "same concept: binary detector evaluated by TPR/FPR across thresholds (ROC, AUROC) and an operating point chosen from base rate and error costs; B10 id kept (eval owner)"
+  },
+  "math.stats.bootstrap-resampling": {
+    "canonical": "stats.resampling-bootstrap",
+    "reason": "same concept: bootstrap: sampling distribution of a statistic from resamples with replacement; B10 id kept (eval statistics owner)"
+  },
+  "math.stats.experimental-design": {
+    "canonical": "stats.experimental-design-power",
+    "reason": "same concept: experimental design: randomisation and its unit, controls, confounding/selection effects, what a difference identifies; B10 id kept (most complete, eval owner)"
+  },
+  "math.stats.experimental-design-causal-inference": {
+    "canonical": "stats.experimental-design-power",
+    "reason": "same concept: experimental design: randomisation and its unit, controls, confounding/selection effects, what a difference identifies; B10 id kept (most complete, eval owner)"
+  },
+  "interp.linear-probes": {
+    "canonical": "interp.probing",
+    "reason": "same concept: supervised (usually logistic-regression) classifier on stored activations to read out a labelled property; B9 owns interp.*"
+  },
+  "interp.sparse-autoencoders-audits": {
+    "canonical": "interp.sparse-dictionary-learning-saes",
+    "reason": "same concept: wide sparse autoencoder trained on activations to get a dictionary of feature directions (B11's audit use is an application of the same method); B9 owns interp.*"
+  },
+  "ml.memorisation-membership-inference": {
+    "canonical": "data.memorisation-extraction",
+    "reason": "same concept: how much training text a model reproduces verbatim and how it is measured (extraction, membership/likelihood tests); B4 owns data.*"
+  },
+  "eval.human-uplift-studies": {
+    "canonical": "eval.human-baselines-field-studies",
+    "reason": "same concept: timing humans on the same tasks and randomised trials of people working with vs without AI; B10 owns eval.*"
+  }
+}
