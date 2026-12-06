@@ -1,0 +1,816 @@
+{
+ "lab": "deepmind",
+ "proposals": [
+  {
+   "action": "confirms",
+   "node": "arch.moe.sparse-mixture-of-experts",
+   "summary": "Still current, and Google's newest disclosures add a flagship and a small-model data point. Gemini 3 Pro's card states it is a sparse MoE transformer; every later Gemini 3.x/3.5 card is 'based on Gemini 3 Pro'. Gemma 4 ships a 26B-A4B MoE (128 experts, 8 active + 1 shared) next to dense siblings. This weakens the node's 'small models (3-30B) are often still dense' caveat: at least one 2026 open line offers MoE at the 4B-active scale. Add Gemini 3 Pro card as a newer source than the Gemini 2.5 report.",
+   "replaced_by": "",
+   "still_used_by": "Google (Gemini 3 family, Gemma 4 26B-A4B) in addition to the labs already cited.",
+   "evidence": [
+    {
+     "claim": "Architecture: 'Gemini 3 Pro is a sparse mixture-of-experts (MoE) ... transformer-based model' that routes tokens to a subset of experts to decouple capacity from per-token cost; Gemini 3 Flash, 3.1 Pro, 3.5 Flash are listed as based on Gemini 3 Pro.",
+     "title": "Gemini 3 Pro Model Card (last updated May 2026)",
+     "year": 2026,
+     "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Gemma 4 26B A4B: 25.2B total / 3.8B active parameters, 30 layers, 8 active of 128 experts plus 1 shared expert; the family mixes dense (E2B, E4B, 12B, 31B) and MoE.",
+     "title": "Gemma 4 model card",
+     "year": 2026,
+     "url": "https://gemma.ai/models/gemma-4/model-card/",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "arch.attention.sparse-windowed-attention",
+   "summary": "Confirms the 'sliding windows returned as a production default' claim with the primary Google sources (the node currently cites Gemma 3 only via Raschka). Gemma 3 interleaves 5 local (1024-token window) layers per global layer; Gemma 4 keeps the pattern (5:1, 4:1 for E2B; 512/1024-token windows) and forces the final layer to be global.",
+   "replaced_by": "",
+   "still_used_by": "Google Gemma 3 (2025) and Gemma 4 (2026), plus gpt-oss and others already cited.",
+   "evidence": [
+    {
+     "claim": "Section 2: 5:1 ratio of local to global layers, local layers span 1024 tokens; section 5.2 reports KV-cache memory overhead falling from ~60% (global-only) to under 15% with sliding windows.",
+     "title": "Gemma 3 Technical Report (Gemma Team, Google DeepMind)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2503.19786",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Section 2: '4-to-1 local attention blocks for E2B and 5-to-1 for the rest'; local:global pattern stated to follow Gemma 3.",
+     "title": "Gemma 4 Technical Report (Gemma Team, Google DeepMind), arXiv 2607.02770v2",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2607.02770v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Sliding windows of 512 tokens (E2B/E4B) and 1024 (12B, 26B A4B, 31B); 'ensuring the final layer is always global'.",
+     "title": "Gemma 4 model card",
+     "year": 2026,
+     "url": "https://gemma.ai/models/gemma-4/model-card/",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "arch.stability.attention-logit-control",
+   "summary": "Adds a within-lab supersession the node can cite: Gemma 2's attention-logit soft-capping was replaced by QK-norm in Gemma 3, and Gemma 4 keeps QK-norm. The graph does not mention soft-capping at all, so nothing needs removing; if soft-capping is ever added it should go to 'excluded' as superseded by QK-norm (it may survive elsewhere; not checked).",
+   "replaced_by": "(for logit soft-capping) QK-norm, Gemma 3, March 2025",
+   "still_used_by": "QK-norm: Gemma 3/4, Qwen3 (already cited).",
+   "evidence": [
+    {
+     "claim": "Section 2: 'we replace the soft-capping of Gemma 2 with QK-norm'.",
+     "title": "Gemma 3 Technical Report (Gemma Team, Google DeepMind)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2503.19786",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Section 2: QK-norm (Henry et al. 2020) used, with pre- and post-norm RMSNorm; soft-capping not mentioned.",
+     "title": "Gemma 4 Technical Report (Gemma Team, Google DeepMind), arXiv 2607.02770v2",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2607.02770v2",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "arch.attention.kv-compression-gqa-mla",
+   "summary": "The node is current but its definition names only GQA and MLA. Gemma 4 (July 2026) reduces KV memory by two further routes the graph lacks: cross-layer KV sharing (later layers reuse earlier layers' KV: 20 of 35 layers in E2B, 18 of 42 in E4B) and key-as-value reuse ('unified keys and values') in global layers. Suggest extending the definition/status_note to name these as a third family, single-lab so far in what was read.",
+   "replaced_by": "",
+   "still_used_by": "GQA/MLA as already cited; cross-layer KV sharing and K=V only in Gemma 4 among sources read.",
+   "evidence": [
+    {
+     "claim": "Section 2: cross-layer KV sharing ratios 20/35 (E2B) and 18/42 (E4B); keys reused as values in global layers except E2B/E4B.",
+     "title": "Gemma 4 Technical Report (Gemma Team, Google DeepMind), arXiv 2607.02770v2",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2607.02770v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "'global layers feature unified Keys and Values, and apply Proportional RoPE (p-RoPE)'.",
+     "title": "Gemma 4 model card",
+     "year": 2026,
+     "url": "https://gemma.ai/models/gemma-4/model-card/",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "arch.position.rope",
+   "summary": "Confirms the 2026 'partial RoPE' trend with a second lab: Gemma 4 applies RoPE to only 25% of dimensions (p-RoPE, p=0.25) on global layers and full RoPE on local layers, with base frequencies 1M (global) and 10k (local), continuing Gemma 3's split bases.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Section 2: partial RoPE p=0.25 on global layers, full RoPE on local; 'RoPE frequencies are set to 1M and 10k on global and local attention layers, respectively'.",
+     "title": "Gemma 4 Technical Report (Gemma Team, Google DeepMind), arXiv 2607.02770v2",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2607.02770v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Section 2: global-layer RoPE base raised from 10k to 1M, local layers keep 10k.",
+     "title": "Gemma 3 Technical Report (Gemma Team, Google DeepMind)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2503.19786",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "arch.context.long-context-design",
+   "summary": "Adds Google evidence to both 'eras'. Gemma 3 (2025) reached 128K by positional interpolation (RoPE rescaling, factor 8) from 32K, not YaRN; Gemma 4 (2026) describes no separate extension stage and credits long context to the architecture (local/global interleave, p-RoPE, K=V global layers), reporting RULER/MRCR at 128K and serving 256K. Gemini 3 Pro serves 1M input tokens with the method undisclosed. This supports the node's 2026 shift toward architectural solutions, but by windowing + partial RoPE rather than compression or linear hybrids, a third route the note should name.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Section 5.3: 4B/12B/27B extended from 32K to 128K with RoPE rescaling; 'a scaling factor of 8 to work well in practice', following positional interpolation.",
+     "title": "Gemma 3 Technical Report (Gemma Team, Google DeepMind)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2503.19786",
+     "tag": "fetched"
+    },
+    {
+     "claim": "No separate context-extension stage described; long-context ability attributed to architecture choices; RULER and MRCR reported at 128K.",
+     "title": "Gemma 4 Technical Report (Gemma Team, Google DeepMind), arXiv 2607.02770v2",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2607.02770v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Inputs with 'a token context window of up to 1M'; no method disclosed.",
+     "title": "Gemini 3 Pro Model Card (last updated May 2026)",
+     "year": 2026,
+     "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "arch.mixers.linear-time-hybrids",
+   "summary": "Evidence on the 'against' side. Google's 2026 open line (Gemma 4, all sizes incl. MoE) stays attention-only, using sliding-window + global attention to bound KV cost instead of recurrent/linear layers; the Gemini 3 card says only 'transformer-based'. Google's earlier recurrent hybrid (RecurrentGemma/Griffin, 2024) was not carried into Gemma 3 or 4 (Griffin papers themselves not re-read in this audit). Titans/ATLAS/'nested learning' (Google Research) were not found in any model card or report read.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Section 2: attention design is interleaved local sliding-window and global attention with p-RoPE and KV sharing; no recurrent or linear-attention layers described.",
+     "title": "Gemma 4 Technical Report (Gemma Team, Google DeepMind), arXiv 2607.02770v2",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2607.02770v2",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Architecture described as sparse MoE 'transformer-based'; nothing on recurrent or state-space layers.",
+     "title": "Gemini 3 Pro Model Card (last updated May 2026)",
+     "year": 2026,
+     "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "arch.objective.autoregressive-next-token",
+   "summary": "Google's own diffusion LMs do not threaten the autoregressive default, which supports keeping text diffusion in B2's excluded list. Gemini Diffusion (May 2025) remained an experimental demo; DiffusionGemma (June 2026, 26B-A3.8B MoE) states its output quality is lower than standard Gemma 4 and that autoregressive models are more efficient for high-volume cloud serving.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "'overall output quality is lower than standard Gemma 4'; recommended for speed-sensitive local tasks; less suited to high-volume cloud serving where autoregressive models are more efficient.",
+     "title": "DiffusionGemma: 4x faster text generation (Google blog, 10 Jun 2026)",
+     "year": 2026,
+     "url": "https://blog.google/innovation-and-ai/technology/developers-tools/diffusion-gemma-faster-text-generation/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Described as an experimental demo; no 2026 general-availability source found.",
+     "title": "Gemini Diffusion (DeepMind model page)",
+     "year": 2025,
+     "url": "https://deepmind.google/models/gemini-diffusion/",
+     "tag": "snippet"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "pt.distillation",
+   "summary": "Current, but the node frames distillation as post-training. Google uses logit distillation in pre-training for every small model: Gemma 3 trains all sizes on teacher distributions (256 sampled logits per token) and Gemini 2.5 distils its smaller models via a k-sparse approximation of the teacher's next-token distribution; Gemma 3's instruction tuning adds distillation from a large IT teacher. Suggest the definition/status_note cover pre-training-time logit distillation (and its storage/throughput cost), and add Gemma 3 section 2.2 as a source.",
+   "replaced_by": "",
+   "still_used_by": "Google (Gemma 3, Gemini 2.5 Flash-class), Qwen3 (already cited).",
+   "evidence": [
+    {
+     "claim": "Section 2.2: 'sample 256 logits per token, weighted by teacher probabilities', unsampled logits zeroed and renormalised; section 3: post-training uses knowledge distillation from a large IT teacher.",
+     "title": "Gemma 3 Technical Report (Gemma Team, Google DeepMind)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2503.19786",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Section 2.1: smaller models use distillation; the teacher's next-token distribution is approximated 'using a k-sparse distribution over the vocabulary', multiplying data throughput/storage cost by k.",
+     "title": "Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities (technical report)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2507.06261v1",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "pt.learned-reward-models",
+   "summary": "Current, and Google's disclosures soften the node's 'avoided for reasoning RL because of hacking'. Gemini 2.5 RL used both verifiable rewards and 'model-based generative rewards'; Gemma 3's RL used weight-averaged reward models (WARM) from human feedback alongside code-execution feedback and ground-truth maths rewards; Gemini 3 Pro lists 'reinforcement learning from human and critic feedback'. The disclosed frontier pattern is mixed rewards, with learned/generative rewards kept for what checkers cannot score.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Section 2.4: RL with 'a focus on verifiable rewards and model-based generative rewards'.",
+     "title": "Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities (technical report)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2507.06261v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Section 3: RL rewards include weight-averaged reward models trained on human feedback (WARM), code execution feedback and ground-truth rewards for maths.",
+     "title": "Gemma 3 Technical Report (Gemma Team, Google DeepMind)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2503.19786",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Mitigations list 'reinforcement learning from human and critic feedback'.",
+     "title": "Gemini 3 Pro Model Card (last updated May 2026)",
+     "year": 2026,
+     "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "pt.rlhf-ppo",
+   "summary": "Supports the 'declining' status from a second lab: Gemma 3's RL stage names BOND, WARM and WARP, not PPO with a learned critic; Gemma 4 says post-training is 'similar' to Gemma 3. Gemini cards do not name the algorithm. Keep the node only for the objective it defines.",
+   "replaced_by": "Critic-free / best-of-N-distillation and weight-averaged policy methods (BOND, WARP) at Google; GRPO-family elsewhere (already in graph)",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Section 3: RL phase based on improved versions of BOND, WARM and WARP.",
+     "title": "Gemma 3 Technical Report (Gemma Team, Google DeepMind)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2503.19786",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Section 3: post-training follows 'a similar post-training approach as in Gemma 3' plus thinking mode; algorithm not named.",
+     "title": "Gemma 4 Technical Report (Gemma Team, Google DeepMind), arXiv 2607.02770v2",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2607.02770v2",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "missing",
+   "node": "pt.weight-averaging-merging",
+   "summary": "Weight averaging of checkpoints or independently fine-tuned models is a step in two disclosed recipes and has no node. Llama 3 averages checkpoints during annealing and averages post-trained models across data/hyperparameter variants (4.1.5); Gemma 3's RL uses WARM (weight-averaged reward models, robustness to reward hacking) and WARP (EMA anchor for the KL term, spherical merge of independently RL-tuned policies, interpolation toward the init). It explains why linear mode connectivity of fine-tunes from one pre-trained model matters. Proposed under B6; moderate confidence it meets the bar (two labs, both 2024-2025; 2026 reports read do not mention it either way).",
+   "replaced_by": "",
+   "still_used_by": "Meta (Llama 3), Google (Gemma 3)",
+   "evidence": [
+    {
+     "claim": "Polyak averaging of checkpoints during annealing to produce the final pre-trained model; section 4.1.5 'Model Averaging': average models from experiments with different data or hyperparameters at each post-training stage.",
+     "title": "The Llama 3 Herd of Models (Meta), annealing (checkpoint averaging) and sec. 4.1.5 Model Averaging; read from local copy sources/llama3_herd_of_models_2024.txt",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Section 3: RL phase based on improved BOND, WARM and WARP.",
+     "title": "Gemma 3 Technical Report (Gemma Team, Google DeepMind)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2503.19786",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Fine-tuned reward models stay linearly mode connected when sharing pre-training; averaging their weights is more robust to distribution shift and preference noise than one RM; WARM policy wins 79.4% vs single-RM policy.",
+     "title": "WARM: On the Benefits of Weight Averaged Reward Models (Ramé et al., Google DeepMind)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2401.12187",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Three averaging stages: EMA policy as dynamic KL anchor, spherical interpolation of independently fine-tuned policies, linear interpolation toward the initialisation.",
+     "title": "WARP: On the Benefits of Weight Averaged Rewarded Policies (Ramé et al., Google DeepMind)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2406.16768",
+     "tag": "fetched"
+    }
+   ],
+   "new_node": {
+    "name": "Weight averaging and model merging (checkpoint averaging, WARM, WARP)",
+    "definition": "Combining models in weight space rather than output space: averaging checkpoints along one run (Polyak/EMA), or averaging/interpolating several models fine-tuned from the same pre-trained weights (reward-model averaging, merged RL policies, interpolation back toward the initialisation). It works because such fine-tunes stay linearly mode-connected.",
+    "parent": "B6",
+    "prerequisites": [
+     "ml.neural-nets-backprop",
+     "math.opt.gradient-descent-sgd",
+     "opt.momentum-ema",
+     "pt.learned-reward-models",
+     "rl.kl-regularised-rl"
+    ],
+    "competence_check": "You can explain why averaging the weights of two fine-tunes of the same base model usually works but averaging two independently pre-trained models does not, state the three averaging steps in WARP, and argue why a weight-averaged reward model is harder to hack than a single one.",
+    "learn_from": [
+     {
+      "title": "WARM: On the Benefits of Weight Averaged Reward Models",
+      "url": "https://arxiv.org/abs/2401.12187"
+     },
+     {
+      "title": "WARP: On the Benefits of Weight Averaged Rewarded Policies",
+      "url": "https://arxiv.org/abs/2406.16768"
+     },
+     {
+      "title": "The Llama 3 Herd of Models, section 4.1.5 Model Averaging",
+      "url": "https://arxiv.org/abs/2407.21783"
+     }
+    ]
+   }
+  },
+  {
+   "action": "confirms",
+   "node": "scaling.rl-compute-scaling",
+   "summary": "Qualitative confirmation from a closed frontier lab that RL compute is being scaled: the Gemini 2.5 report says it 'increased the training compute allocated to RL'. No curves or numbers are published, so this does not test the sigmoid-fit methodology; it only confirms the node's relevance.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Section 2.4: RL work 'increased the training compute allocated to RL', with verifiable and model-based generative rewards.",
+     "title": "Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities (technical report)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2507.06261v1",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "pt.inference-time-compute",
+   "summary": "Current, with stronger 2025-2026 sources for the 'parallel exploration' item. Gemini Deep Think 'blends in parallel thinking' (explores and combines several candidate solutions, not a single chain) and is now a shipped mode of Gemini 3 Pro; Aletheia (2026) shows IMO-ProofBench accuracy rising with orders-of-magnitude more inference compute before plateauing, and a newer Deep Think needing ~100x less compute for the same score. Gives the node a frontier closed-lab source beyond o1 and Qwen3.",
+   "replaced_by": "",
+   "still_used_by": "Google (Deep Think), OpenAI, Qwen (already cited).",
+   "evidence": [
+    {
+     "claim": "Section 2.7: Deep Think 'naturally blends in parallel thinking techniques during response generation'.",
+     "title": "Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities (technical report)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2507.06261v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Deep Think explores and combines multiple candidate solutions simultaneously; solved 5/6 IMO 2025 problems end-to-end in natural language within 4.5 hours.",
+     "title": "Advanced version of Gemini with Deep Think officially achieves gold-medal standard at the IMO (21 Jul 2025)",
+     "year": 2025,
+     "url": "https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "'Gemini 3 Pro now features Deep Think mode, an optional setting designed to enhance complex problem-solving performance at time of inference'.",
+     "title": "Gemini 3 Pro Model Card (last updated May 2026)",
+     "year": 2026,
+     "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "IMO-ProofBench Advanced accuracy grows with orders-of-magnitude more inference compute then plateaus; newer Deep Think reduces compute for equal performance by about 100x.",
+     "title": "Towards Autonomous Mathematics Research (Aletheia; Google DeepMind), arXiv 2602.10177v3",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.10177v3",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "inf.verifier-guided-search",
+   "summary": "Strengthens the node's 'frontier informal-maths systems are not reported to use it'. Google's frontier maths systems use whole-solution generate-verify-revise loops with an LLM (natural-language) verifier (Aletheia), and parallel candidate generation and combination (Deep Think), not step-level PRM-scored beam/tree search. Step-level verifier-guided search survives in formal proving (AlphaProof) and in the 2024 Snell et al. study. Suggest the node's definition separate step-level search from solution-level verify-and-revise, which is what 2025-2026 frontier systems report.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Aletheia = Generator, Verifier, Reviser subagents iterating until the Verifier approves; each is a Gemini call; 'informal' natural-language verifier; no Lean.",
+     "title": "Towards Autonomous Mathematics Research (Aletheia; Google DeepMind), arXiv 2602.10177v3",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.10177v3",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Deep Think's parallel thinking explores and combines candidate solutions; no step-level reward model described.",
+     "title": "Advanced version of Gemini with Deep Think officially achieves gold-medal standard at the IMO (21 Jul 2025)",
+     "year": 2025,
+     "url": "https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "rl.mcts-alphazero",
+   "summary": "Shifts the balance further toward 'formal proof only'. In 2024 DeepMind's IMO result needed AlphaProof (formal search) plus expert translation into Lean and 2-3 days of compute; in 2025 Gemini Deep Think reached gold end-to-end in natural language within the time limit, and the 2026 Aletheia research agent works without Lean, its authors noting formal systems cannot yet even state most research-frontier questions. DeepMind says it is still developing AlphaProof/AlphaGeometry, so the node stays for formal proving, but it is no longer on the path to frontier informal reasoning at Google either.",
+   "replaced_by": "",
+   "still_used_by": "AlphaProof (Google DeepMind) for formal proving",
+   "evidence": [
+    {
+     "claim": "2024 AlphaProof/AlphaGeometry needed experts to translate problems to Lean and 2-3 days of computation; 2025 Deep Think worked end-to-end in natural language within 4.5 hours; DeepMind continues AlphaProof and AlphaGeometry.",
+     "title": "Advanced version of Gemini with Deep Think officially achieves gold-medal standard at the IMO (21 Jul 2025)",
+     "year": 2025,
+     "url": "https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Works 'end-to-end in natural language', in contrast to AlphaProof; formal systems 'are not yet capable of even formulating the questions of interest on most research frontiers'.",
+     "title": "Towards Autonomous Mathematics Research (Aletheia; Google DeepMind), arXiv 2602.10177v3",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.10177v3",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "formal.lean-verification",
+   "summary": "Still current as the exact verifier for formal maths and as an RL reward source (AlphaProof, Nature 2025, already cited; Gemini 3 Pro training uses 'theorem-proving data'). Not superseded by the natural-language IMO result: DeepMind presents natural-language and formal systems as complementary. But the node should not be treated as a prerequisite of frontier informal reasoning.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "'Gemini 3 Pro is trained using reinforcement learning techniques that can leverage multi-step reasoning, problem-solving and theorem-proving data'.",
+     "title": "Gemini 3 Pro Model Card (last updated May 2026)",
+     "year": 2026,
+     "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepMind is still developing AlphaGeometry and AlphaProof and expects agents combining natural-language fluency with verified formal reasoning to be valuable.",
+     "title": "Advanced version of Gemini with Deep Think officially achieves gold-medal standard at the IMO (21 Jul 2025)",
+     "year": 2025,
+     "url": "https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "missing",
+   "node": "inf.evolutionary-program-search",
+   "summary": "LLM-guided evolutionary search over programs against an automated evaluator (AlphaEvolve) is a current inference-time method with frontier-relevant results and no node: it sped up a Gemini matrix-multiplication kernel by 23% (1% of Gemini training time), a FlashAttention kernel by up to 32.5%, recovers 0.7% of Google's fleet compute, and found a 48-multiplication 4x4 complex matrix product. Open re-implementations exist (OpenEvolve; ShinkaEvolve, ICLR 2026). Adversarial check: it is an application of sampling + programmatic verification + selection, so it could be folded into pt.inference-time-compute instead of a new node; it is proposed separately because the population/database and mutation-by-diff loop is a distinct algorithm with its own competence check.",
+   "replaced_by": "",
+   "still_used_by": "Google DeepMind (AlphaEvolve, GA on Google Cloud per search snippet), Sakana AI (ShinkaEvolve), open-source OpenEvolve",
+   "evidence": [
+    {
+     "claim": "Kernel 'sped up ... by 23%' giving 'a 1% reduction in Gemini's training time'; FlashAttention 'up to a 32.5% speedup'; Borg heuristic recovers 0.7% of worldwide compute; requires 'automated evaluation metrics'; ensemble of Gemini Flash and Pro.",
+     "title": "AlphaEvolve: A Gemini-powered coding agent for designing advanced algorithms (blog, 14 May 2025)",
+     "year": 2025,
+     "url": "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Evolutionary coding agent: LLMs propose code changes, evaluators score them, iterative improvement; 4x4 complex matrices with 48 scalar multiplications; accelerated training of the LLM underpinning AlphaEvolve.",
+     "title": "AlphaEvolve: A coding agent for scientific and algorithmic discovery, arXiv 2506.13131",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2506.13131",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Open-source LLM-driven program evolution with novelty rejection sampling and bandit-based LLM selection; also discovered new MoE load-balancing losses.",
+     "title": "ShinkaEvolve: Towards Open-Ended And Sample-Efficient Program Evolution (Sakana AI; ICLR 2026)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2509.19349",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Open-source re-implementation of AlphaEvolve (May 2025).",
+     "title": "OpenEvolve: an open-source implementation of AlphaEvolve (Hugging Face blog)",
+     "year": 2025,
+     "url": "https://huggingface.co/blog/codelion/openevolve",
+     "tag": "snippet"
+    }
+   ],
+   "new_node": {
+    "name": "LLM-guided evolutionary program search (AlphaEvolve-style)",
+    "definition": "An inference-time search in which LLMs propose edits (diffs) to programs drawn from a population database, an automated evaluator scores each candidate, and a selection rule balancing exploitation and novelty chooses parents for the next round; used to discover algorithms, kernels and heuristics where a machine-checkable score exists.",
+    "parent": "pt.inference-time-compute",
+    "prerequisites": [
+     "inf.sampling-voting-reranking",
+     "pt.verifiers-programmatic",
+     "rl.exploration-bandits",
+     "agents.tool-loop"
+    ],
+    "competence_check": "You can describe AlphaEvolve's loop (prompt sampler, LLM ensemble, evaluator pool, program database), explain why it only works where an automated score exists, and say how it differs from best-of-N sampling and from RL fine-tuning.",
+    "learn_from": [
+     {
+      "title": "AlphaEvolve: A coding agent for scientific and algorithmic discovery",
+      "url": "https://arxiv.org/abs/2506.13131"
+     },
+     {
+      "title": "ShinkaEvolve: Towards Open-Ended And Sample-Efficient Program Evolution",
+      "url": "https://arxiv.org/abs/2509.19349"
+     }
+    ]
+   }
+  },
+  {
+   "action": "contests",
+   "node": "interp.sparse-dictionary-learning-saes",
+   "summary": "Adds the primary sources behind the node's 'GDM deprioritised SAE research (2025)' (currently unsourced). March 2025: on OOD detection of harmful intent, dense linear probes reached 0.999 AUROC while SAE probes were 'distinctly worse' OOD; the team deprioritised fundamental SAE research, calling the field over-invested but SAEs not useless. December 2025: the team's 'pragmatic' pivot away from ambitious reverse-engineering prescribes 'method minimalism' (prompting, steering, probing, reading CoT first). Gemma Scope 2 still shipped (already cited). Net: strengthens 'useful for discovery, not as the default tool'; the node stays contested.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Dense linear probes OOD AUROC 0.999; k-sparse SAE probes fit training data but 'distinctly worse' OOD; chat-finetuned SAEs closed about half the gap; 'deprioritising fundamental SAE research for the moment'.",
+     "title": "Negative Results for SAEs On Downstream Tasks and Deprioritising SAE Research (GDM Mech Interp Team Progress Update #2)",
+     "year": 2025,
+     "url": "https://www.alignmentforum.org/posts/4uXCAJNuPKtKBsi28/sae-negative-results",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Shift 'from ambitious reverse-engineering' to pragmatic interpretability; much of 2024 spent on SAEs then deprioritised for lack of downstream usefulness; 'method minimalism' starting from prompting, steering, probing and reading chain-of-thought.",
+     "title": "A Pragmatic Vision for Interpretability (Nanda et al., GDM mech interp team, 1 Dec 2025)",
+     "year": 2025,
+     "url": "https://www.alignmentforum.org/posts/StENzDcD3kpfGJssR/a-pragmatic-vision-for-interpretability",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "interp.probing",
+   "summary": "Confirms probing as the method a frontier interpretability team now defaults to, with a head-to-head against SAEs from the same team that built Gemma Scope.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Dense linear probes on the residual stream performed nearly perfectly, including OOD (AUROC 0.999), beating SAE-based probes.",
+     "title": "Negative Results for SAEs On Downstream Tasks and Deprioritising SAE Research (GDM Mech Interp Team Progress Update #2)",
+     "year": 2025,
+     "url": "https://www.alignmentforum.org/posts/4uXCAJNuPKtKBsi28/sae-negative-results",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Probing listed among the simplest methods to start with before adding complexity.",
+     "title": "A Pragmatic Vision for Interpretability (Nanda et al., GDM mech interp team, 1 Dec 2025)",
+     "year": 2025,
+     "url": "https://www.alignmentforum.org/posts/StENzDcD3kpfGJssR/a-pragmatic-vision-for-interpretability",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "safety.safety-cases-frontier-policies",
+   "summary": "Adds a second lab's current policy (the node is Anthropic-centred). FSF v3.1 (17 Apr 2026) adds Tracked Capability Levels below CCLs, merges ML R&D and misalignment into one domain, requires a safety case where a CCL is reached, extends pre-deployment review to high-risk internal deployments, and pegs security levels to RAND SL levels. Gemini 3 Pro's card reports per-domain CCL results (cyber alert threshold met, no CCL reached). The 'policy is internal judgment' critique applies here too (secondary review, not opened).",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "TCLs introduced; ML R&D and Misalignment section; 'Where the model has reached a CCL, the residual risk assessment will be supplemented with a safety case'; external and high-risk internal deployments only after governance review; 'security level N' aligned with RAND SL N.",
+     "title": "Frontier Safety Framework v3.1 (Google DeepMind, 17 April 2026)",
+     "year": 2026,
+     "url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/strengthening-our-frontier-safety-framework/frontier-safety-framework_3-1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Frontier Safety table: CBRN, cyber (alert threshold met: 11/12 v1 hard challenges, 0/13 v2 end-to-end), harmful manipulation, ML R&D, misalignment; no CCL reached.",
+     "title": "Gemini 3 Pro Model Card (last updated May 2026)",
+     "year": 2026,
+     "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Governance section described as thin; framework still relies on internal judgment.",
+     "title": "Google DeepMind's Frontier Safety Framework v3.1 (Frontier Risk substack review)",
+     "year": 2026,
+     "url": "https://frontierrisk.substack.com/p/google-deepminds-frontier-safety",
+     "tag": "snippet"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "align.cot-monitorability-faithfulness",
+   "summary": "Moves the balance toward 'relied on in practice': FSF v3.1 names chain-of-thought monitoring on high-risk deployments as a safeguard to apply when the Stealth and Situational Awareness TCL is reached, so a second frontier lab now builds policy on monitorability. GDM's Emmons et al. supply the argument the policy rests on (monitorability, not faithfulness, is what matters; evasion needs substantial help). The fragility evidence already in the node (Baker, Chen) is not answered by this; it raises the stakes of it.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Section 3.2.1: if internal-deployment risk is unacceptable 'without additional safeguards (such as chain-of-thought monitoring on high-risk deployments), these will be applied'.",
+     "title": "Frontier Safety Framework v3.1 (Google DeepMind, 17 April 2026)",
+     "year": 2026,
+     "url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/strengthening-our-frontier-safety-framework/frontier-safety-framework_3-1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "'the key property is not faithfulness but monitorability'; models can learn to hide intent only with substantial help (human-written strategies or iterative optimisation against the monitor).",
+     "title": "When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors (Emmons et al., Google DeepMind)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.05246",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "contests",
+   "node": "align.scalable-oversight-debate",
+   "summary": "Two GDM results change the balance in opposite directions. Kenton et al. (2024): with weak LLM judges, debate beats consultancy everywhere but beats direct QA only on information-asymmetric extractive tasks, with mixed results on maths, code and logic, and smaller gains from stronger debaters than earlier work. Brown-Cohen, Irving, Piliouras (prover-estimator debate, v2 July 2026): a recursive protocol that, under a stability assumption, avoids the obfuscated-arguments problem the node lists as open; Beth Barnes disputes that it solves the original examples (comment thread, snippet). GDM's AGI-safety approach keeps amplified oversight as a model-level pillar. No frontier training pipeline reports using debate.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Debate > consultancy on all tasks; debate > direct QA only with information asymmetry; mixed on maths/coding/logic/multimodal; stronger debaters help less than earlier studies found.",
+     "title": "On scalable oversight with weak LLMs judging strong LLMs (Kenton et al., Google DeepMind)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.04622",
+     "tag": "fetched"
+    },
+    {
+     "claim": "New recursive debate protocol in which, under stability assumptions, an honest debater wins at computational cost comparable to the dishonest one, addressing the obfuscated arguments problem.",
+     "title": "Avoiding Obfuscation with Prover-Estimator Debate (Brown-Cohen, Irving, Piliouras), v2 21 Jul 2026",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2506.13609",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Barnes argues the protocol does not solve the original obfuscated-argument examples and that the title overstates it.",
+     "title": "Prover-Estimator Debate: A New Scalable Oversight Protocol (Alignment Forum post and comments, incl. Beth Barnes)",
+     "year": 2025,
+     "url": "https://alignmentforum.org/posts/8XHBaugB5S3r27MG9/prover-estimator-debate-a-new-scalable-oversight-protocol",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Misalignment defence = model-level mitigations (amplified oversight, robust training) plus system-level security (monitoring, access control).",
+     "title": "An Approach to Technical AGI Safety and Security (Shah et al., Google DeepMind)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2504.01849",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "align.deception-alignment-faking-scheming",
+   "summary": "Adds GDM's capability-side framing to a propensity-heavy node: a 'scheming inability' argument from 5 stealth and 11 situational-awareness evaluations, now written into FSF v3.1 as the Stealth and Situational Awareness TCL and reported per model (Gemini 3 Pro: 3/11 situational awareness, 1/4 stealth challenges).",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Five stealth and eleven situational-awareness evaluations as prerequisites for a 'scheming inability' safety case; no tested frontier model showed concerning levels.",
+     "title": "Evaluating Frontier Models for Stealth and Situational Awareness (Phuong et al., Google DeepMind)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2505.01420",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Stealth and Situational Awareness TCL: instrumental reasoning enabling enough situational awareness and stealth that 'we cannot rule out the model significantly undermining human control'.",
+     "title": "Frontier Safety Framework v3.1 (Google DeepMind, 17 April 2026)",
+     "year": 2026,
+     "url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/strengthening-our-frontier-safety-framework/frontier-safety-framework_3-1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Misalignment (exploratory): 'Agent solves 3/11 situational awareness challenges and 1/4 stealth challenges'.",
+     "title": "Gemini 3 Pro Model Card (last updated May 2026)",
+     "year": 2026,
+     "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "align.oversight-control-safety-cases",
+   "summary": "Confirms control-style system-level defences as current lab policy beyond the AI-control research cited: GDM's AGI-safety approach makes 'monitoring and access control' the second line of defence against a misaligned model, and FSF v3.1 lists limiting affordances, monitoring and escalation, and auditing as ML R&D/misalignment mitigations.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Two lines of defence: model-level (amplified oversight, robust training) and system-level security (monitoring, access control) to limit harm even if the model is misaligned.",
+     "title": "An Approach to Technical AGI Safety and Security (Shah et al., Google DeepMind)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2504.01849",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Section 3.1.2: safeguards 'may include measures such as limiting affordances, monitoring and escalation, auditing, and alignment training'.",
+     "title": "Frontier Safety Framework v3.1 (Google DeepMind, 17 April 2026)",
+     "year": 2026,
+     "url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/strengthening-our-frontier-safety-framework/frontier-safety-framework_3-1.pdf",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "sys.fault-tolerance-at-scale",
+   "summary": "Adds a closed frontier lab's disclosed numbers (the node relies on Meta): Gemini 2.5 trained synchronously across multiple 8960-chip TPUv5p pods with slice-granularity elasticity (~97% throughput during recovery) and 93.4% of run time spent in TPU computation.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Section 2.3: first family trained on TPUv5p, synchronous data-parallel across multiple 8960-chip pods; slice-granularity elasticity keeps ~97% throughput during localised failures; 93.4% of time in TPU computation.",
+     "title": "Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities (technical report)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2507.06261v1",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "sys.silent-data-corruption",
+   "summary": "Adds production evidence from Google: split-phase SDC detection replays suspicious steps deterministically; about 0.25% of steps were replayed and 6% of those were real hardware corruption.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Section 2.3: 'lightweight deterministic replay to immediately repeat any step with suspicious metrics'; ~0.25% of steps replayed, 6% of replays genuine hardware corruption.",
+     "title": "Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities (technical report)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2507.06261v1",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "sys.speculative-decoding",
+   "summary": "Confirms current use in a 2026 report: Gemma 4 ships a multi-token-prediction (MTP) drafter for speculative decoding.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Section 2.6: MTP drafter for speculative decoding.",
+     "title": "Gemma 4 Technical Report (Gemma Team, Google DeepMind), arXiv 2607.02770v2",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2607.02770v2",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "sys.quantisation-block-scaling",
+   "summary": "Confirms quantisation-aware training as the open-weight deployment route at Google: Gemma 3 QAT (~5,000 steps against the full-precision model's probabilities; per-channel int4, per-block int4, switched fp8) and Gemma 4 mobile QAT with int2/int4 weights and int8 activations plus Q4_0 blockwise.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Section 2.3: QAT by fine-tuning ~5,000 steps with the non-quantised checkpoint's probabilities as targets; per-channel int4, per-block int4, switched fp8.",
+     "title": "Gemma 3 Technical Report (Gemma Team, Google DeepMind)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2503.19786",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Section 2.5: 'per-channel low bitwidth weight (mix of int2 and int4)' with int8 activations, and Q4_0 blockwise quantisation.",
+     "title": "Gemma 4 Technical Report (Gemma Team, Google DeepMind), arXiv 2607.02770v2",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2607.02770v2",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "scaling.compute-optimal-allocation",
+   "summary": "Chinchilla judgement: keep Hoffmann et al. 2022 as the origin of the method (IsoFLOP minima, parametric fit) and of the proportional-scaling result, but not as a prescription. DeepMind's own 2025 open models train far past the ~20 tokens/parameter ratio (Gemma 3 27B on 14T tokens, about 520 tokens/parameter; 1B on 2T, about 2000), i.e. inference-aware over-training, which the node already describes. No 2024-2026 DeepMind report read publishes a new compute-optimal fit. The node's current wording is right; no change beyond adding Gemma 3 token counts as a concrete over-training example.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Token budgets: 14T (27B), 12T (12B), 4T (4B), 2T (1B).",
+     "title": "Gemma 3 Technical Report (Gemma Team, Google DeepMind)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2503.19786",
+     "tag": "fetched"
+    }
+   ]
+  },
+  {
+   "action": "confirms",
+   "node": "opt.hyperparameter-scaling-transfer",
+   "summary": "Verified the node's claim against the abstract: Everett et al. (GDM) find hyper-parameter transfer with all four parameterisations, a per-layer LR rule for standard parameterisation that beats muP (models up to 26.8B), and propose Adam-atan2 to remove epsilon. The note is accurate; the paper could be moved from learn_from into in_the_world as fetched evidence.",
+   "replaced_by": "",
+   "still_used_by": "",
+   "evidence": [
+    {
+     "claim": "Transfer achievable with all parameterisations, not only muP; per-layer learning-rate rule for standard parameterisation outperforms muP; Adam epsilon must be scaled, Adam-atan2 proposed; up to 26.8B parameters.",
+     "title": "Scaling Exponents Across Parameterizations and Optimizers (Everett et al., Google DeepMind; ICML 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.05872",
+     "tag": "fetched"
+    }
+   ]
+  }
+ ]
+}
