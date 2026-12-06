@@ -300,7 +300,7 @@ TOC = [("s1", "1 Guessing what comes next"), ("s2", "2 Building the machine"), (
 CSS = """
 :root{--ink:#1d2a22;--soft:#5b6b60;--leaf:#2e8b4f;--sun:#f6c945;--paper:#fffdf7;--line:#d9d4c3}
 *{box-sizing:border-box}body{margin:0;background:#efeadb;color:var(--ink);font:17px/1.55 "Avenir Next","Nunito","Segoe UI",sans-serif}
-header{background:var(--leaf);color:#fff;padding:22px max(4vw,16px)}header h1{margin:0;font-size:30px}header p{margin:4px 0 0;opacity:.9}
+header{background:var(--leaf);color:#fff;padding:22px max(4vw,16px)}header h1{margin:0;font-size:30px}header p{margin:4px 0 0;opacity:.9}.dl a{color:#fff;font-weight:700}
 nav{position:sticky;top:0;z-index:2;background:#f7f3e6;border-bottom:1px solid var(--line);padding:8px max(4vw,16px);display:flex;flex-wrap:wrap;gap:6px}
 nav a{font-size:13px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 10px}
 main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
