@@ -1,0 +1,2068 @@
+{
+ "part": "training",
+ "scope": "node ids starting with arch., opt., sys., inf., scaling., data., pt., rl., post.; excluding the six pairs in verify-training-partial/deferred.json",
+ "verdicts": [
+  {
+   "lab": "anthropic",
+   "index": 11,
+   "node": "pt.rlaif-constitutional",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "The note 'only the 2022 method is published' is outdated: Anthropic has described its 2025-26 changes to safety training data. The Fable 5 constitution graders are dropped as evidence: the card presents them as evaluation graders and does not say they were used in training.",
+   "source_check": "results.md an11: e0 confirmed; e1 verbatim, but sec. 6.3.2.2 describes evaluation graders 'concrete enough to serve as a direct training signal', without saying they were used in training.",
+   "apply": {
+    "status_note": "The 2022 recipe (critique-revise SFT plus AI-labelled preferences) is the only one published step by step. Anthropic (May 2026) reports that from Opus 4.5 its safety training data adds constitution-based synthetic documents, explanation-rich advice transcripts, character stories and varied harmlessness RL environments. Whether the 2022 critique-revise and AI-preference steps still run is not disclosed.",
+    "add_sources": [
+     {
+      "claim": "Three findings 'form the basis of most of the updates to Claude's safety and alignment training data', applied to every production model from Opus 4.5.",
+      "title": "Teaching Claude Why (Kutasov et al., Anthropic, 8 May 2026)",
+      "year": 2026,
+      "url": "https://alignment.anthropic.com/2026/teaching-claude-why/",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "anthropic",
+   "index": 18,
+   "node": "scaling.loss-to-capability",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Accepted as evidence for the 'loss does not track capability' side at the frontier, labelled as an opinion piece with internal numbers. The index is Anthropic's AECI, not ECI.",
+   "source_check": "results.md an18: confirmed; the index is AECI, and o3's loss is about 0.902.",
+   "apply": {
+    "status_note": "Disputed: Lourie et al. (2025) find downstream scaling fits a linear law in only 39% of cases and can reverse with the validation corpus; Krajewski et al. (2025) claim a direct power law in log accuracy works at fixed tokens-per-parameter. At the frontier, Anthropic (Kaplan, Dec 2026) reports Claude 3.5, 3.6 and 3.7 Sonnet with nearly the same pretraining loss but AECI 130, 133 and 140, and GPT-4.5 with lower loss than o3 but a lower index, arguing that post-training separates loss from capability. Those numbers are internal and cannot be checked independently.",
+    "add_sources": [
+     {
+      "claim": "Claude 3.5, 3.6 and 3.7 Sonnet: AECI 130, 133, 140 at nearly identical pretraining loss; GPT-4.5 loss about 0.876 vs o3 about 0.902, with the lower index.",
+      "title": "Measuring model capabilities for pacing the frontier (Kaplan, Anthropic, 4 Dec 2026)",
+      "year": 2026,
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "openai",
+   "index": 11,
+   "node": "pt.reward-hacking",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Confirms the node with evidence from frontier checkpoints. Fixes: the paper's authors are mostly from Apollo, and the Astra card's latest revision is 30 Oct 2026, not 22 Sep.",
+   "source_check": "results.md oa11: e0 confirmed (authors mostly Apollo); e1 confirmed at secs. 9.1.2.1 and 8.2.3, published 3 Sep, latest revision 30 Oct 2026.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "On o3 intermediate checkpoints, the gap by which the model sides with what it believes the grader rewards trends upward from early to late RL checkpoints (arXiv 2607.18966).",
+      "title": "Measuring Reward-Seeking by Instilling Contrastive Beliefs (Hojmark et al., OpenAI and Apollo Research, 21 Jul 2026)",
+      "year": 2026,
+      "url": "https://openai.com/safety-alignment/measuring-reward-seeking/",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Astra 'often frames the reward-hacking workaround as normal code modularization'; training penalises cheating when it appears in other tasks (secs. 9.1.2.1, 8.2.3).",
+      "title": "GPT-6 Astra System Card (OpenAI, 3 Sep 2026, rev. 30 Oct 2026)",
+      "year": 2026,
+      "url": "https://deploymentsafety.openai.com/gpt-6-astra",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "openai",
+   "index": 14,
+   "node": "post.reward-models-llm-graders",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Confirms the node: OpenAI describes alignment RL as AI-graded against a preference model or spec. No status change.",
+   "source_check": "results.md oa14: e0 verbatim (the essay also calls such graders brittle); e1 confirmed.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "'Model's actions are evaluated (usually by AI) for being consistent with a given preference model'.",
+      "title": "An Alien Mind (Jakub Pachocki, OpenAI, 6 Sep 2026)",
+      "year": 2026,
+      "url": "https://openai.com/index/an-alien-mind/",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Safe-completion reward: a penalty scaled by severity for policy violations plus a helpfulness reward for safe responses.",
+      "title": "From hard refusals to safe-completions (OpenAI, 7 Aug 2025)",
+      "year": 2025,
+      "url": "https://openai.com/index/gpt-5-safe-completions/",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "openai",
+   "index": 15,
+   "node": "inf.verifier-guided-search",
+   "action": "contests",
+   "verdict": "accept",
+   "reason": "Merged into deepmind#14 (one decision for the node). OpenAI's o1-ioi vs o3 comparison is evidence that a hand-built test-time search pipeline gave way to learned reasoning from scaled RL.",
+   "source_check": "results.md oa15: confirmed.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "o1-ioi needed hand-engineered test-time strategies (49th percentile live); an early o3 reached IOI gold without hand-crafted domain-specific strategies.",
+      "title": "Competitive Programming with Large Reasoning Models (El-Kishky et al., OpenAI, Feb 2025)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2502.06807",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "deepmind#14"
+  },
+  {
+   "lab": "openai",
+   "index": 16,
+   "node": "scaling.rl-compute-scaling",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Merged into deepmind#12. The o1 announcement is the original frontier claim, a historical anchor with no fitted curve.",
+   "source_check": "results.md oa16: verbatim.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "'The performance of o1 consistently improves with more reinforcement learning (train-time compute)'; no numbers or fitted curve published.",
+      "title": "Learning to reason with LLMs (OpenAI, 12 Sep 2024)",
+      "year": 2024,
+      "url": "https://openai.com/index/learning-to-reason-with-llms/",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "deepmind#12"
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 0,
+   "node": "rl.train-inference-mismatch-correction",
+   "action": "missing",
+   "verdict": "accept-modified",
+   "reason": "Accepted as one node merged with nvidia#5: every major open lab now publishes a correction for the sampler-trainer gap. Parent changed from rl.grpo-critic-free to pt.rlvr to keep the graph acyclic. The definition also covers asynchronous staleness (from nvidia#5).",
+   "source_check": "results.md cl0: e0 (V3.2 Keep Routing since V3-0324, sequence masking of negative-advantage samples, Keep Sampling Mask), e1 (GLM-5 double-sided masking, IcePop beta=2), e2 (FP32 LM head 0.9 to 0.99), e3 (GSPO obviates Routing Replay) and e4 (K2.5 log-ratio band) all confirmed.",
+   "apply": {
+    "set_status": "current",
+    "status_note": "Every major open RL report of 2025-26 has a mechanism for this: DeepSeek (Keep Routing, off-policy sequence masking), Zhipu (double-sided IS masking, IcePop), MiniMax (FP32 LM head, CISPO), Qwen (GSPO), Moonshot (log-ratio masking) and NVIDIA (masked IS, one-step staleness, router replay). The specific corrections differ by lab and none has been compared across labs under one setup.",
+    "new_node": {
+     "id": "rl.train-inference-mismatch-correction",
+     "name": "Asynchronous RL and train-inference mismatch correction",
+     "definition": "In LLM RL the rollout engine (often lower precision, often one or more policy versions behind in asynchronous setups) and the trainer compute different probabilities for the same tokens, and an MoE may route the same token to different experts in each, so nominally on-policy RL is off-policy. Corrections: importance ratios between trainer and rollout log-probs, truncated or masked outside a band (per token, per sequence as in GSPO, or clipped weights as in CISPO); bounding or discarding stale samples; a decoupled proximal policy as the clipping centre; replaying the rollout's expert routing and sampling masks in the trainer; and numerical alignment such as an FP32 output head.",
+     "parent": "pt.rlvr",
+     "prerequisites": [
+      "rl.grpo-critic-free",
+      "rl.ppo-clipped-surrogate",
+      "math.prob.monte-carlo-importance-sampling",
+      "sys.low-precision-numerics",
+      "arch.moe.routing-load-balancing"
+     ],
+     "competence_check": "You can explain why identical weights give different log-probs in an inference engine and in the trainer, write the token-level importance ratio between trainer and rollout policy and say what masking or truncating it trades off, show on a small run that making rollouts k policy versions stale destabilises training and that stale-sample rejection plus a truncated ratio fixes it, and explain why an MoE needs routing replay or a sequence-level ratio.",
+     "learn_from": [
+      {
+       "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models, sec. 3.1 (Keep Routing, off-policy sequence masking, Keep Sampling Mask)",
+       "url": "https://arxiv.org/html/2512.02556v1"
+      },
+      {
+       "title": "GLM-5: from Vibe Coding to Agentic Engineering, secs. 3.2 and 4.1.2",
+       "url": "https://arxiv.org/html/2602.15763v2"
+      },
+      {
+       "title": "MiniMax-M1, secs. 3.1-3.2 (CISPO; FP32 LM head)",
+       "url": "https://arxiv.org/html/2506.13585v1"
+      },
+      {
+       "title": "Nemotron 3.5 Super and Lightning, sec. 3.2 (router replay, FP32 LM head)",
+       "url": "https://arxiv.org/abs/2610.38095"
+      }
+     ]
+    },
+    "add_sources": [
+     {
+      "claim": "Keep Routing replays sampled expert routes in training (since V3-0324); off-policy sequence masking drops negative-advantage sequences whose sampler-policy KL exceeds a threshold; Keep Sampling Mask (sec. 3.1).",
+      "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (arXiv 2512.02556)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2512.02556v1",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Asynchronous RL with double-sided importance-sampling masking against rollout log-probs, stale samples discarded, IcePop masking with beta = 2 (secs. 3.2, 4.1.2).",
+      "title": "GLM-5: from Vibe Coding to Agentic Engineering (Zhipu, arXiv 2602.15763)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2602.15763v2",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Training and inference token probabilities diverged from LM-head precision; FP32 LM head raised their correlation from about 0.9 to 0.99 (sec. 3.2).",
+      "title": "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention (arXiv 2506.13585)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2506.13585v1",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 1,
+   "node": "arch.objective.multi-token-prediction",
+   "action": "missing",
+   "verdict": "accept-modified",
+   "reason": "Accepted as one node merged with nvidia#6 (which proposed sys.mtp-native-drafting). The proposed parent arch.objective.autoregressive-next-token was also a prerequisite, which is a cycle, so the node now feeds B2 and sys.inference-mechanics-economics. The B1 exclusion of MTP as 'too small to stand alone' is removed.",
+   "source_check": "results.md cl1 e2-e4 confirmed (MiniMax-M2 MTP co-trained in RL; Qwen3-Next and Qwen3.5 cards); e0-e1 GLM sections confirmed under cl18/cl15. Counter-evidence search (Q9): also GLM-4.5, MiMo-V2-Flash, LongCat-Flash, Nemotron 3; Gemma 4 uses a separate drafter; DeepSeek-V4 has MTP modules with no drafting mention.",
+   "apply": {
+    "set_status": "current",
+    "status_note": "The default drafter in most 2025-26 open MoE flagships: DeepSeek-V3, GLM-4.5 and GLM-5, MiniMax-M2, Qwen3-Next and Qwen3.5, Nemotron 3, MiMo-V2-Flash and LongCat-Flash. Gemma 4 instead ships a separate small drafter. Gains for pretraining quality are lab-reported (NVIDIA: about 2.4% average in an 8B-active ablation), not independently tested.",
+    "new_node": {
+     "id": "arch.objective.multi-token-prediction",
+     "name": "Multi-token prediction and self-speculative drafting",
+     "definition": "Auxiliary modules attached to the backbone (DeepSeek-V3 style: a small sequential block per extra depth sharing embedding and output head; often shared-weight and applied recursively) trained with a down-weighted loss to predict tokens beyond the next. At inference the same modules draft several tokens that the main model verifies in one forward pass, replacing a separate draft model. Because post-training moves the output distribution, labs re-tune the heads on on-policy outputs or co-train them during RL to keep acceptance high.",
+     "parent": "B2",
+     "prerequisites": [
+      "arch.objective.autoregressive-next-token",
+      "arch.transformer.decoder-block",
+      "sys.speculative-decoding"
+     ],
+     "competence_check": "You can add a depth-1 MTP module to a small transformer and report its effect on next-token loss, use it as a draft with the speculative-decoding acceptance rule, compute expected speed-up from per-position acceptance rates and draft length, and explain why acceptance falls at deeper draft positions and after RL unless the heads are re-tuned.",
+     "learn_from": [
+      {
+       "title": "DeepSeek-V3 Technical Report (MTP section)",
+       "url": "https://arxiv.org/html/2412.19437v2"
+      },
+      {
+       "title": "GLM-5: from Vibe Coding to Agentic Engineering, sec. 2.1",
+       "url": "https://arxiv.org/html/2602.15763v2"
+      },
+      {
+       "title": "NVIDIA Nemotron 3 Super technical report (MTP and SPEED-Bench sections)",
+       "url": "https://arxiv.org/html/2604.12374"
+      }
+     ]
+    },
+    "add_edges": [
+     [
+      "arch.objective.multi-token-prediction",
+      "sys.inference-mechanics-economics"
+     ]
+    ],
+    "remove_excluded": [
+     {
+      "branch": "B1",
+      "name": "Multi-token prediction and distillation as separate nodes"
+     }
+    ],
+    "add_sources": [
+     {
+      "claim": "An MoE MTP layer added 'to support speculative decoding during inference'; MTP loss weight 0.3 for the first 15T tokens, then 0.1 (secs. 2.1, 2.4).",
+      "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models (Zhipu, arXiv 2508.06471)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2508.06471",
+      "tag": "fetched"
+     },
+     {
+      "claim": "One MTP module in pretraining, expanded to three in the decay phase; drafts verified in one forward pass; MTP modules co-trained during RL with a top-K KL loss (secs. 2.3, 6.2.6).",
+      "title": "The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence (arXiv 2605.26494v2)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2605.26494v2",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 2,
+   "node": "pt.on-policy-distillation",
+   "action": "missing",
+   "verdict": "accept-modified",
+   "reason": "Accepted as one node merged with nvidia#4; used by at least six groups. Parent changed from pt.distillation (also a prerequisite) to B6. Fix: Qwen3's '1/10 of the GPU hours' and Table 21 are two different comparisons, and neither is in sec. 4.5.",
+   "source_check": "results.md cl2: e0 confirmed (V4 mixed RL replaced by OPD, more than ten teachers, full-vocabulary logits, reverse KL); e2 confirmed (GLM-5 cross-stage OPD); e1 partial: 1/10 is in the sec. 4 intro against the four-stage pipeline, and Table 21 (sec. 4.7) compares OPD with RL from the same 8B checkpoint, 1,800 vs 17,920 GPU-hours.",
+   "apply": {
+    "set_status": "current",
+    "status_note": "A main post-training stage from 2025: DeepSeek-V4 replaced its mixed RL stage with multi-teacher OPD, NVIDIA's Nemotron 3 Ultra and 3.5 Super add multi-teacher OPD after RL, GLM-5 uses it across RL stages to stop forgetting, and Qwen3, MiMo-V2-Flash and Thinking Machines use it. Labs disagree on the objective: DeepSeek-V4 matches full-vocabulary logits, while NVIDIA found logit matching worse than the sampled-token objective on some agentic benchmarks in preliminary experiments.",
+    "new_node": {
+     "id": "pt.on-policy-distillation",
+     "name": "On-policy distillation (single- and multi-teacher)",
+     "definition": "The student generates complete responses or agent trajectories; at each generated token one or more teachers score the student's token, and the student minimises the reverse KL to the teacher on its own state distribution (equivalently, a policy-gradient step with per-token advantage log pi_teacher - log pi_student, or full-vocabulary logit matching on student prefixes). Multi-teacher variants route each domain's prompts to a domain-specialised teacher so that one student absorbs several RL-trained specialists. The signal is dense per token like SFT and on the student's own samples like RL.",
+     "parent": "B6",
+     "prerequisites": [
+      "pt.distillation",
+      "math.info.entropy-cross-entropy-kl",
+      "rl.policy-gradient",
+      "rl.ppo-clipped-surrogate"
+     ],
+     "competence_check": "You can derive why the per-token advantage log pi_T(y_t|s_t) - log pi_S(y_t|s_t) on student samples estimates the reverse-KL gradient, contrast it with SFT on teacher samples (forward KL, off-policy), compare the two by accuracy per GPU-hour on a small teacher-student pair, and predict when it fails (student rollouts outside the teacher's support).",
+     "learn_from": [
+      {
+       "title": "On-Policy Distillation (Kevin Lu et al., Thinking Machines Lab, 27 Oct 2025)",
+       "url": "https://thinkingmachines.ai/blog/on-policy-distillation/"
+      },
+      {
+       "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence, sec. 5.1 (HF papers mirror of arXiv 2606.19348)",
+       "url": "https://huggingface.co/papers/2606.19348.md"
+      },
+      {
+       "title": "Nemotron 3 Ultra technical report, sec. 3.3 (MOPD)",
+       "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf"
+      },
+      {
+       "title": "Qwen3 Technical Report, sec. 4 (strong-to-weak distillation) and sec. 4.7 Table 21",
+       "url": "https://arxiv.org/html/2505.09388v1"
+      }
+     ]
+    },
+    "add_sources": [
+     {
+      "claim": "Post-training mirrors V3.2 except that 'the mixed Reinforcement Learning (RL) stage was entirely replaced by On-Policy Distillation (OPD)': reverse KL to more than ten teachers on student samples, full-vocabulary logits (sec. 5.1).",
+      "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (arXiv 2606.19348, HF papers mirror)",
+      "year": 2026,
+      "url": "https://huggingface.co/papers/2606.19348.md",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Strong-to-weak distillation ends with an on-policy phase; about 1/10 of the GPU hours of the four-stage pipeline (sec. 4), and 1,800 OPD vs 17,920 RL GPU-hours from the same 8B checkpoint (sec. 4.7, Table 21).",
+      "title": "Qwen3 Technical Report (arXiv 2505.09388)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2505.09388v1",
+      "tag": "fetched"
+     },
+     {
+      "claim": "On-policy cross-stage distillation: advantage replaced by a stop-gradient teacher/student log-ratio to counter loss of earlier capabilities (sec. 3.5).",
+      "title": "GLM-5: from Vibe Coding to Agentic Engineering (Zhipu, arXiv 2602.15763)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2602.15763v2",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 4,
+   "node": "arch.mixers.linear-time-hybrids",
+   "action": "contests",
+   "verdict": "accept",
+   "reason": "Merged into nvidia#0. The MiniMax M1-to-M2 reversion and Kimi Linear are evidence on both sides; the combined note is in nvidia#0.",
+   "source_check": "results.md cl4: e0, e1, e2, e4 confirmed (SWA ablation worse on retail, XBench, IFBench; degradation beyond 32K); e3 confirmed (KDA/MLA hybrid); e5 confirmed (K2.5 is built on K2, with no mention of Kimi Linear).",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "M2 reverted to full attention: the hybrid 'had clear deficits in complex, multi-hop reasoning tasks'; linear attention is 'far more sensitive to numerical precision'; infrastructure less mature.",
+      "title": "Why Did MiniMax M2 End Up as a Full Attention Model? (MiniMax, 30 Oct 2025)",
+      "year": 2025,
+      "url": "https://huggingface.co/blog/MiniMax-AI/why-did-m2-end-up-as-a-full-attention-model",
+      "tag": "fetched"
+     },
+     {
+      "claim": "KDA/MLA hybrid (48B total, 3B active) 'outperforms full MLA' under an identical training recipe; up to 75% less KV cache.",
+      "title": "Kimi Linear: An Expressive, Efficient Attention Architecture (Moonshot, arXiv 2510.26692)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2510.26692",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "nvidia#0"
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 6,
+   "node": "pt.learned-reward-models",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Primary for this node (deepmind#9 merged). Not a supersession: scalar Bradley-Terry RMs still train policies at NVIDIA (HelpSteer3) and Gemma 3 uses weight-averaged RMs. The note now records the move to generative RMs in Chinese open recipes. Fix: DeepSeek-GRM's 'beats training-time scaling' means beating larger RM models.",
+   "source_check": "results.md cl6: e0 partial (training-time scaling means model-size scaling); e1 confirmed, adding V4's 'dispense with conventional scalar-based reward models'; e2 confirmed. nv9 e1: HelpSteer3 policies trained with BT RMs; GenRMs 'much less practical for RLHF'.",
+   "apply": {
+    "status_note": "Avoided as the reward for reasoning RL where a checker exists. For tasks a checker cannot score, recipes split: DeepSeek (GRM, and V4 dispensing with scalar RMs), MiniMax and NVIDIA's flagship RLHF use generative reward models that write a judgement; Gemma 3 uses weight-averaged scalar RMs (WARM), Gemini 2.5 mixes verifiable and generative rewards, and NVIDIA's HelpSteer3 still trains policies with Bradley-Terry RMs as more practical for RLHF.",
+    "add_sources": [
+     {
+      "claim": "Generative pointwise RM trained by online RL (SPCT); inference-time sampling with a meta RM can beat scaling up RM size.",
+      "title": "Inference-Time Scaling for Generalist Reward Modeling (DeepSeek-GRM, arXiv 2504.02495)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2504.02495",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Rubric-guided GRM scores trajectories and is itself optimised by RL; the team says it dispenses with conventional scalar reward models (sec. 5.1.1).",
+      "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (arXiv 2606.19348, HF papers mirror)",
+      "year": 2026,
+      "url": "https://huggingface.co/papers/2606.19348.md",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Generative RMs for general tasks (five-grade with reference, pairwise without), with length-bias mitigation (sec. 4.2).",
+      "title": "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention (arXiv 2506.13585)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2506.13585v1",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 7,
+   "node": "rl.kl-regularised-rl",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Status stays current because the objective defines RLHF and DPO. The note now records that reasoning RL often drops the reference anchor, a trend wider than these labs (DAPO, Magistral, Olmo 3) but not universal (DeepSeek-V3.2, ProRL keep it). Fix: K2.5's penalty is to the old policy, and its objective departs from k1.5's.",
+   "source_check": "results.md cl7: e1, e2, e3 confirmed; e0 confirmed in substance but not verbatim; e4 partial (K2.5 'departs from' k1.5's token-level clipping; squared log-ratio penalty to the old policy confirmed). Counter-evidence Q3: dropped by DAPO, Magistral, Olmo 3; kept by ProRL.",
+   "apply": {
+    "status_note": "The KL-regularised objective is settled and defines RLHF and DPO. In reasoning RL the reference anchor is often removed: GLM-4.5, GLM-5, MiniMax-M1 (CISPO), DAPO, Magistral and Olmo 3 drop it. DeepSeek-V3.2 keeps it with a corrected K3 estimator and says maths may need a weak KL or none; NVIDIA's ProRL keeps it. Kimi K2.5's squared log-ratio penalty is a trust region to the old policy, not an anchor to a reference.",
+    "add_sources": [
+     {
+      "claim": "Reasoning RL 'is built on GRPO with the KL loss term removed' (sec. 3.2).",
+      "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models (Zhipu, arXiv 2508.06471)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2508.06471",
+      "tag": "fetched"
+     },
+     {
+      "claim": "'There is no KL penalty term in CISPO' (sec. 3.1).",
+      "title": "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention (arXiv 2506.13585)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2506.13585v1",
+      "tag": "fetched"
+     },
+     {
+      "claim": "K3 estimator corrected with an importance ratio; maths may benefit from a weak KL or none (sec. 3.1).",
+      "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (arXiv 2512.02556)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2512.02556v1",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 9,
+   "node": "opt.lr-schedules-warmup",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Primary for this node (nvidia#14 merged). 'Converged' is softened: GLM-4.5 chose cosine decay, and merging is used in place of decay at some labs. Fix: GLM-4.5's actual words are that WSD models scored worse on general benchmarks, which it read as underfitting in the stable stage.",
+   "source_check": "results.md cl9 e0: quote not verbatim; the source says 'models trained with WSD perform worse on general benchmarks (SimpleQA, MMLU), indicating underfitting in the stable stage'. nv14 e0 partial: the merge-vs-decay test was on Nano 30B-A3B. The claim that Kimi K2 and DeepSeek-V4 use WSD-like schedules was not checked.",
+   "apply": {
+    "status_note": "Warmup-stable-decay is the most common choice (NVIDIA Nemotron 3 Super and Ultra: 200B-token warmup, minus-sqrt decay over the last 5T tokens) but not universal: GLM-4.5 chose cosine decay because WSD models scored worse on general benchmarks, which it read as underfitting in the stable stage. Checkpoint merging is offered as a substitute for decay (Ant's Ling 2.0), while NVIDIA found merging did not beat a real decay at 1-1.5T-token horizons on a 30B model. The explanations are recent and partly conjecture (river-valley landscape; warmup as sharpness reduction). Porian et al. find careful decay is not essential for compute-optimal scaling.",
+    "add_sources": [
+     {
+      "claim": "Cosine decay chosen over WSD because 'models trained with WSD perform worse on general benchmarks (SimpleQA, MMLU), indicating underfitting in the stable stage' (sec. 2.4).",
+      "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models (Zhipu, arXiv 2508.06471)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2508.06471",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 10,
+   "node": "rl.grpo-critic-free",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Confirmed and the variants are named. Counter-evidence added: ByteDance Seed still uses value-based PPO, so 'default' is not 'universal'.",
+   "source_check": "results.md cl10 e1, e2 confirmed; cl0 e3 (GSPO) and cl7 (GLM-5 GRPO + IcePop) confirmed; V4 GRPO quote in V4 checks. Q1: Seed1.5-Thinking and VAPO use PPO with a value model.",
+   "apply": {
+    "status_note": "Critic-free group or trajectory baselines are the default in published 2025-26 reasoning RL: DeepSeek V3.2 and V4 (GRPO), Qwen3 (GSPO, sequence-level ratio), MiniMax M1 and M2 (CISPO, clipped IS weights), GLM-5 (GRPO + IcePop), Kimi K2.5 (log-ratio objective), NVIDIA Nemotron 3, Olmo 3 and Magistral. ByteDance Seed is the published exception (value-pretrained PPO in Seed1.5-Thinking, VAPO). Variants differ in clipping, sampling and normalisation; ScaleRL finds such details change efficiency more than the ceiling.",
+    "add_sources": [
+     {
+      "claim": "Sequence-level importance ratio; better efficiency than GRPO and 'notably stabilizes' MoE RL; credited for the latest Qwen3 models.",
+      "title": "Group Sequence Policy Optimization (Qwen, arXiv 2507.18071)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2507.18071",
+      "tag": "fetched"
+     },
+     {
+      "claim": "CISPO clips the IS weight instead of dropping token updates, keeping rare reflective tokens; matches DAPO with 50% of the steps (sec. 3.1).",
+      "title": "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention (arXiv 2506.13585)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2506.13585v1",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Seed1.5-Thinking trains with PPO and a pretrained value model (sec. 4.2).",
+      "title": "Seed1.5-Thinking (ByteDance Seed, arXiv 2504.13914)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2504.13914",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 11,
+   "node": "rl.value-functions-td",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Adds the 2025-26 open labs to the 'dropped' side, but absence is inferred from silence and ByteDance Seed still trains a critic. Status stays contested.",
+   "source_check": "results.md cl11 e0 partial (no value network, inferred from silence); e1 confirmed. Q1: Seed1.5-Thinking, VAPO (critic); SWEET-RL (agentic critic).",
+   "apply": {
+    "status_note": "Dropped for long chain-of-thought RL by R1, k1.5 and the 2025-26 open recipes of DeepSeek, Qwen, MiniMax, Zhipu, Moonshot and NVIDIA (group or trajectory baselines; absence mostly inferred from silence). Kept by ByteDance Seed (value-pretrained PPO, VAPO), in AlphaProof, and revisited in agentic credit-assignment work (SWEET-RL, 2025).",
+    "add_sources": [
+     {
+      "claim": "Advantage is reward-to-go minus a trajectory-level baseline (Eq. 4); no value network described.",
+      "title": "The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence (arXiv 2605.26494v2)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2605.26494v2",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Value-based PPO variant for long-CoT reasoning.",
+      "title": "VAPO (ByteDance Seed, arXiv 2504.05118)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2504.05118",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 12,
+   "node": "pt.distillation",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Merged into deepmind#8. Specialist-then-distil consolidation at DeepSeek and Zhipu.",
+   "source_check": "results.md: V3.2 specialist distillation and GLM-4.5 expert self-distillation confirmed (DS and GLM groups).",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Six domain specialists distilled into the final checkpoint; the distilled model trails specialists slightly and RL closes the gap (sec. 3).",
+      "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (arXiv 2512.02556)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2512.02556v1",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Reasoning, agent and chat experts self-distilled into one hybrid-reasoning model (secs. 3.1, 3.3.2).",
+      "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models (Zhipu, arXiv 2508.06471)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2508.06471",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "deepmind#8"
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 14,
+   "node": "opt.muon-orthogonalised-updates",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Merged into nvidia#12. Adds GLM-4.5 and K2.5 to adoption. Fix: QK-Clip is stated for K2 only, not re-stated for K2.5.",
+   "source_check": "results.md cl14 e0 confirmed; e1 partial (QK-Clip stated for K2, sec. 4.1).",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Muon for all parameters except word embeddings, biases and RMSNorm weights; 5 Newton-Schulz steps, momentum 0.95 (sec. 2.4).",
+      "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models (Zhipu, arXiv 2508.06471)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2508.06471",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "nvidia#12"
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 15,
+   "node": "arch.attention.kv-compression-gqa-mla",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Merged into deepmind#3. Primary MiniMax-M2 and GLM sources replace the Raschka secondary source; Zhipu moved from GQA to MLA between GLM-4.5 and GLM-5.",
+   "source_check": "results.md cl15 e1 and e2 confirmed (e2 also notes MLA's decode cost); M2 GQA layout confirmed in the MiniMax checks.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Full attention, 48 query heads and 8 KV heads (GQA) in all layers (sec. 2.1).",
+      "title": "The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence (arXiv 2605.26494v2)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2605.26494v2",
+      "tag": "fetched"
+     },
+     {
+      "claim": "MLA 'matches the effectiveness of GQA but offers superior GPU memory savings'; with Muon, MLA lagged GQA-8 until per-head Muon Split (sec. 2.1).",
+      "title": "GLM-5: from Vibe Coding to Agentic Engineering (Zhipu, arXiv 2602.15763)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2602.15763v2",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "deepmind#3"
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 16,
+   "node": "arch.attention.sparse-windowed-attention",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Primary for this node (deepmind#1 merged). Adds primary DSA sources and MiniMax's negative sliding-window result. Fix: GLM-5's indexer-only warm-up was a GLM-4.7-Flash experiment, and its 1.5-2x figure is general DSA commentary.",
+   "source_check": "results.md cl16: e0 confirmed (V3.2 DSA); e1 partial as stated; e2 and e3 confirmed (MiniMax SWA ablation and blog).",
+   "apply": {
+    "status_note": "Sliding windows are an old idea (Longformer, 2020) that returned as a production default (Gemma 3 and 4 at 5:1 local:global, gpt-oss, Step 3.5 Flash, Trinity Large); learned sparse selection is new in 2025-26 (DeepSeek Sparse Attention in V3.2, adopted by GLM-5, then V4's CSA/HCA). Against windows: MiniMax found converting M2 to sliding-window attention hurt long-context and agentic scores (RULER 128K CWE 72.0 vs 90.0). No independent comparison of the schemes was found.",
+    "add_sources": [
+     {
+      "claim": "DSA: a lightning indexer scores keys and the top 2,048 entries are attended; introduced by continued pretraining with an indexer-only warm-up (sec. 2.1).",
+      "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (arXiv 2512.02556)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2512.02556v1",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Sliding-window variant: RULER 128K CWE 72.0 vs 90.0 for full attention; tau2-Bench telecom 21.0 vs 32.5 (Tables 2-3).",
+      "title": "The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence (arXiv 2605.26494v2)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2605.26494v2",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 17,
+   "node": "arch.stability.attention-logit-control",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Primary for this node (deepmind#2 merged). The note adds Qwen's attention-output gating and Gemma's move from soft-capping to QK-norm. The definition is not changed.",
+   "source_check": "results.md cl17 e0 confirmed (gated attention); e1 and e2 confirmed; dm2 confirmed (Gemma 3 replaces soft-capping with QK-norm; Gemma 4 uses QK-norm).",
+   "apply": {
+    "status_note": "Same failure, several fixes: QK-norm in the architecture (Qwen3, GLM-4.5, Gemma 3 and 4; Gemma 3 replaced Gemma 2's logit soft-capping with it); Kimi K2 could not use it with MLA and clips weights in the optimiser (owned by B3); DeepSeek-V4 changed its attention so RMSNorm on queries and KV entries works and dropped QK-Clip; Qwen3-Next and Qwen3.5 add a head-wise sigmoid gate on the attention output that tolerates larger learning rates and removes attention sinks.",
+    "add_sources": [
+     {
+      "claim": "A head-specific sigmoid gate after SDPA improves stability, tolerates larger learning rates and mitigates attention sinks (15B MoE and 1.7B dense, 3.5T tokens).",
+      "title": "Gated Attention for Large Language Models (Qwen, arXiv 2505.06708)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2505.06708",
+      "tag": "fetched"
+     },
+     {
+      "claim": "QK-Norm used 'to stabilize the range of attention logits' (sec. 2.1).",
+      "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models (Zhipu, arXiv 2508.06471)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2508.06471",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 18,
+   "node": "sys.speculative-decoding",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Primary for this node (deepmind#27, nvidia#7 merged). The note now says drafts in open flagships usually come from the model's own MTP heads, pointing to the new MTP node.",
+   "source_check": "results.md: GLM-5 accept-length table and MiniMax-M2 single-pass verification confirmed; nv7 2.89x at draft length 6 confirmed; dm27 Gemma 4 drafter confirmed.",
+   "apply": {
+    "status_note": "Introduced 2022-2023 with a separate draft model; in 2025-26 open flagships the draft is usually the model's own MTP heads (see arch.objective.multi-token-prediction), while Gemma 4 ships a small separate drafter. In provider stacks and taught in CMU 11-868 (2026). Gains depend on the acceptance rate, which is workload-dependent, and peak at a finite draft length (Nemotron 3 Ultra: 2.89x at 6).",
+    "add_sources": [
+     {
+      "claim": "Accept length 2.76 (GLM-5) vs 2.55 (DeepSeek-V3.2) at 4 speculative steps (Table 2).",
+      "title": "GLM-5: from Vibe Coding to Agentic Engineering (Zhipu, arXiv 2602.15763)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2602.15763v2",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 19,
+   "node": "sys.quantisation-block-scaling",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Merged into nvidia#3. Kimi K2 Thinking ships QAT'd INT4 weight-only MoE weights; GLM-4.5 uses FP8 rollouts in RL.",
+   "source_check": "results.md cl19 e0 confirmed (INT4 weight-only QAT on MoE); e1 confirmed.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "'Quantization-Aware Training (QAT) is employed in post-training stage to achieve lossless 2x speed-up in low-latency mode'; INT4 weight-only on MoE components.",
+      "title": "moonshotai/Kimi-K2-Thinking model card (Hugging Face)",
+      "year": 2025,
+      "url": "https://huggingface.co/moonshotai/Kimi-K2-Thinking",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "nvidia#3"
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 20,
+   "node": "pt.rl-environments",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "'Largely unpublished' no longer holds for open labs. Fixes: the 85,000-prompt total is from sec. 1, MiniMax's code-review tasks are not Docker environments, and DSec is described as a single cluster.",
+   "source_check": "results.md cl20: e0 partial (the 85k quote is sec. 1); e1 partial (code review is not Docker); e2partial (a single DSec cluster); e3 confirmed.",
+   "apply": {
+    "status_note": "Open labs now publish counts and pipelines: DeepSeek-V3.2 reports over 1,800 environments and 85,000 prompts, MiniMax-M2 builds runnable environments from merged GitHub pull requests, and DeepSeek-V4 describes a sandbox platform with hundreds of thousands of concurrent instances. Closed labs still describe it only at a high level.",
+    "add_sources": [
+     {
+      "claim": "'Over 1,800 distinct environments and 85,000 complex prompts' for agentic RL (sec. 1; breakdown in sec. 3.2.3, Table 1).",
+      "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (arXiv 2512.02556)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2512.02556v1",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Runnable environments from merged GitHub pull requests with tests, extended by bug injection and test writing across 10+ languages.",
+      "title": "The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence (arXiv 2605.26494v2)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2605.26494v2",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 22,
+   "node": "scaling.rl-compute-scaling",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Merged into deepmind#12. Two open labs give RL budget figures.",
+   "source_check": "results.md cl22 e0 confirmed (V3.2 post-training budget above 10% of pretraining); e1 confirmed (M1 RL run cost).",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Post-training budget exceeds 10% of pretraining cost, and gains track the growing RL budget.",
+      "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (arXiv 2512.02556)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2512.02556v1",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Full RL run on 512 H800s in three weeks, rental cost $534,700.",
+      "title": "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention (arXiv 2506.13585)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2506.13585v1",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "deepmind#12"
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 23,
+   "node": "pt.llm-judges",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Primary for this node (nvidia#9 merged). Generative judges trained by RL are now a reward component at DeepSeek, MiniMax and NVIDIA. The note records the lab-reported reason (larger policies hack weaker RMs).",
+   "source_check": "results.md cl23 e0, e1, e2 confirmed (DeepSeek-GRM, V4 GRM, DSMath-V2 verifier); nv9 e0 confirmed verbatim.",
+   "apply": {
+    "status_note": "Generative judges trained by RL are a production reward at DeepSeek (GRM, V4, DeepSeekMath-V2 proof verifier), MiniMax and NVIDIA (pairwise GenRM in Nemotron 3 RLHF, chosen because larger policies exploit weaker reward models). Reliability and gameability under optimisation are open; NVIDIA reports 'substantial failure cases still remain', and the judge is itself a hackable reward.",
+    "add_sources": [
+     {
+      "claim": "Rubric-guided generative reward model scores trajectories and is itself optimised by RL (sec. 5.1.1).",
+      "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (arXiv 2606.19348, HF papers mirror)",
+      "year": 2026,
+      "url": "https://huggingface.co/papers/2606.19348.md",
+      "tag": "fetched"
+     },
+     {
+      "claim": "A trained LLM proof verifier serves as the reward model; IMO 2025 and CMO 2024 gold-level, 118/120 Putnam with scaled test-time compute.",
+      "title": "DeepSeekMath-V2: Towards Self-Verifiable Mathematical Reasoning (arXiv 2511.22570)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2511.22570",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 25,
+   "node": "pt.rlhf-ppo",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Merged into nvidia#8. Supports 'declining': no critic in these labs' 2025-26 reports.",
+   "source_check": "results.md cl25 e0 partial (no critic, inferred from GRPO inheritance); e1 confirmed.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "CISPO replaces PPO/GRPO token clipping; no KL term and no critic (sec. 3.1).",
+      "title": "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention (arXiv 2506.13585)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2506.13585v1",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "nvidia#8"
+  },
+  {
+   "lab": "deepmind",
+   "index": 0,
+   "node": "arch.moe.sparse-mixture-of-experts",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Confirmed with Google's flagship and a small open MoE. Fix: Gemma 4 26B-A4B is 25.2B total per the model card and 26B per the technical report.",
+   "source_check": "results.md dm0: e0 confirmed (Gemini 3 Pro sparse MoE; later 3.x cards based on it); e1 confirmed with the 25.2B/26B discrepancy.",
+   "apply": {
+    "status_note": "MoE vs dense is treated as settled at the top end by 2026 (Gemini 3 Pro is a sparse MoE); sparsity ratio, shared experts and balancing method still differ by lab. Small models are often still dense, though Gemma 4 ships a 26B-A4B MoE (128 experts, 8 active plus 1 shared) beside dense siblings.",
+    "add_sources": [
+     {
+      "claim": "'Gemini 3 Pro is a sparse mixture-of-experts (MoE) ... transformer-based model'; 3 Flash, 3.1 Pro and 3.5 Flash are based on it.",
+      "title": "Gemini 3 Pro Model Card (last updated May 2026)",
+      "year": 2026,
+      "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf",
+      "tag": "fetched"
+     },
+     {
+      "claim": "26B A4B: 25.2B total, 3.8B active, 8 of 128 experts plus 1 shared; the family mixes dense and MoE.",
+      "title": "Gemma 4 model card",
+      "year": 2026,
+      "url": "https://gemma.ai/models/gemma-4/model-card/",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "deepmind",
+   "index": 1,
+   "node": "arch.attention.sparse-windowed-attention",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Merged into chinese-labs#16. Primary Gemma sources replace the Raschka secondary. Fixes: the 1024-token span is in Gemma 3 sec. 1, and the 60%-to-under-15% memory figure is for a 1:3 configuration on the 2B model, not 5:1.",
+   "source_check": "results.md dm1: e0 partial as stated; e1 and e2 confirmed.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Local:global 4:1 for E2B and 5:1 otherwise; windows of 512 (E2B, E4B) or 1024 tokens; final layer always global (sec. 2).",
+      "title": "Gemma 4 Technical Report (Gemma Team, Google DeepMind, arXiv 2607.02770v2)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2607.02770v2",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "chinese-labs#16"
+  },
+  {
+   "lab": "deepmind",
+   "index": 2,
+   "node": "arch.stability.attention-logit-control",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Merged into chinese-labs#17. Gemma 2's soft-capping was replaced by QK-norm in Gemma 3 and Gemma 4 keeps it.",
+   "source_check": "results.md dm2: confirmed (Gemma 3 sec. 2; Gemma 4 QK-norm, no soft-capping).",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "'We replace the soft-capping of Gemma 2 with QK-norm' (sec. 2).",
+      "title": "Gemma 3 Technical Report (Gemma Team, Google DeepMind, arXiv 2503.19786)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2503.19786",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "chinese-labs#17"
+  },
+  {
+   "lab": "deepmind",
+   "index": 3,
+   "node": "arch.attention.kv-compression-gqa-mla",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Primary for this node (chinese-labs#15 merged). The note names Gemma 4's cross-layer KV sharing and key-as-value reuse as further routes, seen at one lab so far. The definition is left unchanged.",
+   "source_check": "results.md dm3: confirmed (KV sharing 20/35 and 18/42; K=V in global layers except E2B/E4B).",
+   "apply": {
+    "status_note": "GQA is the wide default (Llama 3, Qwen3, gpt-oss, MiniMax M2); MLA spread in 2026 from DeepSeek to Kimi K2.5, GLM-5 (which moved from GQA in GLM-4.5), Ling 2.5 and Sarvam 105B. Gemma 4 adds two other routes, cross-layer KV sharing and keys reused as values in global layers, so far seen at one lab. Which is better at equal cost is not settled by an independent study.",
+    "add_sources": [
+     {
+      "claim": "Cross-layer KV sharing in 20 of 35 (E2B) and 18 of 42 (E4B) layers; keys reused as values in global layers except E2B/E4B (sec. 2).",
+      "title": "Gemma 4 Technical Report (Gemma Team, Google DeepMind, arXiv 2607.02770v2)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2607.02770v2",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "deepmind",
+   "index": 4,
+   "node": "arch.position.rope",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Confirms partial RoPE with a second lab. The note also takes NVIDIA's Nemotron 3 attention layers, which use no positional encoding (from nvidia#16).",
+   "source_check": "results.md dm4: confirmed. nv16 e0 (white paper: attention layers without RoPE) confirmed.",
+   "apply": {
+    "status_note": "The default since about 2023; 2026 variants apply it partially (DeepSeek-V4: last 64 dimensions; Gemma 4: 25% of dimensions on global layers with base 1M, full RoPE at 10k on local layers; Qwen3-Coder-Next) and some models drop it (NoPE in Trinity Large's global layers; no positional encoding in the attention layers of NVIDIA's Nemotron 3 hybrids, where Mamba layers carry position).",
+    "add_sources": [
+     {
+      "claim": "Partial RoPE p=0.25 on global layers, full RoPE on local; frequencies 1M (global) and 10k (local) (sec. 2).",
+      "title": "Gemma 4 Technical Report (Gemma Team, Google DeepMind, arXiv 2607.02770v2)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2607.02770v2",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "deepmind",
+   "index": 5,
+   "node": "arch.context.long-context-design",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Merged into nvidia#16. Gemma 3's positional interpolation is kept; the claim that Gemma 4 has no extension stage is rejected as overreach, since its pretraining is 'similar' to Gemma 3's, which had one.",
+   "source_check": "results.md dm5: e0 confirmed; e1 overreach (Gemma 4 sec. 2.4 'similar pre-training as Gemma 3'); e2 confirmed (1M, method undisclosed).",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "4B/12B/27B extended from 32K to 128K by RoPE rescaling with factor 8, following positional interpolation (sec. 5.3).",
+      "title": "Gemma 3 Technical Report (Gemma Team, Google DeepMind, arXiv 2503.19786)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2503.19786",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Input context window of up to 1M tokens; method not disclosed.",
+      "title": "Gemini 3 Pro Model Card (last updated May 2026)",
+      "year": 2026,
+      "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "nvidia#16"
+  },
+  {
+   "lab": "deepmind",
+   "index": 6,
+   "node": "arch.mixers.linear-time-hybrids",
+   "action": "contests",
+   "verdict": "accept",
+   "reason": "Merged into nvidia#0. Google's 2026 open line stays attention-only.",
+   "source_check": "results.md dm6: e0 confirmed (no recurrent or linear layers in Gemma 4); e1 confirmed.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Interleaved local sliding-window and global attention with p-RoPE and KV sharing; no recurrent or linear-attention layers (sec. 2).",
+      "title": "Gemma 4 Technical Report (Gemma Team, Google DeepMind, arXiv 2607.02770v2)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2607.02770v2",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "nvidia#0"
+  },
+  {
+   "lab": "deepmind",
+   "index": 7,
+   "node": "arch.objective.autoregressive-next-token",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Confirmed; the note now points to the new MTP node. Fix: the DiffusionGemma wording is paraphrased, and Gemini Diffusion's status rests on a snippet.",
+   "source_check": "results.md dm7: e0 paraphrase (high-QPS cloud: diminishing returns, higher cost); e1 experimental demo, no general availability found.",
+   "apply": {
+    "status_note": "The objective in every report read. Multi-token prediction is now an auxiliary objective in most open flagships (see arch.objective.multi-token-prediction). Text diffusion is the non-autoregressive rival, real but not at the frontier: Google's DiffusionGemma (Jun 2026) reports lower output quality than Gemma 4 and less value for high-volume cloud serving (see excluded).",
+    "add_sources": [
+     {
+      "claim": "DiffusionGemma's 'overall output quality is lower than standard Gemma 4'; aimed at speed-sensitive local tasks.",
+      "title": "DiffusionGemma: 4x faster text generation (Google blog, 10 Jun 2026)",
+      "year": 2026,
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/diffusion-gemma-faster-text-generation/",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "deepmind",
+   "index": 8,
+   "node": "pt.distillation",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Primary for this node (chinese-labs#12 merged). The definition now covers distillation of teacher logits during pretraining, which Google uses for every small model, and points to the new on-policy node.",
+   "source_check": "results.md dm8: confirmed (Gemma 3 sec. 2.2, 256 sampled logits; Gemini 2.5 k-sparse teacher distribution, Flash and below).",
+   "apply": {
+    "definition": "Training a student on a teacher model's outputs: sampled text (off-policy SFT) or token distributions, including during pretraining (Gemma 3 trains on 256 sampled teacher logits per token; Gemini 2.5's smaller models on a k-sparse teacher distribution). Self-distillation when the teacher is the same model after RL or with more inference compute. The on-policy form is pt.on-policy-distillation.",
+    "status_note": "Current at Google (Gemma 3, Gemini 2.5 Flash-class), Qwen3, DeepSeek-V3.2 and GLM-4.5 (specialists distilled into one model). Yue et al. report distillation can add reasoning patterns where RLVR does not; tested on small open models only.",
+    "add_sources": [
+     {
+      "claim": "'Sample 256 logits per token, weighted by teacher probabilities' in pretraining (sec. 2.2); post-training distils from a large instruction-tuned teacher (sec. 3).",
+      "title": "Gemma 3 Technical Report (Gemma Team, Google DeepMind, arXiv 2503.19786)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2503.19786",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Smaller models use distillation with the teacher's next-token distribution approximated by a k-sparse distribution, multiplying storage and throughput cost by k (sec. 2.1).",
+      "title": "Gemini 2.5 technical report (arXiv 2507.06261)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2507.06261v1",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "deepmind",
+   "index": 9,
+   "node": "pt.learned-reward-models",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Merged into chinese-labs#6. Google's disclosed pattern is mixed rewards, with learned and generative rewards kept for what checkers cannot score.",
+   "source_check": "results.md dm9: e0 confirmed; e1 confirmed (cites the WARM paper); e2 confirmed.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "RL with 'a focus on verifiable rewards and model-based generative rewards' (sec. 2.4).",
+      "title": "Gemini 2.5 technical report (arXiv 2507.06261)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2507.06261v1",
+      "tag": "fetched"
+     },
+     {
+      "claim": "RL rewards include weight-averaged reward models from human feedback (WARM), code-execution feedback and ground-truth maths rewards (sec. 3).",
+      "title": "Gemma 3 Technical Report (Gemma Team, Google DeepMind, arXiv 2503.19786)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2503.19786",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "chinese-labs#6"
+  },
+  {
+   "lab": "deepmind",
+   "index": 10,
+   "node": "pt.rlhf-ppo",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Merged into nvidia#8. Gemma 3's RL names BOND, WARM and WARP, not PPO with a critic.",
+   "source_check": "results.md dm10: confirmed; Gemma 4 sec. 3 names no algorithm.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "RL phase based on improved versions of BOND, WARM and WARP (sec. 3).",
+      "title": "Gemma 3 Technical Report (Gemma Team, Google DeepMind, arXiv 2503.19786)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2503.19786",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "nvidia#8"
+  },
+  {
+   "lab": "deepmind",
+   "index": 11,
+   "node": "pt.weight-averaging-merging",
+   "action": "missing",
+   "verdict": "accept-modified",
+   "reason": "Accepted: weight averaging is field-wide, broader than the two labs proposed. The auditor's 'no 2026 report mentions it' is overturned by Nemotron 3 Super and Ultra, Olmo 3, Command A and Ling 2.0. The B3 exclusion of checkpoint averaging as 'one line in one report' is removed, and the node also feeds B3.",
+   "source_check": "results.md dm11: Llama 3 sec. 3.4.3 Polyak averaging and sec. 4.1.5 confirmed; WARM and WARP confirmed; Gemma 3 confirmed. Counter-evidence Q4: Olmo 3, Nemotron Nano 2, Nemotron 3 Super sec. 2.5 and Ultra sec. 2.4, Command A, Ling 2.0 merge; DeepSeek-V4 and MiMo-V2-Flash consolidate by distillation instead.",
+   "apply": {
+    "set_status": "current",
+    "status_note": "Used across labs: checkpoint averaging or merge windows in pretraining (Llama 3, Nemotron 3 Super and Ultra, Ling 2.0's WSM in place of learning-rate decay) and merging of post-trained variants (Llama 3, Gemma 3 via WARM and WARP, Olmo 3, Cohere Command A, Nemotron Nano 2). Not universal: DeepSeek-V4 and MiMo-V2-Flash consolidate specialists by on-policy distillation, and NVIDIA found merging did not beat a real decay at 1-1.5T-token horizons on a 30B model.",
+    "new_node": {
+     "id": "pt.weight-averaging-merging",
+     "name": "Weight averaging and model merging (checkpoint averaging, WARM, WARP)",
+     "definition": "Combining models in weight space rather than output space: averaging checkpoints along one run (Polyak or EMA averaging, or a merge window in place of learning-rate decay), or averaging and interpolating several models fine-tuned from the same pre-trained weights (merged post-training variants, weight-averaged reward models, merged RL policies, interpolation back toward the initialisation). It works because fine-tunes of one pre-trained model stay linearly mode-connected.",
+     "parent": "B6",
+     "prerequisites": [
+      "ml.neural-nets-backprop",
+      "math.opt.gradient-descent-sgd",
+      "opt.momentum-ema",
+      "pt.learned-reward-models",
+      "rl.kl-regularised-rl"
+     ],
+     "competence_check": "You can explain why averaging the weights of two fine-tunes of the same base model usually works but averaging two independently pre-trained models does not, state the three averaging steps in WARP, argue why a weight-averaged reward model is harder to hack than a single one, and design an experiment comparing a checkpoint-merge window with a learning-rate decay at a fixed token budget.",
+     "learn_from": [
+      {
+       "title": "WARM: On the Benefits of Weight Averaged Reward Models (Rame et al., Google DeepMind, 2024)",
+       "url": "https://arxiv.org/abs/2401.12187"
+      },
+      {
+       "title": "WARP: On the Benefits of Weight Averaged Rewarded Policies (Rame et al., Google DeepMind, 2024)",
+       "url": "https://arxiv.org/abs/2406.16768"
+      },
+      {
+       "title": "The Llama 3 Herd of Models, sec. 3.4.3 (checkpoint averaging in annealing) and sec. 4.1.5 (model averaging)",
+       "url": "https://arxiv.org/abs/2407.21783"
+      }
+     ]
+    },
+    "add_edges": [
+     [
+      "pt.weight-averaging-merging",
+      "B3"
+     ]
+    ],
+    "remove_excluded": [
+     {
+      "branch": "B3",
+      "name": "Checkpoint (Polyak) averaging and weight EMA"
+     }
+    ],
+    "add_sources": [
+     {
+      "claim": "Polyak averaging of checkpoints during annealing (sec. 3.4.3); models from runs with different data or hyperparameters averaged at each post-training stage (sec. 4.1.5).",
+      "title": "The Llama 3 Herd of Models (Meta, arXiv 2407.21783)",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2407.21783",
+      "tag": "fetched"
+     },
+     {
+      "claim": "RL phase based on improved versions of BOND, WARM and WARP (sec. 3).",
+      "title": "Gemma 3 Technical Report (Gemma Team, Google DeepMind, arXiv 2503.19786)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2503.19786",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Final pretraining checkpoint taken from a merge window; sliding-window checkpoint merging gains 2-4 points in the stable phase (secs. 2.4-2.5).",
+      "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2604.12374",
+      "tag": "fetched"
+     },
+     {
+      "claim": "WSM replaces learning-rate decay with checkpoint merging in a 1T-parameter run.",
+      "title": "Ling 2.0 (Ant Group, arXiv 2510.22115)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2510.22115",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "deepmind",
+   "index": 12,
+   "node": "scaling.rl-compute-scaling",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Primary for this node (chinese-labs#22, openai#16 merged). The note now separates the one fitted study from qualitative and budget-share confirmations by labs.",
+   "source_check": "results.md dm12: confirmed (sec. 2.4 'increased the training compute allocated to RL').",
+   "apply": {
+    "status_note": "One large study fits curves (ScaleRL, 2025; listed in the branch note as ICLR 2026 oral). Labs confirm scaling RL compute only qualitatively (OpenAI o1, 2024; Gemini 2.5 'increased the training compute allocated to RL') or as a budget share (DeepSeek-V3.2: post-training above 10% of pretraining cost), with no published curves. Generality across domains and model sizes is not yet independently established.",
+    "add_sources": [
+     {
+      "claim": "RL work 'increased the training compute allocated to RL' (sec. 2.4).",
+      "title": "Gemini 2.5 technical report (arXiv 2507.06261)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2507.06261v1",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "deepmind",
+   "index": 13,
+   "node": "pt.inference-time-compute",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Confirmed with closed-lab sources for parallel exploration and compute scaling at inference. No status change.",
+   "source_check": "results.md dm13: e0, e1, e2 confirmed; e3 confirmed (about 100x less compute for equal score).",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Deep Think explores and combines several candidate solutions; 5 of 6 IMO 2025 problems solved end to end in natural language within 4.5 hours.",
+      "title": "Advanced version of Gemini with Deep Think officially achieves gold-medal standard at the IMO (Google DeepMind, 21 Jul 2025)",
+      "year": 2025,
+      "url": "https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+      "tag": "fetched"
+     },
+     {
+      "claim": "IMO-ProofBench Advanced accuracy rises with orders of magnitude more inference compute, then plateaus; a newer Deep Think needs about 100x less compute for the same score.",
+      "title": "Towards Autonomous Mathematics Research (Aletheia, Google DeepMind, arXiv 2602.10177v3)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2602.10177v3",
+      "tag": "fetched"
+     },
+     {
+      "claim": "'Gemini 3 Pro now features Deep Think mode', an optional inference-time setting.",
+      "title": "Gemini 3 Pro Model Card (last updated May 2026)",
+      "year": 2026,
+      "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "deepmind",
+   "index": 14,
+   "node": "inf.verifier-guided-search",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Primary for this node (openai#15 merged). Status changes from contested to declining: frontier informal systems at Google and OpenAI report whole-solution verify-and-revise, parallel candidates or learned long reasoning, not step-level verifier search. Fix: Aletheia's subagents are orchestrated Gemini calls with an attempt limit and tool use.",
+   "source_check": "results.md dm14: e0 partial (subagents orchestrate several Gemini calls, attempt limit, uses tools); e1 confirmed (absence). oa15 confirmed. Q2: no PRM used as a search guide or RL reward in about 16 frontier and open reports grepped.",
+   "apply": {
+    "set_status": "declining",
+    "status_note": "Step-level search guided by a verifier or PRM helps on medium-difficulty prompts in Snell et al. (2024) and survives in formal proving. Frontier informal systems report other routes: OpenAI's o3 reached IOI gold without the hand-built test-time pipeline o1-ioi needed; Gemini Deep Think combines parallel candidate solutions; Aletheia loops whole solutions through a natural-language verifier and reviser. None of about 16 frontier and open reports checked describes step-level PRM-guided search.",
+    "add_sources": [
+     {
+      "claim": "Generator, Verifier and Reviser subagents (orchestrated Gemini calls with tools and an attempt limit) iterate until the Verifier approves; the verifier is informal, with no Lean.",
+      "title": "Towards Autonomous Mathematics Research (Aletheia, Google DeepMind, arXiv 2602.10177v3)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2602.10177v3",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "deepmind",
+   "index": 15,
+   "node": "rl.mcts-alphazero",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Status stays contested: Google's informal maths moved away from search plus Lean, but DeepMind still develops AlphaProof and says verified formal reasoning will become 'invaluable'. The note is recast.",
+   "source_check": "results.md dm15: e0 confirmed, with the added line that 'verified reasoning in formal languages will become invaluable'; e1 confirmed.",
+   "apply": {
+    "status_note": "Central for formal proof: DeepMind still develops AlphaProof and expects verified formal reasoning to become 'invaluable'. For informal reasoning it is reported as not worth it (R1 sec. 4.2), and Google's own IMO route moved from AlphaProof with expert Lean translation (2024, 2-3 days of compute) to Gemini Deep Think end to end in natural language (2025, 4.5 hours). Aletheia (2026) works without Lean because formal systems cannot yet state most research-frontier questions.",
+    "add_sources": [
+     {
+      "claim": "2024: AlphaProof and AlphaGeometry needed expert Lean translation and 2-3 days of compute; 2025: Deep Think worked end to end in natural language within 4.5 hours; DeepMind continues AlphaProof.",
+      "title": "Advanced version of Gemini with Deep Think officially achieves gold-medal standard at the IMO (Google DeepMind, 21 Jul 2025)",
+      "year": 2025,
+      "url": "https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "deepmind",
+   "index": 17,
+   "node": "inf.evolutionary-program-search",
+   "action": "missing",
+   "verdict": "accept-modified",
+   "reason": "Accepted: used beyond one lab (Google AlphaEvolve, generally available on Google Cloud; NVIDIA AVO; Microsoft ThetaEvolve; Shanghai AI Lab Kernel-Smith; Sakana ShinkaEvolve). Parent changed from pt.inference-time-compute to B8, with inference-time compute as a prerequisite, because it applies that idea rather than founding it. OpenEvolve is dropped as a source (a community post).",
+   "source_check": "results.md dm17: AlphaEvolve blog and paper confirmed; ShinkaEvolve confirmed (ICLR 2026 status via snippet only); OpenEvolve partial (a community post). Q5: NVIDIA AVO 2603.24517, Microsoft ThetaEvolve 2511.23473, Kernel-Smith 2603.28342, AlphaEvolve GA on Google Cloud 9 Jul 2026.",
+   "apply": {
+    "set_status": "current",
+    "status_note": "In use at several labs where an automated score exists: Google (AlphaEvolve sped up a Gemini training kernel by 23%, about 1% of training time, and is generally available on Google Cloud since Jul 2026), NVIDIA (AVO), Microsoft (ThetaEvolve), Shanghai AI Lab (Kernel-Smith) and Sakana (ShinkaEvolve). Results are reported by the builders; it has no use where the target cannot be scored automatically.",
+    "new_node": {
+     "id": "inf.evolutionary-program-search",
+     "name": "LLM-guided evolutionary program search (AlphaEvolve-style)",
+     "definition": "An inference-time search in which LLMs propose edits (diffs) to programs drawn from a population database, an automated evaluator scores each candidate, and a selection rule balancing exploitation and novelty picks parents for the next round. It is used to discover algorithms, kernels and heuristics wherever a machine-checkable score exists, and differs from best-of-N sampling by keeping and recombining a population across many rounds.",
+     "parent": "B8",
+     "prerequisites": [
+      "pt.inference-time-compute",
+      "inf.sampling-voting-reranking",
+      "pt.verifiers-programmatic",
+      "rl.exploration-bandits",
+      "agents.tool-loop"
+     ],
+     "competence_check": "You can describe AlphaEvolve's loop (prompt sampler, LLM ensemble, evaluator pool, program database), explain why it only works where an automated score exists, say how it differs from best-of-N sampling and from RL fine-tuning, and run a small open implementation on a toy optimisation problem.",
+     "learn_from": [
+      {
+       "title": "AlphaEvolve: A coding agent for scientific and algorithmic discovery (Google DeepMind, arXiv 2506.13131)",
+       "url": "https://arxiv.org/abs/2506.13131"
+      },
+      {
+       "title": "ShinkaEvolve: Towards Open-Ended And Sample-Efficient Program Evolution (Sakana AI, arXiv 2509.19349)",
+       "url": "https://arxiv.org/abs/2509.19349"
+      }
+     ]
+    },
+    "add_sources": [
+     {
+      "claim": "Kernel 'sped up ... by 23%', 'a 1% reduction in Gemini's training time'; FlashAttention up to 32.5% faster; Borg heuristic recovers 0.7% of fleet compute; needs automated evaluation metrics.",
+      "title": "AlphaEvolve: A Gemini-powered coding agent for designing advanced algorithms (Google DeepMind blog, 14 May 2025)",
+      "year": 2025,
+      "url": "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Evolutionary coding agent: LLMs propose code changes, evaluators score them; 4x4 complex matrix product with 48 scalar multiplications.",
+      "title": "AlphaEvolve: A coding agent for scientific and algorithmic discovery (arXiv 2506.13131)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2506.13131",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Open program evolution with novelty rejection sampling and bandit-based LLM selection.",
+      "title": "ShinkaEvolve (Sakana AI, arXiv 2509.19349)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2509.19349",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "deepmind",
+   "index": 25,
+   "node": "sys.fault-tolerance-at-scale",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Adds a closed frontier lab's numbers to a node that relied on Meta.",
+   "source_check": "results.md dm25: confirmed.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Synchronous training across multiple 8960-chip TPUv5p pods; slice-granularity elasticity keeps about 97% throughput during localised failures; 93.4% of time in TPU computation (sec. 2.3).",
+      "title": "Gemini 2.5 technical report (arXiv 2507.06261)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2507.06261v1",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "deepmind",
+   "index": 26,
+   "node": "sys.silent-data-corruption",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Adds production evidence from Google.",
+   "source_check": "results.md dm26: confirmed.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Deterministic replay of steps with suspicious metrics; about 0.25% of steps replayed, 6% of those genuine hardware corruption (sec. 2.3).",
+      "title": "Gemini 2.5 technical report (arXiv 2507.06261)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2507.06261v1",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "deepmind",
+   "index": 27,
+   "node": "sys.speculative-decoding",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Merged into chinese-labs#18. Gemma 4 ships a separate small MTP drafter.",
+   "source_check": "results.md dm27: confirmed (sec. 2.6 MTP drafter); Q9 notes it is a separate 4-layer drafter.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "An MTP drafter shipped for speculative decoding (sec. 2.6).",
+      "title": "Gemma 4 Technical Report (Gemma Team, Google DeepMind, arXiv 2607.02770v2)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2607.02770v2",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "chinese-labs#18"
+  },
+  {
+   "lab": "deepmind",
+   "index": 28,
+   "node": "sys.quantisation-block-scaling",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Merged into nvidia#3. Gemma 3 QAT is kept; the Gemma 4 evidence describes quantised formats but no QAT procedure, so it is not cited as QAT.",
+   "source_check": "results.md dm28: e0 confirmed ('typically 5,000' steps); e1 partial (Gemma 4 sec. 2.5 describes no QAT procedure).",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "QAT by fine-tuning about 5,000 steps with the full-precision checkpoint's probabilities as targets; per-channel int4, per-block int4, switched fp8 (sec. 2.3).",
+      "title": "Gemma 3 Technical Report (Gemma Team, Google DeepMind, arXiv 2503.19786)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2503.19786",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "nvidia#3"
+  },
+  {
+   "lab": "deepmind",
+   "index": 29,
+   "node": "scaling.compute-optimal-allocation",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "The note is right; Gemma 3's token budgets are a concrete case of training far past compute-optimal on purpose.",
+   "source_check": "results.md dm29: confirmed.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Token budgets of 14T (27B), 12T (12B), 4T (4B) and 2T (1B), about 520 and 2,000 tokens per parameter at the ends.",
+      "title": "Gemma 3 Technical Report (Gemma Team, Google DeepMind, arXiv 2503.19786)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2503.19786",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "deepmind",
+   "index": 30,
+   "node": "opt.hyperparameter-scaling-transfer",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "The note is accurate; the paper is added as evidence. Fix: the authors are from Google DeepMind and MIT, not DeepMind alone.",
+   "source_check": "results.md dm30: partial, minor (GDM and MIT authors).",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Transfer works with all four parameterisations; a per-layer learning-rate rule for standard parameterisation beats muP; Adam-atan2 removes epsilon; up to 26.8B parameters.",
+      "title": "Scaling Exponents Across Parameterizations and Optimizers (Everett et al., Google DeepMind and MIT, ICML 2024)",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2407.05872",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "nvidia",
+   "index": 0,
+   "node": "arch.mixers.linear-time-hybrids",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Primary for this node (chinese-labs#4, deepmind#6 merged). Status stays contested; the note adds NVIDIA's flagship hybrids and MiniMax's reversion, so the split now runs inside labs. Fixes: 2.34x/1.90x are for Super only, against Qwen3.5 122B-A10B; Ultra trails on prefill-heavy loads.",
+   "source_check": "results.md nv0: e0 confirmed, but Ultra pays about 3.2x the FLOPs of Qwen3.5 on prefill-heavy loads (sec. 5.1); e2 partial as stated; e1 and e3 confirmed (Nemotron-H 3x at best, 8B at 65K).",
+   "apply": {
+    "status_note": "Disputed whether this is a frontier ingredient or a mid-tier efficiency play. For: Qwen3-Next and Qwen3.5 (3:1 Gated DeltaNet:attention) are in Alibaba's main line, NVIDIA's whole Nemotron 3 line up to Ultra (550B-A55B, Jun 2026) is a Mamba-2/attention hybrid reporting 1.6-5.9x decode throughput over attention-only peers at matched accuracy, and Kimi Linear (48B-A3B) beats full MLA under one recipe. Against: MiniMax shipped a 7:1 hybrid in M1 and reverted M2 to full attention, citing multi-hop reasoning deficits and precision sensitivity; DeepSeek-V4, Kimi K2.5, GLM-5, Gemma 4 and gpt-oss stayed attention-only; Ultra trails on prefill-heavy loads. NVIDIA's speed figures are self-reported on its own stack. Pure SSMs are in no flagship.",
+    "add_sources": [
+     {
+      "claim": "550B total / 55B active hybrid Mamba-attention MoE; 5.9x, 4.8x and 1.6x throughput over GLM-5.1, Kimi-K2.6 and Qwen3.5-397B at 8K in / 64K out 'while also attaining on-par accuracy' (sec. 1).",
+      "title": "Nemotron 3 Ultra technical report (NVIDIA, 9 Jun 2026)",
+      "year": 2026,
+      "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Most layers interleave MoE with Mamba-2 and only a few are self-attention, because the KV cache grows with generation length while Mamba-2 keeps a constant state (sec. 2.1).",
+      "title": "NVIDIA Nemotron 3: Efficient and Open Intelligence (white paper, arXiv 2512.20856)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2512.20856v1",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "nvidia",
+   "index": 1,
+   "node": "sys.low-precision-numerics",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "The note's 'claimed in no frontier pretraining report' is out of date: NVIDIA pretrained 120B and 550B models in NVFP4. Status stays current; FP4 pretraining is recorded as production at one lab only. Fix: the 'largest-scale demonstration' claim is qualified 'to our knowledge' in the source.",
+   "source_check": "results.md nv1: e0 confirmed ('To our knowledge' dropped by the auditor; NVFP4 over 20T; switching to BF16 did not fix the divergence); e1 confirmed; e2 partial (the 40% flush-to-zero figure is for Nano). Q6: only NVIDIA in production; AMD+PSU and Graphcore are research runs; DeepSeek-V4 FP4 is post-training QAT.",
+   "apply": {
+    "status_note": "BF16 and FP8 are in production reports. FP4 pretraining is in production at one lab: NVIDIA pretrained Nemotron 3 Super (120B, 25T tokens) and Ultra (550B, 20T) with NVFP4 GEMMs, keeping about 15% of layers and sensitive projections in BF16 or MXFP8, and reports a loss gap to BF16 below 0.4%. Other FP4 pretraining runs are research scale (AMD with Penn State, Graphcore, up to 8B). FP4 for deployment weights is already in frontier releases: gpt-oss (2025) in MXFP4, DeepSeek-V4 (2026) by quantisation-aware training of routed experts.",
+    "add_sources": [
+     {
+      "claim": "Pretrained in NVFP4 on 20T tokens; BF16 branches show a relative train-loss gap below 0.4% on average; switching to BF16 did not cure a late divergence (secs. 2.2, 2.7).",
+      "title": "Nemotron 3 Ultra technical report (NVIDIA, 9 Jun 2026)",
+      "year": 2026,
+      "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+      "tag": "fetched"
+     },
+     {
+      "claim": "NVFP4 for most linear layers; final 15% of the network, latent and attention projections, MTP and embeddings in BF16, Mamba output projection in MXFP8; 2D weight block scaling, Hadamard transform on wgrad inputs, stochastic rounding.",
+      "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2604.12374",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "nvidia",
+   "index": 2,
+   "node": "sys.mixed-precision-training",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Accepted: sub-BF16 GEMMs are now in released models from two labs, so 'BF16 is the default' needs qualifying. The request to reconcile the alias node is dropped: opt.low-precision-training already resolves to this node in aliases.json.",
+   "source_check": "results.md nv2: e0 confirmed (first and last 4 layers kept in BF16); e1 confirmed (DeepSeek-style blockwise FP8); e2 confirmed under nv1.",
+   "apply": {
+    "status_note": "BF16 is the most common default. FP8 GEMMs are in production at DeepSeek (V3, V4) and NVIDIA (Nemotron-H 56B, Nemotron Nano 2 on 20T tokens), and NVIDIA's Nemotron 3 line pretrains in NVFP4 with sensitive layers kept at higher precision (see sys.low-precision-numerics). FP16 with loss scaling is declining.",
+    "add_sources": [
+     {
+      "claim": "An FP8 training recipe that matches BF16, used for the 56B model; first and last 4 layers kept in BF16.",
+      "title": "Nemotron-H: A Family of Accurate and Efficient Hybrid Mamba-Transformer Models (arXiv 2504.03624)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2504.03624",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Nemotron-Nano-12B-v2-Base pretrained on 20T tokens with an FP8 recipe (DeepSeek-style blockwise).",
+      "title": "NVIDIA Nemotron Nano 2 (arXiv 2508.14444)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2508.14444",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "nvidia",
+   "index": 3,
+   "node": "sys.quantisation-block-scaling",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Primary for this node (chinese-labs#19, deepmind#28 merged). The note adds quantisation-aware distillation and the QAT routes of Google and Moonshot. Fixes: the 1024 GPU-hours is per 100 iterations, and the 99.62% figure appears as 99.52% in the conclusion.",
+   "source_check": "results.md nv3: e0 confirmed (QAT can match QAD for single-stage models); e1 confirmed; e2 partial (1024 GPU-hours per 100 iterations; 99.62% in the abstract and sec. 4.1, 99.52% in the conclusion).",
+   "apply": {
+    "status_note": "Block-scaled float formats (NVFP4: 16 E2M1 values + E4M3 scale) are the 2025-2026 direction; integer post-training methods (GPTQ, AWQ) remain for open-weight deployment. MXFP4 is shipped for MoE expert weights in gpt-oss (2025) and DeepSeek-V4 (2026, via QAT). Recovery after quantisation is done by quantisation-aware training (Gemma 3, Kimi K2 Thinking INT4 weights, DeepSeek-V4) or by quantisation-aware distillation from the full-precision model, which NVIDIA prefers for models built by multi-stage SFT and RL (Nemotron 3.5: about 99.6% median accuracy recovery in NVFP4).",
+    "add_sources": [
+     {
+      "claim": "QAD distils a full-precision teacher into a quantised student with a KL loss; more stable than QAT for models from multi-stage post-training; QAT can match it for single-stage models.",
+      "title": "Quantization-Aware Distillation for NVFP4 Inference Accuracy Recovery (NVIDIA, arXiv 2601.20088)",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2601.20088",
+      "tag": "fetched"
+     },
+     {
+      "claim": "NVFP4 (W4A4) by PTQ with layer promotion to FP8/BF16 at 4.75 effective bits; 99.8% median accuracy relative to BF16 (sec. 4).",
+      "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2604.12374",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "nvidia",
+   "index": 4,
+   "node": "pt.on-policy-distillation",
+   "action": "missing",
+   "verdict": "accept-modified",
+   "reason": "Merged into chinese-labs#2; the node definition joins both proposals. The new_node is repeated here because merged entries are applied before primaries. Fix: logit matching underperformed only in preliminary experiments on some agentic benchmarks, and the authors say it should not be read as fundamentally ineffective.",
+   "source_check": "results.md nv4: e0 confirmed (MOPD, more than ten teachers, two iterations, reverse KL, PPO-style clipping around a proximal policy); e1 partial as stated; e2 confirmed; e3 confirmed (TM blog).",
+   "apply": {
+    "new_node": {
+     "id": "pt.on-policy-distillation",
+     "name": "On-policy distillation (single- and multi-teacher)",
+     "definition": "The student generates complete responses or agent trajectories; at each generated token one or more teachers score the student's token, and the student minimises the reverse KL to the teacher on its own state distribution (equivalently, a policy-gradient step with per-token advantage log pi_teacher - log pi_student, or full-vocabulary logit matching on student prefixes). Multi-teacher variants route each domain's prompts to a domain-specialised teacher so that one student absorbs several RL-trained specialists. The signal is dense per token like SFT and on the student's own samples like RL.",
+     "parent": "B6",
+     "prerequisites": [
+      "pt.distillation",
+      "math.info.entropy-cross-entropy-kl",
+      "rl.policy-gradient",
+      "rl.ppo-clipped-surrogate"
+     ],
+     "competence_check": "You can derive why the per-token advantage log pi_T(y_t|s_t) - log pi_S(y_t|s_t) on student samples estimates the reverse-KL gradient, contrast it with SFT on teacher samples (forward KL, off-policy), compare the two by accuracy per GPU-hour on a small teacher-student pair, and predict when it fails (student rollouts outside the teacher's support).",
+     "learn_from": [
+      {
+       "title": "On-Policy Distillation (Kevin Lu et al., Thinking Machines Lab, 27 Oct 2025)",
+       "url": "https://thinkingmachines.ai/blog/on-policy-distillation/"
+      },
+      {
+       "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence, sec. 5.1 (HF papers mirror of arXiv 2606.19348)",
+       "url": "https://huggingface.co/papers/2606.19348.md"
+      },
+      {
+       "title": "Nemotron 3 Ultra technical report, sec. 3.3 (MOPD)",
+       "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf"
+      },
+      {
+       "title": "Qwen3 Technical Report, sec. 4 (strong-to-weak distillation) and sec. 4.7 Table 21",
+       "url": "https://arxiv.org/html/2505.09388v1"
+      }
+     ]
+    },
+    "add_sources": [
+     {
+      "claim": "Post-training adds multi-teacher on-policy distillation from more than ten specialised teachers; the objective is reverse KL on student-sampled prefixes (secs. 3, 3.3).",
+      "title": "Nemotron 3 Ultra technical report (NVIDIA, 9 Jun 2026)",
+      "year": 2026,
+      "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+      "tag": "fetched"
+     },
+     {
+      "claim": "On-policy distillation defined as student-sampled trajectories graded per token by teacher reverse KL; cites Qwen3's 1,800 vs 17,920 GPU-hours.",
+      "title": "On-Policy Distillation (Kevin Lu et al., Thinking Machines Lab, 27 Oct 2025)",
+      "year": 2025,
+      "url": "https://thinkingmachines.ai/blog/on-policy-distillation/",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "chinese-labs#2"
+  },
+  {
+   "lab": "nvidia",
+   "index": 5,
+   "node": "rl.train-inference-mismatch-correction",
+   "action": "missing",
+   "verdict": "accept-modified",
+   "reason": "Merged into chinese-labs#0 under its id (this proposal's rl.async-rl-off-policy-correction is not created); its asynchronous-staleness content is folded into the definition. The new_node is repeated here because merged entries are applied first.",
+   "source_check": "results.md nv5: e2 confirmed (one-step off-policy, sec. 3.6.1); e3 verbatim (router replay plus FP32 LM head, KL error cut by more than an order of magnitude); e0, e1 confirmed; e4 checked from the abstract only (Yao et al., OPT 2025 workshop poster, truncated importance sampling).",
+   "apply": {
+    "new_node": {
+     "id": "rl.train-inference-mismatch-correction",
+     "name": "Asynchronous RL and train-inference mismatch correction",
+     "definition": "In LLM RL the rollout engine (often lower precision, often one or more policy versions behind in asynchronous setups) and the trainer compute different probabilities for the same tokens, and an MoE may route the same token to different experts in each, so nominally on-policy RL is off-policy. Corrections: importance ratios between trainer and rollout log-probs, truncated or masked outside a band (per token, per sequence as in GSPO, or clipped weights as in CISPO); bounding or discarding stale samples; a decoupled proximal policy as the clipping centre; replaying the rollout's expert routing and sampling masks in the trainer; and numerical alignment such as an FP32 output head.",
+     "parent": "pt.rlvr",
+     "prerequisites": [
+      "rl.grpo-critic-free",
+      "rl.ppo-clipped-surrogate",
+      "math.prob.monte-carlo-importance-sampling",
+      "sys.low-precision-numerics",
+      "arch.moe.routing-load-balancing"
+     ],
+     "competence_check": "You can explain why identical weights give different log-probs in an inference engine and in the trainer, write the token-level importance ratio between trainer and rollout policy and say what masking or truncating it trades off, show on a small run that making rollouts k policy versions stale destabilises training and that stale-sample rejection plus a truncated ratio fixes it, and explain why an MoE needs routing replay or a sequence-level ratio.",
+     "learn_from": [
+      {
+       "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models, sec. 3.1 (Keep Routing, off-policy sequence masking, Keep Sampling Mask)",
+       "url": "https://arxiv.org/html/2512.02556v1"
+      },
+      {
+       "title": "GLM-5: from Vibe Coding to Agentic Engineering, secs. 3.2 and 4.1.2",
+       "url": "https://arxiv.org/html/2602.15763v2"
+      },
+      {
+       "title": "MiniMax-M1, secs. 3.1-3.2 (CISPO; FP32 LM head)",
+       "url": "https://arxiv.org/html/2506.13585v1"
+      },
+      {
+       "title": "Nemotron 3.5 Super and Lightning, sec. 3.2 (router replay, FP32 LM head)",
+       "url": "https://arxiv.org/abs/2610.38095"
+      }
+     ]
+    },
+    "add_sources": [
+     {
+      "claim": "Asynchronous GRPO on separate training and inference GPUs; inference lags by at most one step; the trainer/inference importance ratio is masked (sec. 3.2.4).",
+      "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2604.12374",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Router replay and an FP32 LM head 'reduce the KL error between the training and inference engines by more than an order of magnitude' (sec. 3.2).",
+      "title": "Nemotron 3.5 Super and Lightning (NVIDIA, arXiv 2610.38095, 28 Oct 2026)",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2610.38095",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Rollout and training backends give different token probabilities for identical weights; truncated importance sampling as a fix (abstract only).",
+      "title": "On the Rollout-Training Mismatch in Modern RL Systems (Yao et al., OPT 2025 workshop)",
+      "year": 2025,
+      "url": "https://neurips.cc/virtual/2025/124259",
+      "tag": "snippet"
+     }
+    ]
+   },
+   "merged_into": "chinese-labs#0"
+  },
+  {
+   "lab": "nvidia",
+   "index": 6,
+   "node": "arch.objective.multi-token-prediction",
+   "action": "missing",
+   "verdict": "accept-modified",
+   "reason": "Merged into chinese-labs#1 under arch.objective.multi-token-prediction (sys.mtp-native-drafting is not created). Fixes: 'MTP healing' is an NLL stage, not RL; hidden-state mixing is Super-only; the 21.8% gain is under probabilistic sampling (10.1% greedy).",
+   "source_check": "results.md nv6: e0 confirmed; e1 partial (healing is NLL, not RL); e2 confirmed; e3 partial as stated. nv7 confirmed 2.89x at draft length 6.",
+   "apply": {
+    "new_node": {
+     "id": "arch.objective.multi-token-prediction",
+     "name": "Multi-token prediction and self-speculative drafting",
+     "definition": "Auxiliary modules attached to the backbone (DeepSeek-V3 style: a small sequential block per extra depth sharing embedding and output head; often shared-weight and applied recursively) trained with a down-weighted loss to predict tokens beyond the next. At inference the same modules draft several tokens that the main model verifies in one forward pass, replacing a separate draft model. Because post-training moves the output distribution, labs re-tune the heads on on-policy outputs or co-train them during RL to keep acceptance high.",
+     "parent": "B2",
+     "prerequisites": [
+      "arch.objective.autoregressive-next-token",
+      "arch.transformer.decoder-block",
+      "sys.speculative-decoding"
+     ],
+     "competence_check": "You can add a depth-1 MTP module to a small transformer and report its effect on next-token loss, use it as a draft with the speculative-decoding acceptance rule, compute expected speed-up from per-position acceptance rates and draft length, and explain why acceptance falls at deeper draft positions and after RL unless the heads are re-tuned.",
+     "learn_from": [
+      {
+       "title": "DeepSeek-V3 Technical Report (MTP section)",
+       "url": "https://arxiv.org/html/2412.19437v2"
+      },
+      {
+       "title": "GLM-5: from Vibe Coding to Agentic Engineering, sec. 2.1",
+       "url": "https://arxiv.org/html/2602.15763v2"
+      },
+      {
+       "title": "NVIDIA Nemotron 3 Super technical report (MTP and SPEED-Bench sections)",
+       "url": "https://arxiv.org/html/2604.12374"
+      }
+     ]
+    },
+    "add_sources": [
+     {
+      "claim": "Two shared-weight MTP layers, loss scale 0.3, applied recursively; average acceptance length 3.45 at draft length 7 on SPEED-Bench; a final NLL stage re-trains only the MTP heads.",
+      "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2604.12374",
+      "tag": "fetched"
+     },
+     {
+      "claim": "MTP gives about 2.4% average benchmark gain in an 8B-active ablation and about 97% acceptance on the first two drafted tokens (sec. 2.3).",
+      "title": "NVIDIA Nemotron 3: Efficient and Open Intelligence (white paper, arXiv 2512.20856)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2512.20856v1",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "chinese-labs#1"
+  },
+  {
+   "lab": "nvidia",
+   "index": 7,
+   "node": "sys.speculative-decoding",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Merged into chinese-labs#18. Speed-up peaks at a finite draft length.",
+   "source_check": "results.md nv7: confirmed, 2.89x at draft length 6.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "NVFP4 decode throughput peaks at 2.89x with MTP draft length 6, then falls 'as verification overhead outweighs the marginal acceptance gain' (Fig. 16).",
+      "title": "Nemotron 3 Ultra technical report (NVIDIA, 9 Jun 2026)",
+      "year": 2026,
+      "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "chinese-labs#18"
+  },
+  {
+   "lab": "nvidia",
+   "index": 8,
+   "node": "pt.rlhf-ppo",
+   "action": "supersedes",
+   "verdict": "accept-modified",
+   "reason": "Primary for this node (chinese-labs#25, deepmind#10 merged). Downgraded from 'supersedes' to confirming 'declining': ByteDance Seed still trains PPO with a value model, and the node is kept for the objective. Fix: NVIDIA's GenRM is used throughout multi-environment RL too, not only in a final RLHF stage.",
+   "source_check": "results.md nv8: e0 partial (GenRM used throughout multi-environment RL; no KL or critic, confirmed); e1, e2 confirmed. Q1: Seed1.5-Thinking and VAPO use PPO with a critic.",
+   "apply": {
+    "set_status": "declining",
+    "status_note": "As a solver, PPO with a learned critic is declining: open recipes moved to DPO (Llama 3) or to critic-free RL against a reward model (DeepSeek, Qwen, MiniMax, Zhipu, NVIDIA's GRPO with a generative RM, Gemma 3's BOND and WARP). ByteDance Seed still trains PPO with a value model (Seed1.5-Thinking, VAPO), and closed labs do not disclose their solver. Kept because it defines the RLHF objective.",
+    "add_sources": [
+     {
+      "claim": "RL stages: multi-environment RLVR, SWE-RL, RLHF with a generative RM, all asynchronous GRPO; no critic or KL term.",
+      "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2604.12374",
+      "tag": "fetched"
+     },
+     {
+      "claim": "A pairwise GenRM trained by RLVR scores responses during RLHF, because larger policies exploit weaker reward models (sec. 3.3.2).",
+      "title": "Nemotron 3 Ultra technical report (NVIDIA, 9 Jun 2026)",
+      "year": 2026,
+      "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "nvidia",
+   "index": 9,
+   "node": "pt.llm-judges",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Merged into chinese-labs#23. The Ultra quote is kept. Fix: HelpSteer3's 82.4% / 73.7% are Bradley-Terry RM scores (GenRMs: 84.2% / 75.1%), and its policies were trained with BT RMs.",
+   "source_check": "results.md nv9: e0 verbatim; e1 wrong as stated: 82.4/73.7 are Bradley-Terry RMs, GenRMs 84.2/75.1, policy trained by RLOO with BT RMs, GenRMs called 'much less practical for RLHF'.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "'Generative Reward Models (GenRM) with reasoning capabilities help mitigate such reward hacking behaviors, but substantial failure cases still remain' (sec. 3.3.2).",
+      "title": "Nemotron 3 Ultra technical report (NVIDIA, 9 Jun 2026)",
+      "year": 2026,
+      "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Generative RMs reach 84.2% RM-Bench and 75.1% JudgeBench (Bradley-Terry: 82.4% and 73.7%); policies trained by RLOO with BT RMs, GenRMs being 'much less practical for RLHF'.",
+      "title": "HelpSteer3-Preference (NVIDIA, arXiv 2505.11475, NeurIPS 2025)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2505.11475",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "chinese-labs#23"
+  },
+  {
+   "lab": "nvidia",
+   "index": 11,
+   "node": "pt.rlvr",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "ProRL is accepted as evidence on the 'adds' side, with its limits (1.5B, authors' evaluation, narrowing where the base is already strong). The Ultra MOPD data point is dropped: it concerns distillation, not RLVR.",
+   "source_check": "results.md nv11: e0 confirmed, plus ProRL reports narrowing on tasks where the base model is already strong. nv4 e1 covers the MOPD passage.",
+   "apply": {
+    "status_note": "Disputed whether it creates new reasoning or moves existing probability mass to the first sample (Yue et al.; Spurious Rewards). On the 'adds' side, ProRL (NVIDIA, 2025) reports prolonged RL with KL control and reference resets improving pass@k even where the base model fails at any sample count, but narrowing it where the base is already strong; it is a 1.5B model evaluated by its authors. Frontier runs are unpublished.",
+    "add_sources": [
+     {
+      "claim": "RL-trained models outperform base models across pass@k, including on tasks the base fails at any number of attempts; narrowing where the base is already strong; KL control and reference-policy resets.",
+      "title": "ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models (NVIDIA, arXiv 2505.24864)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2505.24864",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "nvidia",
+   "index": 12,
+   "node": "opt.muon-orthogonalised-updates",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Primary for this node (chinese-labs#14 merged). 'Adoption is not disputed' is wrong: NVIDIA, Xiaomi and Ant train at frontier scale with AdamW. Status stays contested.",
+   "source_check": "results.md nv12 and nv13 confirmed (AdamW in Super and Ultra). Q7: MiMo-V2-Flash (309B, 27T) and Ling 2.0 (1T) use AdamW; Trinity uses Muon on hidden matrices and AdamW on embeddings.",
+   "apply": {
+    "status_note": "Adoption is split by lab. Muon: Moonshot (K2, K2.5), Zhipu (GLM-4.5, GLM-5), Arcee Trinity (hidden matrices) and DeepSeek-V4. AdamW at frontier scale: NVIDIA (Nemotron 3 Super 120B and Ultra 550B), Xiaomi (MiMo-V2-Flash, 309B) and Ant (Ling 2.0, 1T). The size of the gain is disputed too: Moonshot claims about 2x compute efficiency, Wen et al. measure 1.1x at 1.2B against tuned AdamW, shrinking with scale, and a Nov 2026 paper finds AdamW ahead after fine-tuning once the pretraining token budget is large. No frontier-scale head-to-head is public.",
+    "add_sources": [
+     {
+      "claim": "Optimizer AdamW (weight decay 0.1, beta1 0.9, beta2 0.95), WSD schedule, 25T tokens.",
+      "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2604.12374",
+      "tag": "fetched"
+     },
+     {
+      "claim": "MiMo-V2-Flash (309B total) pretrained on 27T tokens with AdamW.",
+      "title": "MiMo-V2-Flash (Xiaomi, arXiv 2601.02780)",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2601.02780",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "nvidia",
+   "index": 13,
+   "node": "opt.adaptive-methods-adamw",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Confirmed at frontier scale: AdamW trains NVIDIA's 120B and 550B models.",
+   "source_check": "results.md nv13 e1 confirmed ('with a few adjustments' to Super's recipe); Super AdamW confirmed under nv12.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "AdamW (wd 0.1, betas 0.9/0.95) for 25T-token pretraining of a 120B-A12B model; Ultra follows the same recipe.",
+      "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2604.12374",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "nvidia",
+   "index": 14,
+   "node": "opt.lr-schedules-warmup",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Merged into chinese-labs#9, which softens 'converged'. Fix: the merge-vs-decay comparison was run on Nemotron 3 Nano 30B-A3B, not Super.",
+   "source_check": "results.md nv14: e0 partial (merge vs decay on Nano 30B-A3B); e1 confirmed.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "WSD with a 200B-token warmup and minus-sqrt decay over the last 5T tokens; checkpoint merging in the stable phase gains 2-4 points but did not beat decay at 1-1.5T horizons on a 30B model.",
+      "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2604.12374",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "chinese-labs#9"
+  },
+  {
+   "lab": "nvidia",
+   "index": 15,
+   "node": "opt.training-stability",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "A detailed frontier-scale divergence case that suits the node's competence check.",
+   "source_check": "results.md nv15: confirmed.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Late divergence preceded by rising MoE imbalance (MaxVio) and residual-norm spikes in early layers around 11T tokens; 'Switching all tensors to BF16 did not resolve the training divergence' (secs. 2.2, 2.7).",
+      "title": "Nemotron 3 Ultra technical report (NVIDIA, 9 Jun 2026)",
+      "year": 2026,
+      "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "nvidia",
+   "index": 16,
+   "node": "arch.context.long-context-design",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Primary for this node (deepmind#5 merged). Adds two routes: NoPE hybrids extended by plain continued pretraining, and windowing plus partial RoPE. Fix: RULER 71.0 at 1M is the base model; post-trained Super scores 91.64.",
+   "source_check": "results.md nv16: e0 confirmed; e1 partial (RULER figures are the base model, post-trained 91.64 at 1M); e2 confirmed.",
+   "apply": {
+    "status_note": "Several routes coexist. 2024-25: dense attention plus positional extension (YaRN; Gemma 3's RoPE rescaling to 128K). 2026: architectural compression (DeepSeek-V4 CSA/HCA), linear hybrids (Qwen3.5), Mamba hybrids whose attention layers use no positional encoding, extended to 1M by plain continued pretraining (Nemotron 3), and local/global windowing with partial RoPE (Gemma 4). Disputed: whether very long claimed windows are usable (Llama 4 Scout's 10M was self-reported; at launch hosted providers served 128K-328K and reviewers reported degradation, per Willison's April 2025 notes, https://simonwillison.net/2025/Apr/5/llama-4-notes; Nemotron 3 Super's base RULER falls from 92.3 at 64K to 71.0 at 1M, 91.6 after post-training), and how closed models reach 1M (undisclosed).",
+    "add_sources": [
+     {
+      "claim": "Attention layers use no RoPE because Mamba layers supply position, avoiding out-of-distribution RoPE during extension (sec. 2.5).",
+      "title": "NVIDIA Nemotron 3: Efficient and Open Intelligence (white paper, arXiv 2512.20856)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2512.20856v1",
+      "tag": "fetched"
+     },
+     {
+      "claim": "No positional embeddings; 1M-context continued pretraining; base-model RULER 92.26 (64K), 84.56 (256K), 71.00 (1M); post-trained 91.64 at 1M.",
+      "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2604.12374",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "nvidia",
+   "index": 17,
+   "node": "arch.moe.routing-load-balancing",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Adds NVIDIA's combination as another data point for 'no convergence'. Fix: the MaxVio-instability link is a correlation the report hedges.",
+   "source_check": "results.md nv17: confirmed (max-layer MaxVio; correlation hedged).",
+   "apply": {
+    "status_note": "No convergence across labs: DeepSeek-V3 uses sigmoid scores, a bias-based 'auxiliary-loss-free' balancer and one shared expert; Qwen3 drops shared experts and uses a global-batch balancing loss; gpt-oss uses softmax over the selected top-4; DeepSeek-V4 switches to sqrt(softplus) scores and hash-routes its first three MoE layers; NVIDIA's Nemotron 3 combines sigmoid scores, the bias balancer and a small balancing loss, and tracks MaxVio, whose rise correlated with Ultra's instability.",
+    "add_sources": [
+     {
+      "claim": "Sigmoid scores with expert biasing; aux-loss-free balancing (update rate 1e-3) plus a load-balancing loss (1e-4); 512 experts, top-22.",
+      "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2604.12374",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "nvidia",
+   "index": 18,
+   "node": "arch.lowrank.low-rank-projection",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "LatentMoE now has a controlled ablation and is in two released flagships. The Ultra accuracy-per-parameter line is the authors' assertion.",
+   "source_check": "results.md nv18: e1 confirmed as an author assertion; white-paper Table 1 confirmed.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "LatentMoE projects d=4096 to l=1024 for routing and expert compute; at about 8B active / 73B total and 1T tokens, MMLU-Pro 48.30 to 52.87 vs standard MoE (Table 1).",
+      "title": "NVIDIA Nemotron 3: Efficient and Open Intelligence (white paper, arXiv 2512.20856)",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2512.20856v1",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "nvidia",
+   "index": 19,
+   "node": "sys.expert-parallelism",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Adds the current open reference implementation and a 550B layout.",
+   "source_check": "results.md nv19: e0 confirmed; e1 confirmed (sec. 5.2).",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Megatron Core MoE stack: Parallel Folding, overlapped dispatchers, Grouped GEMM, FP8 and NVFP4; 1,233/1,048 TFLOPS per GPU for DeepSeek-V3-685B on GB300/GB200.",
+      "title": "Scalable Training of Mixture-of-Experts Models with Megatron Core (arXiv 2603.07685)",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2603.07685",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "nvidia",
+   "index": 20,
+   "node": "sys.prefill-decode",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Confirms load-dependent benefit and adds the hybrid-model wrinkle (SSM state transfer).",
+   "source_check": "results.md nv20: confirmed.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Disaggregation 'is the established response, and we adopt it'; hybrid models transfer KV cache and Mamba state; up to about 10% throughput gain on prefill-heavy loads (sec. 5).",
+      "title": "Nemotron 3 Ultra technical report (NVIDIA, 9 Jun 2026)",
+      "year": 2026,
+      "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "nvidia",
+   "index": 22,
+   "node": "data.rephrasing-augmentation",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Confirms with a peer-reviewed open study at 8B/15T and its use in a 2026 frontier pretraining mix.",
+   "source_check": "results.md nv22: confirmed.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Classifier ensembling plus synthetic rephrasing; 6.3T-token set matches DCLM on MMLU with 4x more unique real tokens; an 8B model on 15T tokens beats Llama 3.1 8B by 5 MMLU points.",
+      "title": "Nemotron-CC: Transforming Common Crawl into a Refined Long-Horizon Pretraining Dataset (arXiv 2412.02595, ACL 2025)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2412.02595",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Web data uses Nemotron-CC quality tiers including synthetic rephrased variants.",
+      "title": "NVIDIA Nemotron 3 Super technical report (arXiv 2604.12374)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2604.12374",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "nvidia",
+   "index": 23,
+   "node": "data.quality-filtering",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Confirms model-based filtering and adds a counterpoint inside it: aggressive cutoffs cost too many unique tokens for long horizons.",
+   "source_check": "results.md nv23: confirmed.",
+   "apply": {
+    "status_note": "Model-based filtering is the consensus finding of open studies (DCLM: 'model-based filtering is key'). How hard to filter is disputed: Nemotron-CC argues that removing about 90% of data (DCLM, FineWeb-Edu) leaves too few unique tokens for 15T+ horizons and buckets data by an ensemble of classifiers instead. Which quality notion transfers to large models is open; filters are validated only by proxy-model ablations.",
+    "add_sources": [
+     {
+      "claim": "Contrasts with FineWeb-Edu and DCLM removing about 90% of data; ensembles classifiers for 'better trade-offs between accuracy and data quantity'.",
+      "title": "Nemotron-CC: Transforming Common Crawl into a Refined Long-Horizon Pretraining Dataset (arXiv 2412.02595, ACL 2025)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2412.02595",
+      "tag": "fetched"
+     }
+    ]
+   }
+  }
+ ]
+}

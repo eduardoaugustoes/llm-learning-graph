@@ -114,5 +114,9 @@
  {
   "t": 1796525821837,
   "text": "Audit verdicts applied for agents, interpretability, evaluation and safety: 48 proposals checked, 0 rejected, 30 corrected; 6 new nodes (interleaved thinking in agent loops, instruction hierarchy, inoculation prompting, activation verbalisers, synthetic-document fine-tuning, safe-completions); transcoders and superposition now contested. Training-side verifier stopped by a safeguard; its source checks are saved."
+ },
+ {
+  "t": 1796526834384,
+  "text": "Currency audit applied: 119 of 125 proposals verified (0 rejected, 76 corrected). New nodes include on-policy distillation, multi-token prediction drafting, train-inference mismatch correction, weight averaging, evolutionary program search; verifier-guided search now declining; PPO stays declining (ByteDance still uses it). Six chain-of-thought / process-supervision proposals deferred after two safeguard stops."
  }
 ]
