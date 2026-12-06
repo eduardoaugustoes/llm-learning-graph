@@ -98,5 +98,9 @@
  {
   "t": 1796524951564,
   "text": "Layout: each node now sits at its longest path from the goal, so every prerequisite is strictly below what needs it; the graph has 31 levels instead of 4."
+ },
+ {
+  "t": 1796524956093,
+  "text": "Systems atoms done: 71 atoms + 21 elementary ideas, 238 edges, down to units, bytes and simple circuits; hot spots: units and rates, bytes and hex, memory addresses, processes."
  }
 ]
