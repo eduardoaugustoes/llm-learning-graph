@@ -1,10 +1,11 @@
 # LLM learning graph
 
 Prerequisite graph for one goal: **deep understanding of LLMs** (how they work inside, not only how to use them).
-Starting point: Joel Grus, *Data Science do Zero*, 2nd ed. (Alta Books, 2021).
+Iteration 1 started from Joel Grus, *Data Science do Zero*, 2nd ed. (Alta Books, 2021); from iteration 2 the book is dropped and the graph tracks the science itself.
 
 - `graph.json` is the source of truth. Edges are `[prerequisite, dependent]`. The graph is a DAG, not a tree: one node can feed many.
-- `python3 stats.py` prints levels, shared nodes, book coverage per node, chapter usage and gaps.
+- `python3 stats.py` prints levels, in/out degree per branch, entry points, contested points, sources, shared level-2 nodes and open decisions.
+- `research_notes/` holds every sourced study (see its README index); `reports/` holds the syntheses.
 - Each expansion is one entry in `iterations` and one git commit, so `git log -p graph.json` shows how the graph grew.
 
 ## Decisions so far
@@ -16,7 +17,13 @@ Starting point: Joel Grus, *Data Science do Zero*, 2nd ed. (Alta Books, 2021).
    The book feeds N1, N3, N4 and N5 partly. N6 (transformer), N7 (training at scale) and N8 (behaviour and interpretability) are not covered at all.
 4. Chapter contents come from the model's memory of the 2nd edition and have not been checked against a copy (unverified).
 
+5. Iteration 2: the learner dropped the book and asked for the frontier science (olympiad math, agentic SWE, vulnerability discovery).
+   Four Fable runs answering from memory were stopped by a safeguard flag (`reasoning_extraction`), as was the first Fable report writer.
+   Deep research from sources worked: six Fable researchers, writer on Opus 5.5. Result: 11 branches B1–B11
+   (`reports/Frontier LLM science branches.md`). Pure math moved to a foundation layer below level 1, per all ten surveyed curricula.
+   Old N1–N8 mapping and the five areas they missed are in `graph.json` iterations[1].
+
 ## Open
 
-- Expansion order proposed by Fable: N4, N3, N1, then N6. The learner decides.
-- `candidates` lists nodes expected at level 2 (softmax, dot product, conditional probability and logs, chain rule).
+- The learner's three calls, from the report: keep B8 agents and B5 scaling as peer branches or demote them; split reward specification out of B6; how deep to go into domain sciences.
+- Level 2: 53 candidate sub-nodes are listed per branch in `graph.json`; none expanded yet.
