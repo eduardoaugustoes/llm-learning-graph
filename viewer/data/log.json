@@ -82,5 +82,9 @@
  {
   "t": 1796524586309,
   "text": "B8, B9 and B11 verified: 322 claims re-opened, one quote not on the cited page replaced, MCP claims updated to the 2026-07-28 revision, METR counts attributed to o3 only; '14% vs 12%' alignment faking is two different measures, not a discrepancy. All 11 branches verified."
+ },
+ {
+  "t": 1796524606701,
+  "text": "Probability atoms done: 47 atoms + 19 elementary ideas, 195 edges, chains up to 12 steps deep; hot spots: expected value (10 dependents), variance (7), random variable and categorical distribution (6 each)."
  }
 ]
