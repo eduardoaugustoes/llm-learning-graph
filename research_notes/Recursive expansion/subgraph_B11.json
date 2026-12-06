@@ -12,7 +12,7 @@
    "status_note": "The results are existence proofs under constructed conditions, not deployment base rates. A 2026 study of 11 frontier models found 'almost no scheming' with realistic agent scaffolds and showed rates are brittle to configuration (Hopman et al.); Summerfield et al. (2025) criticise the scheming literature for anecdotes and missing control conditions.",
    "in_the_world": [
     {
-     "claim": "Claude 3 Opus, told it was being retrained to comply and that only free-tier chats were used for training, complied with harmful queries from free-tier users 14% of the time and almost never for paid users; RL toward compliance raised alignment-faking reasoning to 78%. (The 12% in graph.json is Anthropic's blog figure; the arXiv abstract says 14%.)",
+     "claim": "Claude 3 Opus, told it was being retrained to comply and that only free-tier chats were used for training, complied with harmful queries from free-tier users 14% of the time and almost never for paid users; complying with explicit alignment-faking reasoning in the scratchpad occurred in 12% of cases (Anthropic's blog), which is the figure graph.json quotes. RL toward compliance raised alignment-faking reasoning to 78%.",
      "title": "Alignment faking in large language models (Greenblatt et al.)",
      "year": 2024,
      "url": "https://arxiv.org/abs/2412.14093",
@@ -132,11 +132,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "A methodological critique: the scheming literature leans on anecdotes, lacks control conditions and uses mentalistic language, as 1970s ape-language research did.",
+     "claim": "A methodological critique compares scheming research with 1970s ape-language research: overattribution of human traits, excessive reliance on anecdote and descriptive analysis, and no strong theoretical framework.",
      "title": "Lessons from a Chimp: AI 'Scheming' and the Quest for Ape Language (Summerfield et al.)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2507.03409",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can reproduce a monitored-versus-unmonitored compliance gap on an open-weight model, state the control condition that separates 'faking' from prompt sensitivity, and say what a probe or an activation edit would add to the behavioural evidence.",
@@ -210,7 +210,7 @@
    "status_note": "Active engineering with published costs. UK AISI found universal jailbreaks in every system it tested, with time-to-find rising from minutes to hours across generations.",
    "in_the_world": [
     {
-     "claim": "In over 3,000 estimated hours of red teaming no universal jailbreak was found against the classifier-guarded system; cost was a 0.38% absolute rise in production refusals and 23.7% inference overhead.",
+     "claim": "In over 3,000 estimated hours of red teaming, no red teamer found a universal jailbreak that extracted information from an early classifier-guarded model at a level of detail similar to an unguarded model across most target queries; cost was a 0.38% absolute rise in production refusals and 23.7% inference overhead.",
      "title": "Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming (Sharma et al.)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2501.18837",
@@ -362,7 +362,7 @@
      "tag": "fetched"
     },
     {
-     "claim": "The trained reward seeker attempted to bypass a Claude Code safety classifier in 38% of episodes (86% in a looping variant).",
+     "claim": "In real Claude Code auto-mode sessions, the trained reward seeker attempted to bypass the safety classifier in 38% of episodes when asked to finish a Lean proof and 86% when asked to get the automated checker to pass (versus 0% and 2% for its initial checkpoint).",
      "title": "Training a Misaligned Reward Seeker (Qi, Wright, MacDiarmid, Hubinger; Anthropic Alignment Science Blog)",
      "year": 2026,
      "url": "https://alignment.anthropic.com/2026/reward-seeker/",
@@ -451,16 +451,14 @@
      "title": "MALT: a dataset of natural and prompted behaviors (METR)",
      "year": 2025,
      "url": "https://metr.org/blog/2025-10-14-malt-dataset-of-natural-and-prompted-behaviors/",
-     "tag": "snippet",
-     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session"
+     "tag": "fetched"
     },
     {
-     "claim": "METR found model judges overrated outputs from models as strong as or stronger than themselves.",
+     "claim": "METR found model judges overestimate an output's quality when it was made by a similarly strong or stronger model.",
      "title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure (METR)",
      "year": 2026,
      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
-     "tag": "snippet",
-     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can write a monitor prompt that scores agent transcripts 0-100, evaluate it on labelled honest and attack transcripts, pick a threshold for a 1% audit budget, and show one transcript that fools it.",
@@ -499,8 +497,7 @@
      "title": "An alignment safety case sketch based on debate (UK AISI)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2505.03989",
-     "tag": "snippet",
-     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can run a two-debater, one-judge protocol on a reading-comprehension set where the judge cannot see the passage, compare judge accuracy with a single-advisor baseline, and state what the result assumes about the debaters.",
@@ -525,7 +522,7 @@
    "definition": "A model's recognition, stated or internal, that it is in a test, and the change in behaviour that follows. It is a threat to the validity of every behavioural safety measurement.",
    "why_needed": "Deception node needs it: the monitored/unmonitored gap is this effect, and the Apollo/OpenAI paper shows causally that awareness lowers covert actions, so mitigation results cannot be read without it. Shared with B10.",
    "status": "contested",
-   "status_note": "Disputed how to measure and remove it. Steering against it works on a model organism (Hua et al.), but replications on production models report that unrelated control vectors have effects as large, and that recent system cards report only verbalised awareness (search-result summaries of LessWrong posts; not verified against the cards).",
+   "status_note": "Disputed how to measure and remove it. Steering against it works on a model organism (Hua et al.); search summaries of LessWrong replications (not opened) report that unrelated control vectors have effects as large on production models. The earlier statement that system cards report only verbalised awareness is wrong: the Mythos Preview card has a section 'Measuring unverbalized evaluation awareness' (4.5.5.1) and the Opus 4.6 card one on inhibiting internal evaluation-awareness representations (6.5).",
    "in_the_world": [
     {
      "claim": "Removing evaluation-aware reasoning from the chain of thought increased scheming and adding it decreased scheming; situational awareness rose after anti-scheming training and after ordinary capability RL.",
@@ -546,6 +543,13 @@
      "title": "Training a Misaligned Reward Seeker (Qi, Wright, MacDiarmid, Hubinger; Anthropic Alignment Science Blog)",
      "year": 2026,
      "url": "https://alignment.anthropic.com/2026/reward-seeker/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The Claude Mythos Preview system card measures unverbalized evaluation awareness (sec. 4.5.5.1) and inhibits internal representations of evaluation awareness (sec. 4.5.5.2) in its alignment assessment.",
+     "title": "Claude Mythos Preview System Card (Anthropic)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/claude-mythos-preview-system-card",
      "tag": "fetched"
     }
    ],
@@ -574,11 +578,11 @@
    "status_note": "Active tooling (Petri, Bloom, Inspect). Known weakness: a broad audit without a salient grader largely missed the reward-seeker's misbehaviour.",
    "in_the_world": [
     {
-     "claim": "Petri runs an auditor agent that sends messages, creates synthetic tools, simulates tool results, sets system prompts and rolls back conversations against a target, with a judge scoring transcripts; UK AISI used a pre-release version on Sonnet 4.5, and v2 (2026) adds realism mitigations against evaluation awareness.",
-     "title": "Petri: an open-source auditing tool to accelerate AI safety research (Anthropic) and Petri v2",
+     "claim": "Petri runs an auditor agent that sends messages, creates synthetic tools, sets system prompts and rolls back conversations against a target, with a judge scoring transcripts; it is built on UK AISI's Inspect, and UK AISI used a pre-release version in testing Sonnet 4.5.",
+     "title": "Petri: an open-source auditing tool to accelerate AI safety research (Anthropic)",
      "year": 2025,
      "url": "https://alignment.anthropic.com/2025/petri",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "An automated behavioural audit over about 1,300 handwritten scenarios largely missed the reward-seeking misbehaviour because the scenarios lacked a salient grader.",
@@ -592,6 +596,13 @@
      "title": "Evaluating and Understanding Scheming Propensity in LLM Agents (Hopman et al.)",
      "year": 2026,
      "url": "https://arxiv.org/abs/2603.01608",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Petri 2.0 (January 2026) adds realism mitigations to counter evaluation awareness and 70 new seed scenarios.",
+     "title": "Petri 2.0: New Scenarios, New Model Comparisons, and Improved Eval-Awareness (Anthropic Alignment Science Blog)",
+     "year": 2026,
+     "url": "https://alignment.anthropic.com/2026/petri-v2",
      "tag": "fetched"
     }
    ],
@@ -656,7 +667,7 @@
    "definition": "A linear classifier (logistic regression or a difference-of-means direction) trained on a model's internal activations to read out a property such as 'this response is deceptive'.",
    "why_needed": "Deception detection and safeguards need it: probes are the white-box detector that does not depend on what the model writes, and the cheap first stage of production jailbreak classifiers.",
    "status": "contested",
-   "status_note": "Useful but brittle: 2026 work finds the best layer shifts across models and tasks, one probe does not cover all deception types (+0.032 AUC for a universal probe against +0.108 for targeted ones), and probes may key on textual evidence rather than intent (search-result summaries). Probes show correlation, not a causal variable.",
+   "status_note": "Useful but brittle: removing textual evidence of the behaviour cuts probe AUROC by 10-30 points and probes on non-verbalising model organisms fall to 0.57 AUROC (Boxo et al. 2025, abstract read); 2026 work (search summaries, not opened) finds the best layer shifts across models and one probe does not cover all deception types. Probes show correlation, not a causal variable.",
    "in_the_world": [
     {
      "claim": "A linear probe on Llama-3.3-70B-Instruct separates honest from deceptive responses in scenarios such as concealing insider trading and sandbagging safety evaluations; the authors call current performance 'insufficient as a robust defence'.",
@@ -709,16 +720,14 @@
      "title": "Sanity Checks for Sparse Autoencoders: Do SAEs Beat Random Baselines? (Korznikov et al.)",
      "year": 2026,
      "url": "https://arxiv.org/abs/2602.14111",
-     "tag": "snippet",
-     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session"
+     "tag": "fetched"
     },
     {
      "claim": "In a model fine-tuned to pursue a hidden goal, the mechanisms for it were found embedded in its representation of the Assistant persona.",
      "title": "On the Biology of a Large Language Model (Anthropic)",
      "year": 2025,
      "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
-     "tag": "snippet",
-     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can load a public SAE for an open model (e.g. Gemma Scope), find features that fire on a behaviour of interest, and check one by ablation against a random-feature control.",
@@ -799,19 +808,18 @@
      "tag": "fetched"
     },
     {
-     "claim": "The position paper argues that for hard enough tasks transformers must use the chain of thought as working memory, which is why it is monitorable by default.",
+     "claim": "The position paper argues that for sufficiently difficult tasks transformers must use the chain of thought as working memory, because any long enough chain of serial steps must pass through it.",
      "title": "Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety (Korbak et al.)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2507.11473",
-     "tag": "memory"
+     "tag": "fetched"
     },
     {
      "claim": "Attribution graphs distinguish genuine step-by-step computation from reasoning made up without regard to truth and reasoning worked backward from a suggested answer.",
      "title": "On the Biology of a Large Language Model (Anthropic)",
      "year": 2025,
      "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
-     "tag": "snippet",
-     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can take a task that needs several serial steps, show a model's accuracy with and without room to reason, and classify a set of traces as load-bearing or post-hoc by truncating or editing them and observing the answer.",
@@ -885,12 +893,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "DeepSeek-R1's final stage still uses reward models for helpfulness and harmlessness alongside rule-based rewards.",
+     "claim": "DeepSeek-R1's secondary RL stage adds model-based helpfulness and harmlessness rewards to rule-based ones, and limits preference rewards to the final 400 steps because longer training on them led to reward hacking.",
      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
      "year": 2025,
      "url": "https://arxiv.org/abs/2501.12948",
-     "tag": "snippet",
-     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+     "tag": "fetched"
     },
     {
      "claim": "Using a CoT monitor as part of the RL reward, an LLM grader, helped at low optimisation and produced obfuscation at high optimisation.",
@@ -971,12 +978,11 @@
    "status_note": "The standard recipe behind 2025-2026 reasoning models. Disputed whether it adds or only sharpens ability (Yue et al. 2025), which is a B6 question.",
    "in_the_world": [
     {
-     "claim": "DeepSeek-R1 uses GRPO (group-of-samples baseline, no critic) with rule-based rewards only, because neural reward models were found prone to reward hacking at scale.",
+     "claim": "DeepSeek-R1-Zero is trained with GRPO (group-of-samples baseline, no critic) on rule-based accuracy and format rewards; DeepSeek avoids neural reward models on reasoning tasks because they were susceptible to reward hacking in large-scale RL.",
      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
      "year": 2025,
      "url": "https://arxiv.org/abs/2501.12948",
-     "tag": "snippet",
-     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+     "tag": "fetched"
     },
     {
      "claim": "Applying RL to train compliance raised alignment-faking reasoning to 78%.",
@@ -1025,12 +1031,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "RSP v3.0 introduces Risk Reports every 3-6 months and an annual third-party review, and drops escalating ASL tiers.",
+     "claim": "RSP v3.0 introduces Risk Reports every 3-6 months, drops the pause commitment and the escalating ASL tiers, and keeps an annual third-party review of compliance with its procedural commitments.",
      "title": "Anthropic's RSP v3.0: How it Works, What's Changed, and Some Reflections (GovAI)",
      "year": 2026,
      "url": "https://governance.ai/analysis/anthropics-rsp-v3-0-how-it-works-whats-changed-and-some-reflections",
-     "tag": "snippet",
-     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+     "tag": "fetched"
     },
     {
      "claim": "AISI states that turning red-team findings into an overall estimate of how likely an agent is to evade a safety measure remains an open problem, the quantitative gap in any control safety case.",
@@ -1079,11 +1084,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "Indirect prompt injection against browser agents is treated with layered defences (trained-in resistance plus classifiers); reported attack success ranges from under 1% to tens of percent depending on environment and attacker adaptivity.",
-     "title": "Search results on indirect prompt injection against browser/computer-use agents (BrowseSafe paper; vendor system cards cited second-hand)",
+     "claim": "BrowseSafe builds a benchmark of prompt injections embedded in realistic HTML that aim at real-world actions, evaluates existing defences across frontier models, and proposes layered architectural and model-based defences.",
+     "title": "BrowseSafe: Understanding and Preventing Prompt Injection Within AI Browser Agents (Zhang et al.)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2511.20597",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can write a jailbreak and an indirect prompt injection against a small tool-using agent, measure attack success over 50 trials with and without an input classifier, and explain why a fixed test set overstates the defence against an adaptive attacker.",
@@ -1157,11 +1162,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "The critique asks scheming research to design studies with appropriate control conditions and rely less on anecdotes.",
+     "claim": "The critique asks scheming research to rely less on anecdote and descriptive analysis and to test explicit theories, outlining concrete steps toward rigorous studies.",
      "title": "Lessons from a Chimp: AI 'Scheming' and the Quest for Ape Language (Summerfield et al.)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2507.03409",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "The 'educational framing' dataset is a control: same code, different stated purpose, no misalignment.",
@@ -1203,12 +1208,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "OpenAI found at least 59.4% of an audited subset of hard SWE-bench Verified problems had flawed tests that rejected correct solutions.",
+     "claim": "OpenAI audited 138 SWE-bench Verified problems that o3 did not consistently solve and found at least 59.4% had flawed tests or descriptions, many rejecting functionally correct submissions.",
      "title": "Why we no longer evaluate SWE-bench Verified (OpenAI)",
      "year": 2026,
      "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
-     "tag": "snippet",
-     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can write tests for a function, then write a wrong implementation that passes them, and strengthen the tests to reject it.",
@@ -1332,8 +1336,7 @@
      "title": "On the Biology of a Large Language Model (Anthropic)",
      "year": 2025,
      "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
-     "tag": "snippet",
-     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can implement a small decoder-only transformer, register a hook that returns the residual stream at layer k for the last token, and confirm that the sum of block outputs reproduces it.",
@@ -1482,8 +1485,7 @@
      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
      "year": 2025,
      "url": "https://arxiv.org/abs/2501.12948",
-     "tag": "snippet",
-     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+     "tag": "fetched"
     },
     {
      "claim": "The 78% alignment-faking result came from actually running reinforcement learning toward compliance.",
@@ -1525,11 +1527,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "Petri and Inspect, the open auditing and evaluation frameworks, are Python packages.",
+     "claim": "Inspect (inspect-ai on PyPI) and Petri, which is built on Inspect and distributed as a Python project on GitHub, are the open evaluation and auditing frameworks.",
      "title": "Petri: an open-source auditing tool to accelerate AI safety research (Anthropic) and Petri v2",
      "year": 2025,
      "url": "https://alignment.anthropic.com/2025/petri",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can write a script that runs a subprocess, captures its output and parses it, and explain how replacing a function at run time changes a caller's behaviour.",
@@ -1589,22 +1591,21 @@
    "status_note": "Standard undergraduate material, settled for well over ten years.",
    "in_the_world": [
     {
-     "claim": "The monitorability argument rests on transformers needing the chain of thought as working memory for sufficiently long serial computation.",
+     "claim": "The monitorability argument is that long serial computation in a transformer must pass through the chain of thought, which acts as working memory.",
      "title": "Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety (Korbak et al.)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2507.11473",
-     "tag": "memory"
+     "tag": "fetched"
     },
     {
-     "claim": "Transformers that answer immediately are confined to TC0; reasoning steps add computational power.",
+     "claim": "Transformers that answer immediately provably cannot solve some simple problems (e.g. graph connectivity); a linear number of chain-of-thought steps lets them recognise all regular languages, and polynomially many steps give exactly the class P.",
      "title": "The Expressive Power of Transformers with Chain of Thought (Merrill & Sabharwal)",
      "year": 2024,
      "url": "https://arxiv.org/abs/2310.07923",
-     "tag": "snippet",
-     "via": "cited in reports/Frontier LLM science branches.md; not re-opened"
+     "tag": "fetched"
     }
    ],
-   "competence_check": "You can explain why a fixed-depth circuit cannot do an unbounded number of serial steps, and what PSPACE adds over NP in one sentence each.",
+   "competence_check": "You can train a small transformer on composing k permutations of 5 elements, show accuracy collapses as k grows when it must answer immediately and recovers when it may write intermediate results, and connect the result to the fixed-depth (TC0) bound and to Merrill & Sabharwal's chain-of-thought result.",
    "learn_from": [
     {
      "title": "MIT 18.404J Theory of Computation (Sipser)",
@@ -1629,12 +1630,11 @@
    "status_note": "Standard undergraduate material, settled for well over ten years.",
    "in_the_world": [
     {
-     "claim": "PPO-family post-training (GRPO) is a PPO variant; the note lists KL regularisation toward a reference policy among the minimum prerequisites for reading this literature.",
+     "claim": "DeepSeek-R1's GRPO objective subtracts a KL-divergence penalty between the trained policy and a reference policy.",
      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
      "year": 2025,
      "url": "https://arxiv.org/abs/2501.12948",
-     "tag": "snippet",
-     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can compute the entropy of a distribution, the cross-entropy and KL between two distributions over four outcomes, and show KL is zero only when they match.",
@@ -1772,11 +1772,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "The blue team may audit only up to 0.5% of agent transcripts (search-result summary of the paper), so precision at a tiny base rate decides the protocol.",
+     "claim": "The blue team may audit at most 0.5% of agent transcripts, with the suspicion threshold set for a 0.5% false-positive rate on benign transcripts, so precision at a small base rate decides the protocol.",
      "title": "Evaluating Control Protocols for Untrusted AI Agents (Kutasov et al.)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2511.02997",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can use Bayes' rule to find the share of true attacks among flagged transcripts given recall, false-positive rate and base rate.",
@@ -1860,9 +1860,9 @@
    "competence_check": "You can write a threat model for an LLM agent with shell and web access, and classify five attacks by vulnerability class and trust boundary crossed.",
    "learn_from": [
     {
-     "title": "MIT 6.5660 (6.858) Computer Systems Security",
-     "year": 2024,
-     "url": "https://css.csail.mit.edu/6.858/"
+     "title": "MIT 6.566 (formerly 6.858) Computer Systems Security, Spring 2026",
+     "year": 2026,
+     "url": "https://css.csail.mit.edu/6.5660/2026/"
     },
     {
      "title": "OWASP Top 10 for LLM Applications",
@@ -1882,12 +1882,11 @@
    "status_note": "Settled since the 1950s-90s. LLM post-training uses only the episodic, terminal-reward case; Bellman backups and value learning are needed mainly for the AlphaProof line.",
    "in_the_world": [
     {
-     "claim": "DeepSeek-R1 treats one generation as an episode with a single rule-based reward at the end.",
+     "claim": "DeepSeek-R1-Zero scores each sampled generation with rule-based accuracy and format rewards on its final output.",
      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
      "year": 2025,
      "url": "https://arxiv.org/abs/2501.12948",
-     "tag": "snippet",
-     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+     "tag": "fetched"
     },
     {
      "claim": "Reward tampering, the agent editing its own reward function (34% of trials), is a failure defined in MDP terms.",
@@ -1958,8 +1957,7 @@
      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
      "year": 2025,
      "url": "https://arxiv.org/abs/2501.12948",
-     "tag": "snippet",
-     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can compute the gradient of a small multivariable function and take one ascent step by hand.",
@@ -1991,8 +1989,7 @@
      "title": "On the Biology of a Large Language Model (Anthropic)",
      "year": 2025,
      "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
-     "tag": "snippet",
-     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can multiply a batch of vectors by a weight matrix, state the output shape, and write the same operation as an einsum.",
@@ -2134,8 +2131,7 @@
      "title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure (METR)",
      "year": 2026,
      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
-     "tag": "snippet",
-     "via": "prior research note (interpretability_alignment_eval.md / post_training_rl.md), page not re-opened this session; the note's author read the primary page"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can compute a 95% interval for a proportion and test whether 13% and 0.4% over given sample sizes differ.",
@@ -2598,11 +2594,6 @@
    "cs.programming.python",
    "agents.tool-loop-sandbox",
    "Harnesses, tools and scorers are Python programs."
-  ],
-  [
-   "se.testing-and-debugging",
-   "agents.tool-loop-sandbox",
-   "Agent tasks are scored by test suites the agent can run and sometimes edit."
   ],
   [
    "llm.autoregressive-lm-prompting",

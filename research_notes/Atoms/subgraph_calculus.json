@@ -1,0 +1,1756 @@
+{
+ "area": "calculus",
+ "expands": [
+  "math.calculus.chain-rule",
+  "math.calculus.derivatives",
+  "math.calculus.exponentials-logarithms",
+  "math.opt.constrained-optimisation-lagrange"
+ ],
+ "nodes": [
+  {
+   "id": "math.calculus.exponent-laws",
+   "name": "Laws of exponents (whole, negative and fractional powers)",
+   "kind": "atom",
+   "definition": "Rules for combining powers of the same base: a^m·a^n = a^(m+n), (a^m)^n = a^(mn), a^(-n) = 1/a^n, a^(1/n) = the n-th root; and undoing a power: x^p = c gives x = c^(1/p).",
+   "necessity": "Parent 'Power functions and scaling' cannot evaluate 10^(-0.3) or rewrite A/N^0.34 as A·N^(-0.34) without negative and fractional exponents; parent 'Laws of logarithms' is these rules read backwards; parent 'Power rule' needs 1/x^n written as x^(-n) before it can be differentiated.",
+   "used_in": [
+    {
+     "claim": "The closed form N_opt = G·(C/6)^a with G = (αA/βB)^(1/(α+β)) and a = β/(α+β) is obtained by collecting powers of N and taking the (α+β)-th root.",
+     "title": "Training Compute-Optimal Large Language Models (Hoffmann et al., Chinchilla)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.15556",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can simplify x^3·x^(-5), (x^2)^(1/2) and 8^(2/3) without a calculator, and solve N^0.62 = 50 for N as N = 50^(1/0.62).",
+   "learn_from": [
+    {
+     "title": "OpenStax College Algebra 2e, 1.2 Exponents and Scientific Notation",
+     "url": "https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation"
+    },
+    {
+     "title": "OpenStax College Algebra 2e, 1.3 Radicals and Rational Exponents",
+     "url": "https://openstax.org/books/college-algebra-2e/pages/1-3-radicals-and-rational-exponents"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.calculus.exponential-functions",
+   "name": "Exponential functions: growth and decay by a constant factor",
+   "kind": "atom",
+   "definition": "A function b^x multiplies its output by the same factor b for every +1 step in x; b > 1 grows, 0 < b < 1 decays towards zero.",
+   "necessity": "Parent 'Logarithm as the inverse of an exponential' has nothing to invert without it; parent 'The number e and the natural logarithm' is the special base of this family.",
+   "used_in": [
+    {
+     "claim": "AdamW divides the moment estimates by (1 − β1^t) and (1 − β2^t); β^t is an exponential decay in the step count t, which is why the correction fades after the first steps.",
+     "title": "PyTorch documentation: torch.optim.AdamW",
+     "year": 2026,
+     "url": "https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fill a table for 2^x and 0.9^x, say how many steps 0.9^t needs to fall below 0.5, and tell from a table whether a quantity grows by adding or by multiplying.",
+   "learn_from": [
+    {
+     "title": "OpenStax College Algebra 2e, 6.1 Exponential Functions",
+     "url": "https://openstax.org/books/college-algebra-2e/pages/6-1-exponential-functions"
+    },
+    {
+     "title": "Paul's Online Notes, Algebra: Exponential Functions",
+     "url": "https://tutorial.math.lamar.edu/Classes/Alg/ExpFunctions.aspx"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.calculus.logarithm-as-inverse",
+   "name": "Logarithm as the inverse of an exponential",
+   "kind": "atom",
+   "definition": "log_b(y) is the exponent x that makes b^x = y; it turns 'how many times do I multiply' into a number.",
+   "necessity": "Parent 'Laws of logarithms' and parent 'Logarithmic scales' are statements about this exponent; without the definition 'take logs of both sides' in the power-law leaf is a meaningless ritual.",
+   "used_in": [
+    {
+     "claim": "The cross-entropy loss is l_n = −log( exp(x_y) / Σ_c exp(x_c) ): the log of the softmax probability of the correct class.",
+     "title": "PyTorch documentation: torch.nn.CrossEntropyLoss",
+     "year": 2026,
+     "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can evaluate log_2(8), log_10(0.001) and log_10(1,000,000) by asking 'which exponent?', and solve 2^x = 50 to two decimals with a calculator.",
+   "learn_from": [
+    {
+     "title": "OpenStax College Algebra 2e, 6.3 Logarithmic Functions",
+     "url": "https://openstax.org/books/college-algebra-2e/pages/6-3-logarithmic-functions"
+    },
+    {
+     "title": "Paul's Online Notes, Algebra: Logarithm Functions",
+     "url": "https://tutorial.math.lamar.edu/Classes/Alg/LogFunctions.aspx"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.calculus.log-laws",
+   "name": "Laws of logarithms (product, power, change of base)",
+   "kind": "atom",
+   "definition": "log(xy) = log x + log y, log(x/y) = log x − log y, log(x^b) = b·log x, and log_b x = log x / log b.",
+   "necessity": "The power-law leaf's check turns y = a·x^b into log y = log a + b·log x, which is the product law followed by the power law. The derivatives leaf's check needs a log-likelihood, where a product of probabilities becomes a sum of logs.",
+   "used_in": [
+    {
+     "claim": "The docs state the loss is equivalent to LogSoftmax followed by NLLLoss: log(exp(x_y)/Σexp(x_c)) = x_y − log Σ exp(x_c) by the quotient law.",
+     "title": "PyTorch documentation: torch.nn.CrossEntropyLoss",
+     "year": 2026,
+     "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The efficient frontier is described as 'a line in log-log space', which follows from taking logs of a power law.",
+     "title": "Training Compute-Optimal Large Language Models (Hoffmann et al., Chinchilla)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.15556",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can expand log(a·x^b) into log a + b·log x, rewrite log(p1·p2·p3) as a sum, and convert 3 nats to bits by dividing by ln 2.",
+   "learn_from": [
+    {
+     "title": "OpenStax College Algebra 2e, 6.5 Logarithmic Properties",
+     "url": "https://openstax.org/books/college-algebra-2e/pages/6-5-logarithmic-properties"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.calculus.number-e-natural-log",
+   "name": "The number e and the natural logarithm",
+   "kind": "atom",
+   "definition": "e ≈ 2.718 is the base whose exponential grows at a rate equal to its own value; exp(x) = e^x and ln is its inverse.",
+   "necessity": "Parent 'Derivatives of e^x and ln x' is about exactly these two functions; with any other base the derivative carries an extra constant.",
+   "used_in": [
+    {
+     "claim": "Softmax and cross-entropy are written with exp and log, base e, so losses come out in nats.",
+     "title": "PyTorch documentation: torch.nn.CrossEntropyLoss",
+     "year": 2026,
+     "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute (1 + 1/n)^n for n = 1, 10, 100, 1000 and see it settle near 2.718, evaluate e^0, ln 1 and ln e, and rewrite 2^x as e^(x·ln 2).",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown, What's so special about Euler's number e?",
+     "url": "https://www.3blue1brown.com/lessons/eulers-number"
+    },
+    {
+     "title": "OpenStax College Algebra 2e, 6.1 Exponential Functions (section on the number e)",
+     "url": "https://openstax.org/books/college-algebra-2e/pages/6-1-exponential-functions"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.calculus.slope-of-a-line",
+   "name": "Straight lines: slope and intercept",
+   "kind": "atom",
+   "definition": "A line y = m·x + c rises m for each +1 in x; the slope from two points is (y2 − y1)/(x2 − x1) and c is the value at x = 0.",
+   "necessity": "The power-law leaf's check reads the exponent b as a slope and the constant a from the intercept, from two points. Parent 'Average rate of change' is the slope between two points on a curve.",
+   "used_in": [
+    {
+     "claim": "L(N) = (N_c/N)^α_N with α_N ≈ 0.076: the reported exponent is the slope of the 'straight power-law' line on logarithmic axes.",
+     "title": "Scaling Laws for Neural Language Models (Kaplan et al.)",
+     "year": 2020,
+     "url": "https://arxiv.org/abs/2001.08361",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can find the slope and intercept of the line through (1, 5) and (3, 1), write its equation, and predict y at x = 10.",
+   "learn_from": [
+    {
+     "title": "OpenStax Prealgebra 2e, 11.4 Understand Slope of a Line",
+     "url": "https://openstax.org/books/prealgebra-2e/pages/11-4-understand-slope-of-a-line"
+    },
+    {
+     "title": "OpenStax College Algebra 2e, 4.1 Linear Functions",
+     "url": "https://openstax.org/books/college-algebra-2e/pages/4-1-linear-functions"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.calculus.log-scales",
+   "name": "Logarithmic scales and log-log plots",
+   "kind": "atom",
+   "definition": "On a log axis equal distances mean equal ratios (each tick is ×10), so data spanning many orders of magnitude fit on one picture.",
+   "necessity": "The power-law leaf's check works on log-log axes: without reading a log axis you cannot take the two points from a published scaling plot or say what one unit along the axis means.",
+   "used_in": [
+    {
+     "claim": "Loss follows power laws 'with some trends spanning more than seven orders of magnitude'; such trends are only visible on logarithmic axes.",
+     "title": "Scaling Laws for Neural Language Models (Kaplan et al.)",
+     "year": 2020,
+     "url": "https://arxiv.org/abs/2001.08361",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can place 3, 30, 300 and 2,000,000 on a log axis, read a value halfway between 10^2 and 10^3 as about 316 (not 550), and say how many factors of 10 separate two points.",
+   "learn_from": [
+    {
+     "title": "Wikipedia, Logarithmic scale",
+     "url": "https://en.wikipedia.org/wiki/Logarithmic_scale"
+    },
+    {
+     "title": "Wikipedia, Log-log plot",
+     "url": "https://en.wikipedia.org/wiki/Log%E2%80%93log_plot"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.calculus.power-functions-scaling",
+   "name": "Power functions and scaling (y proportional to x^b)",
+   "kind": "atom",
+   "definition": "y = a·x^b: multiplying x by k multiplies y by k^b whatever x is; 'y ∝ x^b' states this while ignoring the constant a.",
+   "necessity": "The power-law leaf's check asks what a slope of −0.3 means for a 10× increase in x (y is multiplied by 10^(−0.3) ≈ 0.5). The Lagrange leaf's check has an objective made of power functions and an answer stated as N_opt ∝ C^(β/(α+β)).",
+   "used_in": [
+    {
+     "claim": "The fitted loss is L(N, D) = E + A/N^0.34 + B/D^0.28: two power functions plus a constant.",
+     "title": "Training Compute-Optimal Large Language Models (Hoffmann et al., Chinchilla)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.15556",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can say by what factor y = 5·x^(-0.3) changes when x doubles and when x grows 10×, and explain why y ∝ x^0.5 means 4× the input gives 2× the output.",
+   "learn_from": [
+    {
+     "title": "OpenStax College Algebra 2e, 5.2 Power Functions and Polynomial Functions",
+     "url": "https://openstax.org/books/college-algebra-2e/pages/5-2-power-functions-and-polynomial-functions"
+    },
+    {
+     "title": "OpenStax College Algebra 2e, 5.8 Modeling Using Variation",
+     "url": "https://openstax.org/books/college-algebra-2e/pages/5-8-modeling-using-variation"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.calculus.algebraic-manipulation",
+   "name": "Rearranging algebra: expand, collect, factor, isolate",
+   "kind": "atom",
+   "definition": "Rewriting an expression without changing its value: expanding brackets, collecting like terms, cancelling a common factor, and isolating one variable in a formula.",
+   "necessity": "Parent 'Derivative as limit' cannot simplify ((x+h)^2 − x^2)/h to 2x + h without expanding and cancelling; parent 'Stationary points' cannot solve f'(x) = 0 for x; parent 'Elimination by substitution' rewrites 6ND = C as D = C/(6N).",
+   "used_in": [
+    {
+     "claim": "The constraint FLOPs(N, D) ≈ 6ND = C is rearranged to express D through N and C before minimising.",
+     "title": "Training Compute-Optimal Large Language Models (Hoffmann et al., Chinchilla)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.15556",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can expand (x + h)^2 and (x + h)^3, simplify ((x+h)^2 − x^2)/h, and rearrange 6·N·D = C to give D.",
+   "learn_from": [
+    {
+     "title": "OpenStax Prealgebra 2e, 10.3 Multiply Polynomials",
+     "url": "https://openstax.org/books/prealgebra-2e/pages/10-3-multiply-polynomials"
+    },
+    {
+     "title": "OpenStax College Algebra 2e, 1.4 Polynomials",
+     "url": "https://openstax.org/books/college-algebra-2e/pages/1-4-polynomials"
+    },
+    {
+     "title": "OpenStax College Algebra 2e, 2.3 Models and Applications (solving a formula for a variable)",
+     "url": "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications"
+    }
+   ],
+   "hours": 3,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.calculus.average-rate-of-change",
+   "name": "Average rate of change (slope between two points of a curve)",
+   "kind": "atom",
+   "definition": "(f(b) − f(a)) / (b − a): how much the output changes per unit of input over an interval; the slope of the straight line joining two points of the graph.",
+   "necessity": "Parent 'Derivative as limit' is defined as the value this ratio approaches as the interval shrinks; there is nothing to take the limit of without it.",
+   "used_in": [
+    {
+     "claim": "gradcheck compares analytical gradients against 'small finite differences': average rates of change over a tiny step eps.",
+     "title": "PyTorch documentation: torch.autograd.gradcheck",
+     "year": 2026,
+     "url": "https://docs.pytorch.org/docs/stable/generated/torch.autograd.gradcheck.gradcheck.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the average rate of change of f(x) = x^2 between x = 1 and x = 3, and between x = 1 and x = 1.1, and say what each number means.",
+   "learn_from": [
+    {
+     "title": "OpenStax College Algebra 2e, 3.3 Rates of Change and Behavior of Graphs",
+     "url": "https://openstax.org/books/college-algebra-2e/pages/3-3-rates-of-change-and-behavior-of-graphs"
+    },
+    {
+     "title": "Paul's Online Notes, Calculus I: Tangent Lines and Rates of Change",
+     "url": "https://tutorial.math.lamar.edu/Classes/CalcI/Tangents_Rates.aspx"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.calculus.limits-intuition",
+   "name": "Limits: the value a quantity approaches",
+   "kind": "atom",
+   "definition": "The limit of an expression as h → 0 is the single number its values get arbitrarily close to as h gets small, even if h = 0 itself is not allowed.",
+   "necessity": "Parent 'Derivative as limit' divides by h, which cannot be zero; the limit is the only way to say what the slope 'at a point' is.",
+   "used_in": [
+    {
+     "claim": "The CS231n backprop notes define the derivative with lim h→0 and stress that a derivative describes the function's behaviour in an infinitesimally small region around the point.",
+     "title": "Stanford CS231n notes: Backpropagation, Intuitions",
+     "year": 2025,
+     "url": "https://cs231n.github.io/optimization-2/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can tabulate (2+h)^2 − 4 over h for h = 0.1, 0.01, 0.001, state the value it approaches, and explain why plugging in h = 0 directly fails.",
+   "learn_from": [
+    {
+     "title": "OpenStax Calculus Volume 1, 2.2 The Limit of a Function",
+     "url": "https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function"
+    },
+    {
+     "title": "Paul's Online Notes, Calculus I: The Limit",
+     "url": "https://tutorial.math.lamar.edu/Classes/CalcI/TheLimit.aspx"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.calculus.derivative-as-limit",
+   "name": "The derivative: instantaneous rate of change and tangent slope",
+   "kind": "atom",
+   "definition": "f'(x) is the limit of (f(x+h) − f(x))/h as h → 0: the slope of the graph at x, and the factor by which a tiny nudge to x is multiplied in the output. A small h gives a numerical estimate.",
+   "necessity": "Parent 'Power, constant-multiple and sum rules' and parent 'Derivatives of e^x and ln x' are shortcuts for this limit; without it a derivative has no meaning, cannot be checked numerically and the rules cannot be derived.",
+   "used_in": [
+    {
+     "claim": "torch.autograd.gradcheck checks gradients 'computed via small finite differences against analytical gradients', with eps the perturbation: the difference quotient before the limit.",
+     "title": "PyTorch documentation: torch.autograd.gradcheck",
+     "year": 2026,
+     "url": "https://docs.pytorch.org/docs/stable/generated/torch.autograd.gradcheck.gradcheck.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive f'(x) = 2x for f(x) = x^2 from the difference quotient, estimate the derivative of any function at a point with h = 0.001, and say what f'(3) = 6 means in words.",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown, The paradox of the derivative",
+     "url": "https://www.3blue1brown.com/lessons/derivatives"
+    },
+    {
+     "title": "OpenStax Calculus Volume 1, 3.1 Defining the Derivative",
+     "url": "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative"
+    }
+   ],
+   "hours": 3,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.calculus.power-sum-rules",
+   "name": "Power, constant-multiple and sum rules (differentiating polynomials)",
+   "kind": "atom",
+   "definition": "d/dx x^n = n·x^(n−1) for any real n; constants factor out; the derivative of a sum is the sum of derivatives.",
+   "necessity": "The derivatives leaf's check differentiates polynomial expressions; the product rule, chain rule, stationary points and partial derivatives all assume these rules as the base case.",
+   "used_in": [
+    {
+     "claim": "Minimising L = E + A/N^α + B/D^β under the compute constraint requires the derivative of A·N^(−α), which is the power rule with a negative non-integer exponent.",
+     "title": "Training Compute-Optimal Large Language Models (Hoffmann et al., Chinchilla)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.15556",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can differentiate 3x^4 − 2x + 7, 1/x^2 and A·x^(−0.34) in one line each and confirm one of them with a finite difference.",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown, Derivative formulas through geometry",
+     "url": "https://www.3blue1brown.com/lessons/derivatives-power-rule"
+    },
+    {
+     "title": "OpenStax Calculus Volume 1, 3.3 Differentiation Rules",
+     "url": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.calculus.product-quotient-rules",
+   "name": "Product and quotient rules",
+   "kind": "atom",
+   "definition": "(f·g)' = f'·g + f·g'; a quotient f/g is handled as f·g^(−1) or by (f'g − fg')/g^2.",
+   "necessity": "The derivatives leaf's check covers expressions that multiply or divide polynomial, exp and log pieces (x·e^x, x·sigmoid(x), ln(x)/x); the sum and power rules cannot differentiate a product of two changing factors.",
+   "used_in": [
+    {
+     "claim": "SiLU/swish is silu(x) = x·σ(x), a product; its derivative σ(x) + x·σ(x)(1 − σ(x)) comes from the product rule (the derivative itself is my computation, not quoted from the docs).",
+     "title": "PyTorch documentation: torch.nn.SiLU",
+     "year": 2026,
+     "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.SiLU.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can differentiate x^2·e^x and x·sigmoid(x) by hand and match a finite-difference estimate at x = 1.",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown, Visualizing the chain rule and product rule",
+     "url": "https://www.3blue1brown.com/lessons/chain-rule-and-product-rule"
+    },
+    {
+     "title": "Paul's Online Notes, Calculus I: Product and Quotient Rule",
+     "url": "https://tutorial.math.lamar.edu/Classes/CalcI/ProductQuotientRule.aspx"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.calculus.derivative-of-exp-and-log",
+   "name": "Derivatives of e^x and ln x",
+   "kind": "atom",
+   "definition": "d/dx e^x = e^x and d/dx ln x = 1/x.",
+   "necessity": "The derivatives leaf's check explicitly differentiates log and exp expressions; these two facts cannot be obtained from the power rule.",
+   "used_in": [
+    {
+     "claim": "The loss −log(exp(x_y)/Σ exp(x_c)) is built only from exp and log, so its gradient with respect to the logits needs exactly these two derivatives.",
+     "title": "PyTorch documentation: torch.nn.CrossEntropyLoss",
+     "year": 2026,
+     "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can differentiate 3e^x − 2·ln x, check d/dx e^x = e^x numerically at x = 1, and explain why ln x has slope 1 at x = 1.",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown, What's so special about Euler's number e?",
+     "url": "https://www.3blue1brown.com/lessons/eulers-number"
+    },
+    {
+     "title": "OpenStax Calculus Volume 1, 3.9 Derivatives of Exponential and Logarithmic Functions",
+     "url": "https://openstax.org/books/calculus-volume-1/pages/3-9-derivatives-of-exponential-and-logarithmic-functions"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.calculus.function-composition",
+   "name": "Composition of functions (inside and outside)",
+   "kind": "atom",
+   "definition": "f(g(x)) feeds the output of g into f; any formula can be split into a sequence of simple steps, each taking the previous result as input.",
+   "necessity": "Parent 'Chain rule for two functions' needs the inner and outer function identified before it can be applied; parent 'Computation graphs' is this decomposition drawn as a diagram.",
+   "used_in": [
+    {
+     "claim": "autograd keeps 'a record of data (tensors) and all executed operations' in a directed acyclic graph: the program is treated as a composition of elementary operations.",
+     "title": "PyTorch tutorial: A Gentle Introduction to torch.autograd",
+     "year": 2026,
+     "url": "https://docs.pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write ln(1 + e^(−x^2)) as four named steps u1…u4, evaluate them in order at x = 1, and name the inner and outer function of (3x + 1)^5.",
+   "learn_from": [
+    {
+     "title": "OpenStax College Algebra 2e, 3.4 Composition of Functions",
+     "url": "https://openstax.org/books/college-algebra-2e/pages/3-4-composition-of-functions"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.calculus.chain-rule-two-functions",
+   "name": "Chain rule for two functions",
+   "kind": "atom",
+   "definition": "d/dx f(g(x)) = f'(g(x))·g'(x): the outer derivative evaluated at the inner value, times the inner derivative.",
+   "necessity": "The chain-rule leaf's three-deep check is this rule applied twice. The derivatives leaf's check needs it for the log-likelihood term ln(1 − p) and for e^(−x).",
+   "used_in": [
+    {
+     "claim": "'The chain rule tells us that the correct way to chain these gradient expressions together is through multiplication.'",
+     "title": "Stanford CS231n notes: Backpropagation, Intuitions",
+     "year": 2025,
+     "url": "https://cs231n.github.io/optimization-2/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can differentiate (3x + 1)^5, e^(−2x) and ln(1 − p) by naming the inner and outer function, and confirm one with a finite difference.",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown, Visualizing the chain rule and product rule",
+     "url": "https://www.3blue1brown.com/lessons/chain-rule-and-product-rule"
+    },
+    {
+     "title": "OpenStax Calculus Volume 1, 3.6 The Chain Rule",
+     "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.calculus.computation-graphs",
+   "name": "Computation graphs with local derivatives",
+   "kind": "atom",
+   "definition": "An expression drawn as boxes (intermediate values) joined by arrows (one elementary operation each); each arrow carries the local derivative of its output with respect to its input, and the derivative of the end with respect to the start is the product of the arrows along the path.",
+   "necessity": "The chain-rule leaf's check asks to 'draw the computation graph with local derivatives on its edges'; this is that skill.",
+   "used_in": [
+    {
+     "claim": "autograd records operations in a DAG whose leaves are the inputs and roots the outputs; 'by tracing this graph from roots to leaves, you can automatically compute the gradients using the chain rule'.",
+     "title": "PyTorch tutorial: A Gentle Introduction to torch.autograd",
+     "year": 2026,
+     "url": "https://docs.pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "micrograd 'implements backpropagation (reverse-mode autodiff) over a dynamically built DAG'.",
+     "title": "karpathy/micrograd README",
+     "year": 2020,
+     "url": "https://github.com/karpathy/micrograd",
+     "tag": "fetched"
+    },
+    {
+     "claim": "'Sum over all possible paths from one node to the other, multiplying the derivatives on each edge of the path together.'",
+     "title": "Calculus on Computational Graphs: Backpropagation (Olah)",
+     "year": 2015,
+     "url": "https://colah.github.io/posts/2015-08-Backprop/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can draw the graph of ln(1 + e^(−x)) with one node per step, write the local derivative on every arrow at x = 0, and multiply them to get the derivative.",
+   "learn_from": [
+    {
+     "title": "Olah, Calculus on Computational Graphs: Backpropagation",
+     "url": "https://colah.github.io/posts/2015-08-Backprop/"
+    },
+    {
+     "title": "Karpathy, The spelled-out intro to neural networks and backpropagation: building micrograd (first hour)",
+     "url": "https://www.youtube.com/watch?v=VMj-3S1tku0"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.calculus.stationary-points",
+   "name": "Finding a maximum or minimum: set the derivative to zero",
+   "kind": "atom",
+   "definition": "At an interior maximum or minimum of a smooth function the slope is zero; solve f'(x) = 0, then use the sign of f' on each side (or of f'') to tell a maximum from a minimum.",
+   "necessity": "The derivatives leaf's check ends with 'find the maximiser'; parent 'Maximising through the logarithm' and parent 'Elimination by substitution' both finish by solving f' = 0.",
+   "used_in": [
+    {
+     "claim": "N_opt and D_opt are obtained 'by minimizing the parametric loss' under the compute constraint: a stationary point of a smooth function.",
+     "title": "Training Compute-Optimal Large Language Models (Hoffmann et al., Chinchilla)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.15556",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can minimise f(t) = c/t + t/(2M) for t > 0, show the result is t = sqrt(2·M·c), and check with the second derivative that it is a minimum.",
+   "learn_from": [
+    {
+     "title": "OpenStax Calculus Volume 1, 4.3 Maxima and Minima",
+     "url": "https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima"
+    },
+    {
+     "title": "OpenStax Calculus Volume 1, 4.5 Derivatives and the Shape of a Graph (first and second derivative tests)",
+     "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+    }
+   ],
+   "hours": 3,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.opt.maximising-through-log",
+   "name": "Maximising through the logarithm (likelihood to log-likelihood)",
+   "kind": "atom",
+   "definition": "Because log is increasing, f and log f peak at the same place; taking the log turns a product of probabilities into a sum that can be differentiated term by term.",
+   "necessity": "The derivatives leaf's check maximises a one-parameter log-likelihood: without this step the learner faces p^k·(1−p)^(n−k) and has no reason to believe that its log has the same maximiser.",
+   "used_in": [
+    {
+     "claim": "Training minimises a negative log-likelihood (the docs equate the loss to LogSoftmax followed by NLLLoss), summed over examples, instead of maximising a product of probabilities.",
+     "title": "PyTorch documentation: torch.nn.CrossEntropyLoss",
+     "year": 2026,
+     "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write the likelihood of 7 heads in 10 flips as p^7·(1−p)^3, take its log, set the derivative to zero and obtain p = 0.7.",
+   "learn_from": [
+    {
+     "title": "Paul's Online Notes, Calculus I: Logarithmic Differentiation",
+     "url": "https://tutorial.math.lamar.edu/Classes/CalcI/LogDiff.aspx"
+    },
+    {
+     "title": "OpenStax Calculus Volume 1, 4.7 Applied Optimization Problems",
+     "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.calculus.two-variable-functions-contours",
+   "name": "Functions of two variables and contour maps",
+   "kind": "atom",
+   "definition": "f(x, y) gives one number for each point of the plane; a contour line joins the points where f has the same value, like height lines on a map.",
+   "necessity": "Parent 'Partial derivatives' needs a function with more than one input to hold fixed; parent 'Lagrange stationarity conditions' is justified by a contour of f touching the constraint curve.",
+   "used_in": [
+    {
+     "claim": "Figure 4 shows 'contours of the fitted function' L(N, D) with the efficient frontier passing 'through each iso-loss contour at the point with the fewest FLOPs'.",
+     "title": "Training Compute-Optimal Large Language Models (Hoffmann et al., Chinchilla)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.15556",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can evaluate f(x, y) = x^2 + y^2 on a 3×3 grid, sketch its contours for values 1, 4 and 9, and tell from a contour map which direction is uphill.",
+   "learn_from": [
+    {
+     "title": "OpenStax Calculus Volume 3, 4.1 Functions of Several Variables",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/4-1-functions-of-several-variables"
+    },
+    {
+     "title": "Paul's Online Notes, Calculus III: Functions of Several Variables",
+     "url": "https://tutorial.math.lamar.edu/Classes/CalcIII/MultiVrbleFcns.aspx"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.calculus.partial-derivatives",
+   "name": "Partial derivatives",
+   "kind": "atom",
+   "definition": "∂f/∂x is the ordinary derivative of f with respect to x while every other variable is treated as a constant.",
+   "necessity": "Parent 'Lagrange stationarity conditions' sets the partial derivatives with respect to N, D and λ to zero; they cannot be written down without this operation.",
+   "used_in": [
+    {
+     "claim": "The tutorial writes the gradient as the vector of partials (∂l/∂y_1 … ∂l/∂y_m) that backward() propagates.",
+     "title": "PyTorch tutorial: A Gentle Introduction to torch.autograd",
+     "year": 2026,
+     "url": "https://docs.pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Minimising L(N, D) over two variables requires ∂L/∂N and ∂L/∂D.",
+     "title": "Training Compute-Optimal Large Language Models (Hoffmann et al., Chinchilla)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.15556",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute ∂/∂N and ∂/∂D of A/N^α + B/D^β + λ(6ND − C) and check one of them with a finite difference.",
+   "learn_from": [
+    {
+     "title": "OpenStax Calculus Volume 3, 4.3 Partial Derivatives",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives"
+    },
+    {
+     "title": "Paul's Online Notes, Calculus III: Partial Derivatives",
+     "url": "https://tutorial.math.lamar.edu/Classes/CalcIII/PartialDerivatives.aspx"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.opt.optimisation-problem-anatomy",
+   "name": "Anatomy of an optimisation problem (objective, variables, constraint)",
+   "kind": "atom",
+   "definition": "An optimisation problem names what may be chosen (decision variables), what is to be made as small or as large as possible (objective) and what must hold (constraint); points satisfying the constraint are feasible.",
+   "necessity": "Parent 'Elimination by substitution' and parent 'Lagrange stationarity conditions' both start from a problem stated as 'minimise f subject to g = 0'; without it the learner cannot tell the constraint from the objective or see why the unconstrained minimum is not the answer.",
+   "used_in": [
+    {
+     "claim": "The paper states the allocation problem as N_opt(C), D_opt(C) = argmin over N, D of L(N, D) subject to FLOPs(N, D) = C.",
+     "title": "Training Compute-Optimal Large Language Models (Hoffmann et al., Chinchilla)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.15556",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can read 'minimise A/N^α + B/D^β subject to 6ND = C', name the objective, the variables and the constraint, and say whether a given pair (N, D) is feasible.",
+   "learn_from": [
+    {
+     "title": "Paul's Online Notes, Calculus I: Optimization (problem set-up)",
+     "url": "https://tutorial.math.lamar.edu/Classes/CalcI/Optimization.aspx"
+    },
+    {
+     "title": "OpenStax Calculus Volume 1, 4.7 Applied Optimization Problems",
+     "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.opt.elimination-by-substitution",
+   "name": "Elimination by substitution (systems of equations and constrained problems)",
+   "kind": "atom",
+   "definition": "Solve one equation for one unknown and substitute it into the others; applied to an equality constraint it turns a two-variable constrained problem into a one-variable unconstrained one.",
+   "necessity": "The Lagrange leaf's check cannot be finished without it: the stationarity equations are solved by eliminating λ and then substituting D = C/(6N); it is also the 'substitution' method named in the leaf.",
+   "used_in": [
+    {
+     "claim": "With FLOPs(N, D) ≈ 6ND = C, substituting D = C/(6N) into the fitted loss leaves a function of N alone, whose minimum is the paper's N_opt = G·(C/6)^a (the substitution route is my derivation; the constraint and the closed form are from the paper).",
+     "title": "Training Compute-Optimal Large Language Models (Hoffmann et al., Chinchilla)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.15556",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can solve x + y = 10, x·y = 21 by substitution, and minimise x^2 + y^2 subject to x + y = 10 by eliminating y.",
+   "learn_from": [
+    {
+     "title": "OpenStax Elementary Algebra 2e, 5.2 Solving Systems of Equations by Substitution",
+     "url": "https://openstax.org/books/elementary-algebra-2e/pages/5-2-solving-systems-of-equations-by-substitution"
+    },
+    {
+     "title": "Paul's Online Notes, Calculus I: Optimization (constraint substituted into the objective)",
+     "url": "https://tutorial.math.lamar.edu/Classes/CalcI/Optimization.aspx"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "math.opt.lagrange-stationarity-conditions",
+   "name": "Lagrange multiplier: stationarity conditions for one equality constraint",
+   "kind": "atom",
+   "definition": "For 'optimise f subject to g = 0', form f + λ·g and set its partial derivatives with respect to every variable and λ to zero; geometrically, at the optimum a contour of f just touches the constraint curve.",
+   "necessity": "The Lagrange leaf's check says 'with a Lagrange multiplier': this is the recipe and the reason it works.",
+   "used_in": [
+    {
+     "claim": "Compute-optimal allocation is posed as minimising L(N, D) under the constraint FLOPs(N, D) = C; the closed form a = β/(α+β), b = α/(α+β) is the solution of the stationarity conditions (the multiplier derivation is mine; the problem statement and the result are from the paper).",
+     "title": "Training Compute-Optimal Large Language Models (Hoffmann et al., Chinchilla)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.15556",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Meta reports that its scaling laws suggest the 405B flagship is 'an approximately compute-optimal size' for the 3.8×10^25 FLOP budget: a constrained optimum.",
+     "title": "The Llama 3 Herd of Models (Meta)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can minimise x^2 + y^2 subject to x + y = 10 with a multiplier, get the same answer as by substitution, and sketch the circle that touches the line.",
+   "learn_from": [
+    {
+     "title": "OpenStax Calculus Volume 3, 4.8 Lagrange Multipliers",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers"
+    },
+    {
+     "title": "Paul's Online Notes, Calculus III: Lagrange Multipliers",
+     "url": "https://tutorial.math.lamar.edu/Classes/CalcIII/LagrangeMultipliers.aspx"
+    }
+   ],
+   "hours": 3,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.addition-subtraction",
+   "name": "Addition and subtraction",
+   "kind": "elementary",
+   "definition": "Combining and taking away whole numbers, including with carrying and borrowing.",
+   "necessity": "Bottom layer. Used directly by: Rearranging algebra: expand, collect, factor, isolate. See the edge reasons for why each needs it.",
+   "used_in": [
+    {
+     "claim": "Reaches the leaves through: math.calculus.algebraic-manipulation",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can add and subtract three-digit numbers and check a subtraction by adding back.",
+   "learn_from": [
+    {
+     "title": "OpenStax Prealgebra 2e, 1.2 Add Whole Numbers",
+     "url": "https://openstax.org/books/prealgebra-2e/pages/1-2-add-whole-numbers"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.chance-and-likelihood",
+   "name": "Chance and likelihood",
+   "kind": "elementary",
+   "definition": "How likely something is, as a number from 0 to 1; for independent events in a row the chances multiply.",
+   "necessity": "Bottom layer. Used directly by: Maximising through the logarithm (likelihood to log-likelihood). See the edge reasons for why each needs it.",
+   "used_in": [
+    {
+     "claim": "Reaches the leaves through: math.opt.maximising-through-log",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can give the chance of heads, of rolling a six, and of two heads in a row.",
+   "learn_from": [
+    {
+     "title": "OpenStax Prealgebra 2e, 5.5 Averages and Probability",
+     "url": "https://openstax.org/books/prealgebra-2e/pages/5-5-averages-and-probability"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.coordinate-plane",
+   "name": "The coordinate plane",
+   "kind": "elementary",
+   "definition": "Two number lines at right angles; every point has an address (x, y).",
+   "necessity": "Bottom layer. Used directly by: Straight lines: slope and intercept; Functions of two variables and contour maps. See the edge reasons for why each needs it.",
+   "used_in": [
+    {
+     "claim": "Reaches the leaves through: math.calculus.slope-of-a-line, math.calculus.two-variable-functions-contours",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can plot (2, 3) and (−1, 4) and read the coordinates of a marked point.",
+   "learn_from": [
+    {
+     "title": "OpenStax Prealgebra 2e, 11.1 Use the Rectangular Coordinate System",
+     "url": "https://openstax.org/books/prealgebra-2e/pages/11-1-use-the-rectangular-coordinate-system"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.decimals-and-rounding",
+   "name": "Decimals and rounding",
+   "kind": "elementary",
+   "definition": "Writing parts of a whole in tenths, hundredths, thousandths, and rounding to a chosen place.",
+   "necessity": "Bottom layer. Used directly by: The number e and the natural logarithm; Power functions and scaling (y proportional to x^b); Limits: the value a quantity approaches. See the edge reasons for why each needs it.",
+   "used_in": [
+    {
+     "claim": "Reaches the leaves through: math.calculus.number-e-natural-log, math.calculus.power-functions-scaling, math.calculus.limits-intuition",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can order 0.5, 0.05 and 0.501 and round 2.71828 to two decimal places.",
+   "learn_from": [
+    {
+     "title": "OpenStax Prealgebra 2e, 5.1 Decimals",
+     "url": "https://openstax.org/books/prealgebra-2e/pages/5-1-decimals"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.estimation-and-orders-of-magnitude",
+   "name": "Estimation and orders of magnitude",
+   "kind": "elementary",
+   "definition": "Judging roughly how big a number is, to the nearest power of ten.",
+   "necessity": "Bottom layer. Used directly by: Logarithmic scales and log-log plots. See the edge reasons for why each needs it.",
+   "used_in": [
+    {
+     "claim": "Reaches the leaves through: math.calculus.log-scales",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can say that 4,000,000 is about 10^6 to 10^7 and that it is 1000 times bigger than 4,000.",
+   "learn_from": [
+    {
+     "title": "OpenStax Prealgebra 2e, 10.5 Integer Exponents and Scientific Notation",
+     "url": "https://openstax.org/books/prealgebra-2e/pages/10-5-integer-exponents-and-scientific-notation"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.fractions-ratios-percentages",
+   "name": "Fractions, ratios and percentages",
+   "kind": "elementary",
+   "definition": "A fraction is a part of a whole and a division; a ratio compares two quantities; a percentage is a fraction of 100.",
+   "necessity": "Bottom layer. Used directly by: Laws of exponents (whole, negative and fractional powers); Straight lines: slope and intercept; Power functions and scaling (y proportional to x^b). See the edge reasons for why each needs it.",
+   "used_in": [
+    {
+     "claim": "Reaches the leaves through: math.calculus.exponent-laws, math.calculus.slope-of-a-line, math.calculus.power-functions-scaling",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can simplify 6/8, compute 2/3 of 12, and say that going from 4 to 6 is a ratio of 1.5, or +50%.",
+   "learn_from": [
+    {
+     "title": "OpenStax Prealgebra 2e, 5.6 Ratios and Rate",
+     "url": "https://openstax.org/books/prealgebra-2e/pages/5-6-ratios-and-rate"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.functions-as-rules",
+   "name": "Functions as rules",
+   "kind": "elementary",
+   "definition": "A function is a machine: each input goes in and exactly one output comes out, by a fixed rule.",
+   "necessity": "Bottom layer. Used directly by: Exponential functions: growth and decay by a constant factor; Power functions and scaling (y proportional to x^b); Average rate of change (slope between two points of a curve); Limits: the value a quantity approaches; Composition of functions (inside and outside); Functions of two variables and contour maps; Anatomy of an optimisation problem (objective, variables, constraint). See the edge reasons for why each needs it.",
+   "used_in": [
+    {
+     "claim": "Reaches the leaves through: math.calculus.exponential-functions, math.calculus.power-functions-scaling, math.calculus.average-rate-of-change, math.calculus.limits-intuition, math.calculus.function-composition, math.calculus.two-variable-functions-contours, math.opt.optimisation-problem-anatomy",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can fill an input-output table for 'double it and add one' and guess the rule from a finished table.",
+   "learn_from": [
+    {
+     "title": "OpenStax College Algebra 2e, 3.1 Functions and Function Notation",
+     "url": "https://openstax.org/books/college-algebra-2e/pages/3-1-functions-and-function-notation"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.if-then-logic",
+   "name": "If-then rules",
+   "kind": "elementary",
+   "definition": "A rule of the form 'if this holds, then do or conclude that'.",
+   "necessity": "Bottom layer. Used directly by: Anatomy of an optimisation problem (objective, variables, constraint). See the edge reasons for why each needs it.",
+   "used_in": [
+    {
+     "claim": "Reaches the leaves through: math.opt.optimisation-problem-anatomy",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can apply the rule 'if the total is over 10, it is not allowed' to a list of cases.",
+   "learn_from": [
+    {
+     "title": "OpenStax Contemporary Mathematics, 2.4 Truth Tables for the Conditional and Biconditional",
+     "url": "https://openstax.org/books/contemporary-mathematics/pages/2-4-truth-tables-for-the-conditional-and-biconditional"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.multiplication-division",
+   "name": "Multiplication and division",
+   "kind": "elementary",
+   "definition": "Multiplication as repeated addition and equal groups; division as sharing; the distributive idea a·(b + c) = a·b + a·c with numbers.",
+   "necessity": "Bottom layer. Used directly by: Laws of exponents (whole, negative and fractional powers); Rearranging algebra: expand, collect, factor, isolate. See the edge reasons for why each needs it.",
+   "used_in": [
+    {
+     "claim": "Reaches the leaves through: math.calculus.exponent-laws, math.calculus.algebraic-manipulation",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can multiply 23 × 14 by splitting it into 23 × 10 + 23 × 4 and divide 96 by 8.",
+   "learn_from": [
+    {
+     "title": "OpenStax Prealgebra 2e, 1.4 Multiply Whole Numbers",
+     "url": "https://openstax.org/books/prealgebra-2e/pages/1-4-multiply-whole-numbers"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.negative-numbers",
+   "name": "Negative numbers",
+   "kind": "elementary",
+   "definition": "Numbers below zero on the number line and how to add, subtract and multiply them.",
+   "necessity": "Bottom layer. Used directly by: Laws of exponents (whole, negative and fractional powers); Straight lines: slope and intercept; Rearranging algebra: expand, collect, factor, isolate. See the edge reasons for why each needs it.",
+   "used_in": [
+    {
+     "claim": "Reaches the leaves through: math.calculus.exponent-laws, math.calculus.slope-of-a-line, math.calculus.algebraic-manipulation",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can compute 3 − 8, (−2) × (−5) and −4 + 9 and place the results on a number line.",
+   "learn_from": [
+    {
+     "title": "OpenStax Prealgebra 2e, 3.1 Introduction to Integers",
+     "url": "https://openstax.org/books/prealgebra-2e/pages/3-1-introduction-to-integers"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.order-of-operations",
+   "name": "Order of operations",
+   "kind": "elementary",
+   "definition": "The agreed order for a calculation: brackets, then powers, then multiplication and division, then addition and subtraction.",
+   "necessity": "Bottom layer. Used directly by: Rearranging algebra: expand, collect, factor, isolate; Composition of functions (inside and outside). See the edge reasons for why each needs it.",
+   "used_in": [
+    {
+     "claim": "Reaches the leaves through: math.calculus.algebraic-manipulation, math.calculus.function-composition",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can evaluate 2 + 3 × (4 − 1)^2 and explain each step.",
+   "learn_from": [
+    {
+     "title": "OpenStax Prealgebra 2e, 2.1 Use the Language of Algebra",
+     "url": "https://openstax.org/books/prealgebra-2e/pages/2-1-use-the-language-of-algebra"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.patterns-and-sequences",
+   "name": "Patterns and sequences",
+   "kind": "elementary",
+   "definition": "A list of numbers that follows a rule, such as 'add 3 each time' or 'double each time'.",
+   "necessity": "Bottom layer. Used directly by: Exponential functions: growth and decay by a constant factor; Limits: the value a quantity approaches. See the edge reasons for why each needs it.",
+   "used_in": [
+    {
+     "claim": "Reaches the leaves through: math.calculus.exponential-functions, math.calculus.limits-intuition",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can continue 2, 4, 8, 16, … and 5, 8, 11, … and state each rule.",
+   "learn_from": [
+    {
+     "title": "OpenStax College Algebra 2e, 9.1 Sequences and Their Notations",
+     "url": "https://openstax.org/books/college-algebra-2e/pages/9-1-sequences-and-their-notations"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.powers-and-roots",
+   "name": "Powers and roots",
+   "kind": "elementary",
+   "definition": "A power is a repeated multiplication (2^3 = 2·2·2); a root undoes it (the square root of 9 is 3).",
+   "necessity": "Bottom layer. Used directly by: Laws of exponents (whole, negative and fractional powers). See the edge reasons for why each needs it.",
+   "used_in": [
+    {
+     "claim": "Reaches the leaves through: math.calculus.exponent-laws",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can compute 2^5, 10^3 and the square root of 49, and say which is bigger, 2^10 or 10^2.",
+   "learn_from": [
+    {
+     "title": "OpenStax Prealgebra 2e, 10.2 Use Multiplication Properties of Exponents",
+     "url": "https://openstax.org/books/prealgebra-2e/pages/10-2-use-multiplication-properties-of-exponents"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.reading-graphs-and-tables",
+   "name": "Reading graphs and tables",
+   "kind": "elementary",
+   "definition": "Finding a value in a table or on a graph, and saying where it is rising, falling, highest or lowest.",
+   "necessity": "Bottom layer. Used directly by: Exponential functions: growth and decay by a constant factor; Logarithmic scales and log-log plots; Average rate of change (slope between two points of a curve); Limits: the value a quantity approaches; Finding a maximum or minimum: set the derivative to zero; Functions of two variables and contour maps. See the edge reasons for why each needs it.",
+   "used_in": [
+    {
+     "claim": "Reaches the leaves through: math.calculus.exponential-functions, math.calculus.log-scales, math.calculus.average-rate-of-change, math.calculus.limits-intuition, math.calculus.stationary-points, math.calculus.two-variable-functions-contours",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can read a value off a line graph, find the largest entry of a table, and say where a curve goes up or down.",
+   "learn_from": [
+    {
+     "title": "OpenStax Prealgebra 2e, 11.2 Graphing Linear Equations",
+     "url": "https://openstax.org/books/prealgebra-2e/pages/11-2-graphing-linear-equations"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.solving-simple-equations",
+   "name": "Solving simple equations",
+   "kind": "elementary",
+   "definition": "Finding the number that makes an equation true by doing the same thing to both sides.",
+   "necessity": "Bottom layer. Used directly by: Logarithm as the inverse of an exponential; Straight lines: slope and intercept; Finding a maximum or minimum: set the derivative to zero; Elimination by substitution (systems of equations and constrained problems). See the edge reasons for why each needs it.",
+   "used_in": [
+    {
+     "claim": "Reaches the leaves through: math.calculus.logarithm-as-inverse, math.calculus.slope-of-a-line, math.calculus.stationary-points, math.opt.elimination-by-substitution",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can solve 3x + 2 = 14 and check the answer by substituting it back.",
+   "learn_from": [
+    {
+     "title": "OpenStax Prealgebra 2e, 2.3 Solving Equations Using the Subtraction and Addition Properties of Equality",
+     "url": "https://openstax.org/books/prealgebra-2e/pages/2-3-solving-equations-using-the-subtraction-and-addition-properties-of-equality"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.step-by-step-instructions",
+   "name": "Following step-by-step instructions",
+   "kind": "elementary",
+   "definition": "Carrying out an ordered list of steps exactly, each using the result of the one before.",
+   "necessity": "Bottom layer. Used directly by: Composition of functions (inside and outside); Computation graphs with local derivatives. See the edge reasons for why each needs it.",
+   "used_in": [
+    {
+     "claim": "Reaches the leaves through: math.calculus.function-composition, math.calculus.computation-graphs",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can follow a five-step recipe of arithmetic operations and report every intermediate result.",
+   "learn_from": [
+    {
+     "title": "CS Unplugged, Kidbots (following exact instructions)",
+     "url": "https://csunplugged.org/en/topics/kidbots/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  },
+  {
+   "id": "elem.variables-and-expressions",
+   "name": "Variables and expressions",
+   "kind": "elementary",
+   "definition": "A letter stands for a number not yet chosen; an expression is a recipe that uses it.",
+   "necessity": "Bottom layer. Used directly by: Straight lines: slope and intercept; Rearranging algebra: expand, collect, factor, isolate; Anatomy of an optimisation problem (objective, variables, constraint). See the edge reasons for why each needs it.",
+   "used_in": [
+    {
+     "claim": "Reaches the leaves through: math.calculus.slope-of-a-line, math.calculus.algebraic-manipulation, math.opt.optimisation-problem-anatomy",
+     "title": "",
+     "year": null,
+     "url": "",
+     "tag": "chain"
+    }
+   ],
+   "competence_check": "You can evaluate 3x + 2 for x = 4 and write 'five more than twice a number' as an expression.",
+   "learn_from": [
+    {
+     "title": "OpenStax Prealgebra 2e, 2.2 Evaluate, Simplify, and Translate Expressions",
+     "url": "https://openstax.org/books/prealgebra-2e/pages/2-2-evaluate-simplify-and-translate-expressions"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": ""
+  }
+ ],
+ "edges": [
+  [
+   "elem.powers-and-roots",
+   "math.calculus.exponent-laws",
+   "The laws generalise 'a power is repeated multiplication' and 'a root undoes a power'."
+  ],
+  [
+   "elem.multiplication-division",
+   "math.calculus.exponent-laws",
+   "Multiplying powers means counting how many factors are multiplied in total."
+  ],
+  [
+   "elem.negative-numbers",
+   "math.calculus.exponent-laws",
+   "Negative exponents require adding and subtracting negative numbers."
+  ],
+  [
+   "elem.fractions-ratios-percentages",
+   "math.calculus.exponent-laws",
+   "Fractional exponents and a^(-n) = 1/a^n are fractions."
+  ],
+  [
+   "math.calculus.exponent-laws",
+   "math.calculus.exponential-functions",
+   "b^(x+1) = b·b^x is the product law; non-integer x needs fractional powers."
+  ],
+  [
+   "elem.functions-as-rules",
+   "math.calculus.exponential-functions",
+   "b^x is a rule that turns an input x into an output."
+  ],
+  [
+   "elem.patterns-and-sequences",
+   "math.calculus.exponential-functions",
+   "Constant-factor growth is the 'multiply by the same number' pattern."
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "math.calculus.exponential-functions",
+   "Growth and decay are recognised from tables and curves."
+  ],
+  [
+   "math.calculus.exponential-functions",
+   "math.calculus.logarithm-as-inverse",
+   "The logarithm is defined as the inverse of b^x."
+  ],
+  [
+   "elem.solving-simple-equations",
+   "math.calculus.logarithm-as-inverse",
+   "Finding a logarithm is solving b^x = y for the unknown x."
+  ],
+  [
+   "math.calculus.logarithm-as-inverse",
+   "math.calculus.log-laws",
+   "Each law is a statement about the exponents that logarithms return."
+  ],
+  [
+   "math.calculus.exponent-laws",
+   "math.calculus.log-laws",
+   "The product and power laws of logs are the exponent laws read backwards."
+  ],
+  [
+   "math.calculus.exponential-functions",
+   "math.calculus.number-e-natural-log",
+   "e^x is one member of the exponential family."
+  ],
+  [
+   "math.calculus.logarithm-as-inverse",
+   "math.calculus.number-e-natural-log",
+   "ln is the logarithm with base e."
+  ],
+  [
+   "elem.decimals-and-rounding",
+   "math.calculus.number-e-natural-log",
+   "e is met as a decimal that a table of (1+1/n)^n settles towards."
+  ],
+  [
+   "elem.coordinate-plane",
+   "math.calculus.slope-of-a-line",
+   "A line is drawn through points given by (x, y) pairs."
+  ],
+  [
+   "elem.variables-and-expressions",
+   "math.calculus.slope-of-a-line",
+   "y = m·x + c is an expression in the variable x."
+  ],
+  [
+   "elem.fractions-ratios-percentages",
+   "math.calculus.slope-of-a-line",
+   "Slope is the ratio rise over run."
+  ],
+  [
+   "elem.negative-numbers",
+   "math.calculus.slope-of-a-line",
+   "Falling lines have negative slope; differences can be negative."
+  ],
+  [
+   "elem.solving-simple-equations",
+   "math.calculus.slope-of-a-line",
+   "The intercept is found by solving y1 = m·x1 + c for c."
+  ],
+  [
+   "math.calculus.logarithm-as-inverse",
+   "math.calculus.log-scales",
+   "A log axis places each value at the position of its logarithm."
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "math.calculus.log-scales",
+   "It is a way of reading axes."
+  ],
+  [
+   "elem.estimation-and-orders-of-magnitude",
+   "math.calculus.log-scales",
+   "Each major tick is one order of magnitude."
+  ],
+  [
+   "math.calculus.exponent-laws",
+   "math.calculus.power-functions-scaling",
+   "(k·x)^b = k^b·x^b is the exponent law behind every scaling statement."
+  ],
+  [
+   "elem.functions-as-rules",
+   "math.calculus.power-functions-scaling",
+   "A power function is a rule from x to y."
+  ],
+  [
+   "elem.fractions-ratios-percentages",
+   "math.calculus.power-functions-scaling",
+   "Scaling statements are ratios: 'k times the input gives k^b times the output'."
+  ],
+  [
+   "elem.decimals-and-rounding",
+   "math.calculus.power-functions-scaling",
+   "Factors such as 10^(-0.3) ≈ 0.50 are decimals to be rounded and interpreted."
+  ],
+  [
+   "math.calculus.log-laws",
+   "math.calculus.exponentials-logarithms",
+   "Taking logs of y = a·x^b gives log y = log a + b·log x by the product and power laws."
+  ],
+  [
+   "math.calculus.slope-of-a-line",
+   "math.calculus.exponentials-logarithms",
+   "The exponent b is read as the slope between two points and a from the intercept."
+  ],
+  [
+   "math.calculus.log-scales",
+   "math.calculus.exponentials-logarithms",
+   "The line lives on log-log axes; the two points are read from them."
+  ],
+  [
+   "math.calculus.power-functions-scaling",
+   "math.calculus.exponentials-logarithms",
+   "Interpreting slope −0.3 as 'y halves for every 10× in x' is the scaling property of x^b."
+  ],
+  [
+   "elem.variables-and-expressions",
+   "math.calculus.algebraic-manipulation",
+   "Manipulation acts on expressions with letters."
+  ],
+  [
+   "elem.order-of-operations",
+   "math.calculus.algebraic-manipulation",
+   "Brackets and precedence decide what may be expanded or cancelled."
+  ],
+  [
+   "elem.multiplication-division",
+   "math.calculus.algebraic-manipulation",
+   "Expanding is the distributive property of multiplication."
+  ],
+  [
+   "elem.addition-subtraction",
+   "math.calculus.algebraic-manipulation",
+   "Collecting like terms is adding and subtracting their counts."
+  ],
+  [
+   "elem.negative-numbers",
+   "math.calculus.algebraic-manipulation",
+   "Signs must be carried through every expansion."
+  ],
+  [
+   "math.calculus.slope-of-a-line",
+   "math.calculus.average-rate-of-change",
+   "It is the slope formula applied to two points of a curve."
+  ],
+  [
+   "elem.functions-as-rules",
+   "math.calculus.average-rate-of-change",
+   "The two outputs come from evaluating the function."
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "math.calculus.average-rate-of-change",
+   "The two points are read off a graph or a table of values."
+  ],
+  [
+   "elem.functions-as-rules",
+   "math.calculus.limits-intuition",
+   "A limit is about the outputs of a rule as the input moves."
+  ],
+  [
+   "elem.decimals-and-rounding",
+   "math.calculus.limits-intuition",
+   "The approach is seen in a table of ever smaller decimals."
+  ],
+  [
+   "elem.patterns-and-sequences",
+   "math.calculus.limits-intuition",
+   "Spotting the value a sequence of numbers settles on."
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "math.calculus.limits-intuition",
+   "Limits are first estimated from tables and graphs."
+  ],
+  [
+   "math.calculus.average-rate-of-change",
+   "math.calculus.derivative-as-limit",
+   "The derivative is the limit of average rates of change."
+  ],
+  [
+   "math.calculus.limits-intuition",
+   "math.calculus.derivative-as-limit",
+   "'As h → 0' is a limit."
+  ],
+  [
+   "math.calculus.algebraic-manipulation",
+   "math.calculus.derivative-as-limit",
+   "The difference quotient has to be expanded and simplified before h can go to zero."
+  ],
+  [
+   "math.calculus.derivative-as-limit",
+   "math.calculus.power-sum-rules",
+   "The rules are derived from, and checked against, the limit definition."
+  ],
+  [
+   "math.calculus.exponent-laws",
+   "math.calculus.power-sum-rules",
+   "1/x^n and roots must be rewritten as powers before the power rule applies."
+  ],
+  [
+   "math.calculus.power-sum-rules",
+   "math.calculus.product-quotient-rules",
+   "The rule combines derivatives of factors that are found with the basic rules."
+  ],
+  [
+   "math.calculus.number-e-natural-log",
+   "math.calculus.derivative-of-exp-and-log",
+   "The statement is about e^x and ln x; e is defined by this property."
+  ],
+  [
+   "math.calculus.derivative-as-limit",
+   "math.calculus.derivative-of-exp-and-log",
+   "The result is derived from, and checked with, the difference quotient."
+  ],
+  [
+   "elem.functions-as-rules",
+   "math.calculus.function-composition",
+   "Composition chains rules: the output of one is the input of the next."
+  ],
+  [
+   "elem.order-of-operations",
+   "math.calculus.function-composition",
+   "The order of operations fixes which step is inside which."
+  ],
+  [
+   "elem.step-by-step-instructions",
+   "math.calculus.function-composition",
+   "A composition is evaluated as an ordered list of steps."
+  ],
+  [
+   "math.calculus.function-composition",
+   "math.calculus.chain-rule-two-functions",
+   "The rule is stated for an inner and an outer function."
+  ],
+  [
+   "math.calculus.power-sum-rules",
+   "math.calculus.chain-rule-two-functions",
+   "The inner and outer derivatives are found with the basic rules."
+  ],
+  [
+   "math.calculus.function-composition",
+   "math.calculus.computation-graphs",
+   "The nodes are the steps of the decomposition."
+  ],
+  [
+   "math.calculus.chain-rule-two-functions",
+   "math.calculus.computation-graphs",
+   "Multiplying the local derivatives along the path is the chain rule."
+  ],
+  [
+   "elem.step-by-step-instructions",
+   "math.calculus.computation-graphs",
+   "The forward pass fills in the node values in order before any derivative is written."
+  ],
+  [
+   "math.calculus.power-sum-rules",
+   "math.calculus.stationary-points",
+   "You need f' before you can set it to zero."
+  ],
+  [
+   "math.calculus.algebraic-manipulation",
+   "math.calculus.stationary-points",
+   "f'(x) = 0 has to be rearranged to isolate x."
+  ],
+  [
+   "elem.solving-simple-equations",
+   "math.calculus.stationary-points",
+   "Setting the derivative to zero produces an equation to solve."
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "math.calculus.stationary-points",
+   "A peak or a valley is recognised on the graph as the place where the curve is flat."
+  ],
+  [
+   "math.calculus.log-laws",
+   "math.opt.maximising-through-log",
+   "The log of a product is a sum; the log of a power brings the exponent down."
+  ],
+  [
+   "math.calculus.stationary-points",
+   "math.opt.maximising-through-log",
+   "The log-likelihood is then maximised by setting its derivative to zero."
+  ],
+  [
+   "elem.chance-and-likelihood",
+   "math.opt.maximising-through-log",
+   "The likelihood is a product of chances of independent outcomes."
+  ],
+  [
+   "math.calculus.power-sum-rules",
+   "math.calculus.derivatives",
+   "Polynomial expressions are differentiated with the power, constant-multiple and sum rules."
+  ],
+  [
+   "math.calculus.product-quotient-rules",
+   "math.calculus.derivatives",
+   "Products and quotients of polynomial, exp and log pieces need the product rule."
+  ],
+  [
+   "math.calculus.derivative-of-exp-and-log",
+   "math.calculus.derivatives",
+   "The check differentiates log and exp expressions."
+  ],
+  [
+   "math.calculus.chain-rule-two-functions",
+   "math.calculus.derivatives",
+   "A log-likelihood contains ln(1 − p); its derivative needs the one-step chain rule."
+  ],
+  [
+   "math.calculus.stationary-points",
+   "math.calculus.derivatives",
+   "The maximiser is found by setting the derivative to zero and testing the sign."
+  ],
+  [
+   "math.opt.maximising-through-log",
+   "math.calculus.derivatives",
+   "The object maximised in the check is a log-likelihood."
+  ],
+  [
+   "math.calculus.chain-rule-two-functions",
+   "math.calculus.chain-rule",
+   "A three-deep composition is the two-function rule applied twice."
+  ],
+  [
+   "math.calculus.computation-graphs",
+   "math.calculus.chain-rule",
+   "The check asks for the computation graph with local derivatives on its edges."
+  ],
+  [
+   "elem.functions-as-rules",
+   "math.calculus.two-variable-functions-contours",
+   "A two-input rule still gives exactly one output."
+  ],
+  [
+   "elem.coordinate-plane",
+   "math.calculus.two-variable-functions-contours",
+   "The inputs (x, y) are a point of the plane."
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "math.calculus.two-variable-functions-contours",
+   "A contour map and a two-way table are the ways such a function is read."
+  ],
+  [
+   "math.calculus.power-sum-rules",
+   "math.calculus.partial-derivatives",
+   "A partial derivative is an ordinary derivative in one variable, found with the same rules."
+  ],
+  [
+   "math.calculus.two-variable-functions-contours",
+   "math.calculus.partial-derivatives",
+   "It is defined for functions of several inputs."
+  ],
+  [
+   "elem.variables-and-expressions",
+   "math.opt.optimisation-problem-anatomy",
+   "Objective and constraint are expressions in the decision variables."
+  ],
+  [
+   "elem.functions-as-rules",
+   "math.opt.optimisation-problem-anatomy",
+   "The objective is a rule that scores each choice."
+  ],
+  [
+   "elem.if-then-logic",
+   "math.opt.optimisation-problem-anatomy",
+   "Feasibility is a yes/no test: if the constraint holds, the choice is allowed."
+  ],
+  [
+   "math.calculus.algebraic-manipulation",
+   "math.opt.elimination-by-substitution",
+   "One equation is rearranged to isolate a variable before it is substituted."
+  ],
+  [
+   "elem.solving-simple-equations",
+   "math.opt.elimination-by-substitution",
+   "After substitution a one-unknown equation remains."
+  ],
+  [
+   "math.opt.optimisation-problem-anatomy",
+   "math.opt.elimination-by-substitution",
+   "You must know which equation is the constraint and which expression is the objective."
+  ],
+  [
+   "math.calculus.stationary-points",
+   "math.opt.elimination-by-substitution",
+   "The reduced one-variable objective is minimised by setting its derivative to zero."
+  ],
+  [
+   "math.calculus.partial-derivatives",
+   "math.opt.lagrange-stationarity-conditions",
+   "The conditions are partial derivatives set to zero."
+  ],
+  [
+   "math.opt.optimisation-problem-anatomy",
+   "math.opt.lagrange-stationarity-conditions",
+   "The recipe takes an objective and a constraint as its inputs."
+  ],
+  [
+   "math.calculus.two-variable-functions-contours",
+   "math.opt.lagrange-stationarity-conditions",
+   "The tangency picture that justifies the recipe is drawn with contours."
+  ],
+  [
+   "math.opt.lagrange-stationarity-conditions",
+   "math.opt.constrained-optimisation-lagrange",
+   "The check asks for a solution with a Lagrange multiplier."
+  ],
+  [
+   "math.opt.elimination-by-substitution",
+   "math.opt.constrained-optimisation-lagrange",
+   "The stationarity system is solved by eliminating λ and substituting the constraint; substitution is also the leaf's other named method."
+  ],
+  [
+   "math.calculus.power-functions-scaling",
+   "math.opt.constrained-optimisation-lagrange",
+   "The objective A/N^α + B/D^β is made of power functions and the answer is a proportionality N_opt ∝ C^(β/(α+β))."
+  ],
+  [
+   "math.calculus.exponent-laws",
+   "math.opt.constrained-optimisation-lagrange",
+   "Reaching N^(α+β) = (αA/βB)·(C/6)^β and taking the (α+β)-th root uses the exponent laws with symbolic exponents."
+  ],
+  [
+   "math.calculus.partial-derivatives",
+   "math.calculus.multivariable-gradients",
+   "A gradient is the vector of partial derivatives (existing node; edge offered so the atom is shared)."
+  ]
+ ],
+ "excluded": [
+  {
+   "name": "Epsilon-delta definition of a limit and continuity proofs",
+   "reason": "No competence check in this subgraph needs rigour beyond 'the value the ratio approaches'; the leaves compute and check numerically."
+  },
+  {
+   "name": "Integration and the fundamental theorem of calculus",
+   "reason": "None of the four leaves integrates; expectations over continuous distributions belong to the probability area."
+  },
+  {
+   "name": "Trigonometric derivatives",
+   "reason": "Not needed by any of the four leaves' checks; sinusoids are owned by math.complex.rotations-sinusoids."
+  },
+  {
+   "name": "Implicit differentiation, related rates, L'Hopital's rule",
+   "reason": "Standard course units that no parent check uses."
+  },
+  {
+   "name": "Taylor series and second-order approximation",
+   "reason": "Linearisation beyond the tangent slope is not in the leaves' checks; it would belong under math.calculus.multivariable-gradients or the optimisation branch if a parent needed it."
+  },
+  {
+   "name": "KKT conditions, inequality constraints, duality",
+   "reason": "The leaf has one equality constraint; inequality constraints would belong to math.opt.convex-basics."
+  },
+  {
+   "name": "Second-order (bordered Hessian) test for constrained extrema",
+   "reason": "The leaf's check is settled by comparing with the substitution solution; the test is never used above."
+  },
+  {
+   "name": "Quotient rule as a separate atom",
+   "reason": "Folded into the product rule atom: a quotient is a product with a power of −1."
+  },
+  {
+   "name": "Least-squares fitting of a line to many points",
+   "reason": "The power-law leaf reads a and b from two points; regression is math.stats.regression, an existing dependent, not a prerequisite."
+  },
+  {
+   "name": "Multivariable chain rule and sum over paths for branching graphs",
+   "reason": "The leaf's check is a three-deep chain with a single path; fan-out belongs to math.calculus.jacobians and ml.neural-nets-backprop, which already depend on this leaf."
+  },
+  {
+   "name": "elem.counting-and-place-value, elem.averages, elem.sorting-and-grouping, elem.shapes-angles-area, elem.binary-numbers",
+   "reason": "Shared elementary ids not used directly by any atom here; counting sits beneath addition for a learner but elementary nodes carry no prerequisites by the brief."
+  },
+  {
+   "name": "History of e, logarithm tables, slide rules",
+   "reason": "History and outdated methods, excluded by the brief."
+  }
+ ]
+}

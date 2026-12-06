@@ -16,14 +16,14 @@
      "title": "On the Biology of a Large Language Model (Anthropic)",
      "year": 2025,
      "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
-     "claim": "Anthropic's 2026 system cards use interpretability (SAE features, attribution graphs, steering on evaluation-awareness representations) inside the pre-release alignment assessment.",
+     "claim": "The Fable 5 / Mythos 5 system card uses white-box methods in its alignment assessment: steering against grader-awareness representations (sec. 6.4.2.2.1) and a natural-language autoencoder's activation verbalizer; it reports that an attempt to measure grader awareness with SAEs failed. (Attribution graphs are not mentioned in this card; they appear in the Opus 4.6 card.)",
      "title": "Claude Fable 5 & Claude Mythos 5 System Card (Anthropic)",
      "year": 2026,
-     "url": "https://www-cdn.anthropic.com/2f9323abbcc4abe219577539efe19a623c9ca2bd/Claude%20Fable%205%20%26%20Claude%20Mythos%205%20System%20Card.pdf",
-     "tag": "snippet"
+     "url": "https://www.anthropic.com/claude-fable-5-mythos-5-system-card",
+     "tag": "fetched"
     },
     {
      "claim": "Activation probes informed by this work are deployed for misuse mitigation in user-facing Gemini.",
@@ -36,9 +36,9 @@
    "competence_check": "You can take a behaviour of an open-weights model (e.g. Gemma 3), produce a mechanism hypothesis with an attribution graph or patching, test it with an intervention, compare against a simple baseline, and state what fraction of the effect remains unexplained.",
    "learn_from": [
     {
-     "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
+     "title": "ARENA materials, chapter 1: Transformer Interpretability",
      "year": 2026,
-     "url": "https://github.com/callummcdougall/ARENA_3.0"
+     "url": "https://github.com/ARENA-education/ARENA_materials"
     },
     {
      "title": "Open Problems in Mechanistic Interpretability (Sharkey et al.)",
@@ -69,21 +69,21 @@
      "title": "Persona Vectors: Monitoring and Controlling Character Traits in Language Models (Chen et al., Anthropic)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2507.21509",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
-     "claim": "GDM reports plain steering beat SAEs for suppressing evaluation awareness.",
+     "claim": "GDM's team cites Anthropic's pre-deployment audit of Sonnet 4.5, where subtracting an evaluation-awareness steering vector revealed misalignment at roughly 8% (versus 0% on the unsteered tests), and notes that SAEs did not beat plain steering on this task.",
      "title": "A Pragmatic Vision for Interpretability (Nanda et al., GDM mech interp team)",
      "year": 2025,
      "url": "https://www.lesswrong.com/posts/StENzDcD3kpfGJssR/a-pragmatic-vision-for-interpretability",
      "tag": "fetched"
     },
     {
-     "claim": "2026 Claude system cards include a section on inhibiting internal representations of evaluation awareness.",
-     "title": "Anthropic system cards index (Claude Opus 4.6, Feb 2026; Claude Mythos Preview, Apr 2026)",
+     "claim": "The Claude Opus 4.6 system card (Feb 2026, sec. 6.5) and the Mythos Preview card (Apr 2026, sec. 4.5.5.2) each have a section on inhibiting internal representations of evaluation awareness.",
+     "title": "Claude Opus 4.6 System Card (Anthropic)",
      "year": 2026,
-     "url": "https://www.anthropic.com/system-cards",
-     "tag": "snippet"
+     "url": "https://www.anthropic.com/claude-opus-4-6-system-card",
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can compute a difference-of-means direction for refusal on an open chat model, show dose-response of adding it at several layers, ablate it by projection, and measure the side effect on unrelated-task loss.",
@@ -122,14 +122,14 @@
      "title": "circuit-tracer (open-source attribution graphs; PyPI)",
      "year": 2025,
      "url": "https://pypi.org/project/circuit-tracer/",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
-     "claim": "The Claude Opus 4.6 system card (Feb 2026) lists attribution graphs among the tools used in the alignment assessment.",
-     "title": "Anthropic system cards index (Claude Opus 4.6, Feb 2026; Claude Mythos Preview, Apr 2026)",
+     "claim": "The Claude Opus 4.6 system card (Feb 2026) lists attribution graphs, with activation oracles and sparse autoencoder features, among the interpretability techniques used in the alignment assessment.",
+     "title": "Claude Opus 4.6 System Card (Anthropic)",
      "year": 2026,
-     "url": "https://www.anthropic.com/system-cards",
-     "tag": "snippet"
+     "url": "https://www.anthropic.com/claude-opus-4-6-system-card",
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can generate an attribution graph for a two-hop factual prompt with circuit-tracer, name the intermediate-entity supernode, flip the answer by swapping that feature, and report the share of influence flowing through error nodes.",
@@ -168,7 +168,7 @@
      "title": "Towards Best Practices of Activation Patching in Language Models: Metrics and Methods (Zhang & Nanda, ICLR 2024)",
      "year": 2024,
      "url": "https://arxiv.org/abs/2309.16042",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "Causal tracing, activation patching and function vectors are week 5 of the Spring 2026 Northeastern course.",
@@ -186,9 +186,9 @@
      "url": "https://arxiv.org/abs/2404.15255"
     },
     {
-     "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
+     "title": "ARENA materials, chapter 1: Transformer Interpretability",
      "year": 2026,
-     "url": "https://github.com/callummcdougall/ARENA_3.0"
+     "url": "https://github.com/ARENA-education/ARENA_materials"
     }
    ]
   },
@@ -210,18 +210,18 @@
      "tag": "fetched"
     },
     {
-     "claim": "Plain probes on activations matched SAE-based probes across the tested regimes.",
+     "claim": "Across four regimes (data scarcity, class imbalance, label noise, covariate shift), SAE-based probes occasionally beat plain activation probes on single datasets, but ensembles including SAEs did not consistently beat baseline-only ensembles.",
      "title": "Are Sparse Autoencoders Useful? A Case Study in Sparse Probing (Kantamneni et al., ICML 2025)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2502.16681",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
-     "claim": "Reported that probes for behaviour detection relied on textual evidence in the scenarios studied.",
-     "title": "arXiv 2509.21344 (title not confirmed; search summary only)",
+     "claim": "Removing textual evidence of the behaviour (system prompts, CoT) cut probe AUROC by 10-30 points across sandbagging, sycophancy and bias setups; on model organisms that never verbalise the behaviour, AUROC fell to 0.57 (vs 0.74 for bias and 0.94 for sandbagging unfiltered).",
+     "title": "Linear probes rely on textual evidence: Results from leakage mitigation studies in language models (Boxo et al.)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2509.21344",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can train a logistic-regression probe for a binary concept on one layer, report held-out and out-of-distribution AUROC against a control task with shuffled labels, and then test causality by ablating the probe direction.",
@@ -253,36 +253,36 @@
      "title": "Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet (Anthropic)",
      "year": 2024,
      "url": "https://transformer-circuits.pub/2024/scaling-monosemanticity/",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "OpenAI trained a 16M-latent TopK autoencoder on GPT-4 activations over 40B tokens.",
      "title": "Scaling and evaluating sparse autoencoders (Gao et al., OpenAI)",
      "year": 2024,
      "url": "https://arxiv.org/abs/2406.04093",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "Gemma Scope 2 ships SAEs and transcoders for every layer of every Gemma 3 size (270M-27B), including Matryoshka SAEs and cross-layer transcoders.",
      "title": "Gemma Scope 2 (Google DeepMind)",
      "year": 2025,
      "url": "https://deepmind.google/blog/gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
-     "claim": "White-box model diffing and SAE features appear in 2026 Claude system cards.",
-     "title": "Anthropic system cards index (Claude Opus 4.6, Feb 2026; Claude Mythos Preview, Apr 2026)",
+     "claim": "The Claude Opus 4.6 system card (Feb 2026) has a white-box model diffing section (6.6) and uses sparse-autoencoder features in its alignment assessment.",
+     "title": "Claude Opus 4.6 System Card (Anthropic)",
      "year": 2026,
-     "url": "https://www.anthropic.com/system-cards",
-     "tag": "snippet"
+     "url": "https://www.anthropic.com/claude-opus-4-6-system-card",
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can train a TopK SAE on a residual-stream layer of a small open model, report normalised MSE, L0, dead-latent fraction and the change in downstream cross-entropy when the reconstruction is spliced in, and show one feature's top activations and its steering effect.",
    "learn_from": [
     {
-     "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
+     "title": "ARENA materials, chapter 1: Transformer Interpretability",
      "year": 2026,
-     "url": "https://github.com/callummcdougall/ARENA_3.0"
+     "url": "https://github.com/ARENA-education/ARENA_materials"
     },
     {
      "title": "Scaling and evaluating sparse autoencoders (Gao et al., OpenAI)",
@@ -313,7 +313,7 @@
      "title": "Sanity Checks for Sparse Autoencoders: Do SAEs Beat Random Baselines? (Korznikov et al.)",
      "year": 2026,
      "url": "https://arxiv.org/abs/2602.14111",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "GDM: judging SAEs by reconstruction/sparsity was a tactical error; use proxy tasks and try the simplest method first.",
@@ -355,25 +355,25 @@
    "status_note": "Tooling changes yearly; the hook mechanism itself is stable.",
    "in_the_world": [
     {
-     "claim": "ARENA chapter 1 uses TransformerLens for induction heads and IOI, and SAELens with Neuronpedia for SAE exercises.",
+     "claim": "ARENA chapter 1 uses TransformerLens to locate induction heads, has an indirect-object-identification circuits section (1.4.1) and a hands-on SAE section (1.3.3).",
      "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
      "year": 2026,
-     "url": "https://github.com/callummcdougall/ARENA_3.0",
-     "tag": "snippet"
+     "url": "https://github.com/ARENA-education/ARENA_materials",
+     "tag": "fetched"
     },
     {
-     "claim": "circuit-tracer ships hooks and transcoders for supported open-weights models.",
+     "claim": "circuit-tracer loads published transcoders (e.g. for Gemma 2 2B and Llama 3.2 1B) into a ReplacementModel and computes attribution graphs and feature interventions on them.",
      "title": "circuit-tracer (open-source attribution graphs; PyPI)",
      "year": 2025,
      "url": "https://pypi.org/project/circuit-tracer/",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "SAE training at lab scale reads activations over 40B tokens.",
      "title": "Scaling and evaluating sparse autoencoders (Gao et al., OpenAI)",
      "year": 2024,
      "url": "https://arxiv.org/abs/2406.04093",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can write a raw PyTorch forward hook that caches the residual stream at layer L for a batch, and a second hook that replaces one head's output with its value from another prompt, without a helper library.",
@@ -401,18 +401,18 @@
    "status_note": "Scores are disputed as evidence: random SAEs score nearly as well, and a 2026 audit reports structural shortcuts in the scoring data.",
    "in_the_world": [
     {
-     "claim": "EleutherAI's open pipeline explains and scores millions of SAE features; detection and fuzzing are cheap enough for small scorer models.",
+     "claim": "EleutherAI's open pipeline generates and scores LLM explanations for SAE features at scale; it introduces five scoring methods (including detection and fuzzing) that are cheaper than simulation-based scoring.",
      "title": "Automatically Interpreting Millions of Features in Large Language Models (Paulo et al., EleutherAI)",
      "year": 2024,
      "url": "https://arxiv.org/abs/2410.13928",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
-     "claim": "An audit of Neuronpedia/Delphi scoring data reports shortcuts that allow scoring without reading the explanation.",
-     "title": "Scoring Explanations Without Reading Them: Structural Shortcuts in Automated-Interpretability Evaluation Data",
+     "claim": "An audit of four public pipelines (Neuronpedia, delphi, OpenAI simulation) finds an explanation-free rule that counts marked tokens reaches balanced accuracy 0.969 on Neuronpedia's stored fuzzing runs, versus 0.838 for the stored LLM scorers.",
+     "title": "Scoring Explanations Without Reading Them: Structural Shortcuts in Automated-Interpretability Evaluation Data (Chen)",
      "year": 2026,
      "url": "https://arxiv.org/abs/2610.37676",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "Automated interpretability is one of SAEBench's metrics, hosted on Neuronpedia.",
@@ -430,9 +430,9 @@
      "url": "https://arxiv.org/abs/2410.13928"
     },
     {
-     "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
+     "title": "ARENA materials, chapter 1: Transformer Interpretability",
      "year": 2026,
-     "url": "https://github.com/callummcdougall/ARENA_3.0"
+     "url": "https://github.com/ARENA-education/ARENA_materials"
     }
    ]
   },
@@ -447,7 +447,7 @@
    "status_note": "Known failure modes: saturated attention and cancellation; integrated-gradient and relevance variants are still being compared.",
    "in_the_world": [
     {
-     "claim": "Edge weights are computed with backward Jacobians through a model with stop-gradients on MLP outputs, attention patterns and normalisation.",
+     "claim": "Edge weights are derivatives taken through the local replacement model, where transcoder features stand in for the MLPs and attention patterns and normalisation denominators are frozen (stop-gradients on the remaining non-linearities).",
      "title": "Circuit Tracing: Revealing Computational Graphs in Language Models (Anthropic)",
      "year": 2025,
      "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
@@ -458,14 +458,14 @@
      "title": "AtP*: An efficient and scalable method for localizing LLM behaviour to components (Kramar et al., GDM)",
      "year": 2024,
      "url": "https://arxiv.org/abs/2403.00745",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "Integrated-gradient edge attribution gives more faithful circuits than plain gradients on many tasks.",
      "title": "Have Faith in Faithfulness: Going Beyond Circuit Overlap When Finding Model Mechanisms (Hanna et al.)",
      "year": 2024,
      "url": "https://arxiv.org/abs/2403.17806",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can implement attribution patching for all heads of GPT-2 small in two forward passes and one backward pass, and plot it against true activation patching to show where the linear approximation fails.",
@@ -476,9 +476,9 @@
      "url": "https://arxiv.org/abs/2403.00745"
     },
     {
-     "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
+     "title": "ARENA materials, chapter 1: Transformer Interpretability",
      "year": 2026,
-     "url": "https://github.com/callummcdougall/ARENA_3.0"
+     "url": "https://github.com/ARENA-education/ARENA_materials"
     }
    ]
   },
@@ -504,14 +504,14 @@
      "title": "There Is More to Refusal in Large Language Models",
      "year": 2026,
      "url": "https://arxiv.org/abs/2602.02132",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "Argues practitioners should not rely on the hypothesis; a single steering vector steers four tasks at different coefficients.",
      "title": "Do Not Rely on the Linear Representation Hypothesis (John Hewitt)",
      "year": 2026,
      "url": "https://www.cs.columbia.edu/~johnhew/do-not-rely-linearity.html",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "Representation geometry (PCA, linear directions, vector arithmetic) is week 4 of the 2026 course.",
@@ -564,7 +564,7 @@
      "title": "Eliciting Latent Predictions from Transformers with the Tuned Lens (Belrose et al.)",
      "year": 2023,
      "url": "https://arxiv.org/abs/2303.08112",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can decompose the final logit difference of a small model into per-head and per-MLP direct contributions, and find an induction head in a 2-layer model from its QK and OV behaviour.",
@@ -575,9 +575,9 @@
      "url": "https://transformer-circuits.pub/2021/framework/index.html"
     },
     {
-     "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
+     "title": "ARENA materials, chapter 1: Transformer Interpretability",
      "year": 2026,
-     "url": "https://github.com/callummcdougall/ARENA_3.0"
+     "url": "https://github.com/ARENA-education/ARENA_materials"
     }
    ]
   },
@@ -606,11 +606,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "34M features extracted from a residual stream of a few thousand dimensions.",
+     "claim": "Anthropic fitted up to ~34M dictionary features to one middle-layer residual stream of Claude 3 Sonnet, motivated by the superposition hypothesis that networks use almost-orthogonal directions to represent more features than they have dimensions.",
      "title": "Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet (Anthropic)",
      "year": 2024,
      "url": "https://transformer-circuits.pub/2024/scaling-monosemanticity/",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can reproduce the toy model (n sparse features through m<n hidden dims with ReLU output), plot the feature geometry as sparsity rises, and explain why interference is tolerable only when features are sparse.",
@@ -621,9 +621,9 @@
      "url": "https://transformer-circuits.pub/2022/toy_model/index.html"
     },
     {
-     "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
+     "title": "ARENA materials, chapter 1: Transformer Interpretability",
      "year": 2026,
-     "url": "https://github.com/callummcdougall/ARENA_3.0"
+     "url": "https://github.com/ARENA-education/ARENA_materials"
     }
    ]
   },
@@ -649,7 +649,7 @@
      "title": "Gemma Scope 2 (Google DeepMind)",
      "year": 2025,
      "url": "https://deepmind.google/blog/gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can explain why an SAE on the residual stream cannot give input-independent feature-to-feature weights while a transcoder can, and compute replacement-model agreement with the base model on a batch of prompts.",
@@ -660,9 +660,9 @@
      "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html"
     },
     {
-     "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
+     "title": "ARENA materials, chapter 1: Transformer Interpretability",
      "year": 2026,
-     "url": "https://github.com/callummcdougall/ARENA_3.0"
+     "url": "https://github.com/ARENA-education/ARENA_materials"
     }
    ]
   },
@@ -681,7 +681,7 @@
      "title": "Scaling and evaluating sparse autoencoders (Gao et al., OpenAI)",
      "year": 2024,
      "url": "https://arxiv.org/abs/2406.04093",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "The CLT uses JumpReLU with a tanh sparsity penalty.",
@@ -727,7 +727,7 @@
      "title": "Towards Best Practices of Activation Patching in Language Models: Metrics and Methods (Zhang & Nanda, ICLR 2024)",
      "year": 2024,
      "url": "https://arxiv.org/abs/2309.16042",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can derive the gradient of softmax cross-entropy and explain why logit difference is a better patching metric than probability.",
@@ -798,21 +798,21 @@
      "title": "Causal Abstraction: A Theoretical Foundation for Mechanistic Interpretability (Geiger et al., JMLR 26)",
      "year": 2025,
      "url": "https://jmlr.org/papers/v26/23-0058.html",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
-     "claim": "The consensus review lists as an open problem that probes detect correlations rather than causal variables (search summary quoted in the iteration-2 research note; only the abstract was opened here).",
+     "claim": "The consensus review lists as an open problem that probes detect correlations rather than causal variables (sec. 2.2.3).",
      "title": "Open Problems in Mechanistic Interpretability (Sharkey et al.)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2501.16496",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
-     "claim": "Different corrupted prompts answer different causal questions; denoising and noising are not symmetric.",
+     "claim": "Denoising (patching clean into corrupted runs) tests which activations are sufficient to restore a behaviour; noising (corrupted into clean) tests which are necessary; the two answer different causal questions.",
      "title": "How to use and interpret activation patching (Heimersheim & Nanda)",
      "year": 2024,
      "url": "https://arxiv.org/abs/2404.15255",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can state, for a given patching experiment, the intervention, the counterfactual distribution and the estimated effect, and give an example where a variable is perfectly decodable but has zero causal effect on the output.",
@@ -903,7 +903,7 @@
      "title": "Sanity Checks for Sparse Autoencoders: Do SAEs Beat Random Baselines? (Korznikov et al.)",
      "year": 2026,
      "url": "https://arxiv.org/abs/2602.14111",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "Circuit tracing reports a Spearman correlation of 0.72 for feature-to-feature influence.",
@@ -937,7 +937,7 @@
      "title": "Are Sparse Autoencoders Useful? A Case Study in Sparse Probing (Kantamneni et al., ICML 2025)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2502.16681",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can fit ridge and L1-regularised logistic regression and explain how the penalty changes the coefficients.",
@@ -971,7 +971,7 @@
      "title": "AtP*: An efficient and scalable method for localizing LLM behaviour to components (Kramar et al., GDM)",
      "year": 2024,
      "url": "https://arxiv.org/abs/2403.00745",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can compute one head's attention pattern and output by hand for a 3-token example and say which part is QK and which OV.",
@@ -1045,11 +1045,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "Gemma Scope 2 trains dictionaries on every layer and sublayer output of Gemma 3.",
+     "claim": "Gemma Scope 2 trains SAEs and transcoders on every layer of the Gemma 3 models.",
      "title": "Gemma Scope 2 (Google DeepMind)",
      "year": 2025,
      "url": "https://deepmind.google/blog/gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can implement a decoder-only transformer forward pass from scratch and name the tensor at every hook point.",
@@ -1077,18 +1077,18 @@
    "status_note": "PyTorch has been the research default since about 2018.",
    "in_the_world": [
     {
-     "claim": "The open circuit-tracing and SAE tooling is PyTorch.",
+     "claim": "The open circuit-tracing tool (circuit-tracer) and SAE tooling (sae-lens, sae-bench) are PyTorch-based Python packages on PyPI.",
      "title": "circuit-tracer (open-source attribution graphs; PyPI)",
      "year": 2025,
      "url": "https://pypi.org/project/circuit-tracer/",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
-     "claim": "ARENA's interpretability chapter assumes PyTorch and einops fluency.",
-     "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
+     "claim": "ARENA's chapter 0 builds PyTorch fluency (training CNNs and ResNets) 'so the rest of the programme can proceed', including the interpretability chapter.",
+     "title": "ARENA curriculum (chapter 0: Fundamentals)",
      "year": 2026,
-     "url": "https://github.com/callummcdougall/ARENA_3.0",
-     "tag": "snippet"
+     "url": "https://www.arena.education/curriculum",
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can compute a vector-Jacobian product with torch.autograd.grad, use detach to block a gradient path, and register forward and backward hooks.",
@@ -1099,9 +1099,9 @@
      "url": "https://pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html"
     },
     {
-     "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
+     "title": "ARENA materials, chapter 1: Transformer Interpretability",
      "year": 2026,
-     "url": "https://github.com/callummcdougall/ARENA_3.0"
+     "url": "https://github.com/ARENA-education/ARENA_materials"
     }
    ]
   },
@@ -1120,14 +1120,14 @@
      "title": "Sanity Checks for Sparse Autoencoders: Do SAEs Beat Random Baselines? (Korznikov et al.)",
      "year": 2026,
      "url": "https://arxiv.org/abs/2602.14111",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
-     "claim": "Tens of millions of feature directions are fitted in a residual stream of a few thousand dimensions.",
+     "claim": "Scaling Monosemanticity fits ~34M feature directions to one residual stream and rests on the claim that high-dimensional spaces hold many more almost-orthogonal directions than dimensions.",
      "title": "Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet (Anthropic)",
      "year": 2024,
      "url": "https://transformer-circuits.pub/2024/scaling-monosemanticity/",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can sample 10,000 random unit vectors in d=4096, plot the distribution of pairwise cosines, and derive its standard deviation.",
@@ -1166,7 +1166,7 @@
      "title": "Scaling and evaluating sparse autoencoders (Gao et al., OpenAI)",
      "year": 2024,
      "url": "https://arxiv.org/abs/2406.04093",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can derive and implement backprop for a 2-layer MLP without autograd and check it against finite differences.",
@@ -1194,11 +1194,11 @@
    "status_note": "Standard undergraduate topic, settled for well over 10 years.",
    "in_the_world": [
     {
-     "claim": "circuit-tracer, SAELens and sae-bench are pip-installable Python packages.",
+     "claim": "circuit-tracer, SAELens (sae-lens) and sae-bench are pip-installable Python packages.",
      "title": "circuit-tracer (open-source attribution graphs; PyPI)",
      "year": 2025,
      "url": "https://pypi.org/project/circuit-tracer/",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can write and debug a 200-line Python script that loads data, transforms arrays and plots a result.",
@@ -1257,7 +1257,7 @@
      "title": "AtP*: An efficient and scalable method for localizing LLM behaviour to components (Kramar et al., GDM)",
      "year": 2024,
      "url": "https://arxiv.org/abs/2403.00745",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can write the first-order Taylor approximation of a loss around an activation and say when it fails.",
@@ -1289,7 +1289,7 @@
      "title": "Scaling and evaluating sparse autoencoders (Gao et al., OpenAI)",
      "year": 2024,
      "url": "https://arxiv.org/abs/2406.04093",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can compute cross-entropy and KL between two next-token distributions and state which is asymmetric.",
@@ -1383,7 +1383,7 @@
      "tag": "fetched"
     }
    ],
-   "competence_check": "You can explain geometrically why an L1 penalty yields exact zeros and an L2 penalty does not.",
+   "competence_check": "You can fit lasso and ridge regression to the same synthetic data with a few truly zero coefficients, plot the coefficient paths as the penalty grows, and show that only the L1 path sets coefficients exactly to zero.",
    "learn_from": [
     {
      "title": "Convex Optimization (Boyd & Vandenberghe), chapters 2-4 and 6",
@@ -1407,7 +1407,7 @@
      "title": "Scaling and evaluating sparse autoencoders (Gao et al., OpenAI)",
      "year": 2024,
      "url": "https://arxiv.org/abs/2406.04093",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can implement minibatch SGD for linear regression and show divergence when the learning rate is too high.",
@@ -1435,7 +1435,7 @@
    "status_note": "Standard undergraduate topic, settled for well over 10 years.",
    "in_the_world": [
     {
-     "claim": "A production misuse probe is judged by false-positive rate at a base rate where almost all traffic is benign.",
+     "claim": "Gemini's production probes are selected with a weighted error that counts false positives on benign over-triggering prompts 10x more than false negatives, because flagging benign users is the costly error at deployment scale.",
      "title": "Building Production-Ready Probes For Gemini (Kramar et al., Google DeepMind)",
      "year": 2026,
      "url": "https://arxiv.org/abs/2601.11516",
@@ -1466,7 +1466,7 @@
      "title": "Persona Vectors: Monitoring and Controlling Character Traits in Language Models (Chen et al., Anthropic)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2507.21509",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can compute the mean and variance of a sum of independent random variables.",
@@ -1589,10 +1589,10 @@
      "title": "Towards Best Practices of Activation Patching in Language Models: Metrics and Methods (Zhang & Nanda, ICLR 2024)",
      "year": 2024,
      "url": "https://arxiv.org/abs/2309.16042",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
-   "competence_check": "You can state the CLT and use it to approximate the distribution of a sample mean.",
+   "competence_check": "You can simulate means of n draws from a skewed distribution for n = 5, 30 and 300, compare each histogram to the CLT normal approximation, and use it to put a 95% interval on a probe's accuracy over 500 held-out examples.",
    "learn_from": [
     {
      "title": "Harvard Stat 110: Probability (Blitzstein)",

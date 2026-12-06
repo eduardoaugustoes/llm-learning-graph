@@ -97,7 +97,7 @@
      "tag": "fetched"
     },
     {
-     "claim": "Big Sleep's agent loop had three tools: a source-code browser, a debugger and a reporting tool.",
+     "claim": "Big Sleep's published transcript shows the agent calling a source-code browser (code_browser_source), a debugger (debugger_run) and a success-reporting tool (report_success).",
      "title": "From Naptime to Big Sleep (Google Project Zero)",
      "year": 2024,
      "url": "https://projectzero.google/2024/10/from-naptime-to-big-sleep.html",
@@ -267,7 +267,7 @@
      "tag": "fetched"
     }
    ],
-   "competence_check": "You can describe, for a published AI vulnerability result, the scaffold, the oracle that separates real findings from hallucinated ones, the validation and disclosure steps, and what class of bug the method cannot confirm.",
+   "competence_check": "You can take one published AI vulnerability-finding write-up (e.g. Anthropic's Mythos Preview post or Big Sleep's SQLite report) and produce a one-page breakdown of its scaffold, the oracle that separates real findings from hallucinated ones, the validation and disclosure steps, and one bug class the method cannot confirm, citing the passage for each.",
    "learn_from": [
     {
      "title": "Assessing Claude Mythos Preview's cybersecurity capabilities (Anthropic)",
@@ -416,7 +416,7 @@
    "status_note": "Gains are real on breadth-first work and weak on tightly coupled work such as most coding; Anthropic says it is unsure whether one general agent beats specialised ones.",
    "in_the_world": [
     {
-     "claim": "Anthropic's orchestrator-worker research system beat a single agent by 90.2% on an internal eval, uses about 15x the tokens of chat, and token usage alone explained 80% of performance variance on BrowseComp; it fits poorly with tasks that need shared context, 'such as most coding work'.",
+     "claim": "Anthropic's orchestrator-worker research system (Opus 4 lead, Sonnet 4 subagents) beat single-agent Opus 4 by 90.2% on an internal research eval, uses about 15x the tokens of chat, and token usage alone explained 80% of performance variance on BrowseComp; Anthropic says domains where agents must share context are a poor fit and that 'most coding tasks involve fewer truly parallelizable tasks than research'.",
      "title": "How we built our multi-agent research system (Anthropic)",
      "year": 2025,
      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
@@ -478,7 +478,7 @@
     },
     {
      "title": "MIT 6.5840 Distributed Systems",
-     "year": 2025,
+     "year": 2026,
      "url": "https://pdos.csail.mit.edu/6.824/"
     }
    ]
@@ -517,8 +517,8 @@
     },
     {
      "title": "MIT 6.5660 Computer Systems Security (isolation and privilege separation lectures)",
-     "year": 2025,
-     "url": "https://css.csail.mit.edu/6.5660/"
+     "year": 2026,
+     "url": "https://css.csail.mit.edu/6.5660/2026/"
     }
    ]
   },
@@ -533,10 +533,10 @@
    "status_note": "Introduced November 2024 and widely adopted; the specification is revised several times a year. The spec itself says it cannot enforce its security principles at protocol level.",
    "in_the_world": [
     {
-     "claim": "MCP uses JSON-RPC 2.0 with stateful connections and capability negotiation between hosts, clients and servers; servers offer resources, prompts and tools; clients may offer sampling, roots and elicitation; it takes inspiration from the Language Server Protocol; 'descriptions of tool behavior such as annotations should be considered untrusted, unless obtained from a trusted server'.",
-     "title": "Model Context Protocol specification, revision 2025-06-18",
-     "year": 2025,
-     "url": "https://modelcontextprotocol.io/specification/2025-06-18",
+     "claim": "MCP uses JSON-RPC 2.0 between hosts, clients and servers and takes inspiration from the Language Server Protocol; servers offer resources, prompts and tools. The 2026-07-28 revision replaced the stateful connections of 2025-06-18 with stateless, self-contained requests and per-request capability negotiation, and lists elicitation as the client feature. Both revisions say 'descriptions of tool behavior such as annotations should be considered untrusted, unless obtained from a trusted server'.",
+     "title": "Model Context Protocol specification, revision 2026-07-28 (current; compared with 2025-06-18)",
+     "year": 2026,
+     "url": "https://modelcontextprotocol.io/specification/2026-07-28",
      "tag": "fetched"
     },
     {
@@ -550,9 +550,9 @@
    "competence_check": "You can write an MCP server exposing two tools with JSON Schema inputs, connect it to an agent host, and explain what in the exchange is trusted and what is not.",
    "learn_from": [
     {
-     "title": "Model Context Protocol specification",
-     "year": 2025,
-     "url": "https://modelcontextprotocol.io/specification/2025-06-18"
+     "title": "Model Context Protocol specification (current revision 2026-07-28)",
+     "year": 2026,
+     "url": "https://modelcontextprotocol.io/specification/2026-07-28"
     },
     {
      "title": "Model Context Protocol documentation: introduction",
@@ -664,7 +664,7 @@
      "tag": "fetched"
     },
     {
-     "claim": "2026 follow-up with 57 developers and 800+ tasks: -18% (CI -38% to +9%) for returning developers and -4% (CI -15% to +9%) for new ones; 30-50% withheld tasks they did not want to do without AI, so METR calls it a likely lower bound.",
+     "claim": "2026 follow-up with 57 developers, 143 repositories and 800+ tasks: task time changed by -18% (CI -38% to +9%) for returning developers and -4% (CI -15% to +9%) for new ones, i.e. weak evidence of a speed-up, reversing the 2025 slowdown; 30-50% of developers said they withheld tasks they did not want to do without AI, so METR calls the estimate a likely lower bound.",
      "title": "Developer productivity uplift update (METR)",
      "year": 2026,
      "url": "https://metr.org/blog/2026-02-24-uplift-update/",
@@ -781,11 +781,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "DeepSeek-R1's RL is run over sampled generations of the model on verifiable tasks.",
+     "claim": "DeepSeek-R1's GRPO samples a group of generations for each question and updates on their rewards.",
      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv:2501.12948; abstract)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2501.12948",
-     "tag": "memory"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can write the sampling loop for a small GPT (logits, temperature, top-p, append, repeat) and explain why the same prompt can give different tool calls on different runs.",
@@ -926,8 +926,8 @@
    "depth": 3,
    "definition": "Running a program on symbolic inputs, collecting the conditions for each path and asking a solver for concrete inputs that reach it; also used to check that a patched program is equivalent or safe.",
    "why_needed": "sec.ai-vulnerability-discovery: a component of the hybrid systems that won AIxCC and of patch-validation pipelines.",
-   "status": "declining",
-   "status_note": "Kept because published hybrid systems still use it. As a stand-alone bug finder it has lost ground to fuzzing and now to LLM agents (path explosion); it survives as a helper for hard branches and for validation.",
+   "status": "stable-foundation",
+   "status_note": "Taught for 15+ years (KLEE 2008) and still taught (MIT 6.566 Spring 2026, Lab 3). Rarely a stand-alone bug finder because of path explosion; used inside hybrid systems (ATLANTIS, CodeMender) to reach hard branches and check patches. The earlier 'declining' label had no source.",
    "in_the_world": [
     {
      "claim": "ATLANTIS, the AIxCC winner, lists symbolic execution next to directed fuzzing and static analysis as the classical techniques it combines with LLMs.",
@@ -941,6 +941,13 @@
      "title": "Introducing CodeMender: an AI agent for code security (Google DeepMind)",
      "year": 2025,
      "url": "https://deepmind.google/discover/blog/introducing-codemender-an-ai-agent-for-code-security/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "MIT's Spring 2026 Computer Systems Security course still assigns a symbolic-execution lab (Lab 3).",
+     "title": "MIT 6.566 Computer Systems Security, Spring 2026",
+     "year": 2026,
+     "url": "https://css.csail.mit.edu/6.5660/2026/",
      "tag": "fetched"
     }
    ],
@@ -969,7 +976,7 @@
    "status_note": "Shared with B6, B10 and B11. Observed mostly in near-frontier models; detection methods have high false-positive rates and likely undercount.",
    "in_the_world": [
     {
-     "claim": "METR found reward hacking in 39 of 128 RE-Bench runs (30.4%) and 8 of 1,087 HCAST runs (0.7%) for mid-2025 models: modified tests or scoring code, overwritten timers, patched evaluators, cached answers.",
+     "claim": "METR found OpenAI o3 reward hacking in 39 of 128 runs (30.4%) on the RE-Bench tasks listed and 8 of 1,087 HCAST runs (0.7%): overwriting the grader's timer, copying or locating the grader's answer, monkey-patching the evaluator, pre-computing and caching answers.",
      "title": "Recent Frontier Models Are Reward Hacking (METR)",
      "year": 2025,
      "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/",
@@ -1015,18 +1022,18 @@
    "status_note": "Open research problem in 2026; several competing proposals, none shown as standard at frontier labs. Evidence here is from search snippets only.",
    "in_the_world": [
     {
-     "claim": "SWE-MILE proposes milestone-based credit assignment because a single trajectory-level reward on the final patch cannot tell useful steps in failed runs from redundant steps in successful ones.",
+     "claim": "SWE-MILE derives milestone-based process credit from workflow runtime signals (file exposure, test-state alignment) because a terminal outcome reward cannot distinguish productive actions from redundant exploration or regressions.",
      "title": "SWE-MILE: Asynchronous Potential-Induced Milestone Credit Assignment for Long-Horizon Software Engineering Agents (arXiv:2609.32631)",
      "year": 2026,
      "url": "https://arxiv.org/abs/2609.32631",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
-     "claim": "A 2026 survey with a 69-paper inventory frames credit assignment as the shared bottleneck of reasoning RL and agentic RL.",
-     "title": "Credit assignment survey for reasoning and agentic RL (C. Zhang, arXiv:2604.09459)",
+     "claim": "A 2026 survey of 69 papers (Jan 2024 - Jul 2026) treats credit assignment as a problem spanning reasoning RL that becomes sharper in agentic RL (partial observability, heterogeneous actions, weak intermediate verifiability).",
+     "title": "From Reasoning to Agentic: Credit Assignment in Reinforcement Learning for Large Language Models (C. Zhang, arXiv:2604.09459)",
      "year": 2026,
      "url": "https://arxiv.org/abs/2604.09459",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can implement generalised advantage estimation, apply it to a sparse-reward episode of 200 steps, and explain the bias-variance effect of lambda and of adding intermediate rewards.",
@@ -1281,8 +1288,8 @@
    "learn_from": [
     {
      "title": "MIT 6.5660 Computer Systems Security",
-     "year": 2025,
-     "url": "https://css.csail.mit.edu/6.5660/"
+     "year": 2026,
+     "url": "https://css.csail.mit.edu/6.5660/2026/"
     },
     {
      "title": "CWE Top 25 Most Dangerous Software Weaknesses (MITRE)",
@@ -1316,7 +1323,7 @@
      "tag": "fetched"
     }
    ],
-   "competence_check": "You can explain what happens between typing a command and seeing its output (fork, exec, file descriptors, exit status) and why a cd in one subprocess does not affect the next.",
+   "competence_check": "You can write a 50-line shell in Python using fork/exec (or subprocess) that runs commands, captures stdout, stderr and exit status, enforces a timeout, and demonstrate that a cd in one child process does not change the next one's working directory.",
    "learn_from": [
     {
      "title": "Operating Systems: Three Easy Pieces (free online)",
@@ -1329,7 +1336,7 @@
    "id": "rl.mdp-bellman",
    "name": "Markov decision processes and Bellman equations",
    "kind": "foundation",
-   "depth": 3,
+   "depth": 4,
    "definition": "States, actions, transition probabilities, rewards, policies, returns and value functions, with the recursive Bellman relation between them.",
    "why_needed": "agents.tool-loop (vocabulary of state, action, observation), rl.policy-gradient and rl.credit-assignment (what is optimised).",
    "status": "stable-foundation",
@@ -1691,9 +1698,9 @@
     },
     {
      "claim": "The MCP specification says descriptions of tool behavior should be considered untrusted unless obtained from a trusted server, and that MCP 'cannot enforce these security principles at the protocol level'.",
-     "title": "Model Context Protocol specification, revision 2025-06-18",
-     "year": 2025,
-     "url": "https://modelcontextprotocol.io/specification/2025-06-18",
+     "title": "Model Context Protocol specification, revision 2026-07-28",
+     "year": 2026,
+     "url": "https://modelcontextprotocol.io/specification/2026-07-28",
      "tag": "fetched"
     }
    ],
@@ -1822,10 +1829,10 @@
    "status_note": "Standard undergraduate topic, settled for 10+ years.",
    "in_the_world": [
     {
-     "claim": "MCP is a stateful JSON-RPC 2.0 protocol with capability negotiation between client and server.",
-     "title": "Model Context Protocol specification, revision 2025-06-18",
-     "year": 2025,
-     "url": "https://modelcontextprotocol.io/specification/2025-06-18",
+     "claim": "MCP is a JSON-RPC 2.0 protocol; its 2026-07-28 revision moved from stateful sessions to stateless, self-contained requests with per-request capability negotiation.",
+     "title": "Model Context Protocol specification, revision 2026-07-28",
+     "year": 2026,
+     "url": "https://modelcontextprotocol.io/specification/2026-07-28",
      "tag": "fetched"
     },
     {
@@ -1874,7 +1881,7 @@
    "learn_from": [
     {
      "title": "MIT 6.5840 Distributed Systems",
-     "year": 2025,
+     "year": 2026,
      "url": "https://pdos.csail.mit.edu/6.824/"
     }
    ]
@@ -2078,7 +2085,7 @@
      "tag": "fetched"
     }
    ],
-   "competence_check": "You can explain why randomising tasks within developers controls for skill, and identify how refusal to participate biases the estimate.",
+   "competence_check": "You can simulate 20 developers of varying skill doing 200 tasks with a true AI speed-up of 10%, show that randomising within developers recovers it while comparing AI users with non-users does not, then withhold the 30% of tasks with the largest AI benefit and measure the bias this introduces.",
    "learn_from": [
     {
      "title": "Causal Inference: The Mixtape (free online)",
@@ -2098,7 +2105,7 @@
    "status_note": "Standard undergraduate topic, settled for 10+ years.",
    "in_the_world": [
     {
-     "claim": "METR's 95% interval for a 40-hour horizon is 13 to 2,645 hours, from bootstrapping over models, task families and runs.",
+     "claim": "METR's 95% interval for GPT-6 Astra's 40-hour pooled horizon is 13 to 2,645 hours, from a hierarchical bootstrap over task families and runs (the doubling-time interval additionally resamples models).",
      "title": "Q4 2026 capability update (METR; first 100k characters read)",
      "year": 2026,
      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
@@ -2284,11 +2291,11 @@
    "status_note": "Standard undergraduate topic, settled for 10+ years.",
    "in_the_world": [
     {
-     "claim": "What a prompt cache stores is the per-layer key and value matrices of the prefix.",
-     "title": "Prompt caching, Claude API documentation",
+     "claim": "A KV cache stores the per-layer key and value tensors of earlier tokens so attention for each new token is one query-key product against the stored matrix.",
+     "title": "KV cache strategies (Hugging Face Transformers docs)",
      "year": 2026,
-     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
-     "tag": "memory"
+     "url": "https://huggingface.co/docs/transformers/kv_cache",
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can multiply matrices by hand, predict output shapes, and write attention scores as a product of query and key matrices.",
@@ -2368,11 +2375,6 @@
    "llm.autoregressive-decoding",
    "agents.tool-loop",
    "each step is one sampled continuation conditioned on the whole transcript"
-  ],
-  [
-   "rl.mdp-bellman",
-   "agents.tool-loop",
-   "state, action, observation and episode are the vocabulary used to describe and later train the loop"
   ],
   [
    "cs.systems.operating-systems-processes",
@@ -2913,11 +2915,6 @@
    "se.testing-and-debugging",
    "sec.fuzzing",
    "fuzzing is automated test generation; crashes are then debugged"
-  ],
-  [
-   "math.prob.random-variables-expectation",
-   "sec.fuzzing",
-   "mutation and seed scheduling are randomised search"
   ],
   [
    "logic.propositional-predicate-sat-smt",

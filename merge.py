@@ -90,7 +90,7 @@ for x in nodes:
     if x not in depth: problems.append(f"{x}: does not reach ROOT")
 leaves = [x for x in nodes if x != "ROOT" and not parents[x]]
 for x in leaves:
-    if not (x.startswith("B") and x[1:].isdigit()) and nodes[x].get("kind") != "foundation":
+    if not (x.startswith("B") and x[1:].isdigit()) and nodes[x].get("kind") not in ("foundation", "elementary"):
         problems.append(f"{x}: leaf but kind={nodes[x].get('kind')}")
 for x, n in nodes.items():
     if x == "ROOT" or x.startswith("B"): continue
