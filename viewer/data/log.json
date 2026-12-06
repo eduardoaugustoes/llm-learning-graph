@@ -30,5 +30,9 @@
  {
   "t": 1796523207066,
   "text": "B7 systems researched: 55 nodes, 112 edges, 21 foundations; hubs are resource accounting, the roofline model and the KV cache. Corrected several figures from the earlier note (e.g. Hopper FP8 accumulation ~14 bits)."
+ },
+ {
+  "t": 1796523214375,
+  "text": "B3 optimisation researched: 40 nodes, 91 edges; the default optimiser moved to Muon for hidden matrices at several labs, making SVD and matrix norms hard prerequisites; Muon's gain is contested."
  }
 ]
