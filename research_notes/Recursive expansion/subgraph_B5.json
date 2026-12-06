@@ -1,0 +1,2116 @@
+{
+ "branch": "B5",
+ "nodes": [
+  {
+   "id": "B5",
+   "name": "Scaling science",
+   "kind": "topic",
+   "depth": 1,
+   "definition": "Fitted empirical laws linking loss (and, less securely, capability) to parameters, data, compute and other design variables, used to plan training runs before the compute is spent.",
+   "why_needed": "Level-1 branch of ROOT: explains how labs choose model size, token budget, data mix, hyperparameters, sparsity and RL budget for a frontier run.",
+   "status": "current",
+   "status_note": "Durable content: power-law form, compute-optimal allocation, small-sweep extrapolation as method. Fitted constants are contested. Whether this is a peer branch or a method across B2-B6 is an open decision in graph.json.",
+   "in_the_world": [
+    {
+     "claim": "Meta fitted scaling laws on small compute-optimal runs and extrapolated to a 3.8e25 FLOP budget; the paper says the flagship is approximately compute-optimal for that budget (the branch note records the suggestion as 402B parameters on 16.55T tokens; shipped 405B on 15.6T).",
+     "title": "The Llama 3 Herd of Models (Meta), section 3.2.1 Scaling Laws",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "A study of over 400,000 GPU-hours fits sigmoidal compute-performance curves for RL on LLMs and validates the prediction on one run scaled to 100,000 GPU-hours.",
+     "title": "The Art of Scaling Reinforcement Learning Compute for LLMs (Khatri, Madaan et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2510.13786",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can take a table of (parameters, tokens, final loss) from small runs, fit a law, state the compute-optimal model size for a 100x larger budget with an uncertainty range, and list which training-setup choices would change that answer.",
+   "learn_from": [
+    {
+     "title": "Stanford CS336: Language Modeling from Scratch (scaling-laws lectures and scaling assignment)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu"
+    },
+    {
+     "title": "(Mis)Fitting: A Survey of Scaling Laws",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.18969"
+    }
+   ]
+  },
+  {
+   "id": "scaling.compute-optimal-allocation",
+   "name": "Compute-optimal allocation between model size and training tokens",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "For a fixed training compute C, the choice of parameter count N and token count D that minimises predicted loss; found from IsoFLOP minima or by minimising a fitted L(N,D) under C≈6ND. Includes deliberate departures: over-training small models and inference-aware allocation.",
+   "why_needed": "B5 needs it because it is the decision scaling laws exist to make: the size and token budget of a run.",
+   "status": "current",
+   "status_note": "The proportional-scaling prescription (N and D grow roughly equally with C) has held up; the exact tokens-per-parameter ratio is a fitted, dataset-dependent quantity, and labs depart from it on purpose for inference cost.",
+   "in_the_world": [
+    {
+     "claim": "Scaling laws built from IsoFLOP curves starting at 6e18 FLOPs set the flagship size for a 3.8e25 FLOP budget; the smaller models are trained 'for much longer than is compute-optimal' because they then beat compute-optimal models at the same inference budget.",
+     "title": "The Llama 3 Herd of Models (Meta), section 3.2.1 Scaling Laws",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Adds expected inference demand to the objective: with around 1B requests the best model is smaller and trained longer than Chinchilla-optimal.",
+     "title": "Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws (Sardana et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2401.00448",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Perturbation analysis of the Chinchilla parameters concludes the compute-optimal tokens-per-parameter prescription is robust to sizable errors.",
+     "title": "Evaluating the Robustness of Chinchilla Compute-Optimal Scaling (Schaeffer et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2509.23963",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive N_opt(C) and D_opt(C) from L = E + A/N^alpha + B/D^beta under C = 6ND, show that the exponents are beta/(alpha+beta) and alpha/(alpha+beta), and explain why a lab would still train a smaller model for longer.",
+   "learn_from": [
+    {
+     "title": "Training Compute-Optimal Large Language Models (Hoffmann et al.), sections 3-4",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.15556"
+    },
+    {
+     "title": "Stanford CS336: Language Modeling from Scratch (scaling-laws lectures and scaling assignment)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu"
+    }
+   ]
+  },
+  {
+   "id": "scaling.data-mixture-and-constrained-laws",
+   "name": "Scaling laws for data mixtures and limited data",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Laws predicting loss as a function of domain weights as well as N and D, and laws for repeated data (epochs) when unique tokens run out.",
+   "why_needed": "B5 needs it because labs rank data as the first lever and choose the mix by scaling-law experiments, and because high-quality text is finite.",
+   "status": "current",
+   "status_note": "Open issue: mixtures optimised on small models do not always transfer to large ones (2026 capacity-aware follow-up, seen as a search result only).",
+   "in_the_world": [
+    {
+     "claim": "'Scaling laws for data mix': Meta runs scaling-law experiments to choose the pretraining data mix, and notes that this is too costly to repeat for every small dataset.",
+     "title": "The Llama 3 Herd of Models (Meta), section 3.2.1 Scaling Laws",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Fits laws for loss as a function of N, D and domain weights, then solves for the best weights under a budget.",
+     "title": "Scaling Laws for Optimal Data Mixtures (Shukor et al., NeurIPS 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.09404",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Up to about 4 epochs of repeated data costs almost nothing in loss versus unique data; beyond that returns decay, and a data-constrained law favours smaller models trained for more epochs.",
+     "title": "Scaling Data-Constrained Language Models (Muennighoff et al., NeurIPS 2023; JMLR 2025)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2305.16264",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can fit a mixing law from small runs at five mixture ratios of two domains, predict the per-domain validation losses at an unseen ratio, and choose the ratio that minimises a stated weighted target.",
+   "learn_from": [
+    {
+     "title": "Scaling Laws for Optimal Data Mixtures",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.09404"
+    },
+    {
+     "title": "Scaling Data-Constrained Language Models",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2305.16264"
+    }
+   ]
+  },
+  {
+   "id": "scaling.hyperparameter-laws",
+   "name": "Scaling laws for hyperparameters (learning rate, batch size)",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Fitted power laws giving the optimal learning rate and batch size as functions of model size N and data size D, so that large runs need no grid search.",
+   "why_needed": "B5 needs it because a loss law is only valid if each run is near its best hyperparameters, and because labs use these laws directly to configure runs.",
+   "status": "current",
+   "status_note": "Active since 2024; fitted coefficients differ between papers and depend on optimiser, schedule and architecture.",
+   "in_the_world": [
+    {
+     "claim": "Qwen3 develops scaling laws across its three pretraining stages to predict the learning-rate schedule and batch size for each model. (via the branch research note, where the page was fetched)",
+     "title": "Qwen3 Technical Report",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2505.09388v1",
+     "tag": "snippet"
+    },
+    {
+     "claim": "120 LLMs trained from scratch: optimal learning rate follows a power law in N and D, optimal batch size depends mainly on D; the law transfers to a 6.5B MoE model.",
+     "title": "Predictable Scale: Part I, Step Law - Optimal Hyperparameter Scaling Law in LLM Pre-training (Li et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.04715",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Derives scaling laws for optimal learning rate and batch size as a by-product, and finds tuning AdamW beta2 matters at small batch sizes.",
+     "title": "Resolving Discrepancies in Compute-Optimal Scaling of Language Models (Porian et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2406.19146",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can sweep learning rate and batch size on three model sizes, fit lr_opt and bs_opt as power laws, predict the values for a 10x larger model, and check the prediction with one confirming run.",
+   "learn_from": [
+    {
+     "title": "Predictable Scale: Part I, Step Law",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.04715"
+    },
+    {
+     "title": "Resolving Discrepancies in Compute-Optimal Scaling of Language Models, section on hyperparameter scaling",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2406.19146"
+    }
+   ]
+  },
+  {
+   "id": "scaling.rl-compute-scaling",
+   "name": "Compute scaling of RL post-training",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Predictive compute-performance curves for RL on LLMs: pass rate versus GPU-hours follows a saturating sigmoid, with recipes differing in asymptote and in compute efficiency.",
+   "why_needed": "B5 needs it because the 2024-2026 capability jump came from RL on checkable tasks; planning that spend needs a law, and the pretraining power law does not apply (bounded metric, non-stationary data).",
+   "status": "current",
+   "status_note": "One large study (ScaleRL, 2025; listed in the branch note as ICLR 2026 oral). Generality across domains and model sizes is not yet independently established.",
+   "in_the_world": [
+    {
+     "claim": "Fits sigmoidal compute-performance curves; recipes differ in asymptotic performance while most implementation details only change compute efficiency; stable recipes extrapolate from small runs, checked on a 100,000 GPU-hour run.",
+     "title": "The Art of Scaling Reinforcement Learning Compute for LLMs (Khatri, Madaan et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2510.13786",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fit a three-parameter sigmoid (asymptote, midpoint, slope) in log-compute to the early part of an RL run's pass-rate curve and say whether a proposed recipe change moved the asymptote or only the efficiency.",
+   "learn_from": [
+    {
+     "title": "The Art of Scaling Reinforcement Learning Compute for LLMs",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2510.13786"
+    },
+    {
+     "title": "DeepSeek-R1 (the documented RL recipe whose compute is being scaled)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12948"
+    }
+   ]
+  },
+  {
+   "id": "scaling.sparsity-moe-laws",
+   "name": "Scaling laws for sparsity and mixture-of-experts",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Laws that add sparsity (inactive experts / total experts) as a variable, separating total parameters from FLOPs per token, and give the optimal sparsity for a budget.",
+   "why_needed": "B5 needs it because frontier open-weight models are MoE (hundreds of billions to 1T total, tens of billions active); dense N-D laws cannot size them.",
+   "status": "current",
+   "status_note": "Results are recent (2025) and mostly from single labs; no independent replication found.",
+   "in_the_world": [
+    {
+     "claim": "Kimi K2 (1.04T total, about 32B active, 384 experts with 8 active) reports that in its scaling-law experiments increasing sparsity consistently lowered training and validation loss. (via the branch research note, where the page was fetched)",
+     "title": "Kimi K2: Open Agentic Intelligence (Moonshot AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2507.20534v2",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Finds an optimal sparsity under parameter or compute constraints; optimal sparsity rises with model size toward 1, and parameters matter more than FLOPs per example in pretraining.",
+     "title": "Parameters vs FLOPs: Scaling Laws for Optimal Sparsity for Mixture-of-Experts Language Models (Abnar et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12370",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can state total and active parameters and FLOPs per token for an MoE configuration, and explain from a fitted law why raising the expert count at fixed active parameters lowers loss at nearly constant training FLOPs.",
+   "learn_from": [
+    {
+     "title": "Parameters vs FLOPs: Scaling Laws for Optimal Sparsity for MoE Language Models",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12370"
+    },
+    {
+     "title": "Kimi K2: Open Agentic Intelligence, architecture section",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.20534"
+    }
+   ]
+  },
+  {
+   "id": "scaling.validity-and-replication",
+   "name": "Validity, replication and reporting of scaling laws",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "What a fitted scaling law does and does not establish: sensitivity to functional form, parameter counting, warmup and tuning, fitting procedure; the replication record; the reporting checklist.",
+   "why_needed": "B5 needs it because every numerical claim in the branch (exponents, 20 tokens per parameter) is conditional on these choices.",
+   "status": "contested",
+   "status_note": "Disputed: the Chinchilla parametric fit (Epoch could not reproduce it; its own refit agrees with methods 1-2); whether the prescription is nevertheless robust (Schaeffer et al. say yes); and how far any published law generalises, given 51 surveyed papers mostly under-report their setup.",
+   "in_the_world": [
+    {
+     "claim": "Refitting Chinchilla's parametric method on data extracted from the plots: the published estimates conflict with the paper's other two methods, fit the data poorly, and have implausibly narrow confidence intervals.",
+     "title": "Chinchilla Scaling: A replication attempt (Besiroglu et al., Epoch AI)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2404.10102",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Reproduces the Kaplan law and attributes the gap to Chinchilla to last-layer compute cost, warmup duration and scale-dependent optimiser tuning; with these corrected the results match Chinchilla, and careful learning-rate decay turns out not to be essential.",
+     "title": "Resolving Discrepancies in Compute-Optimal Scaling of Language Models (Porian et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2406.19146",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Of 51 papers, 45 quantify a law; only 19 of 42 checked released analysis code; over half do not describe the fit's optimisation; the paper proposes a four-part checklist (hypothesis, training setup, data collection, fitting algorithm).",
+     "title": "(Mis)Fitting: A Survey of Scaling Laws (Li, Kudugunta, Zettlemoyer)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2502.18969v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can read a scaling-law paper, fill in the (Mis)Fitting checklist for it, and name which missing item would most change its conclusion and in which direction.",
+   "learn_from": [
+    {
+     "title": "(Mis)Fitting: A Survey of Scaling Laws",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.18969"
+    },
+    {
+     "title": "Chinchilla Scaling: A replication attempt (Besiroglu et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2404.10102"
+    }
+   ]
+  },
+  {
+   "id": "arch.mixture-of-experts",
+   "name": "Mixture-of-experts layers",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "MLP sublayer replaced by many expert MLPs with a router that activates the top-k per token, so total parameters far exceed active parameters.",
+   "why_needed": "scaling.sparsity-moe-laws needs it: sparsity is the ratio the router creates.",
+   "status": "current",
+   "status_note": "Owned by B2.",
+   "in_the_world": [
+    {
+     "claim": "1.04T total parameters with about 32B active: 384 experts, 8 active, 1 shared. (via the branch research note, where the page was fetched)",
+     "title": "Kimi K2: Open Agentic Intelligence (Moonshot AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2507.20534v2",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can compute total parameters, active parameters and sparsity for a given expert count and top-k, and say which of the three drives memory, training FLOPs and loss.",
+   "learn_from": [
+    {
+     "title": "DeepSeek-V3 Technical Report, architecture section",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2412.19437"
+    },
+    {
+     "title": "Parameters vs FLOPs (background section)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12370"
+    }
+   ]
+  },
+  {
+   "id": "data.pretraining-mixtures",
+   "name": "Pretraining data mixtures",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "The proportions in which domains (web, code, maths, multilingual, synthetic) are sampled during pretraining.",
+   "why_needed": "scaling.data-mixture-and-constrained-laws needs it: the domain weights are the law's inputs.",
+   "status": "current",
+   "status_note": "Owned by B4.",
+   "in_the_world": [
+    {
+     "claim": "Meta selects the pretraining data mix with scaling-law experiments, using the same method as for model size.",
+     "title": "The Llama 3 Herd of Models (Meta), section 3.2.1 Scaling Laws",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can build a sampler that mixes three corpora at given weights by tokens and measure per-domain validation loss as the weights change.",
+   "learn_from": [
+    {
+     "title": "The Llama 3 Herd of Models, pretraining data section",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783"
+    },
+    {
+     "title": "Data Mixing Laws",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2403.16952"
+    }
+   ]
+  },
+  {
+   "id": "eval.benchmark-score-statistics",
+   "name": "Benchmark scores as statistical estimates",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Treating accuracy or pass rate as a sample mean over items with a standard error, bounded in [0,1], with variance from item sampling and from run-to-run randomness.",
+   "why_needed": "scaling.loss-to-capability and scaling.rl-compute-scaling regress or fit curves to these scores; ignoring their noise and ceiling gives false laws.",
+   "status": "current",
+   "status_note": "Owned by B10 (evaluation); kept here only as the interface.",
+   "in_the_world": [
+    {
+     "claim": "The fitted quantity is a pass rate on held-out problems, modelled with a ceiling (asymptote) rather than an unbounded power law.",
+     "title": "The Art of Scaling Reinforcement Learning Compute for LLMs (Khatri, Madaan et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2510.13786",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-R1 reports AIME 2024 pass@1 rising from 15.6% to 71.0% during RL, a curve of exactly this kind. (via the branch research note, where the page was fetched)",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12948",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can attach a standard error to a pass rate on n items, decide whether two points on a scaling curve differ beyond noise, and explain why accuracy near 0 or 1 cannot follow a power law.",
+   "learn_from": [
+    {
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (Miller, Anthropic)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.hypothesis-testing-ci",
+   "name": "Confidence intervals and hypothesis tests",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Quantifying how far an estimate could be from the truth given sampling noise; standard errors, intervals, tests.",
+   "why_needed": "Needed to judge whether two fitted exponents or two benchmark points really differ; central to the Chinchilla replication dispute.",
+   "status": "stable-foundation",
+   "status_note": "Neyman and Pearson, 1930s.",
+   "in_the_world": [
+    {
+     "claim": "A core finding is that the published confidence intervals on the Chinchilla parameters are implausibly narrow.",
+     "title": "Chinchilla Scaling: A replication attempt (Besiroglu et al., Epoch AI)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2404.10102",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute a 95% interval for a mean and for a pass rate, and state what the interval does and does not claim.",
+   "learn_from": [
+    {
+     "title": "An Introduction to Statistical Learning, with Applications in Python (James et al.)",
+     "year": 2023,
+     "url": "https://www.statlearning.com"
+    },
+    {
+     "title": "Introduction to Probability, 2nd ed. (Blitzstein and Hwang) / Harvard Stat 110",
+     "year": 2019,
+     "url": "https://projects.iq.harvard.edu/stat110"
+    }
+   ]
+  },
+  {
+   "id": "opt.adamw",
+   "name": "Adam and AdamW",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Adaptive optimiser using running first and second gradient moments (beta1, beta2) with decoupled weight decay.",
+   "why_needed": "scaling.hyperparameter-laws and scaling.isoflop-sweep-design need it: its learning rate, betas and batch size are what must be tuned per run and what the laws predict.",
+   "status": "current",
+   "status_note": "Owned by B3. Still the default; Muon is the 2025 challenger (Kimi K2), and hyperparameter laws fitted for AdamW need not carry over.",
+   "in_the_world": [
+    {
+     "claim": "Tuning AdamW's beta2 matters at small batch sizes, and scale-dependent optimiser tuning is one of three causes of the Kaplan-Chinchilla gap.",
+     "title": "Resolving Discrepancies in Compute-Optimal Scaling of Language Models (Porian et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2406.19146",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement AdamW from the update equations and show on a small model how the best learning rate moves when batch size or model width changes.",
+   "learn_from": [
+    {
+     "title": "Decoupled Weight Decay Regularization (Loshchilov and Hutter)",
+     "year": 2019,
+     "url": "https://arxiv.org/abs/1711.05101"
+    },
+    {
+     "title": "Dive into Deep Learning (Zhang et al.), current online edition",
+     "year": 2023,
+     "url": "https://d2l.ai"
+    }
+   ]
+  },
+  {
+   "id": "opt.lr-schedules-warmup",
+   "name": "Learning-rate schedules and warmup",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Time-varying learning rate: linear warmup from near zero, then cosine or linear decay to the end of the run.",
+   "why_needed": "scaling.validity-and-replication and scaling.hyperparameter-laws need it: a fixed warmup length is a large fraction of a short run, which biases small-budget points.",
+   "status": "current",
+   "status_note": "Owned by B3.",
+   "in_the_world": [
+    {
+     "claim": "Warmup duration is one of three factors behind the Kaplan-Chinchilla discrepancy; careful learning-rate decay is found not to be essential for the Chinchilla result.",
+     "title": "Resolving Discrepancies in Compute-Optimal Scaling of Language Models (Porian et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2406.19146",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can show with two sweeps that a warmup fixed in steps, rather than as a fraction of the run, shifts the measured compute-optimal model size at small budgets.",
+   "learn_from": [
+    {
+     "title": "Resolving Discrepancies in Compute-Optimal Scaling of Language Models",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2406.19146"
+    },
+    {
+     "title": "Dive into Deep Learning (Zhang et al.), current online edition",
+     "year": 2023,
+     "url": "https://d2l.ai"
+    }
+   ]
+  },
+  {
+   "id": "rl.rlvr-for-llms",
+   "name": "RL with verifiable rewards for LLMs",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Policy-gradient fine-tuning in which the model generates solutions, an automatic checker assigns reward, and the policy is updated (GRPO and relatives).",
+   "why_needed": "scaling.rl-compute-scaling needs it: it is the process whose compute is being scaled, and its cost structure (generation plus updates) sets the x-axis.",
+   "status": "current",
+   "status_note": "Owned by B6. Contested there: whether it adds reasoning ability or sharpens what the base model has.",
+   "in_the_world": [
+    {
+     "claim": "GRPO with a group-of-samples baseline, no critic, rule-based rewards; R1-Zero's AIME 2024 pass@1 rose from 15.6% to 71.0%. (via the branch research note, where the page was fetched)",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12948",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can implement a minimal group-baseline policy-gradient loop on a small model with an exact-match checker and plot pass rate against GPU-hours.",
+   "learn_from": [
+    {
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12948"
+    },
+    {
+     "title": "The Art of Scaling Reinforcement Learning Compute for LLMs",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2510.13786"
+    }
+   ]
+  },
+  {
+   "id": "scaling.compute-accounting",
+   "name": "Compute and parameter accounting (FLOPs, 6ND, GPU-hours)",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Counting a transformer's parameters and the floating-point operations of training: about 6 FLOPs per parameter per token (forward 2, backward 4), which parameters to include (embeddings, unembedding), and conversion to GPU-hours.",
+   "why_needed": "It defines the axes N and C of every law and the budget constraint of the allocation problem; miscounting is a documented cause of conflicting laws.",
+   "status": "current",
+   "status_note": "C≈6ND is a convention with known gaps: embeddings, last-layer cost, long context, and MoE (active versus total).",
+   "in_the_world": [
+    {
+     "claim": "Excluding embedding parameters from N changes the fit substantially (Porian); long-context models add cost C=6ND misses, hence 'non-embedding FLOPs per token' (Bi et al., 2024).",
+     "title": "(Mis)Fitting: A Survey of Scaling Laws (Li, Kudugunta, Zettlemoyer)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2502.18969v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-V3 reports 14.8T training tokens and 2.664M H800 GPU-hours for pretraining: the budget stated in hardware units rather than FLOPs. (via the branch research note, where the page was fetched)",
+     "title": "DeepSeek-V3 Technical Report",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can count the parameters of a given transformer configuration by hand, estimate training FLOPs for a token budget, convert to GPU-hours for a stated accelerator and utilisation, and say how much the estimate changes if embeddings are excluded.",
+   "learn_from": [
+    {
+     "title": "Stanford CS336: Language Modeling from Scratch (scaling-laws lectures and scaling assignment)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu"
+    },
+    {
+     "title": "Training Compute-Optimal Large Language Models, appendix on FLOP computation",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.15556"
+    }
+   ]
+  },
+  {
+   "id": "scaling.isoflop-sweep-design",
+   "name": "Small-scale sweep design (IsoFLOP grids)",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Designing the grid of cheap training runs that feeds a law: several compute budgets, several model sizes per budget, each run tuned and trained to a comparable point, with checkpoints chosen deliberately.",
+   "why_needed": "Allocation, hyperparameter laws and the fit itself all consume this grid; extrapolating by orders of magnitude makes its design decisive.",
+   "status": "current",
+   "status_note": "Open practice questions: how many runs, how small is too small, final versus intermediate checkpoints.",
+   "in_the_world": [
+    {
+     "claim": "Scaling-law runs start at 6e18 FLOPs, with the minimum of each IsoFLOP curve taken as the compute-optimal model for that budget, then extrapolated to 3.8e25.",
+     "title": "The Llama 3 Herd of Models (Meta), section 3.2.1 Scaling Laws",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Only 13 of 51 papers train any model above 2B parameters; checkpoint choice (final only, last 15%, interpolated to target FLOPs) varies and affects the fit.",
+     "title": "(Mis)Fitting: A Survey of Scaling Laws (Li, Kudugunta, Zettlemoyer)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2502.18969v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can plan a sweep for a stated GPU budget (budgets, sizes, tokens, tuning per run), run it on a small corpus, and plot IsoFLOP curves with a located minimum for each budget.",
+   "learn_from": [
+    {
+     "title": "Stanford CS336: Language Modeling from Scratch (scaling-laws lectures and scaling assignment)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu"
+    },
+    {
+     "title": "Resolving Discrepancies in Compute-Optimal Scaling of Language Models (experimental setup)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2406.19146"
+    }
+   ]
+  },
+  {
+   "id": "scaling.law-fitting-procedure",
+   "name": "Fitting and validating a scaling law",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "The procedure from run table to law: choose the functional form, minimise a robust loss on log-loss with a quasi-Newton optimiser from many initialisations, bootstrap the uncertainty, and validate by predicting held-out larger runs.",
+   "why_needed": "Every extended law (hyperparameters, mixtures, sparsity, RL) and every replication dispute depends on how the fit is done.",
+   "status": "contested",
+   "status_note": "Disputed practice: log-transform plus linear regression is common and advised against by the 2025 survey; results depend on initialisation, loss and which checkpoints are used.",
+   "in_the_world": [
+    {
+     "claim": "BFGS and L-BFGS are the usual optimisers; Hoffmann et al. used Huber loss on log-loss and the last 15% of checkpoints; most papers do not validate the fitted law; log-linear regression changes the error distribution.",
+     "title": "(Mis)Fitting: A Survey of Scaling Laws (Li, Kudugunta, Zettlemoyer)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2502.18969v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "A refit from extracted data shows the published parametric fit can be checked and found wanting by anyone who repeats the procedure.",
+     "title": "Chinchilla Scaling: A replication attempt (Besiroglu et al., Epoch AI)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2404.10102",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fit L = E + A/N^alpha + B/D^beta to a run table with Huber loss in log space from a grid of initialisations, report bootstrap intervals for alpha and beta, and test the law on runs larger than any used in the fit.",
+   "learn_from": [
+    {
+     "title": "(Mis)Fitting: A Survey of Scaling Laws",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.18969"
+    },
+    {
+     "title": "Stanford CS336: Language Modeling from Scratch (scaling-laws lectures and scaling assignment)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu"
+    }
+   ]
+  },
+  {
+   "id": "scaling.loss-to-capability",
+   "name": "From loss to downstream capability",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "The link between pretraining loss (what laws predict) and benchmark or agentic capability (what labs want), handled by a two-stage fit or by fitting the metric directly.",
+   "why_needed": "Validity of every planning claim depends on it: a run is sized for a capability target, but the law is in nats per token.",
+   "status": "contested",
+   "status_note": "Disputed: Lourie et al. (2025) find downstream scaling fits a linear law in only 39% of cases and can reverse with the validation corpus; Krajewski et al. (2025) claim a direct power law in log accuracy works at fixed tokens-per-parameter.",
+   "in_the_world": [
+    {
+     "claim": "Notes existing laws predict only next-token loss and can be noisy; uses a two-stage method that first correlates compute-optimal models' negative log-likelihood on downstream tasks with FLOPs, then maps it to benchmark accuracy using scaling-law models and older, higher-compute models.",
+     "title": "The Llama 3 Herd of Models (Meta), section 3.2.1 Scaling Laws",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Meta-analysis: close fit to linear scaling laws in 39% of cases; the choice of validation corpus can reverse which pretraining setup looks better.",
+     "title": "Scaling Laws Are Unreliable for Downstream Tasks: A Reality Check (Lourie, Hu, Cho)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.00885",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Argues the two-stage route is unnecessary and models benchmark performance directly from training budget.",
+     "title": "Revisiting the Scaling Properties of Downstream Metrics in Large Language Model Training (Krajewski et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2512.08894",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can take loss and benchmark accuracy from a model family, fit the loss-to-accuracy map, and state with evidence whether the map is stable enough to extrapolate one model size up.",
+   "learn_from": [
+    {
+     "title": "Scaling Laws Are Unreliable for Downstream Tasks: A Reality Check",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.00885"
+    },
+    {
+     "title": "The Llama 3 Herd of Models, section 3.2.1",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783"
+    }
+   ]
+  },
+  {
+   "id": "scaling.parametric-loss-laws",
+   "name": "Parametric loss laws L(N, D)",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Closed-form models of validation loss as a function of parameters N and tokens D: Kaplan's form with an N-D interaction and Hoffmann's additive form L = E + A/N^alpha + B/D^beta, with E the irreducible loss.",
+   "why_needed": "Compute-optimal allocation and the mixture laws are computed from this surface; without it there is nothing to minimise.",
+   "status": "current",
+   "status_note": "The power-law shape is the durable part. Which form is right (interaction versus additive) and the exponents are fitted and contested.",
+   "in_the_world": [
+    {
+     "claim": "Lists the forms in use: ratio laws in C, Kaplan's N-D interaction form, Hoffmann's additive form with irreducible error, and variants for MoE, sparsity and multiple modalities.",
+     "title": "(Mis)Fitting: A Survey of Scaling Laws (Li, Kudugunta, Zettlemoyer)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2502.18969v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Meta cites both Kaplan and Hoffmann as the basis of the laws it fits to size Llama 3.",
+     "title": "The Llama 3 Herd of Models (Meta), section 3.2.1 Scaling Laws",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write both functional forms, say what each term means physically (irreducible entropy, capacity-limited, data-limited), and show on a log-log plot where a pure power law bends because of E.",
+   "learn_from": [
+    {
+     "title": "Scaling Laws for Neural Language Models (Kaplan et al.)",
+     "year": 2020,
+     "url": "https://arxiv.org/abs/2001.08361"
+    },
+    {
+     "title": "Training Compute-Optimal Large Language Models, Approach 3",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.15556"
+    }
+   ]
+  },
+  {
+   "id": "math.opt.constrained-optimisation-lagrange",
+   "name": "Constrained optimisation (substitution and Lagrange multipliers)",
+   "kind": "foundation",
+   "depth": 3,
+   "definition": "Minimising a function subject to an equality constraint, by eliminating a variable or by a Lagrange multiplier.",
+   "why_needed": "Compute-optimal allocation is 'minimise L(N,D) subject to 6ND = C'.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Meta picks the model size that is approximately compute-optimal for a fixed budget of 3.8e25 FLOPs: a constrained minimum.",
+     "title": "The Llama 3 Herd of Models (Meta), section 3.2.1 Scaling Laws",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can solve min A/N^alpha + B/D^beta subject to 6ND = C with a Lagrange multiplier and obtain N_opt proportional to C^(beta/(alpha+beta)).",
+   "learn_from": [
+    {
+     "title": "MIT OCW 18.02SC Multivariable Calculus",
+     "year": 2010,
+     "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+    }
+   ]
+  },
+  {
+   "id": "arch.transformer-block",
+   "name": "Transformer block (decoder-only)",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Residual stack of self-attention and MLP sublayers with normalisation; the unit whose width, depth and head count determine N and FLOPs per token.",
+   "why_needed": "scaling.compute-accounting needs the layout to count parameters and operations.",
+   "status": "current",
+   "status_note": "Owned by B2; only the counting view is needed here.",
+   "in_the_world": [
+    {
+     "claim": "Kimi K2: 61 layers, hidden dimension 7168, 384 experts; these numbers are what parameter and FLOP counts are built from. (via the branch research note, where the page was fetched)",
+     "title": "Kimi K2: Open Agentic Intelligence (Moonshot AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2507.20534v2",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can write the parameter count of a decoder-only transformer as a function of depth, width, MLP ratio and vocabulary size.",
+   "learn_from": [
+    {
+     "title": "Neural Networks: Zero to Hero (Karpathy), 'Let's build GPT'",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    },
+    {
+     "title": "Stanford CS336: Language Modeling from Scratch (scaling-laws lectures and scaling assignment)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu"
+    }
+   ]
+  },
+  {
+   "id": "cs.programming.pytorch-autodiff",
+   "name": "PyTorch and automatic differentiation",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Writing models as tensor programs whose gradients are computed automatically, and running training loops on accelerators.",
+   "why_needed": "scaling.isoflop-sweep-design needs it: a sweep is dozens of real training runs.",
+   "status": "current",
+   "status_note": "PyTorch is the de facto research framework; JAX is the main alternative.",
+   "in_the_world": [
+    {
+     "claim": "CS336 has students build and train a transformer LM in PyTorch and then fit a scaling law from training runs obtained through a training API.",
+     "title": "Stanford CS336: Language Modeling from Scratch, Spring 2026 schedule (two 'Scaling laws' lectures; scaling assignment)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can write a training loop for a small transformer LM in PyTorch that logs validation loss against tokens seen, and launch it over a grid of sizes.",
+   "learn_from": [
+    {
+     "title": "PyTorch tutorials: Learn the Basics",
+     "year": 2025,
+     "url": "https://pytorch.org/tutorials/beginner/basics/intro.html"
+    },
+    {
+     "title": "Stanford CS336: Language Modeling from Scratch (scaling-laws lectures and scaling assignment)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu"
+    }
+   ]
+  },
+  {
+   "id": "data.tokenisation",
+   "name": "Tokenisation (subword units)",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Mapping text to integer tokens (BPE and relatives); defines the unit in which D and the per-token loss are measured.",
+   "why_needed": "scaling.compute-accounting and data.pretraining-mixtures need it: 15T tokens means nothing until the tokeniser is fixed, and losses under different tokenisers are not comparable per token.",
+   "status": "current",
+   "status_note": "Shared by B2 and B4. Byte-level alternatives claim better scaling (Byte Latent Transformer, 2024); not independently replicated per the branch note.",
+   "in_the_world": [
+    {
+     "claim": "Frontier budgets are stated in tokens: 14.8T (DeepSeek-V3), 15.5T (Kimi K2), 15.6T (Llama 3 405B). (via the branch research note, where the page was fetched)",
+     "title": "DeepSeek-V3 Technical Report",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can train a BPE tokeniser on a small corpus, report bytes per token, and convert a per-token loss to bits per byte so two tokenisers can be compared.",
+   "learn_from": [
+    {
+     "title": "Stanford CS336: Language Modeling from Scratch (scaling-laws lectures and scaling assignment)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu"
+    },
+    {
+     "title": "Neural Networks: Zero to Hero (Karpathy), 'Let's build the GPT Tokenizer'",
+     "year": 2024,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    }
+   ]
+  },
+  {
+   "id": "math.opt.gradient-descent-sgd",
+   "name": "Gradient descent and SGD",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Iteratively stepping against the gradient, with minibatch estimates; step size and batch size trade off noise and progress.",
+   "why_needed": "opt.adamw, opt.lr-schedules-warmup and the non-linear fit need it as the base algorithm.",
+   "status": "stable-foundation",
+   "status_note": "Robbins and Monro 1951; core of every training run.",
+   "in_the_world": [
+    {
+     "claim": "The optimal learning rate and batch size, the two knobs of minibatch gradient descent, follow power laws in N and D.",
+     "title": "Predictable Scale: Part I, Step Law - Optimal Hyperparameter Scaling Law in LLM Pre-training (Li et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.04715",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can implement minibatch SGD on linear regression and show how the largest stable learning rate changes with batch size.",
+   "learn_from": [
+    {
+     "title": "Mathematics for Machine Learning (Deisenroth, Faisal, Ong)",
+     "year": 2020,
+     "url": "https://mml-book.github.io"
+    },
+    {
+     "title": "Convex Optimization (Boyd and Vandenberghe), chapter 9",
+     "year": 2004,
+     "url": "https://web.stanford.edu/~boyd/cvxbook/"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.bootstrap-resampling",
+   "name": "Bootstrap resampling",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Estimating the sampling distribution of a statistic by refitting on datasets resampled with replacement from the observed one.",
+   "why_needed": "scaling.law-fitting-procedure needs it for intervals on exponents when no closed-form standard error exists.",
+   "status": "stable-foundation",
+   "status_note": "Efron 1979; standard in undergraduate statistics.",
+   "in_the_world": [
+    {
+     "claim": "The replication argues the published confidence intervals are implausibly narrow for the number of runs (the branch note records: over 600,000 experiments would be needed, against fewer than 500 likely run).",
+     "title": "Chinchilla Scaling: A replication attempt (Besiroglu et al., Epoch AI)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2404.10102",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can bootstrap the runs behind a fitted law, give a 90% interval for the predicted optimal model size at 100x the largest budget, and explain why the interval widens with extrapolation distance.",
+   "learn_from": [
+    {
+     "title": "Computer Age Statistical Inference (Efron and Hastie), chapters 10-11",
+     "year": 2016,
+     "url": "https://hastie.su.domains/CASI/"
+    },
+    {
+     "title": "An Introduction to Statistical Learning, with Applications in Python (James et al.)",
+     "year": 2023,
+     "url": "https://www.statlearning.com"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.nonlinear-regression-robust-loss",
+   "name": "Non-linear least squares with robust losses",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Fitting parameters of a model that is non-linear in them by minimising squared, absolute or Huber error with an iterative optimiser (BFGS, L-BFGS, Levenberg-Marquardt); non-convex, so sensitive to initialisation.",
+   "why_needed": "scaling.law-fitting-procedure needs it: E, A, B, alpha, beta enter non-linearly, and a few bad runs must not dominate.",
+   "status": "stable-foundation",
+   "status_note": "Textbook numerical optimisation and robust statistics (Huber 1964); the application to scaling laws is where practice varies.",
+   "in_the_world": [
+    {
+     "claim": "Scaling-law fits use BFGS or L-BFGS with MAE, MSE or Huber loss; initialisation is by grid search, best grid point, random sampling or reuse of earlier coefficients, and over half of papers do not say which.",
+     "title": "(Mis)Fitting: A Survey of Scaling Laws (Li, Kudugunta, Zettlemoyer)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2502.18969v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement a Huber-loss fit of a five-parameter law with scipy.optimize from 500 initialisations and show how many distinct local minima the fit lands in.",
+   "learn_from": [
+    {
+     "title": "Numerical Optimization, 2nd ed. (Nocedal and Wright), chapters 6 and 10",
+     "year": 2006,
+     "url": "https://link.springer.com/book/10.1007/978-0-387-40065-5"
+    },
+    {
+     "title": "SciPy optimize documentation (least_squares, minimize)",
+     "year": 2025,
+     "url": "https://docs.scipy.org/doc/scipy/reference/optimize.html"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.regression",
+   "name": "Linear regression and least squares",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Fitting a linear model by minimising squared residuals; slopes, intercepts, residual analysis.",
+   "why_needed": "Needed by the fit (log-log regression gives the first estimate of an exponent), by loss-to-capability maps, and by generalisation.",
+   "status": "stable-foundation",
+   "status_note": "Gauss and Legendre; its naive use on log-transformed loss is what the 2025 survey advises against.",
+   "in_the_world": [
+    {
+     "claim": "Many scaling-law papers take logs and run linear regression; the survey advises against it because the transform changes the error distribution.",
+     "title": "(Mis)Fitting: A Survey of Scaling Laws (Li, Kudugunta, Zettlemoyer)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2502.18969v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fit a line to log-loss versus log-parameters, read the exponent off the slope, and show with residuals where the pure power law fails.",
+   "learn_from": [
+    {
+     "title": "An Introduction to Statistical Learning, with Applications in Python (James et al.)",
+     "year": 2023,
+     "url": "https://www.statlearning.com"
+    },
+    {
+     "title": "Mathematics for Machine Learning (Deisenroth, Faisal, Ong)",
+     "year": 2020,
+     "url": "https://mml-book.github.io"
+    }
+   ]
+  },
+  {
+   "id": "ml.neural-nets-backprop",
+   "name": "Neural networks and backpropagation",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Layered differentiable functions trained by computing gradients with reverse-mode differentiation.",
+   "why_needed": "arch.transformer-block and opt.adamw need it; for accounting, the backward pass costs about twice the forward pass, giving the 6 in 6ND.",
+   "status": "stable-foundation",
+   "status_note": "Rumelhart, Hinton and Williams 1986; unchanged in principle.",
+   "in_the_world": [
+    {
+     "claim": "The standard compute estimate C≈6ND used across the surveyed papers assumes one forward and one backward pass per token.",
+     "title": "(Mis)Fitting: A Survey of Scaling Laws (Li, Kudugunta, Zettlemoyer)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2502.18969v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement backprop for a two-layer MLP without autograd and count forward and backward FLOPs per example.",
+   "learn_from": [
+    {
+     "title": "Neural Networks: Zero to Hero (Karpathy), micrograd and makemore",
+     "year": 2022,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    },
+    {
+     "title": "Dive into Deep Learning (Zhang et al.), current online edition",
+     "year": 2023,
+     "url": "https://d2l.ai"
+    }
+   ]
+  },
+  {
+   "id": "ml.next-token-cross-entropy-objective",
+   "name": "Next-token cross-entropy objective",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Training loss of an autoregressive LM: average negative log-probability of each next token, in nats or bits per token.",
+   "why_needed": "scaling.parametric-loss-laws needs it: it is the L in L(N,D), and its floor is the entropy of the text.",
+   "status": "current",
+   "status_note": "Owned by B1; the objective itself is settled.",
+   "in_the_world": [
+    {
+     "claim": "The paper states existing scaling laws 'typically predict only next-token prediction loss' and works in negative log-likelihood.",
+     "title": "The Llama 3 Herd of Models (Meta), section 3.2.1 Scaling Laws",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the cross-entropy of a model on a token sequence by hand, convert it to perplexity and bits per byte, and explain why it cannot go below the source entropy.",
+   "learn_from": [
+    {
+     "title": "Speech and Language Processing, 3rd ed. draft (Jurafsky and Martin), chapters on n-gram and neural language models",
+     "year": 2025,
+     "url": "https://web.stanford.edu/~jurafsky/slp3/"
+    },
+    {
+     "title": "Stanford CS336: Language Modeling from Scratch (scaling-laws lectures and scaling assignment)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu"
+    }
+   ]
+  },
+  {
+   "id": "ml.softmax-classification",
+   "name": "Softmax classification",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Turning a vector of scores into a probability distribution with the exponential-normalise map, trained with cross-entropy.",
+   "why_needed": "ml.next-token-cross-entropy-objective, arch.transformer-block and arch.mixture-of-experts need it (output layer, attention weights, router).",
+   "status": "stable-foundation",
+   "status_note": "Multinomial logistic regression; decades old.",
+   "in_the_world": [
+    {
+     "claim": "The cost of the last (unembedding/softmax) layer is one of three factors behind the Kaplan-Chinchilla gap, since it is a large share of compute in small models.",
+     "title": "Resolving Discrepancies in Compute-Optimal Scaling of Language Models (Porian et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2406.19146",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the gradient of softmax cross-entropy and implement it without autograd.",
+   "learn_from": [
+    {
+     "title": "Dive into Deep Learning (Zhang et al.), current online edition",
+     "year": 2023,
+     "url": "https://d2l.ai"
+    },
+    {
+     "title": "Speech and Language Processing, 3rd ed. draft, logistic regression chapter",
+     "year": 2025,
+     "url": "https://web.stanford.edu/~jurafsky/slp3/"
+    }
+   ]
+  },
+  {
+   "id": "ml.supervised-learning-generalisation",
+   "name": "Supervised learning and generalisation",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Fitting on a training set and measuring on held-out data; under- and over-fitting; error as a function of model capacity and sample size.",
+   "why_needed": "scaling.parametric-loss-laws and scaling.isoflop-sweep-design need it: the laws describe held-out loss, and their two terms are the capacity-limited and data-limited regimes.",
+   "status": "stable-foundation",
+   "status_note": "The practice is settled; the theory of why over-parameterised models generalise is contested (B1).",
+   "in_the_world": [
+    {
+     "claim": "Kimi K2 reports that higher sparsity lowered both training and validation loss, the held-out check that the gain is not memorisation. (via the branch research note, where the page was fetched)",
+     "title": "Kimi K2: Open Agentic Intelligence (Moonshot AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2507.20534v2",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can plot training and validation loss against model size and data size on a small task and identify which regime each point is in.",
+   "learn_from": [
+    {
+     "title": "An Introduction to Statistical Learning, with Applications in Python (James et al.)",
+     "year": 2023,
+     "url": "https://www.statlearning.com"
+    },
+    {
+     "title": "Dive into Deep Learning (Zhang et al.), current online edition",
+     "year": 2023,
+     "url": "https://d2l.ai"
+    }
+   ]
+  },
+  {
+   "id": "rl.policy-gradient",
+   "name": "Policy-gradient methods",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Estimating the gradient of expected return as an expectation of reward-weighted log-probability gradients (REINFORCE), with baselines to reduce variance.",
+   "why_needed": "rl.rlvr-for-llms needs it as its update rule.",
+   "status": "stable-foundation",
+   "status_note": "Williams 1992; Sutton and Barto chapter 13.",
+   "in_the_world": [
+    {
+     "claim": "DeepSeek-R1's GRPO is a policy-gradient method that replaces the learned critic with the mean reward of a group of samples. (via the branch research note, where the page was fetched)",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12948",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can derive the REINFORCE estimator from the definition of expected return and show numerically that subtracting a baseline lowers variance without bias.",
+   "learn_from": [
+    {
+     "title": "Reinforcement Learning: An Introduction, 2nd ed. (Sutton and Barto)",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html"
+    },
+    {
+     "title": "OpenAI Spinning Up: Intro to Policy Optimization",
+     "year": 2018,
+     "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html"
+    }
+   ]
+  },
+  {
+   "id": "cs.algorithms-complexity",
+   "name": "Algorithms and operation counting",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Counting the operations and memory an algorithm needs as a function of input size.",
+   "why_needed": "FLOP accounting is operation counting; tokeniser training is an algorithmic problem.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Long-context models add cost the 6ND approximation does not capture, because attention cost grows with sequence length.",
+     "title": "(Mis)Fitting: A Survey of Scaling Laws (Li, Kudugunta, Zettlemoyer)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2502.18969v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can give the operation count of self-attention and of an MLP layer as functions of sequence length and width.",
+   "learn_from": [
+    {
+     "title": "MIT OCW 6.006 Introduction to Algorithms",
+     "year": 2020,
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+    }
+   ]
+  },
+  {
+   "id": "cs.programming.python",
+   "name": "Python programming",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Writing, running and debugging programs in Python with NumPy-style arrays.",
+   "why_needed": "Fits, sweeps and tokenisers are Python programs.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "19 of 42 surveyed scaling-law papers released analysis code; the survey's own experiments and checklist assume the fit is a reproducible script.",
+     "title": "(Mis)Fitting: A Survey of Scaling Laws (Li, Kudugunta, Zettlemoyer)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2502.18969v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can load a CSV of runs, make a log-log plot and fit a line with NumPy.",
+   "learn_from": [
+    {
+     "title": "The Python Tutorial (official)",
+     "year": 2025,
+     "url": "https://docs.python.org/3/tutorial/"
+    }
+   ]
+  },
+  {
+   "id": "math.calculus.exponentials-logarithms",
+   "name": "Exponentials, logarithms and power laws",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Properties of exp, log and x^a; a power law y = a·x^b is a straight line of slope b on log-log axes.",
+   "why_needed": "Parametric loss laws are power laws; softmax and entropy are built from exp and log.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Most of the 45 papers that quantify a scaling law report a power-law form.",
+     "title": "(Mis)Fitting: A Survey of Scaling Laws (Li, Kudugunta, Zettlemoyer)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2502.18969v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can turn y = a·x^b into a line by taking logs, read a and b from two points, and say what a slope of -0.3 means for a 10x increase in x.",
+   "learn_from": [
+    {
+     "title": "MIT OCW 18.01SC Single Variable Calculus",
+     "year": 2010,
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
+    }
+   ]
+  },
+  {
+   "id": "math.linalg.matrix-multiplication",
+   "name": "Matrix multiplication",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Composition of linear maps; an m×n by n×p product costs about 2·m·n·p floating-point operations.",
+   "why_needed": "Parameter and FLOP counting reduce to the sizes and costs of matrix products.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "The C≈6ND convention counts roughly 2 FLOPs per parameter per token forward and 4 backward, the cost of matrix products.",
+     "title": "(Mis)Fitting: A Survey of Scaling Laws (Li, Kudugunta, Zettlemoyer)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2502.18969v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can multiply two matrices by hand and state the operation count for multiplying a d×d weight matrix into a batch of b vectors.",
+   "learn_from": [
+    {
+     "title": "MIT OCW 18.06SC Linear Algebra (Strang)",
+     "year": 2011,
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.distributions",
+   "name": "Probability distributions",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Bernoulli, categorical, Gaussian and their parameters; sampling from a distribution.",
+   "why_needed": "A language model outputs a categorical distribution; a data mixture is one; noise models for fits are distributions.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Domain weights in a data mixture form a categorical distribution that the fitted law takes as input.",
+     "title": "Scaling Laws for Optimal Data Mixtures (Shukor et al., NeurIPS 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.09404",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can sample from a categorical distribution and write the likelihood of observed counts.",
+   "learn_from": [
+    {
+     "title": "Introduction to Probability, 2nd ed. (Blitzstein and Hwang) / Harvard Stat 110",
+     "year": 2019,
+     "url": "https://projects.iq.harvard.edu/stat110"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.random-variables-expectation",
+   "name": "Random variables and expectation",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Random variables, expectation, variance, independence, law of large numbers.",
+   "why_needed": "Losses, minibatch gradients, returns and benchmark scores are all expectations estimated from samples.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Reported RL performance is a mean pass rate over held-out problems, an estimated expectation.",
+     "title": "The Art of Scaling Reinforcement Learning Compute for LLMs (Khatri, Madaan et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2510.13786",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the mean and variance of a Bernoulli pass rate over n items and say how the standard error shrinks with n.",
+   "learn_from": [
+    {
+     "title": "Introduction to Probability, 2nd ed. (Blitzstein and Hwang) / Harvard Stat 110",
+     "year": 2019,
+     "url": "https://projects.iq.harvard.edu/stat110"
+    }
+   ]
+  },
+  {
+   "id": "math.info.entropy-cross-entropy-kl",
+   "name": "Entropy, cross-entropy and KL divergence",
+   "kind": "topic",
+   "depth": 5,
+   "definition": "Entropy as the minimum expected code length of a source; cross-entropy as the code length under a model; KL as the excess.",
+   "why_needed": "ml.next-token-cross-entropy-objective needs it: the irreducible term E in the law is an entropy and the reducible part is a KL divergence.",
+   "status": "stable-foundation",
+   "status_note": "Shannon 1948.",
+   "in_the_world": [
+    {
+     "claim": "Hoffmann's additive form has an explicit irreducible-error term E, the loss floor that remains with unlimited parameters and data.",
+     "title": "(Mis)Fitting: A Survey of Scaling Laws (Li, Kudugunta, Zettlemoyer)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2502.18969v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute entropy, cross-entropy and KL for two small distributions and prove cross-entropy = entropy + KL.",
+   "learn_from": [
+    {
+     "title": "Information Theory, Inference, and Learning Algorithms (MacKay), chapters 2 and 4",
+     "year": 2003,
+     "url": "https://www.inference.org.uk/mackay/itila/"
+    },
+    {
+     "title": "Mathematics for Machine Learning (Deisenroth, Faisal, Ong)",
+     "year": 2020,
+     "url": "https://mml-book.github.io"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.estimation-mle",
+   "name": "Estimation and maximum likelihood",
+   "kind": "topic",
+   "depth": 5,
+   "definition": "Choosing parameters that maximise the probability of the observed data; estimators have bias and variance.",
+   "why_needed": "Needed by the LM objective (training is MLE) and by the non-linear fit (a squared or Huber loss is a likelihood choice).",
+   "status": "stable-foundation",
+   "status_note": "Fisher, 1920s.",
+   "in_the_world": [
+    {
+     "claim": "Llama 3's scaling analysis is carried out in negative log-likelihood, the quantity maximum likelihood minimises.",
+     "title": "The Llama 3 Herd of Models (Meta), section 3.2.1 Scaling Laws",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2407.21783",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the MLE for a Gaussian mean and variance and show that least squares is MLE under Gaussian noise.",
+   "learn_from": [
+    {
+     "title": "Introduction to Probability, 2nd ed. (Blitzstein and Hwang) / Harvard Stat 110",
+     "year": 2019,
+     "url": "https://projects.iq.harvard.edu/stat110"
+    },
+    {
+     "title": "An Introduction to Statistical Learning, with Applications in Python (James et al.)",
+     "year": 2023,
+     "url": "https://www.statlearning.com"
+    }
+   ]
+  },
+  {
+   "id": "rl.mdp-bellman",
+   "name": "Markov decision processes and returns",
+   "kind": "topic",
+   "depth": 5,
+   "definition": "States, actions, transition probabilities, rewards and discounted return; value functions satisfy the Bellman equations.",
+   "why_needed": "rl.policy-gradient needs it for the definition of the objective being differentiated.",
+   "status": "stable-foundation",
+   "status_note": "Bellman 1957; standard in undergraduate AI courses.",
+   "in_the_world": [
+    {
+     "claim": "RL training of LLMs is framed as policy optimisation over generated trajectories with task rewards.",
+     "title": "The Art of Scaling Reinforcement Learning Compute for LLMs (Khatri, Madaan et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2510.13786",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can formalise 'generate a solution, get 1 if the checker passes' as an episodic MDP and compute the expected return of a given policy on a toy case.",
+   "learn_from": [
+    {
+     "title": "Reinforcement Learning: An Introduction, 2nd ed. (Sutton and Barto)",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html"
+    }
+   ]
+  },
+  {
+   "id": "math.calculus.chain-rule",
+   "name": "Chain rule",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Derivative of a composition is the product of derivatives.",
+   "why_needed": "Backpropagation and automatic differentiation are the chain rule applied systematically.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Every run in a scaling sweep is trained by reverse-mode differentiation in PyTorch.",
+     "title": "Stanford CS336: Language Modeling from Scratch, Spring 2026 schedule (two 'Scaling laws' lectures; scaling assignment)",
+     "year": 2026,
+     "url": "https://cs336.stanford.edu",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can differentiate a three-function composition by hand and match a numerical finite-difference check.",
+   "learn_from": [
+    {
+     "title": "MIT OCW 18.01SC Single Variable Calculus",
+     "year": 2010,
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
+    }
+   ]
+  },
+  {
+   "id": "math.calculus.derivatives",
+   "name": "Derivatives",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Rate of change of a function; rules for sums, products, powers; stationary points.",
+   "why_needed": "MLE, least squares and the allocation optimum are all found by setting derivatives to zero.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "The compute-optimal N and D are the stationary point of the fitted loss along the compute constraint.",
+     "title": "Training Compute-Optimal Large Language Models (Hoffmann et al.)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.15556",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can differentiate A/N^alpha + B·(6N/C)^beta with respect to N and solve for the minimum.",
+   "learn_from": [
+    {
+     "title": "MIT OCW 18.01SC Single Variable Calculus",
+     "year": 2010,
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
+    }
+   ]
+  },
+  {
+   "id": "math.calculus.multivariable-gradients",
+   "name": "Partial derivatives and gradients",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Derivatives of functions of several variables; the gradient points in the direction of steepest increase.",
+   "why_needed": "Gradient descent, policy gradients and the two-variable loss surface L(N,D) need it.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "RL post-training updates billions of parameters along an estimated gradient of expected reward. (via the branch research note, where the page was fetched)",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12948",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can compute the gradient of L(N,D) = E + A/N^alpha + B/D^beta and sketch its contour lines.",
+   "learn_from": [
+    {
+     "title": "MIT OCW 18.02SC Multivariable Calculus",
+     "year": 2010,
+     "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+    },
+    {
+     "title": "Mathematics for Machine Learning (Deisenroth, Faisal, Ong)",
+     "year": 2020,
+     "url": "https://mml-book.github.io"
+    }
+   ]
+  },
+  {
+   "id": "math.linalg.vectors-dot-product",
+   "name": "Vectors and dot products",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Vectors, linear combinations, dot product and length.",
+   "why_needed": "Scores in softmax classification and predictions in regression are dot products.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Kimi K2's hidden state is a 7168-dimensional vector; every layer acts on it with dot products. (via the branch research note, where the page was fetched)",
+     "title": "Kimi K2: Open Agentic Intelligence (Moonshot AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2507.20534v2",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can compute a dot product, a norm and the angle between two vectors by hand.",
+   "learn_from": [
+    {
+     "title": "MIT OCW 18.06SC Linear Algebra (Strang)",
+     "year": 2011,
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+    },
+    {
+     "title": "Mathematics for Machine Learning (Deisenroth, Faisal, Ong)",
+     "year": 2020,
+     "url": "https://mml-book.github.io"
+    }
+   ]
+  },
+  {
+   "id": "math.numerics.floating-point",
+   "name": "Floating-point arithmetic",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "IEEE 754 representation, rounding, overflow, cancellation; stable formulations such as log-sum-exp.",
+   "why_needed": "Fitting laws in log space and evaluating exp of large exponents needs stable arithmetic.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "The parametric fit minimises a Huber loss between a log-sum-exp of the three terms and the log of the observed loss; optimiser precision in this fit was part of the later replication discussion.",
+     "title": "Training Compute-Optimal Large Language Models (Hoffmann et al.)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2203.15556",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can show a case where naive log(exp(a)+exp(b)) overflows and fix it with the log-sum-exp trick.",
+   "learn_from": [
+    {
+     "title": "What Every Computer Scientist Should Know About Floating-Point Arithmetic (Goldberg)",
+     "year": 1991,
+     "url": "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.conditional-bayes",
+   "name": "Conditional probability and Bayes' rule",
+   "kind": "foundation",
+   "depth": 6,
+   "definition": "Probability of an event given another; chain rule of probability; Bayes' rule.",
+   "why_needed": "MDP transitions and policies are conditional distributions; an autoregressive LM factorises text by the chain rule.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "The policy trained by RL is the model's conditional distribution over the next token given the context. (via the branch research note, where the page was fetched)",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.12948",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can factor a joint probability of a three-token sequence into conditionals and apply Bayes' rule to a two-hypothesis example.",
+   "learn_from": [
+    {
+     "title": "Introduction to Probability, 2nd ed. (Blitzstein and Hwang) / Harvard Stat 110",
+     "year": 2019,
+     "url": "https://projects.iq.harvard.edu/stat110"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "scaling.compute-optimal-allocation",
+   "B5",
+   "The core planning result: how to split a compute budget between parameters and tokens."
+  ],
+  [
+   "scaling.validity-and-replication",
+   "B5",
+   "The fitted constants are disputed; reading any scaling claim needs the replication record and its limits."
+  ],
+  [
+   "scaling.hyperparameter-laws",
+   "B5",
+   "Labs extrapolate learning rate and batch size with fitted laws (Qwen3, Step Law, Porian)."
+  ],
+  [
+   "scaling.sparsity-moe-laws",
+   "B5",
+   "Frontier models are MoE; sparsity adds a variable the dense laws do not have."
+  ],
+  [
+   "scaling.data-mixture-and-constrained-laws",
+   "B5",
+   "Laws over domain weights and repeated data choose the mix (Llama 3) and handle finite data."
+  ],
+  [
+   "scaling.rl-compute-scaling",
+   "B5",
+   "Post-training RL has its own compute-performance law with a different functional form (sigmoid)."
+  ],
+  [
+   "scaling.parametric-loss-laws",
+   "scaling.compute-optimal-allocation",
+   "The allocation is the constrained minimum of the fitted loss surface."
+  ],
+  [
+   "scaling.compute-accounting",
+   "scaling.compute-optimal-allocation",
+   "The constraint is the compute budget, C≈6ND; errors in counting N or FLOPs move the optimum."
+  ],
+  [
+   "math.opt.constrained-optimisation-lagrange",
+   "scaling.compute-optimal-allocation",
+   "Minimising L(N,D) subject to 6ND=C is a one-constraint optimisation solved by substitution or a Lagrange multiplier."
+  ],
+  [
+   "scaling.isoflop-sweep-design",
+   "scaling.compute-optimal-allocation",
+   "The non-parametric route reads the optimum from the minimum of each IsoFLOP curve."
+  ],
+  [
+   "scaling.law-fitting-procedure",
+   "scaling.validity-and-replication",
+   "The disputes are about the fit: loss, initialisation, confidence intervals."
+  ],
+  [
+   "scaling.compute-accounting",
+   "scaling.validity-and-replication",
+   "Counting or omitting embedding parameters and last-layer FLOPs accounts for part of the Kaplan-Chinchilla gap."
+  ],
+  [
+   "opt.lr-schedules-warmup",
+   "scaling.validity-and-replication",
+   "Warmup length relative to run length biases small-budget runs and shifts the fitted exponents (Porian)."
+  ],
+  [
+   "scaling.loss-to-capability",
+   "scaling.validity-and-replication",
+   "A law that predicts loss says nothing certain about benchmark capability; that limit is part of validity."
+  ],
+  [
+   "math.stats.hypothesis-testing-ci",
+   "scaling.validity-and-replication",
+   "The Epoch critique turns on whether the reported confidence intervals are compatible with the number of runs."
+  ],
+  [
+   "opt.adamw",
+   "scaling.hyperparameter-laws",
+   "The quantities being scaled are AdamW's learning rate, betas and the batch size."
+  ],
+  [
+   "opt.lr-schedules-warmup",
+   "scaling.hyperparameter-laws",
+   "The 'optimal learning rate' is the peak of a warmup-plus-decay schedule; the law is conditional on that schedule."
+  ],
+  [
+   "scaling.law-fitting-procedure",
+   "scaling.hyperparameter-laws",
+   "Same fitting machinery, applied to argmin hyperparameters instead of loss."
+  ],
+  [
+   "scaling.isoflop-sweep-design",
+   "scaling.hyperparameter-laws",
+   "Needs a grid of runs per (N, D) cell to locate each optimum."
+  ],
+  [
+   "arch.mixture-of-experts",
+   "scaling.sparsity-moe-laws",
+   "Sparsity is defined by the router's top-k choice among experts."
+  ],
+  [
+   "scaling.compute-optimal-allocation",
+   "scaling.sparsity-moe-laws",
+   "Extends the N-D allocation with a third axis (total versus active parameters)."
+  ],
+  [
+   "scaling.compute-accounting",
+   "scaling.sparsity-moe-laws",
+   "The whole point is that parameters and FLOPs per token decouple; both must be counted correctly."
+  ],
+  [
+   "data.pretraining-mixtures",
+   "scaling.data-mixture-and-constrained-laws",
+   "The new variables are the domain sampling weights."
+  ],
+  [
+   "scaling.parametric-loss-laws",
+   "scaling.data-mixture-and-constrained-laws",
+   "Mixing laws nest inside or extend the L(N,D) form."
+  ],
+  [
+   "scaling.law-fitting-procedure",
+   "scaling.data-mixture-and-constrained-laws",
+   "Same fit-and-extrapolate procedure with more parameters, hence more risk of a poor fit."
+  ],
+  [
+   "rl.rlvr-for-llms",
+   "scaling.rl-compute-scaling",
+   "The thing being scaled: policy-gradient training on verifiable rewards."
+  ],
+  [
+   "scaling.law-fitting-procedure",
+   "scaling.rl-compute-scaling",
+   "The sigmoid is fitted by the same non-linear least-squares procedure and validated by extrapolation."
+  ],
+  [
+   "scaling.compute-accounting",
+   "scaling.rl-compute-scaling",
+   "The x-axis is GPU-hours covering generation plus updates, a different budget from pretraining FLOPs."
+  ],
+  [
+   "eval.benchmark-score-statistics",
+   "scaling.rl-compute-scaling",
+   "The y-axis is a held-out pass rate, a bounded noisy estimate, which is why the curve saturates."
+  ],
+  [
+   "ml.next-token-cross-entropy-objective",
+   "scaling.parametric-loss-laws",
+   "L is the held-out next-token cross-entropy; E is the entropy of text the model cannot reduce."
+  ],
+  [
+   "math.calculus.exponentials-logarithms",
+   "scaling.parametric-loss-laws",
+   "Power laws are straight lines in log-log space; the exponents are slopes."
+  ],
+  [
+   "scaling.compute-accounting",
+   "scaling.parametric-loss-laws",
+   "N and D must be defined (which parameters, which tokens) before the form means anything."
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "scaling.parametric-loss-laws",
+   "The law is about validation loss; the two terms are the capacity-limited and data-limited regimes."
+  ],
+  [
+   "math.stats.nonlinear-regression-robust-loss",
+   "scaling.law-fitting-procedure",
+   "The law is non-linear in its parameters and the run table has outliers."
+  ],
+  [
+   "math.stats.bootstrap-resampling",
+   "scaling.law-fitting-procedure",
+   "Exponent uncertainty is obtained by resampling runs."
+  ],
+  [
+   "scaling.isoflop-sweep-design",
+   "scaling.law-fitting-procedure",
+   "The fit can only be as good as the grid of runs that feeds it."
+  ],
+  [
+   "cs.programming.python",
+   "scaling.law-fitting-procedure",
+   "The fit is a short script (NumPy/SciPy); 19 of 42 surveyed papers released such code."
+  ],
+  [
+   "scaling.parametric-loss-laws",
+   "scaling.loss-to-capability",
+   "Stage one of the two-stage method is the loss law."
+  ],
+  [
+   "eval.benchmark-score-statistics",
+   "scaling.loss-to-capability",
+   "Stage two regresses a noisy bounded benchmark score."
+  ],
+  [
+   "math.stats.regression",
+   "scaling.loss-to-capability",
+   "The loss-to-accuracy map is a fitted regression (often sigmoidal or linear in a transformed scale)."
+  ],
+  [
+   "arch.transformer-block",
+   "scaling.compute-accounting",
+   "Parameter and FLOP counts are sums over attention and MLP weight matrices per layer."
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "scaling.compute-accounting",
+   "The cost model is the cost of matrix multiplies: 2 FLOPs per weight per token forward."
+  ],
+  [
+   "data.tokenisation",
+   "scaling.compute-accounting",
+   "D is measured in tokens; the tokeniser fixes how much text a token is."
+  ],
+  [
+   "cs.algorithms-complexity",
+   "scaling.compute-accounting",
+   "Counting operations as a function of size is operation-count analysis."
+  ],
+  [
+   "scaling.compute-accounting",
+   "scaling.isoflop-sweep-design",
+   "Runs are placed on constant-FLOP lines."
+  ],
+  [
+   "opt.adamw",
+   "scaling.isoflop-sweep-design",
+   "Each run must be near its own optimum; untuned small runs bias the law."
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "scaling.isoflop-sweep-design",
+   "The measured quantity is held-out loss on a fixed validation set."
+  ],
+  [
+   "cs.programming.pytorch-autodiff",
+   "scaling.isoflop-sweep-design",
+   "The sweep is dozens of real training runs."
+  ],
+  [
+   "math.stats.regression",
+   "math.stats.nonlinear-regression-robust-loss",
+   "Generalises linear least squares."
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "math.stats.nonlinear-regression-robust-loss",
+   "The fit is an iterative gradient-based minimisation; quasi-Newton methods refine the same idea."
+  ],
+  [
+   "math.numerics.floating-point",
+   "math.stats.nonlinear-regression-robust-loss",
+   "Fitting in log space needs a stable log-sum-exp; naive evaluation overflows or loses precision."
+  ],
+  [
+   "math.stats.estimation-mle",
+   "math.stats.nonlinear-regression-robust-loss",
+   "Choosing squared versus Huber loss is choosing a noise model for the residuals."
+  ],
+  [
+   "math.stats.hypothesis-testing-ci",
+   "math.stats.bootstrap-resampling",
+   "The bootstrap is a way to build confidence intervals."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "math.stats.bootstrap-resampling",
+   "Resampling treats the observed runs as draws from a distribution."
+  ],
+  [
+   "math.stats.hypothesis-testing-ci",
+   "eval.benchmark-score-statistics",
+   "Score differences need intervals."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "eval.benchmark-score-statistics",
+   "A pass rate is the mean of Bernoulli outcomes."
+  ],
+  [
+   "math.info.entropy-cross-entropy-kl",
+   "ml.next-token-cross-entropy-objective",
+   "The loss is a cross-entropy; the gap to the floor is a KL divergence."
+  ],
+  [
+   "ml.softmax-classification",
+   "ml.next-token-cross-entropy-objective",
+   "Each position is a softmax classification over the vocabulary."
+  ],
+  [
+   "math.stats.estimation-mle",
+   "ml.next-token-cross-entropy-objective",
+   "Minimising it is maximum likelihood."
+  ],
+  [
+   "ml.neural-nets-backprop",
+   "arch.transformer-block",
+   "A block is a differentiable composition trained by backprop; the backward pass is the 4 of the 6 FLOPs."
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "arch.transformer-block",
+   "Attention and MLP are matrix products."
+  ],
+  [
+   "ml.softmax-classification",
+   "arch.transformer-block",
+   "Attention weights and the output layer are softmaxes."
+  ],
+  [
+   "arch.transformer-block",
+   "arch.mixture-of-experts",
+   "MoE replaces the block's MLP."
+  ],
+  [
+   "ml.softmax-classification",
+   "arch.mixture-of-experts",
+   "The router is a softmax/top-k gate over experts."
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "opt.adamw",
+   "AdamW is minibatch SGD with per-coordinate step scaling."
+  ],
+  [
+   "ml.neural-nets-backprop",
+   "opt.adamw",
+   "It consumes the gradients backprop produces."
+  ],
+  [
+   "opt.adamw",
+   "opt.lr-schedules-warmup",
+   "The schedule multiplies AdamW's step size."
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "opt.lr-schedules-warmup",
+   "Step size against noise and curvature is the underlying trade-off."
+  ],
+  [
+   "cs.programming.python",
+   "data.tokenisation",
+   "BPE training is a short program over byte pairs."
+  ],
+  [
+   "cs.algorithms-complexity",
+   "data.tokenisation",
+   "Efficient merging and encoding are algorithmic questions."
+  ],
+  [
+   "data.tokenisation",
+   "data.pretraining-mixtures",
+   "Mixture weights are defined over tokens."
+  ],
+  [
+   "math.prob.distributions",
+   "data.pretraining-mixtures",
+   "A mixture is a categorical sampling distribution over sources."
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "data.pretraining-mixtures",
+   "The effect of a mix is read from held-out loss per domain."
+  ],
+  [
+   "rl.policy-gradient",
+   "rl.rlvr-for-llms",
+   "GRPO is a policy-gradient estimator with a group baseline."
+  ],
+  [
+   "ml.next-token-cross-entropy-objective",
+   "rl.rlvr-for-llms",
+   "The policy is the LM; its log-probabilities are the terms the gradient weights."
+  ],
+  [
+   "rl.mdp-bellman",
+   "rl.policy-gradient",
+   "Return, policy and trajectory are defined in the MDP framework."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "rl.policy-gradient",
+   "The estimator is an expectation over sampled trajectories."
+  ],
+  [
+   "math.calculus.multivariable-gradients",
+   "rl.policy-gradient",
+   "It is a gradient with respect to policy parameters."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "rl.mdp-bellman",
+   "Return is an expectation."
+  ],
+  [
+   "math.prob.conditional-bayes",
+   "rl.mdp-bellman",
+   "Transitions and policies are conditional distributions."
+  ],
+  [
+   "math.stats.regression",
+   "ml.supervised-learning-generalisation",
+   "Regression is the first complete example of fit, residual and held-out error."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "ml.supervised-learning-generalisation",
+   "Generalisation error is an expected loss over the data distribution."
+  ],
+  [
+   "math.calculus.chain-rule",
+   "ml.neural-nets-backprop",
+   "Backprop is the chain rule applied layer by layer."
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "ml.neural-nets-backprop",
+   "Layers are matrix products."
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "ml.neural-nets-backprop",
+   "Gradients exist to be used in a descent step."
+  ],
+  [
+   "math.prob.distributions",
+   "ml.softmax-classification",
+   "The output is a categorical distribution."
+  ],
+  [
+   "math.calculus.exponentials-logarithms",
+   "ml.softmax-classification",
+   "Softmax and log-likelihood are exp and log."
+  ],
+  [
+   "math.linalg.vectors-dot-product",
+   "ml.softmax-classification",
+   "Scores are dot products of features and class vectors."
+  ],
+  [
+   "cs.programming.python",
+   "cs.programming.pytorch-autodiff",
+   "PyTorch is a Python library."
+  ],
+  [
+   "math.calculus.chain-rule",
+   "cs.programming.pytorch-autodiff",
+   "Autodiff mechanises the chain rule."
+  ],
+  [
+   "math.calculus.multivariable-gradients",
+   "math.opt.gradient-descent-sgd",
+   "The step direction is the gradient."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "math.opt.gradient-descent-sgd",
+   "A minibatch gradient is an unbiased estimate of the full gradient."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "math.info.entropy-cross-entropy-kl",
+   "All three are expectations of log-probabilities."
+  ],
+  [
+   "math.calculus.exponentials-logarithms",
+   "math.info.entropy-cross-entropy-kl",
+   "Defined with logarithms; nats versus bits is a change of base."
+  ],
+  [
+   "math.prob.distributions",
+   "math.stats.estimation-mle",
+   "A likelihood is a distribution viewed as a function of its parameters."
+  ],
+  [
+   "math.calculus.derivatives",
+   "math.stats.estimation-mle",
+   "The maximum is found by setting a derivative to zero."
+  ],
+  [
+   "math.linalg.vectors-dot-product",
+   "math.stats.regression",
+   "The model is a dot product; the solution is a projection."
+  ],
+  [
+   "math.calculus.derivatives",
+   "math.stats.regression",
+   "Normal equations come from setting the derivative of squared error to zero."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "math.stats.regression",
+   "Residuals are modelled as random noise."
+  ],
+  [
+   "math.prob.distributions",
+   "math.stats.hypothesis-testing-ci",
+   "Intervals come from the sampling distribution of the estimator."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "math.stats.hypothesis-testing-ci",
+   "Standard error is the standard deviation of an estimator."
+  ]
+ ],
+ "excluded": [
+  {
+   "name": "Kaplan's specific exponents and the '20 tokens per parameter' rule as facts",
+   "reason": "Fitted, dataset-dependent and contested; taught inside scaling.validity-and-replication as examples, not as nodes."
+  },
+  {
+   "name": "Inference-time compute scaling (voting, search, long thinking)",
+   "reason": "A different resource axis with its own laws; owned by B6 (inference-time compute and search). Only training-side RL compute scaling is kept here."
+  },
+  {
+   "name": "Inference-aware allocation as a separate node",
+   "reason": "Merged into scaling.compute-optimal-allocation (Sardana et al.; Llama 3 over-trained small models)."
+  },
+  {
+   "name": "Statistical-mechanics and kernel theories of why power laws arise",
+   "reason": "No frontier report read relies on them; belongs to B1 if anywhere."
+  },
+  {
+   "name": "Emergent abilities / phase transitions with scale",
+   "reason": "Listed under B1 as contested (real versus metric artefact); not needed to fit or use a law."
+  },
+  {
+   "name": "Scaling laws for LSTMs and CNNs; vision-only scaling studies",
+   "reason": "Historical or off-goal; no current LLM node depends on them."
+  },
+  {
+   "name": "Double descent",
+   "reason": "Generalisation phenomenon owned by B1; frontier LM runs are single-pass and in the under-fitting regime, so the laws do not use it."
+  },
+  {
+   "name": "Muon optimiser scaling",
+   "reason": "Owned by B3; mentioned only as a caveat on AdamW-fitted hyperparameter laws."
+  },
+  {
+   "name": "Quantisation- and precision-aware scaling laws",
+   "reason": "Not researched in the branch note and not found in use in a frontier report; gap, see notes."
+  },
+  {
+   "name": "Byte-level models 'scale better than tokens' claim",
+   "reason": "Single-source claim without replication per the branch note; architecture question for B2."
+  },
+  {
+   "name": "AI-forecasting uses of scaling laws (compute trends, time horizons)",
+   "reason": "Measurement and forecasting, owned by B10."
+  }
+ ]
+}

@@ -1,0 +1,2110 @@
+{
+ "branch": "B9",
+ "nodes": [
+  {
+   "id": "B9",
+   "name": "Mechanistic interpretability",
+   "kind": "topic",
+   "depth": 1,
+   "definition": "Causal, intervention-tested accounts of the computation inside a trained network, stated in terms of internal variables (directions, features, circuits).",
+   "why_needed": "Level-1 branch of ROOT: the only branch whose claims are about mechanism rather than behaviour; supplies white-box evidence to B11.",
+   "status": "current",
+   "status_note": "Active and partly contested: the main instrument (SAEs) lost to simple baselines on several downstream tasks, and GDM pivoted to 'pragmatic interpretability' in Dec 2025.",
+   "in_the_world": [
+    {
+     "claim": "Attribution graphs on Claude 3.5 Haiku show an intermediate 'Texas' step in multi-hop answers, rhyme words planned ahead, and a 'known entity' circuit behind hallucination; authors report satisfying insight on about a quarter of prompts tried.",
+     "title": "On the Biology of a Large Language Model (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Anthropic's 2026 system cards use interpretability (SAE features, attribution graphs, steering on evaluation-awareness representations) inside the pre-release alignment assessment.",
+     "title": "Claude Fable 5 & Claude Mythos 5 System Card (Anthropic)",
+     "year": 2026,
+     "url": "https://www-cdn.anthropic.com/2f9323abbcc4abe219577539efe19a623c9ca2bd/Claude%20Fable%205%20%26%20Claude%20Mythos%205%20System%20Card.pdf",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Activation probes informed by this work are deployed for misuse mitigation in user-facing Gemini.",
+     "title": "Building Production-Ready Probes For Gemini (Kramar et al., Google DeepMind)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2601.11516",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can take a behaviour of an open-weights model (e.g. Gemma 3), produce a mechanism hypothesis with an attribution graph or patching, test it with an intervention, compare against a simple baseline, and state what fraction of the effect remains unexplained.",
+   "learn_from": [
+    {
+     "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
+     "year": 2026,
+     "url": "https://github.com/callummcdougall/ARENA_3.0"
+    },
+    {
+     "title": "Open Problems in Mechanistic Interpretability (Sharkey et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.16496"
+    }
+   ]
+  },
+  {
+   "id": "interp.activation-steering",
+   "name": "Activation steering and direction ablation",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Add a vector to (or project a direction out of) the residual stream at inference to change behaviour; the vector is usually a difference of mean activations between contrasting prompt sets, or an SAE decoder direction.",
+   "why_needed": "B9: turns a representational claim into a causal one and is the main applied product of the field.",
+   "status": "current",
+   "status_note": "Works reliably for some traits and not others; whether one direction per concept is the right picture is disputed (refusal has several distinct directions with similar effects).",
+   "in_the_world": [
+    {
+     "claim": "In 13 open chat models up to 72B, erasing one residual-stream direction stops refusals and adding it causes refusals of harmless requests.",
+     "title": "Refusal in Language Models Is Mediated by a Single Direction (Arditi et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2406.11717",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Persona vectors (evil, sycophancy, hallucination) monitor trait shifts, steer at inference and, added during fine-tuning, prevent acquisition of the trait.",
+     "title": "Persona Vectors: Monitoring and Controlling Character Traits in Language Models (Chen et al., Anthropic)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.21509",
+     "tag": "snippet"
+    },
+    {
+     "claim": "GDM reports plain steering beat SAEs for suppressing evaluation awareness.",
+     "title": "A Pragmatic Vision for Interpretability (Nanda et al., GDM mech interp team)",
+     "year": 2025,
+     "url": "https://www.lesswrong.com/posts/StENzDcD3kpfGJssR/a-pragmatic-vision-for-interpretability",
+     "tag": "fetched"
+    },
+    {
+     "claim": "2026 Claude system cards include a section on inhibiting internal representations of evaluation awareness.",
+     "title": "Anthropic system cards index (Claude Opus 4.6, Feb 2026; Claude Mythos Preview, Apr 2026)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/system-cards",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can compute a difference-of-means direction for refusal on an open chat model, show dose-response of adding it at several layers, ablate it by projection, and measure the side effect on unrelated-task loss.",
+   "learn_from": [
+    {
+     "title": "Refusal in Language Models Is Mediated by a Single Direction (Arditi et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2406.11717"
+    },
+    {
+     "title": "Persona Vectors: Monitoring and Controlling Character Traits in Language Models (Chen et al., Anthropic)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.21509"
+    }
+   ]
+  },
+  {
+   "id": "interp.attribution-graphs-circuit-tracing",
+   "name": "Attribution graphs and circuit tracing",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "For one prompt, replace MLPs by a cross-layer transcoder, freeze attention patterns and normalisation, and compute linear edge weights between active features, error nodes, input tokens and output logits; prune and group into a readable circuit, then test it by perturbing features.",
+   "why_needed": "B9: the method behind the production-model circuit findings; edges are exact only in the local replacement model, so the reader must know what is frozen.",
+   "status": "current",
+   "status_note": "Method from 2025; open-sourced; limits stated by the authors (no QK/attention-pattern explanation, reconstruction error, about 25% of prompts give satisfying graphs).",
+   "in_the_world": [
+    {
+     "claim": "Edge weight is A(s->t) = a_s * w(s->t) computed with backward Jacobians under stop-gradients on attention patterns and normalisation denominators; CLTs of 300K-30M features on Claude 3.5 Haiku; default pruning cuts nodes about 10x for about 20% loss of explained behaviour.",
+     "title": "Circuit Tracing: Revealing Computational Graphs in Language Models (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The circuit-tracer package generates graphs on open-weights models, viewable and editable on Neuronpedia.",
+     "title": "circuit-tracer (open-source attribution graphs; PyPI)",
+     "year": 2025,
+     "url": "https://pypi.org/project/circuit-tracer/",
+     "tag": "snippet"
+    },
+    {
+     "claim": "The Claude Opus 4.6 system card (Feb 2026) lists attribution graphs among the tools used in the alignment assessment.",
+     "title": "Anthropic system cards index (Claude Opus 4.6, Feb 2026; Claude Mythos Preview, Apr 2026)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/system-cards",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can generate an attribution graph for a two-hop factual prompt with circuit-tracer, name the intermediate-entity supernode, flip the answer by swapping that feature, and report the share of influence flowing through error nodes.",
+   "learn_from": [
+    {
+     "title": "Circuit Tracing: Revealing Computational Graphs in Language Models (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html"
+    },
+    {
+     "title": "circuit-tracer (open-source attribution graphs; PyPI)",
+     "year": 2025,
+     "url": "https://pypi.org/project/circuit-tracer/"
+    }
+   ]
+  },
+  {
+   "id": "interp.causal-interventions-patching",
+   "name": "Causal interventions: ablation and activation patching",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Change an internal activation during a forward pass (zero, mean or resample ablation; patching in the activation from a contrasting prompt; path patching) and measure the change in an output metric to decide whether a component is causally involved.",
+   "why_needed": "B9 and attribution graphs: this is the evidence standard; every circuit claim is checked by an intervention.",
+   "status": "current",
+   "status_note": "Settled as the core method since about 2022; details still matter (results are sensitive to corruption method and metric).",
+   "in_the_world": [
+    {
+     "claim": "Circuit tracing validates graphs by constrained patching of features over a layer range with attention fixed; perturbation effects match at about 0.8 cosine similarity one layer downstream and degrade with depth.",
+     "title": "Circuit Tracing: Revealing Computational Graphs in Language Models (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Localisation results change with corruption method (Gaussian noise vs token replacement) and metric (probability vs logit difference).",
+     "title": "Towards Best Practices of Activation Patching in Language Models: Metrics and Methods (Zhang & Nanda, ICLR 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2309.16042",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Causal tracing, activation patching and function vectors are week 5 of the Spring 2026 Northeastern course.",
+     "title": "CS 7180 Neural Mechanics, Northeastern, Spring 2026 (David Bau)",
+     "year": 2026,
+     "url": "https://neural-mechanics.baulab.info/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can localise the indirect-object-identification behaviour in GPT-2 small by patching residual stream, then heads, then paths, using logit difference on clean/corrupted prompt pairs, and explain why zero-ablation would mislead.",
+   "learn_from": [
+    {
+     "title": "How to use and interpret activation patching (Heimersheim & Nanda)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2404.15255"
+    },
+    {
+     "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
+     "year": 2026,
+     "url": "https://github.com/callummcdougall/ARENA_3.0"
+    }
+   ]
+  },
+  {
+   "id": "interp.probing",
+   "name": "Probing: linear and attention probes on activations",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Train a small supervised classifier (usually logistic regression) on stored activations to predict a labelled property; accuracy shows the property is linearly decodable there, not that the model uses it.",
+   "why_needed": "B9: cheapest test for a known concept and the baseline that SAE-based methods must beat; also the technique actually deployed.",
+   "status": "current",
+   "status_note": "Method is settled; what a probe proves is the standing caveat (correlational; probes can read surface text).",
+   "in_the_world": [
+    {
+     "claim": "Google DeepMind deployed activation probes for cyber-misuse detection in user-facing Gemini; probes trained on short inputs failed on long contexts until the architecture and training distribution were changed.",
+     "title": "Building Production-Ready Probes For Gemini (Kramar et al., Google DeepMind)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2601.11516",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Plain probes on activations matched SAE-based probes across the tested regimes.",
+     "title": "Are Sparse Autoencoders Useful? A Case Study in Sparse Probing (Kantamneni et al., ICML 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.16681",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Reported that probes for behaviour detection relied on textual evidence in the scenarios studied.",
+     "title": "arXiv 2509.21344 (title not confirmed; search summary only)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2509.21344",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can train a logistic-regression probe for a binary concept on one layer, report held-out and out-of-distribution AUROC against a control task with shuffled labels, and then test causality by ablating the probe direction.",
+   "learn_from": [
+    {
+     "title": "Building Production-Ready Probes For Gemini (Kramar et al., Google DeepMind)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2601.11516"
+    },
+    {
+     "title": "Designing and Interpreting Probes with Control Tasks (Hewitt & Liang)",
+     "year": 2019,
+     "url": "https://arxiv.org/abs/1909.03368"
+    }
+   ]
+  },
+  {
+   "id": "interp.sparse-dictionary-learning-saes",
+   "name": "Sparse dictionary learning: SAEs and crosscoders",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Train a wide, sparse autoencoder on a model's activations so that each latent ('feature') fires on few inputs and the activation is reconstructed as a sparse sum of decoder directions. Variants: TopK/BatchTopK, JumpReLU, Gated, Matryoshka; crosscoders read/write several layers or two models (model diffing).",
+   "why_needed": "B9: supplies the feature basis in which circuits, monitors and diffs are expressed, as an answer to superposition.",
+   "status": "contested",
+   "status_note": "Disputed whether SAE latents are the model's own variables or an artefact of the dictionary: SAE probes did not beat plain probes, random baselines matched trained SAEs on standard metrics (2026), GDM deprioritised SAE research (2025) yet shipped Gemma Scope 2. Narrower consensus: useful for discovering unknown concepts, not for acting on known ones.",
+   "in_the_world": [
+    {
+     "claim": "Anthropic trained SAEs of about 1M, 4M and 34M features on Claude 3 Sonnet.",
+     "title": "Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet (Anthropic)",
+     "year": 2024,
+     "url": "https://transformer-circuits.pub/2024/scaling-monosemanticity/",
+     "tag": "snippet"
+    },
+    {
+     "claim": "OpenAI trained a 16M-latent TopK autoencoder on GPT-4 activations over 40B tokens.",
+     "title": "Scaling and evaluating sparse autoencoders (Gao et al., OpenAI)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2406.04093",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Gemma Scope 2 ships SAEs and transcoders for every layer of every Gemma 3 size (270M-27B), including Matryoshka SAEs and cross-layer transcoders.",
+     "title": "Gemma Scope 2 (Google DeepMind)",
+     "year": 2025,
+     "url": "https://deepmind.google/blog/gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior",
+     "tag": "snippet"
+    },
+    {
+     "claim": "White-box model diffing and SAE features appear in 2026 Claude system cards.",
+     "title": "Anthropic system cards index (Claude Opus 4.6, Feb 2026; Claude Mythos Preview, Apr 2026)",
+     "year": 2026,
+     "url": "https://www.anthropic.com/system-cards",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can train a TopK SAE on a residual-stream layer of a small open model, report normalised MSE, L0, dead-latent fraction and the change in downstream cross-entropy when the reconstruction is spliced in, and show one feature's top activations and its steering effect.",
+   "learn_from": [
+    {
+     "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
+     "year": 2026,
+     "url": "https://github.com/callummcdougall/ARENA_3.0"
+    },
+    {
+     "title": "Scaling and evaluating sparse autoencoders (Gao et al., OpenAI)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2406.04093"
+    }
+   ]
+  },
+  {
+   "id": "interp.validation-baselines-faithfulness",
+   "name": "Validating interpretability claims: baselines, faithfulness, proxy tasks",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "The measurement practice of the field: reconstruction and downstream-loss fidelity, completeness/faithfulness of a circuit, comparison with simple and random baselines, and judging a method by a downstream proxy task.",
+   "why_needed": "B9: decides which results can be believed; the contested flag on the branch is a validation question.",
+   "status": "contested",
+   "status_note": "No agreed coverage metric. Proxy metrics (sparsity/reconstruction) do not predict usefulness (SAEBench); random-weight baselines match trained SAEs on common metrics (2026); 'proxy tasks' are proposed as the fix and criticised for Goodhart risk.",
+   "in_the_world": [
+    {
+     "claim": "SAEBench (8 metrics, 200+ SAEs): gains on proxy metrics do not reliably translate to practical performance; Matryoshka SAEs look worse on proxies and better on disentanglement.",
+     "title": "SAEBench: A Comprehensive Benchmark for Sparse Autoencoders in Language Model Interpretability (ICML 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.09532",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Random baselines scored 0.87 vs 0.90 (interpretability), 0.69 vs 0.72 (sparse probing), 0.73 vs 0.72 (causal editing) against trained SAEs.",
+     "title": "Sanity Checks for Sparse Autoencoders: Do SAEs Beat Random Baselines? (Korznikov et al.)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2602.14111",
+     "tag": "snippet"
+    },
+    {
+     "claim": "GDM: judging SAEs by reconstruction/sparsity was a tactical error; use proxy tasks and try the simplest method first.",
+     "title": "A Pragmatic Vision for Interpretability (Nanda et al., GDM mech interp team)",
+     "year": 2025,
+     "url": "https://www.lesswrong.com/posts/StENzDcD3kpfGJssR/a-pragmatic-vision-for-interpretability",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Circuit tracing reports replacement and completeness scores (0.61 and 0.80 in one example) and error nodes for unexplained computation.",
+     "title": "Circuit Tracing: Revealing Computational Graphs in Language Models (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can take a published interpretability claim, name the baseline it should be compared with (random direction, random SAE, plain probe, prompting), run it, and report the result with a confidence interval.",
+   "learn_from": [
+    {
+     "title": "SAEBench: A Comprehensive Benchmark for Sparse Autoencoders in Language Model Interpretability (ICML 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.09532"
+    },
+    {
+     "title": "A Pragmatic Vision for Interpretability (Nanda et al., GDM mech interp team)",
+     "year": 2025,
+     "url": "https://www.lesswrong.com/posts/StENzDcD3kpfGJssR/a-pragmatic-vision-for-interpretability"
+    }
+   ]
+  },
+  {
+   "id": "interp.activation-access-tooling",
+   "name": "Activation access: hooks, caching, intervention libraries",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Reading and overwriting intermediate tensors of a running model (PyTorch forward/backward hooks; TransformerLens, nnsight, SAELens), choosing hook points and token positions, and storing activations at scale.",
+   "why_needed": "SAEs, probes, steering, patching: every method starts from activations at a named point and most write back to it.",
+   "status": "current",
+   "status_note": "Tooling changes yearly; the hook mechanism itself is stable.",
+   "in_the_world": [
+    {
+     "claim": "ARENA chapter 1 uses TransformerLens for induction heads and IOI, and SAELens with Neuronpedia for SAE exercises.",
+     "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
+     "year": 2026,
+     "url": "https://github.com/callummcdougall/ARENA_3.0",
+     "tag": "snippet"
+    },
+    {
+     "claim": "circuit-tracer ships hooks and transcoders for supported open-weights models.",
+     "title": "circuit-tracer (open-source attribution graphs; PyPI)",
+     "year": 2025,
+     "url": "https://pypi.org/project/circuit-tracer/",
+     "tag": "snippet"
+    },
+    {
+     "claim": "SAE training at lab scale reads activations over 40B tokens.",
+     "title": "Scaling and evaluating sparse autoencoders (Gao et al., OpenAI)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2406.04093",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can write a raw PyTorch forward hook that caches the residual stream at layer L for a batch, and a second hook that replaces one head's output with its value from another prompt, without a helper library.",
+   "learn_from": [
+    {
+     "title": "TransformerLens (library and docs)",
+     "year": 2025,
+     "url": "https://github.com/TransformerLensOrg/TransformerLens"
+    },
+    {
+     "title": "nnsight (library and docs)",
+     "year": 2025,
+     "url": "https://nnsight.net/"
+    }
+   ]
+  },
+  {
+   "id": "interp.automated-interpretability",
+   "name": "Automated interpretability: labelling and scoring features",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Using a language model to write an explanation of a feature from its top-activating examples, and scoring the explanation by how well it predicts activations (detection, fuzzing, simulation).",
+   "why_needed": "Attribution graphs and validation: millions of latents cannot be labelled by hand, and the 'interpretability score' used to compare SAEs is this procedure.",
+   "status": "contested",
+   "status_note": "Scores are disputed as evidence: random SAEs score nearly as well, and a 2026 audit reports structural shortcuts in the scoring data.",
+   "in_the_world": [
+    {
+     "claim": "EleutherAI's open pipeline explains and scores millions of SAE features; detection and fuzzing are cheap enough for small scorer models.",
+     "title": "Automatically Interpreting Millions of Features in Large Language Models (Paulo et al., EleutherAI)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2410.13928",
+     "tag": "snippet"
+    },
+    {
+     "claim": "An audit of Neuronpedia/Delphi scoring data reports shortcuts that allow scoring without reading the explanation.",
+     "title": "Scoring Explanations Without Reading Them: Structural Shortcuts in Automated-Interpretability Evaluation Data",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2610.37676",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Automated interpretability is one of SAEBench's metrics, hosted on Neuronpedia.",
+     "title": "SAEBench: A Comprehensive Benchmark for Sparse Autoencoders in Language Model Interpretability (ICML 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.09532",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can generate explanations for 100 SAE latents with an LLM, score them by detection on held-out examples with a balanced negative set, and identify which scores are inflated by token-level shortcuts.",
+   "learn_from": [
+    {
+     "title": "Automatically Interpreting Millions of Features in Large Language Models (Paulo et al., EleutherAI)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2410.13928"
+    },
+    {
+     "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
+     "year": 2026,
+     "url": "https://github.com/callummcdougall/ARENA_3.0"
+    }
+   ]
+  },
+  {
+   "id": "interp.gradient-attribution",
+   "name": "Gradient-based attribution and linearisation",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Estimate the effect of changing an activation by a first-order Taylor term (activation difference times gradient): attribution patching, AtP*, edge attribution patching with integrated gradients; made exact by freezing nonlinear parts (stop-gradients).",
+   "why_needed": "Attribution graphs (edge weights) and patching (cheap pre-filter).",
+   "status": "current",
+   "status_note": "Known failure modes: saturated attention and cancellation; integrated-gradient and relevance variants are still being compared.",
+   "in_the_world": [
+    {
+     "claim": "Edge weights are computed with backward Jacobians through a model with stop-gradients on MLP outputs, attention patterns and normalisation.",
+     "title": "Circuit Tracing: Revealing Computational Graphs in Language Models (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Exhaustive patching needs millions to billions of forward passes in large models; AtP* fixes attention saturation and cancellation and bounds false negatives.",
+     "title": "AtP*: An efficient and scalable method for localizing LLM behaviour to components (Kramar et al., GDM)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2403.00745",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Integrated-gradient edge attribution gives more faithful circuits than plain gradients on many tasks.",
+     "title": "Have Faith in Faithfulness: Going Beyond Circuit Overlap When Finding Model Mechanisms (Hanna et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2403.17806",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can implement attribution patching for all heads of GPT-2 small in two forward passes and one backward pass, and plot it against true activation patching to show where the linear approximation fails.",
+   "learn_from": [
+    {
+     "title": "AtP*: An efficient and scalable method for localizing LLM behaviour to components (Kramar et al., GDM)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2403.00745"
+    },
+    {
+     "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
+     "year": 2026,
+     "url": "https://github.com/callummcdougall/ARENA_3.0"
+    }
+   ]
+  },
+  {
+   "id": "interp.linear-representation-hypothesis",
+   "name": "Linear representation hypothesis",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Concepts correspond to directions in activation space; their presence is a projection and their effect is additive.",
+   "why_needed": "Probing, steering, superposition: all three assume concepts are directions.",
+   "status": "contested",
+   "status_note": "Disputed as a universal claim: known non-linear (e.g. circular) features, several distinct refusal directions with the same effect, and one vector steering several tasks at different strengths.",
+   "in_the_world": [
+    {
+     "claim": "One direction mediates refusal across 13 chat models.",
+     "title": "Refusal in Language Models Is Mediated by a Single Direction (Arditi et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2406.11717",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Refusal-related directions are geometrically distinct yet steer almost identically.",
+     "title": "There Is More to Refusal in Large Language Models",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2602.02132",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Argues practitioners should not rely on the hypothesis; a single steering vector steers four tasks at different coefficients.",
+     "title": "Do Not Rely on the Linear Representation Hypothesis (John Hewitt)",
+     "year": 2026,
+     "url": "https://www.cs.columbia.edu/~johnhew/do-not-rely-linearity.html",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Representation geometry (PCA, linear directions, vector arithmetic) is week 4 of the 2026 course.",
+     "title": "CS 7180 Neural Mechanics, Northeastern, Spring 2026 (David Bau)",
+     "year": 2026,
+     "url": "https://neural-mechanics.baulab.info/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can estimate a concept direction three ways (difference of means, logistic probe, top PCA component of contrast pairs), compare their cosine similarities, and say which predicts the steering effect best.",
+   "learn_from": [
+    {
+     "title": "The Linear Representation Hypothesis and the Geometry of Large Language Models (Park, Choe, Veitch)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2311.03658"
+    },
+    {
+     "title": "Do Not Rely on the Linear Representation Hypothesis (John Hewitt)",
+     "year": 2026,
+     "url": "https://www.cs.columbia.edu/~johnhew/do-not-rely-linearity.html"
+    }
+   ]
+  },
+  {
+   "id": "interp.residual-stream-circuits-framework",
+   "name": "Residual stream and the transformer-circuits framework",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Reading a transformer as a sum of paths: every attention head and MLP reads from and adds to one residual stream; a head factors into a QK circuit (where to attend) and an OV circuit (what to move); logits are a linear function of the final stream (direct logit attribution, logit lens).",
+   "why_needed": "Interventions, attribution graphs, steering, LRH: gives names to the things that are patched and makes linear attribution possible.",
+   "status": "current",
+   "status_note": "Stable vocabulary since 2021; normalisation layers and attention-pattern (QK) computation are where the linear picture breaks.",
+   "in_the_world": [
+    {
+     "claim": "CLT features read the residual stream; attribution freezes attention patterns and normalisation denominators, so QK circuits are not explained.",
+     "title": "Circuit Tracing: Revealing Computational Graphs in Language Models (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Logit lens and intermediate representations are week 1 of the 2026 course.",
+     "title": "CS 7180 Neural Mechanics, Northeastern, Spring 2026 (David Bau)",
+     "year": 2026,
+     "url": "https://neural-mechanics.baulab.info/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Tuned lens corrects the logit lens with a per-layer affine map; reported as more reliable on models up to 20B parameters.",
+     "title": "Eliciting Latent Predictions from Transformers with the Tuned Lens (Belrose et al.)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2303.08112",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can decompose the final logit difference of a small model into per-head and per-MLP direct contributions, and find an induction head in a 2-layer model from its QK and OV behaviour.",
+   "learn_from": [
+    {
+     "title": "A Mathematical Framework for Transformer Circuits (Elhage et al., Anthropic)",
+     "year": 2021,
+     "url": "https://transformer-circuits.pub/2021/framework/index.html"
+    },
+    {
+     "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
+     "year": 2026,
+     "url": "https://github.com/callummcdougall/ARENA_3.0"
+    }
+   ]
+  },
+  {
+   "id": "interp.superposition-polysemanticity",
+   "name": "Superposition and polysemanticity",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "The hypothesis that a network stores more sparse features than it has dimensions by using nearly orthogonal directions, paying interference; individual neurons then respond to unrelated things (polysemantic).",
+   "why_needed": "Dictionary learning: motivates an overcomplete sparse basis and predicts feature splitting and absorption.",
+   "status": "current",
+   "status_note": "Well supported in toy models; in large models it is the working assumption, not a measured fact.",
+   "in_the_world": [
+    {
+     "claim": "Circuit tracing lists feature splitting/absorption and reconstruction 'dark matter' as limits, both consequences of approximating superposed features with a finite dictionary.",
+     "title": "Circuit Tracing: Revealing Computational Graphs in Language Models (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Toy Models of Superposition is assigned reading in week 2 of the Spring 2026 Northeastern course.",
+     "title": "CS 7180 Neural Mechanics, Northeastern, Spring 2026 (David Bau)",
+     "year": 2026,
+     "url": "https://neural-mechanics.baulab.info/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "34M features extracted from a residual stream of a few thousand dimensions.",
+     "title": "Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet (Anthropic)",
+     "year": 2024,
+     "url": "https://transformer-circuits.pub/2024/scaling-monosemanticity/",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can reproduce the toy model (n sparse features through m<n hidden dims with ReLU output), plot the feature geometry as sparsity rises, and explain why interference is tolerable only when features are sparse.",
+   "learn_from": [
+    {
+     "title": "Toy Models of Superposition (Elhage et al., Anthropic)",
+     "year": 2022,
+     "url": "https://transformer-circuits.pub/2022/toy_model/index.html"
+    },
+    {
+     "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
+     "year": 2026,
+     "url": "https://github.com/callummcdougall/ARENA_3.0"
+    }
+   ]
+  },
+  {
+   "id": "interp.transcoders-replacement-models",
+   "name": "Transcoders, cross-layer transcoders and replacement models",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "A transcoder is a sparse dictionary trained to map an MLP's input to its output (not to reconstruct one activation); a cross-layer transcoder (CLT) reads the residual stream at one layer and writes to all later MLP outputs. Substituting it for the MLPs gives a replacement model whose feature-to-feature interactions are linear once attention is frozen.",
+   "why_needed": "Attribution graphs: nodes and linear edges exist only because MLP nonlinearities were replaced by transcoder features.",
+   "status": "current",
+   "status_note": "Introduced 2024-2025; mechanistic faithfulness to the real MLPs is an acknowledged open problem.",
+   "in_the_world": [
+    {
+     "claim": "CLT: a = JumpReLU(W_enc x) per layer, decoders to all later MLP outputs, MSE plus tanh sparsity penalty; largest Haiku CLT (30M features) has 21.7% normalised reconstruction error at L0 235; the 18-layer model's CLT matches the model's top token on about 50% of prompts.",
+     "title": "Circuit Tracing: Revealing Computational Graphs in Language Models (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Gemma Scope 2 publishes transcoders, skip-transcoders and cross-layer transcoders for Gemma 3.",
+     "title": "Gemma Scope 2 (Google DeepMind)",
+     "year": 2025,
+     "url": "https://deepmind.google/blog/gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can explain why an SAE on the residual stream cannot give input-independent feature-to-feature weights while a transcoder can, and compute replacement-model agreement with the base model on a batch of prompts.",
+   "learn_from": [
+    {
+     "title": "Circuit Tracing: Revealing Computational Graphs in Language Models (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html"
+    },
+    {
+     "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
+     "year": 2026,
+     "url": "https://github.com/callummcdougall/ARENA_3.0"
+    }
+   ]
+  },
+  {
+   "id": "ml.autoencoders-sparse-coding",
+   "name": "Autoencoders and sparse coding",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Learn an encoder/decoder that reconstructs its input through a constrained code; with an overcomplete code and an L1 or top-k constraint this is sparse coding / dictionary learning.",
+   "why_needed": "SAEs: the SAE objective, shrinkage from L1, dead units and the reconstruction-sparsity frontier are properties of this model class.",
+   "status": "stable-foundation",
+   "status_note": "Sparse coding dates to the 1990s and autoencoders are textbook; the activation functions (TopK, JumpReLU) are recent.",
+   "in_the_world": [
+    {
+     "claim": "OpenAI's GPT-4 SAE uses a k-sparse (TopK) autoencoder to avoid L1 shrinkage and reports scaling laws in size and sparsity.",
+     "title": "Scaling and evaluating sparse autoencoders (Gao et al., OpenAI)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2406.04093",
+     "tag": "snippet"
+    },
+    {
+     "claim": "The CLT uses JumpReLU with a tanh sparsity penalty.",
+     "title": "Circuit Tracing: Revealing Computational Graphs in Language Models (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can train an overcomplete autoencoder with an L1 penalty on synthetic sparse data, recover the ground-truth dictionary, and show the shrinkage bias that TopK removes.",
+   "learn_from": [
+    {
+     "title": "Deep Learning (Goodfellow, Bengio, Courville), ch. 14 Autoencoders",
+     "year": 2016,
+     "url": "https://www.deeplearningbook.org/contents/autoencoders.html"
+    },
+    {
+     "title": "Towards Monosemanticity: Decomposing Language Models With Dictionary Learning (Anthropic)",
+     "year": 2023,
+     "url": "https://transformer-circuits.pub/2023/monosemantic-features"
+    }
+   ]
+  },
+  {
+   "id": "ml.softmax-classification",
+   "name": "Softmax / logistic classification with cross-entropy",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "A linear map to logits, softmax to probabilities, trained by minimising cross-entropy (maximum likelihood).",
+   "why_needed": "Probing (the probe itself), attention (softmax), unembedding (output layer); logit difference as the patching metric.",
+   "status": "stable-foundation",
+   "status_note": "Textbook.",
+   "in_the_world": [
+    {
+     "claim": "Production probes are trained classifiers on activations.",
+     "title": "Building Production-Ready Probes For Gemini (Kramar et al., Google DeepMind)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2601.11516",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Patching results depend on using logit difference versus probability, a property of the softmax.",
+     "title": "Towards Best Practices of Activation Patching in Language Models: Metrics and Methods (Zhang & Nanda, ICLR 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2309.16042",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can derive the gradient of softmax cross-entropy and explain why logit difference is a better patching metric than probability.",
+   "learn_from": [
+    {
+     "title": "An Introduction to Statistical Learning with Applications in Python (James et al.)",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    },
+    {
+     "title": "Speech and Language Processing, 3rd ed. draft (Jurafsky & Martin)",
+     "year": 2025,
+     "url": "https://web.stanford.edu/~jurafsky/slp3/"
+    }
+   ]
+  },
+  {
+   "id": "ml.supervised-learning-generalisation",
+   "name": "Supervised learning and generalisation",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Fit on a training set, evaluate on held-out data; overfitting, regularisation, distribution shift, baselines, precision/recall/AUROC.",
+   "why_needed": "Probing, validation, auto-interp scoring: a probe or explanation that only works in-distribution is not evidence.",
+   "status": "stable-foundation",
+   "status_note": "Textbook.",
+   "in_the_world": [
+    {
+     "claim": "Probes trained on short prompts failed on long-context production inputs; the fix was architecture plus more diverse training distributions.",
+     "title": "Building Production-Ready Probes For Gemini (Kramar et al., Google DeepMind)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2601.11516",
+     "tag": "fetched"
+    },
+    {
+     "claim": "SAE probes did not generalise better out of distribution.",
+     "title": "A Pragmatic Vision for Interpretability (Nanda et al., GDM mech interp team)",
+     "year": 2025,
+     "url": "https://www.lesswrong.com/posts/StENzDcD3kpfGJssR/a-pragmatic-vision-for-interpretability",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can design a train/validation/OOD split for a probe, pick a metric, and show a case where in-distribution accuracy is high and OOD accuracy is at chance.",
+   "learn_from": [
+    {
+     "title": "An Introduction to Statistical Learning with Applications in Python (James et al.)",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    },
+    {
+     "title": "Understanding Deep Learning (Prince)",
+     "year": 2023,
+     "url": "https://udlbook.github.io/udlbook/"
+    }
+   ]
+  },
+  {
+   "id": "stats.causal-inference-interventions",
+   "name": "Causal inference: interventions and counterfactuals",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "The difference between conditioning and intervening; a causal model as a graph of mechanisms; counterfactual contrasts; mediation (direct vs indirect effect); causal abstraction as the claim that a high-level algorithm matches the network under aligned interventions.",
+   "why_needed": "Patching and validation: says what a patching result licenses and what 'the explanation is faithful' means.",
+   "status": "current",
+   "status_note": "The statistics is settled; its use as a formal basis for interpretability (causal abstraction) is recent (JMLR 2025).",
+   "in_the_world": [
+    {
+     "claim": "Causal abstraction unifies activation patching (interchange interventions), distributed alignment search, SAEs and steering in one formal language.",
+     "title": "Causal Abstraction: A Theoretical Foundation for Mechanistic Interpretability (Geiger et al., JMLR 26)",
+     "year": 2025,
+     "url": "https://jmlr.org/papers/v26/23-0058.html",
+     "tag": "snippet"
+    },
+    {
+     "claim": "The consensus review lists as an open problem that probes detect correlations rather than causal variables (search summary quoted in the iteration-2 research note; only the abstract was opened here).",
+     "title": "Open Problems in Mechanistic Interpretability (Sharkey et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2501.16496",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Different corrupted prompts answer different causal questions; denoising and noising are not symmetric.",
+     "title": "How to use and interpret activation patching (Heimersheim & Nanda)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2404.15255",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can state, for a given patching experiment, the intervention, the counterfactual distribution and the estimated effect, and give an example where a variable is perfectly decodable but has zero causal effect on the output.",
+   "learn_from": [
+    {
+     "title": "Causal Inference: What If (Hernan & Robins), chapters 1-3",
+     "year": 2020,
+     "url": "https://miguelhernan.org/whatifbook"
+    },
+    {
+     "title": "Causal Abstraction: A Theoretical Foundation for Mechanistic Interpretability (Geiger et al., JMLR 26)",
+     "year": 2025,
+     "url": "https://jmlr.org/papers/v26/23-0058.html"
+    }
+   ]
+  },
+  {
+   "id": "math.discrete.graphs",
+   "name": "Graphs and DAGs",
+   "kind": "foundation",
+   "depth": 3,
+   "definition": "Nodes, edges, paths, directed acyclic graphs, topological order, path counting.",
+   "why_needed": "Attribution graphs and causal models.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Graph pruning keeps nodes by total influence on logits over all paths (a matrix-power sum on a DAG).",
+     "title": "Circuit Tracing: Revealing Computational Graphs in Language Models (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute total path weight from each node to a sink in a weighted DAG.",
+   "learn_from": [
+    {
+     "title": "MIT 6.042J Mathematics for Computer Science (graph chapters)",
+     "year": 2010,
+     "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+    }
+   ]
+  },
+  {
+   "id": "math.linalg.norms-projections",
+   "name": "Norms, orthogonality and projections",
+   "kind": "foundation",
+   "depth": 3,
+   "definition": "Vector norms, orthogonal projection onto a direction or subspace, orthonormal bases.",
+   "why_needed": "Directional ablation, steering strength, reconstruction error, near-orthogonality.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Refusal is removed by erasing (projecting out) one direction from the residual stream.",
+     "title": "Refusal in Language Models Is Mediated by a Single Direction (Arditi et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2406.11717",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can project a vector out of a direction and verify the result is orthogonal to it.",
+   "learn_from": [
+    {
+     "title": "MIT 18.06SC Linear Algebra (Strang)",
+     "year": 2011,
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+    },
+    {
+     "title": "Mathematics for Machine Learning (Deisenroth, Faisal, Ong)",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.hypothesis-testing-ci",
+   "name": "Hypothesis tests and confidence intervals",
+   "kind": "foundation",
+   "depth": 3,
+   "definition": "Standard error, confidence interval, paired comparison, rank correlation.",
+   "why_needed": "Deciding whether a method beats a baseline.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Trained vs random SAEs differ by 0.03 or less on three metrics; whether that is a difference is a testing question.",
+     "title": "Sanity Checks for Sparse Autoencoders: Do SAEs Beat Random Baselines? (Korznikov et al.)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2602.14111",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Circuit tracing reports a Spearman correlation of 0.72 for feature-to-feature influence.",
+     "title": "Circuit Tracing: Revealing Computational Graphs in Language Models (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can put a bootstrap confidence interval on the difference between two methods scored on the same prompts.",
+   "learn_from": [
+    {
+     "title": "OpenIntro Statistics, 4th ed.",
+     "year": 2019,
+     "url": "https://www.openintro.org/book/os/"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.regression",
+   "name": "Linear and logistic regression",
+   "kind": "foundation",
+   "depth": 3,
+   "definition": "Least squares, regularisation (ridge/lasso), logistic regression, coefficient interpretation.",
+   "why_needed": "Probes; linear readouts.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "The SAE-vs-baseline comparison is between regularised logistic regressions on different feature sets.",
+     "title": "Are Sparse Autoencoders Useful? A Case Study in Sparse Probing (Kantamneni et al., ICML 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.16681",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can fit ridge and L1-regularised logistic regression and explain how the penalty changes the coefficients.",
+   "learn_from": [
+    {
+     "title": "An Introduction to Statistical Learning with Applications in Python (James et al.)",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    }
+   ]
+  },
+  {
+   "id": "arch.attention-mechanism",
+   "name": "Scaled dot-product attention",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Each position forms a query, scores keys by dot product, takes a softmax and adds the weighted sum of value vectors, per head.",
+   "why_needed": "Circuits framework: QK/OV factorisation; freezing the softmax pattern is what makes attribution linear.",
+   "status": "stable-foundation",
+   "status_note": "Unchanged in essence since 2017.",
+   "in_the_world": [
+    {
+     "claim": "Attention patterns are frozen during attribution; missing QK explanation is the first listed limitation.",
+     "title": "Circuit Tracing: Revealing Computational Graphs in Language Models (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "AtP* recomputes the attention softmax when patching queries and keys because gradients fail on saturated attention.",
+     "title": "AtP*: An efficient and scalable method for localizing LLM behaviour to components (Kramar et al., GDM)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2403.00745",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can compute one head's attention pattern and output by hand for a 3-token example and say which part is QK and which OV.",
+   "learn_from": [
+    {
+     "title": "Speech and Language Processing, 3rd ed. draft (Jurafsky & Martin)",
+     "year": 2025,
+     "url": "https://web.stanford.edu/~jurafsky/slp3/"
+    },
+    {
+     "title": "Neural Networks: Zero to Hero (Karpathy)",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    }
+   ]
+  },
+  {
+   "id": "arch.token-embeddings-unembedding",
+   "name": "Token embeddings and unembedding (logits)",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Tokens map to vectors by table lookup; the final residual vector is multiplied by the unembedding matrix to give logits, then softmax.",
+   "why_needed": "Circuits framework and LRH: logit lens and direct logit attribution are projections onto unembedding rows.",
+   "status": "stable-foundation",
+   "status_note": "Standard since word2vec-era embeddings (2013) and tied output layers.",
+   "in_the_world": [
+    {
+     "claim": "Attribution graphs start at token-embedding nodes and end at logit nodes.",
+     "title": "Circuit Tracing: Revealing Computational Graphs in Language Models (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Logit lens is the first technique taught in the 2026 course.",
+     "title": "CS 7180 Neural Mechanics, Northeastern, Spring 2026 (David Bau)",
+     "year": 2026,
+     "url": "https://neural-mechanics.baulab.info/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can apply the unembedding to every layer's residual stream of a small model (logit lens) and read off when the correct token first becomes top-1.",
+   "learn_from": [
+    {
+     "title": "Speech and Language Processing, 3rd ed. draft (Jurafsky & Martin)",
+     "year": 2025,
+     "url": "https://web.stanford.edu/~jurafsky/slp3/"
+    },
+    {
+     "title": "A Mathematical Framework for Transformer Circuits (Elhage et al., Anthropic)",
+     "year": 2021,
+     "url": "https://transformer-circuits.pub/2021/framework/index.html"
+    }
+   ]
+  },
+  {
+   "id": "arch.transformer-block",
+   "name": "Transformer decoder block",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Pre-norm block: x + Attn(Norm(x)), then x + MLP(Norm(x)), stacked; token embedding in, unembedding out. (Owned by branch B2; kept minimal here.)",
+   "why_needed": "Circuits framework, transcoders, tooling: the objects of analysis are this block's sublayers.",
+   "status": "stable-foundation",
+   "status_note": "Core form unchanged since 2017-2019; current variants (RMSNorm, SwiGLU, RoPE) do not change the interpretability reading.",
+   "in_the_world": [
+    {
+     "claim": "The replacement model swaps exactly the MLP sublayers and keeps attention; Claude 3.5 Haiku and an 18-layer model are analysed.",
+     "title": "Circuit Tracing: Revealing Computational Graphs in Language Models (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Gemma Scope 2 trains dictionaries on every layer and sublayer output of Gemma 3.",
+     "title": "Gemma Scope 2 (Google DeepMind)",
+     "year": 2025,
+     "url": "https://deepmind.google/blog/gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can implement a decoder-only transformer forward pass from scratch and name the tensor at every hook point.",
+   "learn_from": [
+    {
+     "title": "Neural Networks: Zero to Hero (Karpathy)",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    },
+    {
+     "title": "Stanford CS336: Language Modeling from Scratch",
+     "year": 2025,
+     "url": "https://cs336.stanford.edu/"
+    }
+   ]
+  },
+  {
+   "id": "cs.programming.pytorch-autodiff",
+   "name": "PyTorch tensors and automatic differentiation",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Tensor programming with a dynamic computation graph, reverse-mode autodiff, modules and hooks.",
+   "why_needed": "Tooling and gradient attribution.",
+   "status": "stable-foundation",
+   "status_note": "PyTorch has been the research default since about 2018.",
+   "in_the_world": [
+    {
+     "claim": "The open circuit-tracing and SAE tooling is PyTorch.",
+     "title": "circuit-tracer (open-source attribution graphs; PyPI)",
+     "year": 2025,
+     "url": "https://pypi.org/project/circuit-tracer/",
+     "tag": "snippet"
+    },
+    {
+     "claim": "ARENA's interpretability chapter assumes PyTorch and einops fluency.",
+     "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
+     "year": 2026,
+     "url": "https://github.com/callummcdougall/ARENA_3.0",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can compute a vector-Jacobian product with torch.autograd.grad, use detach to block a gradient path, and register forward and backward hooks.",
+   "learn_from": [
+    {
+     "title": "PyTorch tutorial: A Gentle Introduction to torch.autograd",
+     "year": 2025,
+     "url": "https://pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html"
+    },
+    {
+     "title": "ARENA 3.0, chapter 1: Transformer Interpretability",
+     "year": 2026,
+     "url": "https://github.com/callummcdougall/ARENA_3.0"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.high-dimensional-geometry",
+   "name": "High-dimensional geometry: near-orthogonality and concentration",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "In d dimensions random unit vectors have dot products of order 1/sqrt(d), so exponentially many nearly orthogonal directions exist (Johnson-Lindenstrauss); norms concentrate.",
+   "why_needed": "Superposition: this is the capacity argument, and it sets the expected size of interference and of random-direction baselines.",
+   "status": "stable-foundation",
+   "status_note": "Standard graduate-entry material; results are decades old.",
+   "in_the_world": [
+    {
+     "claim": "Random baselines are the reference point in the 2026 SAE sanity checks; knowing what a random direction does in d dimensions is required to read them.",
+     "title": "Sanity Checks for Sparse Autoencoders: Do SAEs Beat Random Baselines? (Korznikov et al.)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2602.14111",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Tens of millions of feature directions are fitted in a residual stream of a few thousand dimensions.",
+     "title": "Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet (Anthropic)",
+     "year": 2024,
+     "url": "https://transformer-circuits.pub/2024/scaling-monosemanticity/",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can sample 10,000 random unit vectors in d=4096, plot the distribution of pairwise cosines, and derive its standard deviation.",
+   "learn_from": [
+    {
+     "title": "High-Dimensional Probability (Vershynin), chapters 0-3 and 5",
+     "year": 2018,
+     "url": "https://www.math.uci.edu/~rvershyn/papers/HDP-book/HDP-book.html"
+    },
+    {
+     "title": "Toy Models of Superposition (Elhage et al., Anthropic)",
+     "year": 2022,
+     "url": "https://transformer-circuits.pub/2022/toy_model/index.html"
+    }
+   ]
+  },
+  {
+   "id": "ml.neural-nets-backprop",
+   "name": "Neural networks and backpropagation",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Compositions of affine maps and nonlinearities trained by reverse-mode differentiation of a loss.",
+   "why_needed": "Transformer block, autoencoders, gradient attribution, superposition toy models.",
+   "status": "stable-foundation",
+   "status_note": "Taught unchanged for decades.",
+   "in_the_world": [
+    {
+     "claim": "Attribution uses a backward pass through the frozen replacement model.",
+     "title": "Circuit Tracing: Revealing Computational Graphs in Language Models (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "SAEs are one-hidden-layer networks trained by backprop.",
+     "title": "Scaling and evaluating sparse autoencoders (Gao et al., OpenAI)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2406.04093",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can derive and implement backprop for a 2-layer MLP without autograd and check it against finite differences.",
+   "learn_from": [
+    {
+     "title": "Neural Networks: Zero to Hero (Karpathy)",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    },
+    {
+     "title": "Understanding Deep Learning (Prince)",
+     "year": 2023,
+     "url": "https://udlbook.github.io/udlbook/"
+    }
+   ]
+  },
+  {
+   "id": "cs.programming.python",
+   "name": "Python programming",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Functions, data structures, numpy-style array code, notebooks.",
+   "why_needed": "All tooling.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "circuit-tracer, SAELens and sae-bench are pip-installable Python packages.",
+     "title": "circuit-tracer (open-source attribution graphs; PyPI)",
+     "year": 2025,
+     "url": "https://pypi.org/project/circuit-tracer/",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can write and debug a 200-line Python script that loads data, transforms arrays and plots a result.",
+   "learn_from": [
+    {
+     "title": "The Python Tutorial (python.org)",
+     "year": 2025,
+     "url": "https://docs.python.org/3/tutorial/"
+    }
+   ]
+  },
+  {
+   "id": "math.calculus.jacobians",
+   "name": "Jacobians",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Matrix of partial derivatives of a vector-valued function; composition multiplies Jacobians; vector-Jacobian products.",
+   "why_needed": "Edge weights in attribution graphs.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Attribution weights are computed with backward Jacobians.",
+     "title": "Circuit Tracing: Revealing Computational Graphs in Language Models (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the Jacobian of a small vector function by hand and with autograd, and explain a vector-Jacobian product.",
+   "learn_from": [
+    {
+     "title": "Mathematics for Machine Learning (Deisenroth, Faisal, Ong)",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    },
+    {
+     "title": "PyTorch tutorial: A Gentle Introduction to torch.autograd",
+     "year": 2025,
+     "url": "https://pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html"
+    }
+   ]
+  },
+  {
+   "id": "math.calculus.multivariable-gradients",
+   "name": "Partial derivatives, gradients and first-order Taylor expansion",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Gradient of a scalar function of many variables; linear approximation f(x+d) ~ f(x) + grad.d.",
+   "why_needed": "Attribution patching is this approximation.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "AtP estimates each component's patching effect as (activation difference) dot (gradient).",
+     "title": "AtP*: An efficient and scalable method for localizing LLM behaviour to components (Kramar et al., GDM)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2403.00745",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can write the first-order Taylor approximation of a loss around an activation and say when it fails.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Multivariable calculus",
+     "year": 2016,
+     "url": "https://www.khanacademy.org/math/multivariable-calculus"
+    },
+    {
+     "title": "Mathematics for Machine Learning (Deisenroth, Faisal, Ong)",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "math.info.entropy-cross-entropy-kl",
+   "name": "Entropy, cross-entropy and KL divergence",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Entropy of a distribution; cross-entropy and KL between two.",
+   "why_needed": "Loss of the model and of probes; 'change in downstream loss' as SAE fidelity.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "SAE quality is reported as the change in the language model's downstream loss when the reconstruction is spliced in.",
+     "title": "Scaling and evaluating sparse autoencoders (Gao et al., OpenAI)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2406.04093",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can compute cross-entropy and KL between two next-token distributions and state which is asymmetric.",
+   "learn_from": [
+    {
+     "title": "Information Theory, Inference, and Learning Algorithms (MacKay), chapters 2 and 4",
+     "year": 2003,
+     "url": "https://www.inference.org.uk/itila/book.html"
+    }
+   ]
+  },
+  {
+   "id": "math.linalg.eigen-svd",
+   "name": "Eigendecomposition, SVD and PCA",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Eigenvalues/eigenvectors, singular value decomposition, principal components as top singular directions of centred data.",
+   "why_needed": "Finding concept directions and low-rank structure in activations and weights.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "PCA and linear directions in representation geometry are week 4 of the Spring 2026 course.",
+     "title": "CS 7180 Neural Mechanics, Northeastern, Spring 2026 (David Bau)",
+     "year": 2026,
+     "url": "https://neural-mechanics.baulab.info/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can run PCA on a matrix of activations via SVD and report variance explained by the top k components.",
+   "learn_from": [
+    {
+     "title": "MIT 18.06SC Linear Algebra (Strang)",
+     "year": 2011,
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+    },
+    {
+     "title": "Mathematics for Machine Learning (Deisenroth, Faisal, Ong)",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "math.linalg.matrix-multiplication",
+   "name": "Matrices and matrix multiplication",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Matrices as linear maps; composition as multiplication; transpose, rank.",
+   "why_needed": "Circuits are products of weight matrices; backprop and einsum code are matrix algebra.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Virtual weights between features are products of decoder, intervening linear maps and encoder.",
+     "title": "Circuit Tracing: Revealing Computational Graphs in Language Models (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can multiply matrices by hand, state shape rules, and explain why rank(AB) is at most min(rank A, rank B).",
+   "learn_from": [
+    {
+     "title": "MIT 18.06SC Linear Algebra (Strang)",
+     "year": 2011,
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+    },
+    {
+     "title": "3Blue1Brown: Essence of Linear Algebra",
+     "year": 2016,
+     "url": "https://www.3blue1brown.com/topics/linear-algebra"
+    }
+   ]
+  },
+  {
+   "id": "math.opt.convex-basics",
+   "name": "Convex optimisation basics and L1 regularisation",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Convex functions and sets; L1 as convex surrogate for sparsity; lasso.",
+   "why_needed": "Sparse coding and sparse probes.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "L1-penalised (ReLU, Gated, P-anneal) and constraint-based (TopK) SAEs are compared side by side.",
+     "title": "SAEBench: A Comprehensive Benchmark for Sparse Autoencoders in Language Model Interpretability (ICML 2025)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.09532",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can explain geometrically why an L1 penalty yields exact zeros and an L2 penalty does not.",
+   "learn_from": [
+    {
+     "title": "Convex Optimization (Boyd & Vandenberghe), chapters 2-4 and 6",
+     "year": 2004,
+     "url": "https://web.stanford.edu/~boyd/cvxbook/"
+    }
+   ]
+  },
+  {
+   "id": "math.opt.gradient-descent-sgd",
+   "name": "Gradient descent and SGD",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Iterative minimisation by gradient steps on minibatches; learning rate; Adam as the usual variant.",
+   "why_needed": "Training SAEs, transcoders and probes.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "A 16M-latent autoencoder trained by minibatch optimisation over 40B tokens.",
+     "title": "Scaling and evaluating sparse autoencoders (Gao et al., OpenAI)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2406.04093",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can implement minibatch SGD for linear regression and show divergence when the learning rate is too high.",
+   "learn_from": [
+    {
+     "title": "Understanding Deep Learning (Prince)",
+     "year": 2023,
+     "url": "https://udlbook.github.io/udlbook/"
+    },
+    {
+     "title": "Neural Networks: Zero to Hero (Karpathy)",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.conditional-bayes",
+   "name": "Conditional probability and Bayes' rule",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "P(A|B), independence, Bayes' rule.",
+   "why_needed": "Separating conditioning from intervening; base rates for monitors.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "A production misuse probe is judged by false-positive rate at a base rate where almost all traffic is benign.",
+     "title": "Building Production-Ready Probes For Gemini (Kramar et al., Google DeepMind)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2601.11516",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the precision of a detector from its true/false-positive rates and the base rate.",
+   "learn_from": [
+    {
+     "title": "Harvard Stat 110: Probability (Blitzstein)",
+     "year": 2019,
+     "url": "https://projects.iq.harvard.edu/stat110"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.random-variables-expectation",
+   "name": "Random variables, expectation and variance",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Random variables, mean, variance, sums of independent variables.",
+   "why_needed": "Mean ablation, difference of means, average effects, risk.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Persona vectors are differences between mean activations of trait-exhibiting and non-exhibiting responses.",
+     "title": "Persona Vectors: Monitoring and Controlling Character Traits in Language Models (Chen et al., Anthropic)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2507.21509",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can compute the mean and variance of a sum of independent random variables.",
+   "learn_from": [
+    {
+     "title": "Harvard Stat 110: Probability (Blitzstein)",
+     "year": 2019,
+     "url": "https://projects.iq.harvard.edu/stat110"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.estimation-mle",
+   "name": "Estimation and maximum likelihood",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Estimators, bias/variance, likelihood, MLE.",
+   "why_needed": "Probe training and any fitted quantity.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Probes are fitted classifiers; their weights are estimates from finite labelled activations.",
+     "title": "Building Production-Ready Probes For Gemini (Kramar et al., Google DeepMind)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2601.11516",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the MLE for a Bernoulli parameter and for logistic-regression weights (as a gradient).",
+   "learn_from": [
+    {
+     "title": "OpenIntro Statistics, 4th ed.",
+     "year": 2019,
+     "url": "https://www.openintro.org/book/os/"
+    },
+    {
+     "title": "An Introduction to Statistical Learning with Applications in Python (James et al.)",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    }
+   ]
+  },
+  {
+   "id": "math.calculus.chain-rule",
+   "name": "Derivatives and the chain rule",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Derivative of a composition as a product of derivatives.",
+   "why_needed": "Backprop and autodiff.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Attribution is a backward pass, i.e. the chain rule, through the frozen replacement model.",
+     "title": "Circuit Tracing: Revealing Computational Graphs in Language Models (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can differentiate a nested function by hand and match a numerical finite-difference check.",
+   "learn_from": [
+    {
+     "title": "Khan Academy: Multivariable calculus",
+     "year": 2016,
+     "url": "https://www.khanacademy.org/math/multivariable-calculus"
+    },
+    {
+     "title": "Mathematics for Machine Learning (Deisenroth, Faisal, Ong)",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "math.linalg.vectors-dot-product",
+   "name": "Vectors and the dot product",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Vectors, linear combinations, dot product, cosine similarity.",
+   "why_needed": "Attention scores, logits and feature activations are dot products.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "A CLT feature's pre-activation is the dot product of an encoder row with the residual stream; edge weight is activation times virtual weight.",
+     "title": "Circuit Tracing: Revealing Computational Graphs in Language Models (Anthropic)",
+     "year": 2025,
+     "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute cosine similarity between two activation vectors and explain what a dot product with a unit vector measures.",
+   "learn_from": [
+    {
+     "title": "3Blue1Brown: Essence of Linear Algebra",
+     "year": 2016,
+     "url": "https://www.3blue1brown.com/topics/linear-algebra"
+    },
+    {
+     "title": "Mathematics for Machine Learning (Deisenroth, Faisal, Ong)",
+     "year": 2020,
+     "url": "https://mml-book.github.io/"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.distributions",
+   "name": "Common distributions (Gaussian, Bernoulli) and tails",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Named distributions, densities, the central limit theorem.",
+   "why_needed": "Concentration in high dimensions; Gaussian-noise corruption; sampling error.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Gaussian-noise corruption is one of the two corruption methods compared for activation patching.",
+     "title": "Towards Best Practices of Activation Patching in Language Models: Metrics and Methods (Zhang & Nanda, ICLR 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2309.16042",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can state the CLT and use it to approximate the distribution of a sample mean.",
+   "learn_from": [
+    {
+     "title": "Harvard Stat 110: Probability (Blitzstein)",
+     "year": 2019,
+     "url": "https://projects.iq.harvard.edu/stat110"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "interp.attribution-graphs-circuit-tracing",
+   "B9",
+   "The 2025 headline results (multi-hop, planning, hallucination circuit) are attribution-graph results; reading them requires knowing how the graph is built and what it omits."
+  ],
+  [
+   "interp.sparse-dictionary-learning-saes",
+   "B9",
+   "Features, the unit of analysis in almost all 2024-2026 work, are dictionary-learning latents."
+  ],
+  [
+   "interp.causal-interventions-patching",
+   "B9",
+   "The field's standard of evidence is intervention on activations, not correlation."
+  ],
+  [
+   "interp.probing",
+   "B9",
+   "Probes are the cheapest way to test whether a known concept is represented, and the form that reached production."
+  ],
+  [
+   "interp.activation-steering",
+   "B9",
+   "Steering is both the main test that a direction is causal and the main applied output (persona vectors, evaluation-awareness inhibition)."
+  ],
+  [
+   "interp.validation-baselines-faithfulness",
+   "B9",
+   "Without baselines and faithfulness measures an interpretation cannot be told from a plausible story; this is the content of the SAE dispute."
+  ],
+  [
+   "interp.transcoders-replacement-models",
+   "interp.attribution-graphs-circuit-tracing",
+   "Graph nodes are transcoder features; the graph describes the replacement model, not the original."
+  ],
+  [
+   "interp.residual-stream-circuits-framework",
+   "interp.attribution-graphs-circuit-tracing",
+   "Edges are sums of linear paths through the residual stream with attention frozen (OV paths kept, QK ignored)."
+  ],
+  [
+   "interp.gradient-attribution",
+   "interp.attribution-graphs-circuit-tracing",
+   "Edge weights are activation times a gradient taken through a linearised model."
+  ],
+  [
+   "interp.causal-interventions-patching",
+   "interp.attribution-graphs-circuit-tracing",
+   "A graph is a hypothesis; it is validated by constrained patching and steering of features."
+  ],
+  [
+   "interp.automated-interpretability",
+   "interp.attribution-graphs-circuit-tracing",
+   "Thousands of feature nodes need labels before a graph can be read; labels come from activating examples and LLM explainers."
+  ],
+  [
+   "math.discrete.graphs",
+   "interp.attribution-graphs-circuit-tracing",
+   "The object is a weighted DAG; pruning uses indirect influence summed over all paths."
+  ],
+  [
+   "interp.superposition-polysemanticity",
+   "interp.sparse-dictionary-learning-saes",
+   "The reason to learn an overcomplete sparse basis is the hypothesis that the model packs more features than dimensions."
+  ],
+  [
+   "ml.autoencoders-sparse-coding",
+   "interp.sparse-dictionary-learning-saes",
+   "An SAE is an autoencoder with a sparsity constraint; its loss, dead latents and shrinkage are autoencoder/sparse-coding phenomena."
+  ],
+  [
+   "interp.activation-access-tooling",
+   "interp.sparse-dictionary-learning-saes",
+   "Training needs billions of cached activations from a chosen hook point."
+  ],
+  [
+   "interp.residual-stream-circuits-framework",
+   "interp.causal-interventions-patching",
+   "You patch named components (residual stream at a position, head outputs, MLP outputs); the framework says what those are and how they add."
+  ],
+  [
+   "stats.causal-inference-interventions",
+   "interp.causal-interventions-patching",
+   "Patching is a do-operation; choosing the counterfactual (corrupted prompt) decides what the result means."
+  ],
+  [
+   "interp.activation-access-tooling",
+   "interp.causal-interventions-patching",
+   "Interventions are implemented as forward hooks that overwrite cached activations."
+  ],
+  [
+   "interp.gradient-attribution",
+   "interp.causal-interventions-patching",
+   "Exhaustive patching costs one forward pass per component; attribution patching approximates it to pre-filter candidates."
+  ],
+  [
+   "interp.linear-representation-hypothesis",
+   "interp.probing",
+   "A linear probe only makes sense if concepts are directions; the probe weight is an estimate of that direction."
+  ],
+  [
+   "ml.softmax-classification",
+   "interp.probing",
+   "The probe is logistic/softmax regression trained with cross-entropy."
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "interp.probing",
+   "Probe claims rest on held-out and distribution-shift performance and on control tasks for probe capacity."
+  ],
+  [
+   "interp.activation-access-tooling",
+   "interp.probing",
+   "The training set is activations extracted at chosen layers and token positions."
+  ],
+  [
+   "math.stats.regression",
+   "interp.probing",
+   "Regularised linear models, collinearity and coefficient interpretation are regression topics."
+  ],
+  [
+   "interp.linear-representation-hypothesis",
+   "interp.activation-steering",
+   "Adding a vector changes a concept only if the concept is a direction with roughly additive effect."
+  ],
+  [
+   "interp.residual-stream-circuits-framework",
+   "interp.activation-steering",
+   "The vector is added to the residual stream at a layer; later layers read it linearly."
+  ],
+  [
+   "interp.activation-access-tooling",
+   "interp.activation-steering",
+   "Needs hooks to read contrast activations and to write the vector during generation."
+  ],
+  [
+   "math.linalg.norms-projections",
+   "interp.activation-steering",
+   "Directional ablation is x - (x.r)r for unit r; steering strength is set relative to activation norm."
+  ],
+  [
+   "stats.causal-inference-interventions",
+   "interp.validation-baselines-faithfulness",
+   "Faithfulness is a causal claim: does the explanation predict the effect of interventions?"
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "interp.validation-baselines-faithfulness",
+   "Out-of-distribution failure of probes and SAE probes is a generalisation question."
+  ],
+  [
+   "interp.automated-interpretability",
+   "interp.validation-baselines-faithfulness",
+   "Interpretability scores (detection, fuzzing) are themselves metrics that need auditing."
+  ],
+  [
+   "math.stats.hypothesis-testing-ci",
+   "interp.validation-baselines-faithfulness",
+   "0.87 vs 0.90 means nothing without a standard error; comparisons need paired tests and intervals."
+  ],
+  [
+   "interp.causal-interventions-patching",
+   "interp.validation-baselines-faithfulness",
+   "Circuit faithfulness and completeness are measured by ablating everything outside (or inside) the circuit."
+  ],
+  [
+   "interp.sparse-dictionary-learning-saes",
+   "interp.transcoders-replacement-models",
+   "Same architecture and training tricks (JumpReLU, sparsity penalty) with a different target."
+  ],
+  [
+   "arch.transformer-block",
+   "interp.transcoders-replacement-models",
+   "You must know what the MLP sublayer reads and writes to replace it."
+  ],
+  [
+   "interp.linear-representation-hypothesis",
+   "interp.superposition-polysemanticity",
+   "Superposition is a claim about how linear feature directions are packed."
+  ],
+  [
+   "math.prob.high-dimensional-geometry",
+   "interp.superposition-polysemanticity",
+   "The capacity argument is that exponentially many nearly orthogonal directions fit in d dimensions."
+  ],
+  [
+   "ml.neural-nets-backprop",
+   "interp.superposition-polysemanticity",
+   "The evidence is a trained ReLU network; the ReLU is what filters interference."
+  ],
+  [
+   "interp.residual-stream-circuits-framework",
+   "interp.linear-representation-hypothesis",
+   "Directions live in the residual stream, the shared space all layers read and write linearly."
+  ],
+  [
+   "arch.token-embeddings-unembedding",
+   "interp.linear-representation-hypothesis",
+   "The first evidence and the readout are both linear: embedding arithmetic and logits as dot products with unembedding rows."
+  ],
+  [
+   "math.linalg.norms-projections",
+   "interp.linear-representation-hypothesis",
+   "Presence of a concept is a projection; similarity is cosine."
+  ],
+  [
+   "math.linalg.eigen-svd",
+   "interp.linear-representation-hypothesis",
+   "Directions are found with PCA/SVD of activation differences."
+  ],
+  [
+   "arch.transformer-block",
+   "interp.residual-stream-circuits-framework",
+   "The framework is a re-reading of the block's equations."
+  ],
+  [
+   "arch.attention-mechanism",
+   "interp.residual-stream-circuits-framework",
+   "QK/OV factorisation is of the attention head."
+  ],
+  [
+   "arch.token-embeddings-unembedding",
+   "interp.residual-stream-circuits-framework",
+   "Direct logit attribution and logit lens multiply by the unembedding matrix."
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "interp.residual-stream-circuits-framework",
+   "Paths are products of weight matrices (e.g. W_U W_OV W_E)."
+  ],
+  [
+   "ml.neural-nets-backprop",
+   "interp.gradient-attribution",
+   "The gradient is obtained by backpropagation to internal activations rather than weights."
+  ],
+  [
+   "cs.programming.pytorch-autodiff",
+   "interp.gradient-attribution",
+   "Needs backward hooks, detach/stop-gradient and vector-Jacobian products."
+  ],
+  [
+   "math.calculus.jacobians",
+   "interp.gradient-attribution",
+   "Edge weights are entries of Jacobians between feature activations."
+  ],
+  [
+   "math.calculus.multivariable-gradients",
+   "interp.gradient-attribution",
+   "The method is a first-order Taylor expansion."
+  ],
+  [
+   "math.prob.conditional-bayes",
+   "stats.causal-inference-interventions",
+   "P(y | x) versus P(y | do(x)) starts from conditional probability."
+  ],
+  [
+   "math.discrete.graphs",
+   "stats.causal-inference-interventions",
+   "Causal models are DAGs; mediation is about paths."
+  ],
+  [
+   "math.stats.hypothesis-testing-ci",
+   "stats.causal-inference-interventions",
+   "Effects are estimated over prompt samples and need intervals."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "stats.causal-inference-interventions",
+   "Average treatment and indirect effects are expectations over a prompt distribution."
+  ],
+  [
+   "interp.sparse-dictionary-learning-saes",
+   "interp.automated-interpretability",
+   "The things being labelled are dictionary latents and their activation distributions."
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "interp.automated-interpretability",
+   "Detection scoring is a classification task with precision/recall on held-out examples."
+  ],
+  [
+   "math.stats.hypothesis-testing-ci",
+   "interp.automated-interpretability",
+   "Comparing score distributions between dictionaries needs sampling error."
+  ],
+  [
+   "cs.programming.pytorch-autodiff",
+   "interp.activation-access-tooling",
+   "Hooks, tensors, devices and no-grad contexts are PyTorch mechanics."
+  ],
+  [
+   "arch.transformer-block",
+   "interp.activation-access-tooling",
+   "Hook points are the block's named sub-outputs (resid_pre, attn_out, mlp_out)."
+  ],
+  [
+   "cs.programming.python",
+   "interp.activation-access-tooling",
+   "The libraries are Python; experiments are scripts and notebooks."
+  ],
+  [
+   "ml.neural-nets-backprop",
+   "ml.autoencoders-sparse-coding",
+   "It is a one-hidden-layer network trained by backprop."
+  ],
+  [
+   "math.opt.convex-basics",
+   "ml.autoencoders-sparse-coding",
+   "L1 as the convex surrogate for sparsity (lasso) explains shrinkage."
+  ],
+  [
+   "math.linalg.norms-projections",
+   "ml.autoencoders-sparse-coding",
+   "Reconstruction error is an L2 norm; decoder columns are unit-normalised directions."
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "ml.autoencoders-sparse-coding",
+   "Trained with Adam on minibatches of activations."
+  ],
+  [
+   "math.linalg.norms-projections",
+   "math.prob.high-dimensional-geometry",
+   "Statements are about dot products and norms."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "math.prob.high-dimensional-geometry",
+   "Dot products of random vectors are sums of random variables."
+  ],
+  [
+   "math.prob.distributions",
+   "math.prob.high-dimensional-geometry",
+   "Concentration uses Gaussian/sub-Gaussian tails."
+  ],
+  [
+   "arch.attention-mechanism",
+   "arch.transformer-block",
+   "First sublayer."
+  ],
+  [
+   "arch.token-embeddings-unembedding",
+   "arch.transformer-block",
+   "Input and output maps."
+  ],
+  [
+   "ml.neural-nets-backprop",
+   "arch.transformer-block",
+   "The MLP sublayer and residual training."
+  ],
+  [
+   "math.linalg.vectors-dot-product",
+   "arch.attention-mechanism",
+   "Scores are dot products."
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "arch.attention-mechanism",
+   "Batched implementation and the QK/OV matrices."
+  ],
+  [
+   "ml.softmax-classification",
+   "arch.attention-mechanism",
+   "Attention weights are a softmax."
+  ],
+  [
+   "math.linalg.vectors-dot-product",
+   "arch.token-embeddings-unembedding",
+   "A logit is a dot product of the residual vector with a token's unembedding row."
+  ],
+  [
+   "ml.softmax-classification",
+   "arch.token-embeddings-unembedding",
+   "Logits become next-token probabilities through softmax."
+  ],
+  [
+   "math.calculus.chain-rule",
+   "ml.neural-nets-backprop",
+   "Backprop is the chain rule applied in reverse order."
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "ml.neural-nets-backprop",
+   "Layers are matrix products; gradients are transposed products."
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "ml.neural-nets-backprop",
+   "Gradients are used by SGD/Adam."
+  ],
+  [
+   "math.calculus.multivariable-gradients",
+   "ml.neural-nets-backprop",
+   "The loss gradient with respect to weight matrices."
+  ],
+  [
+   "math.info.entropy-cross-entropy-kl",
+   "ml.softmax-classification",
+   "The loss."
+  ],
+  [
+   "math.stats.regression",
+   "ml.softmax-classification",
+   "Logistic regression is a generalised linear model."
+  ],
+  [
+   "math.stats.estimation-mle",
+   "ml.softmax-classification",
+   "Cross-entropy minimisation is maximum likelihood."
+  ],
+  [
+   "math.calculus.multivariable-gradients",
+   "ml.softmax-classification",
+   "Training by gradient."
+  ],
+  [
+   "math.stats.estimation-mle",
+   "ml.supervised-learning-generalisation",
+   "Fitting is estimation; regularisation is a prior/penalty."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "ml.supervised-learning-generalisation",
+   "Risk is an expectation over a data distribution."
+  ],
+  [
+   "math.stats.regression",
+   "ml.supervised-learning-generalisation",
+   "The simplest instance, and the bias-variance picture."
+  ],
+  [
+   "cs.programming.python",
+   "cs.programming.pytorch-autodiff",
+   "Host language."
+  ],
+  [
+   "math.calculus.chain-rule",
+   "cs.programming.pytorch-autodiff",
+   "Autodiff mechanises it."
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "cs.programming.pytorch-autodiff",
+   "Tensor operations generalise matrix products (einsum)."
+  ]
+ ],
+ "excluded": [
+  {
+   "name": "Saliency maps and feature visualisation for vision CNNs (Grad-CAM, DeepDream)",
+   "reason": "Different model class; only integrated gradients survives as a current tool and is kept inside gradient attribution."
+  },
+  {
+   "name": "Individual-neuron analysis as the unit of interpretation",
+   "reason": "Superseded by dictionary features because of polysemanticity; kept only as the motivation inside superposition."
+  },
+  {
+   "name": "Attention-weight visualisation as explanation (BertViz-style)",
+   "reason": "Attention patterns are not causal explanations; replaced by patching and QK/OV analysis."
+  },
+  {
+   "name": "LIME/SHAP and tabular explainable-AI",
+   "reason": "Input-attribution for black-box models; not used in the 2024-2026 LLM mechanism literature surveyed."
+  },
+  {
+   "name": "ROME/MEMIT model editing",
+   "reason": "Causal tracing is kept under patching; weight editing as a product is declining and no current B9 node depends on it."
+  },
+  {
+   "name": "ACDC and automated circuit discovery on small models",
+   "reason": "Folded into patching and gradient attribution; at frontier scale replaced by attribution graphs."
+  },
+  {
+   "name": "Causal scrubbing as a separate node",
+   "reason": "Search returned only passing mentions for 2024-2026; covered by causal abstraction in the causal-inference node."
+  },
+  {
+   "name": "Grokking / modular-arithmetic circuits and training-dynamics interpretability",
+   "reason": "Toy-model results; no node on the path to production-model circuits depends on them. Candidate cross-link to B3, not a prerequisite."
+  },
+  {
+   "name": "Introspection and concept-injection experiments",
+   "reason": "An application of steering (a downstream result), not a prerequisite."
+  },
+  {
+   "name": "Activation oracles / activation verbalisers",
+   "reason": "Named in 2026 system cards but no primary method paper was read this session; omitted rather than described from a snippet. Gap, see notes."
+  },
+  {
+   "name": "Model diffing with crosscoders as its own node",
+   "reason": "Merged into the dictionary-learning node to keep B9 at six direct prerequisites."
+  },
+  {
+   "name": "Chain-of-thought faithfulness",
+   "reason": "Shared level-2 item (B6, B9, B11); it is a finding that uses B9 tools, so it belongs downstream (B11), not among B9's prerequisites."
+  },
+  {
+   "name": "Compressed-sensing theory (RIP, recovery guarantees)",
+   "reason": "Cited as intuition in superposition work but no current method uses the theorems; L1/sparse-coding basics suffice."
+  },
+  {
+   "name": "Full do-calculus and identification theory",
+   "reason": "Interventions on a network are directly performable, so identification from observational data is not needed."
+  }
+ ]
+}

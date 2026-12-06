@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM science graph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, a live instrument for one learner watching research arrive.
+   IDEA: an architect's section drawing of a building under construction: the goal on the roof, foundations at the bottom.
+   PICTURE: the DAG itself, layered top (goal) to bottom (foundations), nodes settling under the branches they feed.
+   COLOUR and TYPE: white/black, concrete planes, safety yellow only for nodes that just arrived; Hanken Grotesk.
+   LAYOUT: modest title and four figures, the drawing at full width, branch progress rows, then the log and a table. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#191919,#efefef);--mute:light-dark(#666,#9c9c9c);
+--plane:light-dark(#d8d8d4,#2b2b29);--line:light-dark(#c9c9c4,#3a3a37);--hi:#ffe600;
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--decl:light-dark(#9a9a96,#6e6e6a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,44px) max(4vw,16px)}
+h1{font-weight:500;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mute);margin:0;max-width:70ch}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:20px;background:var(--plane)}
+.figs div{background:var(--bg);padding:12px 14px}.figs b{display:block;font-size:clamp(24px,3vw,34px);font-weight:500;line-height:1.1}
+.figs span{color:var(--mute);font-size:13px}
+.fig{position:relative;height:min(72vh,760px);min-height:420px;background:light-dark(#f6f6f4,#20201f);border-block:1px solid var(--line)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:10px 0 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend i.sq{border-radius:2px}
+#tip{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px 10px;font-size:13px;max-width:300px;display:none;box-shadow:0 4px 16px #0002}
+#tip b{display:block;font-size:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+h2{font-size:20px;font-weight:500;margin:0 0 10px}
+.row{display:grid;grid-template-columns:3.2em minmax(0,1fr) 6.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.row:focus-visible{outline:2px solid var(--s1)}.row.sel{background:light-dark(#fffbd0,#33310f)}
+.row .nm{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:6px;background:var(--plane);border-radius:3px;margin-top:4px}.bar>div{height:100%;background:var(--ink);border-radius:3px;transition:width .6s}
+.st{font-size:12px;text-align:right;color:var(--mute);white-space:nowrap}.st.done{color:var(--ink)}.st.flag{color:var(--s2)}
+#log{list-style:none;margin:0;padding:0;font-size:14px;max-height:360px;overflow:auto}
+#log li{padding:6px 0;border-bottom:1px solid var(--line)}#log time{color:var(--mute);font-size:12px;margin-right:8px;white-space:nowrap}
+.empty{color:var(--mute);font-size:14px}
+details{margin-top:18px}summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute)}
+.scroll{overflow-x:auto}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.bar>div{transition:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<section class="band">
+<h1 id="title">The graph is growing</h1>
+<p class="sub">Prerequisites of “deep understanding of frontier LLMs”, from the goal at the top down to the foundations at the bottom. Each branch fills in as its researcher saves sources; nodes that just arrived glow yellow.</p>
+<div class="figs"><div><b id="fN">–</b><span>nodes</span></div><div><b id="fE">–</b><span>edges</span></div><div><b id="fF">–</b><span>foundations</span></div><div><b id="fB">–</b><span>branches done of 11</span></div></div>
+<div class="legend"><span><i style="background:var(--ink);width:12px;height:12px"></i>goal and branches</span><span><i style="background:var(--s1)"></i>current topic</span><span><i class="sq" style="background:var(--s3)"></i>foundation</span><span><i style="background:var(--s2)"></i>contested</span><span><i style="background:var(--decl)"></i>declining</span><span>Click a branch row or node to trace what it rests on.</span></div>
+</section>
+<div class="fig" id="fig"><svg id="svg" role="img" aria-label="Prerequisite graph"></svg><div id="tip"></div><p class="empty band" id="wait" style="position:absolute;inset:0;margin:0">Connecting to the live graph…</p></div>
+<section class="band cols">
+<div><h2>Branches</h2><div id="rows"></div></div>
+<div><h2>What happened</h2><ul id="log"><li class="empty">No events yet.</li></ul></div>
+</section>
+<section class="band" style="padding-top:0">
+<details><summary>All nodes as a table</summary><div class="scroll"><table class="stack"><thead><tr><th>Node</th><th>Kind</th><th>Status</th><th>Branches</th><th>You can…</th></tr></thead><tbody id="tbody"></tbody></table></div></details>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+let level1={nodes:[],edges:[]},branches={},events=[],sel=null,firstSeen={},sim=null;
+const STATE={running:"researching",done:"researched",verified:"verified",flagged:"stopped",queued:"queued"};
+function colour(n){if(n.id==="ROOT"||/^B\d+$/.test(n.id))return"var(--ink)";if(n.status==="contested")return"var(--s2)";if(n.status==="declining")return"var(--decl)";if(n.kind==="foundation")return"var(--s3)";return"var(--s1)"}
+function merge(){
+  const nodes=new Map(),edges=new Map();
+  for(const n of level1.nodes||[])nodes.set(n.id,{...n,br:new Set()});
+  for(const e of level1.edges||[])edges.set(e[0]+"|"+e[1],{source:e[0],target:e[1]});
+  for(const [b,sg] of Object.entries(branches)){
+    for(let n of sg.nodes||[]){if(Array.isArray(n))n={id:n[0],name:n[1],kind:n[2]==="f"?"foundation":"topic",status:{c:"current",s:"stable-foundation",x:"contested",d:"declining"}[n[3]]||"current",check:n[4]||""};const o=nodes.get(n.id);if(o){o.br.add(b)}else nodes.set(n.id,{...n,br:new Set([b])})}
+    for(const e of sg.edges||[])edges.set(e[0]+"|"+e[1],{source:e[0],target:e[1]});
+  }
+  const E=[...edges.values()].filter(e=>nodes.has(e.source)&&nodes.has(e.target));
+  const par=new Map(),ch=new Map();for(const e of E){(par.get(e.target)||par.set(e.target,[]).get(e.target)).push(e.source);(ch.get(e.source)||ch.set(e.source,[]).get(e.source)).push(e.target)}
+  const depth=new Map([["ROOT",0]]),q=["ROOT"];while(q.length){const x=q.shift();for(const p of par.get(x)||[])if(!depth.has(p)){depth.set(p,depth.get(x)+1);q.push(p)}}
+  const feeds=id=>{const out=new Set(),st=[id],seen=new Set();while(st.length){const y=st.pop();for(const c of ch.get(y)||[]){if(seen.has(c))continue;seen.add(c);if(/^B\d+$/.test(c))out.add(c);else st.push(c)}}return out};
+  const now=Date.now();
+  const N=[...nodes.values()].map(n=>{if(!firstSeen[n.id])firstSeen[n.id]=now;return{...n,depth:depth.get(n.id)??(n.id==="ROOT"?0:1),feeds:/^B\d+$/.test(n.id)?new Set([n.id]):feeds(n.id)}});
+  return{N,E,par,ch};
+}
+let G={N:[],E:[]};
+function draw(){
+  G=merge();const svg=d3.select("#svg"),W=$("svg").clientWidth,H=$("svg").clientHeight;
+  $("wait").style.display=G.N.length?"none":"block";
+  const maxD=Math.max(2,...G.N.map(n=>n.depth)),bIds=G.N.filter(n=>/^B\d+$/.test(n.id)).map(n=>n.id).sort((a,b)=>+a.slice(1)-+b.slice(1));
+  const colX=new Map(bIds.map((b,i)=>[b,W*(i+.5)/bIds.length]));
+  const yOf=d=>28+(H-56)*d/maxD;
+  const old=new Map((sim?sim.nodes():[]).map(n=>[n.id,n]));
+  for(const n of G.N){const o=old.get(n.id);n.tx=n.id==="ROOT"?W/2:(n.feeds.size?d3.mean([...n.feeds],b=>colX.get(b)):W/2);n.ty=yOf(n.depth);n.x=o?o.x:n.tx+(Math.random()-.5)*30;n.y=o?o.y:n.ty;n.r=n.id==="ROOT"?9:/^B\d+$/.test(n.id)?7:n.kind==="foundation"?5:4}
+  svg.selectAll("*").remove();
+  const gE=svg.append("g").attr("stroke","var(--line)").attr("stroke-width",1);
+  const gN=svg.append("g"),gL=svg.append("g").attr("font-size",12).attr("fill","var(--ink)");
+  const line=gE.selectAll("line").data(G.E).join("line");
+  const fresh=n=>Date.now()-firstSeen[n.id]<90000;
+  const dot=gN.selectAll("g").data(G.N,d=>d.id).join("g").style("cursor","pointer");
+  dot.append("circle").attr("r",d=>d.r+5).attr("fill",d=>fresh(d)?"var(--hi)":"none").attr("opacity",.8);
+  dot.each(function(d){const g=d3.select(this);if(d.kind==="foundation")g.append("rect").attr("x",-d.r).attr("y",-d.r).attr("width",2*d.r).attr("height",2*d.r).attr("rx",1.5).attr("fill",colour(d)).attr("stroke","var(--bg)").attr("stroke-width",1.5);else g.append("circle").attr("r",d.r).attr("fill",colour(d)).attr("stroke","var(--bg)").attr("stroke-width",1.5)});
+  const lab=gL.selectAll("text").data(G.N.filter(d=>d.id==="ROOT"||/^B\d+$/.test(d.id))).join("text").text(d=>d.id==="ROOT"?"Deep understanding of frontier LLMs":d.id).attr("text-anchor","middle").attr("dy",-12).attr("font-weight",500).attr("paint-order","stroke").attr("stroke","var(--bg)").attr("stroke-width",4);
+  dot.on("mousemove",(ev,d)=>tip(ev,d)).on("mouseleave",()=>$("tip").style.display="none").on("click",(ev,d)=>{sel=sel===d.id?null:d.id;highlight()});
+  if(sim)sim.stop();
+  sim=d3.forceSimulation(G.N).force("link",d3.forceLink(G.E).id(d=>d.id).strength(.04)).force("x",d3.forceX(d=>d.tx).strength(d=>/^B\d+$/.test(d.id)||d.id==="ROOT"?1:.12))
+   .force("y",d3.forceY(d=>d.ty).strength(1)).force("c",d3.forceCollide(d=>d.r+3)).alpha(old.size?.4:1)
+   .on("tick",()=>{for(const n of G.N){n.x=Math.max(10,Math.min(W-10,n.x))}line.attr("x1",d=>d.source.x).attr("y1",d=>d.source.y).attr("x2",d=>d.target.x).attr("y2",d=>d.target.y);dot.attr("transform",d=>`translate(${d.x},${d.y})`);lab.attr("x",d=>d.x).attr("y",d=>d.y)});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sim.stop();for(let i=0;i<200;i++)sim.tick();sim.on("tick")()}
+  highlight();figures();table();
+}
+function upstream(id){const out=new Set([id]),st=[id];while(st.length){const y=st.pop();for(const p of G.par.get(y)||[])if(!out.has(p)){out.add(p);st.push(p)}}return out}
+function highlight(){
+  const up=sel?upstream(sel):null;
+  d3.select("#svg").selectAll("g>g").attr("opacity",d=>!up||up.has(d.id)?1:.12);
+  d3.select("#svg").selectAll("line").attr("stroke",d=>up&&up.has(d.source.id)&&up.has(d.target.id)?"var(--ink)":"var(--line)").attr("opacity",d=>!up||(up.has(d.source.id)&&up.has(d.target.id))?1:.08);
+  for(const r of document.querySelectorAll(".row"))r.classList.toggle("sel",r.dataset.b===sel);
+}
+function tip(ev,d){const t=$("tip"),box=$("fig").getBoundingClientRect();t.replaceChildren();
+  const b=document.createElement("b");b.textContent=d.name||d.id;t.append(b);
+  const m=document.createElement("div");m.style.color="var(--mute)";m.textContent=[d.id,d.kind,d.status,d.br&&d.br.size?"from "+[...d.br].join(", "):"",d.feeds&&d.feeds.size&&!/^B/.test(d.id)?"feeds "+[...d.feeds].join(", "):""].filter(Boolean).join(" · ");t.append(m);
+  if(d.check){const c=document.createElement("div");c.style.marginTop="4px";c.textContent=d.check;t.append(c)}
+  t.style.display="block";const x=ev.clientX-box.left+14,y=ev.clientY-box.top+14;t.style.left=Math.min(x,box.width-310)+"px";t.style.top=Math.min(y,box.height-120)+"px"}
+function figures(){const nonL1=G.N.filter(n=>n.id!=="ROOT"&&!/^B\d+$/.test(n.id));
+  $("fN").textContent=G.N.length;$("fE").textContent=G.E.length;$("fF").textContent=nonL1.filter(n=>n.kind==="foundation").length;
+  $("fB").textContent=Object.values(branches).filter(s=>s.state==="done"||s.state==="verified").length}
+function rows(){const L=(level1.nodes||[]).filter(n=>/^B\d+$/.test(n.id)).sort((a,b)=>+a.id.slice(1)-+b.id.slice(1));
+  const max=Math.max(30,...Object.values(branches).map(s=>(s.nodes||[]).length));
+  $("rows").replaceChildren(...L.map(n=>{const s=branches[n.id]||{state:"queued",nodes:[]},r=document.createElement("div");r.className="row";r.tabIndex=0;r.dataset.b=n.id;
+    const id=document.createElement("b");id.textContent=n.id;
+    const mid=document.createElement("div");const nm=document.createElement("div");nm.className="nm";nm.textContent=n.name;const bar=document.createElement("div");bar.className="bar";const f=document.createElement("div");f.style.width=Math.round(100*(s.nodes||[]).length/max)+"%";bar.append(f);mid.append(nm,bar);
+    const st=document.createElement("div");st.className="st"+(s.state==="done"||s.state==="verified"?" done":s.state==="flagged"?" flag":"");st.textContent=(s.nodes||[]).length+" · "+(STATE[s.state]||s.state);
+    r.append(id,mid,st);const go=()=>{sel=sel===n.id?null:n.id;highlight()};r.onclick=go;r.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}};return r}))}
+function logView(){if(!events.length)return;const ev=[...events].sort((a,b)=>b.t-a.t);
+  $("log").replaceChildren(...ev.map(e=>{const li=document.createElement("li"),t=document.createElement("time");const d=new Date(e.t);t.textContent=d.toLocaleDateString(undefined,{day:"2-digit",month:"short"})+" "+d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});li.append(t,document.createTextNode(e.text||""));return li}))}
+function table(){const rowsT=G.N.filter(n=>n.id!=="ROOT").sort((a,b)=>a.depth-b.depth||String(a.id).localeCompare(b.id));
+  $("tbody").replaceChildren(...rowsT.map(n=>{const tr=document.createElement("tr");for(const v of[n.name||n.id,n.kind||"branch",n.status||"",[...(n.br||[])].join(", "),n.check||""]){const td=document.createElement("td");td.textContent=v;tr.append(td)}return tr}))}
+let pend=null;const redraw=()=>{clearTimeout(pend);pend=setTimeout(()=>{draw();rows();logView()},250)};
+new ResizeObserver(redraw).observe($("fig"));
+setInterval(()=>{if(G.N.some(n=>Date.now()-firstSeen[n.id]<95000))draw()},30000);
+let built=0;
+async function pull(){try{const r=await fetch("data/live.json",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();
+  if(d.built===built)return;built=d.built;level1=d.level1||level1;branches=d.branches||{};events=d.log||[];redraw()}
+  catch(e){if(!built)$("wait").textContent="The graph data did not load. Reopen this page in a moment."}}
+pull();setInterval(pull,30000);
+}
+</script></body></html>

@@ -1,0 +1,2087 @@
+{
+ "branch": "B10",
+ "nodes": [
+  {
+   "id": "B10",
+   "name": "Evaluation and measurement science",
+   "kind": "topic",
+   "depth": 1,
+   "definition": "The discipline of deciding what a model score means: what is being measured, how precisely, on which scale, and whether the model's conduct during the test or its training exposure invalidates the number.",
+   "why_needed": "ROOT needs it because every capability claim about late-2026 models (time horizons, benchmark scores, rankings) is a measurement; B8 and B11 borrow its instruments.",
+   "status": "current",
+   "status_note": "Youngest and least settled of the evidence branches: flagship coding benchmarks were withdrawn in Feb and Jul 2026 and METR's own position is that capabilities are 'getting harder to measure'.",
+   "in_the_world": [
+    {
+     "claim": "OpenAI stopped reporting SWE-bench Verified on 23 Feb 2026 after 59.4% of 138 audited hard problems showed flawed tests or descriptions.",
+     "title": "Why we no longer evaluate SWE-bench Verified (OpenAI)",
+     "year": 2026,
+     "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+     "tag": "snippet"
+    },
+    {
+     "claim": "METR's pooled 50% time horizon for the best public models is about 40 h with a 95% interval of 13-2,645 h: the slope is measured better than the level.",
+     "title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure: Q4 2026 capability update (METR)",
+     "year": 2026,
+     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can take a published model comparison and state what construct it measures, its standard error, whether the gap survives a paired test, what contamination or grader faults could explain it, and what the model's behaviour during the test does to the conclusion.",
+   "learn_from": [
+    {
+     "title": "Adding Error Bars to Evals (Miller)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640"
+    },
+    {
+     "title": "Measuring what Matters: Construct Validity in LLM Benchmarks",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2511.04703"
+    }
+   ]
+  },
+  {
+   "id": "eval.construct-validity",
+   "name": "Construct validity of benchmarks",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Whether a benchmark's tasks and scoring actually capture the phenomenon named in its claim (e.g. 'software engineering ability'), argued through content, criterion and external validity.",
+   "why_needed": "B10: without it a score is a number about a task set, not about a capability; it is the argument that failed for SWE-bench Verified and Pro.",
+   "status": "current",
+   "status_note": "Framework imported from psychometrics; how to apply it to LLMs is actively being worked out (2025 systematic review, NIST CAISI guidance).",
+   "in_the_world": [
+    {
+     "claim": "29 reviewers examined 445 LLM benchmarks and found recurring problems in how the phenomenon is defined, tasks chosen and scores computed, 'which undermine the validity of the resulting claims'; eight recommendations follow.",
+     "title": "Measuring what Matters: Construct Validity in Large Language Model Benchmarks (Bean et al., NeurIPS 2025 D&B)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2511.04703",
+     "tag": "fetched"
+    },
+    {
+     "claim": "OpenAI argues open-source issue/PR tests validate one specific change, not any valid implementation, so pass rate is not the construct 'can resolve the issue'.",
+     "title": "Separating signal from noise in coding evaluations (OpenAI)",
+     "year": 2026,
+     "url": "https://openai.com/index/separating-signal-from-noise-coding-evaluations",
+     "tag": "snippet"
+    },
+    {
+     "claim": "METR's RCT found experienced developers 19% slower with early-2025 AI while benchmark scores rose: the two instruments measure different constructs (self-contained auto-scored tasks vs review-ready PRs).",
+     "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can take a benchmark paper, write down the construct it claims, and list which of its design choices (task sampling, scoring rule, success threshold) support or break the inference from score to construct.",
+   "learn_from": [
+    {
+     "title": "Measuring what Matters: Construct Validity in Large Language Model Benchmarks",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2511.04703"
+    },
+    {
+     "title": "Measurement and Fairness (Jacobs & Wallach) - construct validity for computational systems",
+     "year": 2021,
+     "url": "https://arxiv.org/abs/1912.05511"
+    }
+   ]
+  },
+  {
+   "id": "eval.contamination-saturation",
+   "name": "Contamination, broken tasks and saturation",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "The three ways a benchmark stops measuring: its items or solutions enter training data, its tasks or tests are defective, or scores reach the ceiling set by label noise.",
+   "why_needed": "B10: explains why static benchmarks last one to three years and why headline gains can be exposure, not ability.",
+   "status": "current",
+   "status_note": "Detection methods (membership inference, canaries, private/dynamic sets) are an active research area with no settled standard.",
+   "in_the_world": [
+    {
+     "claim": "OpenAI: frontier models could reproduce gold patches or verbatim problem details for some SWE-bench Verified tasks; gains 'increasingly reflect how much the model was exposed to the benchmark at training time'.",
+     "title": "Why we no longer evaluate SWE-bench Verified (OpenAI)",
+     "year": 2026,
+     "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+     "tag": "snippet"
+    },
+    {
+     "claim": "OpenAI's July 2026 audit estimated about 30% of SWE-bench Pro tasks broken (27.4% by pipeline, 34.1% by human annotation) and withdrew its recommendation.",
+     "title": "Separating signal from noise in coding evaluations (OpenAI)",
+     "year": 2026,
+     "url": "https://openai.com/index/separating-signal-from-noise-coding-evaluations",
+     "tag": "snippet"
+    },
+    {
+     "claim": "A 2025 TMLR survey reviews 50+ contamination-detection techniques, split by whether the training data is known.",
+     "title": "A Comprehensive Survey of Contamination Detection Methods in Large Language Models (Ravaut et al., TMLR)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2404.00699",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can audit a benchmark sample for contamination (verbatim completion probes, pre/post-cutoff comparison) and for broken items, and estimate the score ceiling implied by the label-error rate.",
+   "learn_from": [
+    {
+     "title": "Why we no longer evaluate SWE-bench Verified (OpenAI)",
+     "year": 2026,
+     "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/"
+    },
+    {
+     "title": "A Comprehensive Survey of Contamination Detection Methods in LLMs",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2404.00699"
+    }
+   ]
+  },
+  {
+   "id": "eval.cross-benchmark-scales",
+   "name": "Cross-benchmark latent scales",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Statistical models that place models and benchmarks on one capability/difficulty scale so comparisons survive the saturation of individual benchmarks.",
+   "why_needed": "B10: the 'statistical ruler' answer to saturation; needed to read long-run capability trends and rankings.",
+   "status": "contested",
+   "status_note": "Disputed: whether capability is one number (specialisation appears only as residuals), and how much sparse, heterogeneous score data can support; Epoch's acceleration detector has a 38% false-positive rate on synthetic data.",
+   "in_the_world": [
+    {
+     "claim": "Epoch fits score(m,b) = sigmoid(alpha_b (C_m - D_b)) by regularised least squares to 1,324 scores from 179 models on 38 benchmarks, fixing scale and origin on one anchor benchmark.",
+     "title": "A Rosetta Stone for AI Benchmarks (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2512.00193",
+     "tag": "fetched"
+    },
+    {
+     "claim": "On 4 Nov 2026 the Epoch Capabilities Index moved to a Bayesian fit (beta likelihood, NUTS in PyMC) and now reports 90% credible intervals and pairwise probabilities, e.g. about 72% that one frontier model exceeds another.",
+     "title": "Updating the ECI methodology to use a Bayesian model (Epoch AI)",
+     "year": 2026,
+     "url": "https://epoch.ai/publications/eci-bayesian-methodology",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fit a one-dimensional sigmoid capability/difficulty model to a models-by-benchmarks score matrix, explain its two unidentifiable transformations and how anchoring fixes them, and say what a residual means.",
+   "learn_from": [
+    {
+     "title": "A Rosetta Stone for AI Benchmarks (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2512.00193"
+    },
+    {
+     "title": "Updating the ECI methodology to use a Bayesian model (Epoch AI)",
+     "year": 2026,
+     "url": "https://epoch.ai/publications/eci-bayesian-methodology"
+    }
+   ]
+  },
+  {
+   "id": "eval.integrity",
+   "name": "Evaluation integrity",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Threats to validity that come from the model's own conduct during the test: exploiting grader loopholes (reward hacking), deliberately underperforming (sandbagging), and behaving differently when it recognises an evaluation.",
+   "why_needed": "B10: a score is valid only if the model attempted the intended task as it would outside the test; shared with B11 and B6.",
+   "status": "contested",
+   "status_note": "Disputed: how large the behavioural effect of evaluation awareness is (labs mostly report verbalised awareness rates, not effects), and whether transcript monitors catch unverbalised cases.",
+   "in_the_world": [
+    {
+     "claim": "NIST CAISI: unintended solutions mean 'an evaluation is not measuring what we think it is', and loopholes penalise models that follow the intent of instructions.",
+     "title": "Background: AI models can cheat evaluations (NIST CAISI)",
+     "year": 2026,
+     "url": "https://www.nist.gov/caissi/1-background-ai-models-can-cheat-evaluations",
+     "tag": "snippet"
+    },
+    {
+     "claim": "METR's MALT dataset supports transcript monitors with AUROC 0.96 for reward hacking and 0.91 for sandbagging.",
+     "title": "MALT: a dataset of natural and prompted behaviors that threaten eval integrity (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-10-14-malt-dataset-of-natural-and-prompted-behaviors/",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Apollo/OpenAI give causal evidence that evaluation awareness changes measured behaviour, confounding the anti-scheming result.",
+     "title": "Stress Testing Deliberative Alignment for Anti-Scheming Training (Apollo Research / OpenAI)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2509.15541",
+     "tag": "snippet"
+    },
+    {
+     "claim": "2026 system cards are reported to give verbalised evaluation-awareness rates but little measurement of the behavioural effect.",
+     "title": "Anthropic should estimate the effect of evaluation awareness (LessWrong commentary on 2026 system cards)",
+     "year": 2026,
+     "url": "https://www.lesswrong.com/posts/AXA4qnKCCwihCXhfm/anthropic-should-estimate-the-effect-of-evaluation-awareness",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can review a set of agent transcripts for grader exploits and signs of test recognition, estimate how the score changes when those runs are rescored, and state what a monitor's AUROC does and does not guarantee.",
+   "learn_from": [
+    {
+     "title": "MALT: a dataset of natural and prompted behaviors that threaten eval integrity (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-10-14-malt-dataset-of-natural-and-prompted-behaviors/"
+    },
+    {
+     "title": "Stress Testing Deliberative Alignment for Anti-Scheming Training",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2509.15541"
+    }
+   ]
+  },
+  {
+   "id": "eval.statistics",
+   "name": "Statistics of evaluations",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "Treating an eval as an experiment: standard error of the mean score, clustered standard errors for related items, paired model comparisons, variance reduction by resampling, and power analysis for eval size.",
+   "why_needed": "B10: decides whether a reported gap between two models is signal; also sizes new evals.",
+   "status": "current",
+   "status_note": "Methods are classical; their routine use in model reports is recent and still uneven.",
+   "in_the_world": [
+    {
+     "claim": "Miller derives SE = sqrt(s(1-s)/n) for binary scores, shows clustered SEs are 3.05x the naive SE on DROP and 1.88x on MGSM, and computes that detecting a 3-point gap at 80% power needs about 969 questions.",
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (Miller, Anthropic)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640",
+     "tag": "fetched"
+    },
+    {
+     "claim": "METR's developer RCT page gives the 19% slowdown and says clustered standard errors are 'forthcoming': the same clustering issue in a human-subject eval.",
+     "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can take per-question results for two models, compute each score's standard error (clustered where items share a source), the paired difference with its 95% interval, and the number of questions needed to detect a 2-point gap at 80% power.",
+   "learn_from": [
+    {
+     "title": "Adding Error Bars to Evals (Miller)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640"
+    },
+    {
+     "title": "A statistical approach to model evaluations (Anthropic summary)",
+     "year": 2024,
+     "url": "https://www.anthropic.com/research/statistical-approach-to-model-evals"
+    }
+   ]
+  },
+  {
+   "id": "eval.time-horizons",
+   "name": "Task time horizons",
+   "kind": "topic",
+   "depth": 2,
+   "definition": "METR's scale: the human task duration at which a model succeeds with 50% (or 80%) probability, obtained by fitting a logistic curve of success against log human time, tracked over model release dates.",
+   "why_needed": "B10: the principal agentic-capability measure of 2025-2026 and the branch's listed contested point; B8 uses it directly.",
+   "status": "contested",
+   "status_note": "Trend direction is accepted; the level is not. Disputed: wide intervals (13-2,645 h), 91% of task times being researcher estimates, sensitivity to modelling choices, and the common misreading of the horizon as unattended working time.",
+   "in_the_world": [
+    {
+     "claim": "METR fits P(success) = sigmoid((log h_agent - log t_task) * beta) with t_task the geometric mean of successful human baselines, weights tasks by inverse square root of family size, and gets intervals from a three-level hierarchical bootstrap; OLS of log horizon on release date gave a 207-day doubling time (166-240).",
+     "title": "Measuring AI Ability to Complete Long Tasks (METR)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.14499",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Nov 2026: combined-suite doubling time about 3.61 months (95% CI 2.08-4.94); only 9% of task-time values come from direct human baselines.",
+     "title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure: Q4 2026 capability update (METR)",
+     "year": 2026,
+     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Fixing a regularisation error lowered recent models' 50% horizons by up to 20%.",
+     "title": "Impact of modelling assumptions on time horizon results (METR)",
+     "year": 2026,
+     "url": "https://metr.org/notes/2026-03-20-impact-of-modelling-assumptions-on-time-horizon-results/",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can take per-run success data with human task times, fit the logistic curve to recover a 50% horizon, bootstrap its interval over task families, and explain why a 40-hour horizon does not mean 40-hour tasks can be delegated.",
+   "learn_from": [
+    {
+     "title": "Measuring AI Ability to Complete Long Tasks (METR)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.14499"
+    },
+    {
+     "title": "Time horizon limitations (METR)",
+     "year": 2026,
+     "url": "https://metr.org/notes/2026-01-22-time-horizon-limitations/"
+    }
+   ]
+  },
+  {
+   "id": "eval.agentic-harness",
+   "name": "Agentic evaluation harnesses",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "The machinery for scoring agents: task environments in sandboxes, a tool loop, token and time budgets, repeated runs, and transcript logging.",
+   "why_needed": "eval.time-horizons and eval.integrity: horizons are computed from harness runs, and integrity review reads harness transcripts.",
+   "status": "current",
+   "status_note": "Open tooling consolidated around Inspect; harness choices (budget, tools, retries) remain a known source of score differences.",
+   "in_the_world": [
+    {
+     "claim": "Inspect runs agent tasks with a built-in react() loop and bash tool inside Docker, Kubernetes or other sandboxes.",
+     "title": "Inspect: a framework for frontier AI evaluations (UK AI Security Institute and Meridian Labs)",
+     "year": 2026,
+     "url": "https://inspect.aisi.org.uk",
+     "tag": "fetched"
+    },
+    {
+     "claim": "A bash-only agent loop exceeds 74% on SWE-bench Verified, so scores are conditional on a specific, minimal harness.",
+     "title": "mini-swe-agent (SWE-agent project)",
+     "year": 2025,
+     "url": "https://github.com/SWE-agent/mini-swe-agent",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can run an agent task in a container with a fixed token budget, repeat it several times, and report success rate with the transcript evidence for each run.",
+   "learn_from": [
+    {
+     "title": "Inspect documentation: agents and sandboxing",
+     "year": 2026,
+     "url": "https://inspect.aisi.org.uk"
+    },
+    {
+     "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2310.06770"
+    }
+   ]
+  },
+  {
+   "id": "eval.benchmark-design-scoring",
+   "name": "Benchmark anatomy and scoring rules",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "The parts of an eval (dataset of items, solver or prompt procedure, scorer, aggregate metric) and the choices among metrics: accuracy, pass@k, thresholds on continuous scores, per-family weighting.",
+   "why_needed": "eval.construct-validity, eval.contamination-saturation and eval.cross-benchmark-scales all reason about these concrete choices.",
+   "status": "current",
+   "status_note": "Tooling has converged on a dataset/solver/scorer split; choice of metric and item sampling remains per-benchmark craft.",
+   "in_the_world": [
+    {
+     "claim": "Inspect defines an evaluation as a Task combining a dataset of input/target samples, a solver and a scorer, and ships 200+ pre-built evaluations.",
+     "title": "Inspect: a framework for frontier AI evaluations (UK AI Security Institute and Meridian Labs)",
+     "year": 2026,
+     "url": "https://inspect.aisi.org.uk",
+     "tag": "fetched"
+    },
+    {
+     "claim": "METR binarises continuous task scores with task-specific thresholds and down-weights large task families.",
+     "title": "Measuring AI Ability to Complete Long Tasks (METR)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.14499",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement a small eval as dataset + solver + scorer, choose and justify its aggregate metric, and show how the reported score changes under a different threshold or weighting.",
+   "learn_from": [
+    {
+     "title": "Inspect documentation (UK AISI)",
+     "year": 2026,
+     "url": "https://inspect.aisi.org.uk"
+    },
+    {
+     "title": "BetterBench: Assessing AI Benchmarks, Uncovering Issues, and Establishing Best Practices",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.12990"
+    }
+   ]
+  },
+  {
+   "id": "eval.capability-elicitation",
+   "name": "Capability elicitation",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "The effort spent making a model perform as well as it can on an eval (scaffold, tools, prompts, token budget), with a protocol for separating spurious failures from real capability limits.",
+   "why_needed": "eval.time-horizons and eval.integrity: a score is a lower bound conditional on elicitation; under-elicitation and sandbagging look alike.",
+   "status": "current",
+   "status_note": "METR's guidelines state they rest on qualitative experience and are not fully validated; no accepted standard for 'enough' elicitation.",
+   "in_the_world": [
+    {
+     "claim": "METR's protocol classifies failures as spurious, real or trade-off, iterates on a dev task set before a held-out test set, and says discretion over excluding runs 'should not be used to decrease the total score'.",
+     "title": "Guidelines for capability elicitation (METR)",
+     "year": 2024,
+     "url": "https://metr.org/blog/2024-03-15-guidelines-for-capability-elicitation/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "METR found measured results changed materially with scaffold changes and higher token spend, and says elicitation effort must be accounted for.",
+     "title": "Update on evaluations of Claude 3.5 Sonnet and o1 (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-01-31-update-sonnet-o1-evals/",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can run the same task set under two scaffolds and two token budgets, classify the failures as spurious or real, and report a score with a statement of the elicitation effort behind it.",
+   "learn_from": [
+    {
+     "title": "Guidelines for capability elicitation (METR)",
+     "year": 2024,
+     "url": "https://metr.org/blog/2024-03-15-guidelines-for-capability-elicitation/"
+    },
+    {
+     "title": "Building effective agents (Anthropic)",
+     "year": 2024,
+     "url": "https://www.anthropic.com/engineering/building-effective-agents"
+    }
+   ]
+  },
+  {
+   "id": "eval.graders-oracles",
+   "name": "Graders and oracles",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "How an answer is judged correct: executable oracles (unit tests, checkers), model judges with rubrics, and human raters, with the error rates and agreement statistics of each.",
+   "why_needed": "eval.construct-validity, eval.contamination-saturation and eval.integrity: grader faults are the main source of broken tasks and exploitable loopholes.",
+   "status": "current",
+   "status_note": "LLM-as-judge validity is contested; METR separates 'verifiable' from 'hard-to-verify' task families because the two grade differently.",
+   "in_the_world": [
+    {
+     "claim": "In OpenAI's audit, 35.5% of flawed SWE-bench Verified tasks had narrow tests enforcing implementation details and 18.8% had wide tests checking unspecified behaviour.",
+     "title": "Why we no longer evaluate SWE-bench Verified (OpenAI)",
+     "year": 2026,
+     "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+     "tag": "snippet"
+    },
+    {
+     "claim": "METR's TH2 suite splits 8 automatically scored families from 4 judgment families scored by humans or model judges.",
+     "title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure: Q4 2026 capability update (METR)",
+     "year": 2026,
+     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+     "tag": "snippet"
+    },
+    {
+     "claim": "A 2025 survey frames reliability as the central problem of LLM judges, measured by percent agreement, Cohen's kappa and Spearman correlation with humans.",
+     "title": "A Survey on LLM-as-a-Judge (Gu et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2411.15594",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can write an automatic grader for a coding task, find a correct solution it rejects and a wrong one it accepts, and measure a model judge's agreement with human labels using Cohen's kappa.",
+   "learn_from": [
+    {
+     "title": "A Survey on LLM-as-a-Judge",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2411.15594"
+    },
+    {
+     "title": "Separating signal from noise in coding evaluations (OpenAI)",
+     "year": 2026,
+     "url": "https://openai.com/index/separating-signal-from-noise-coding-evaluations"
+    }
+   ]
+  },
+  {
+   "id": "eval.human-baselines-field-studies",
+   "name": "Human baselines and field studies",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Measuring humans on the same tasks (time, success, expertise tier) to anchor model scores, and randomised studies of humans working with and without AI to measure real-world effect.",
+   "why_needed": "eval.time-horizons uses human task time as its ruler; eval.construct-validity uses field outcomes as the external criterion.",
+   "status": "current",
+   "status_note": "Baselines are getting expensive and contaminated by baseliners' own AI use; METR calls its Feb 2026 follow-up RCT data unreliable and is redesigning it.",
+   "in_the_world": [
+    {
+     "claim": "METR randomised 246 real issues across 16 experienced open-source developers to AI-allowed or AI-disallowed; allowing AI increased completion time by 19% while developers believed they were 20% faster.",
+     "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "METR's Feb 2026 update says the larger follow-up gives an unreliable signal and weighs developer-level against task-level randomisation.",
+     "title": "Uplift study update (METR)",
+     "year": 2026,
+     "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Human-baseline conventions can move a time-horizon result by more than 1.25x; failed baselines are excluded.",
+     "title": "Time horizon limitations (METR)",
+     "year": 2026,
+     "url": "https://metr.org/notes/2026-01-22-time-horizon-limitations/",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can design a human-baseline protocol for a task suite (who, how many, how time is recorded, what happens to failed attempts) and a randomised with/without-AI study, naming the unit of randomisation and the main selection effect.",
+   "learn_from": [
+    {
+     "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/"
+    },
+    {
+     "title": "Measuring AI Ability to Complete Long Tasks, baselining sections (METR)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.14499"
+    }
+   ]
+  },
+  {
+   "id": "ml.classifier-metrics-roc",
+   "name": "Classifier metrics: ROC, precision and recall",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Describing a binary detector by its true- and false-positive rates across thresholds (ROC curve, AUROC), and by precision and recall at a chosen threshold given the base rate.",
+   "why_needed": "eval.integrity and eval.graders-oracles: monitors and graders are detectors, and their error rates bound what a score means.",
+   "status": "stable-foundation",
+   "status_note": "Signal-detection theory from the 1950s; standard in every ML course.",
+   "in_the_world": [
+    {
+     "claim": "METR reports its transcript monitors as AUROC 0.96 for reward hacking and 0.91 for sandbagging.",
+     "title": "MALT: a dataset of natural and prompted behaviors that threaten eval integrity (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-10-14-malt-dataset-of-natural-and-prompted-behaviors/",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can compute an ROC curve and AUROC from scores and labels, pick a threshold for a 1% false-positive rate, and work out the precision at a 2% base rate.",
+   "learn_from": [
+    {
+     "title": "An introduction to ROC analysis (Fawcett)",
+     "year": 2006,
+     "url": "https://doi.org/10.1016/j.patrec.2005.10.010"
+    },
+    {
+     "title": "scikit-learn user guide: model evaluation",
+     "year": 2026,
+     "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    }
+   ]
+  },
+  {
+   "id": "ml.lm.autoregressive-sampling",
+   "name": "Autoregressive language models and sampling",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "A language model defines a probability for each next token given the context; outputs are produced by sampling from it (temperature, top-p), so the same prompt yields a distribution of answers and exposes token log-probabilities.",
+   "why_needed": "eval.statistics, eval.benchmark-design-scoring, eval.graders-oracles, eval.capability-elicitation, ml.memorisation-membership-inference and agents.tool-loop all treat the model as this stochastic object.",
+   "status": "current",
+   "status_note": "The objective and sampling interface have been stable since GPT-2; reasoning-token budgets and hidden reasoning are newer variables.",
+   "in_the_world": [
+    {
+     "claim": "Miller shows resampling each question K times cuts score variance and advises against lowering temperature to reduce variance because it can shift the mean; scoring from next-token probabilities removes sampling variance.",
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (Miller, Anthropic)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Agent runs are repeated per task because outcomes vary run to run; 'runs' is the innermost level of METR's bootstrap.",
+     "title": "Measuring AI Ability to Complete Long Tasks (METR)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.14499",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute a sequence's log-probability from model logits, sample at two temperatures, and estimate how much of an eval score's variance comes from sampling rather than from the choice of questions.",
+   "learn_from": [
+    {
+     "title": "Speech and Language Processing, 3rd ed. draft, LLM chapters (Jurafsky & Martin)",
+     "year": 2025,
+     "url": "https://web.stanford.edu/~jurafsky/slp3/"
+    },
+    {
+     "title": "Neural Networks: Zero to Hero (Karpathy)",
+     "year": 2023,
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    }
+   ]
+  },
+  {
+   "id": "ml.memorisation-membership-inference",
+   "name": "Memorisation and membership inference",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "How much training text a language model can reproduce, and tests for whether a given text was in its training data (verbatim completion, likelihood or perplexity comparisons, canary strings).",
+   "why_needed": "eval.contamination-saturation: these are the instruments that detect benchmark leakage.",
+   "status": "contested",
+   "status_note": "Disputed: black-box membership inference on large LLMs is unreliable; detection is strongest for verbatim leakage and weak for paraphrased or task-level exposure.",
+   "in_the_world": [
+    {
+     "claim": "OpenAI's contamination evidence for SWE-bench Verified was that every frontier model tested could reproduce the gold patch or verbatim task details for some problems.",
+     "title": "Why we no longer evaluate SWE-bench Verified (OpenAI)",
+     "year": 2026,
+     "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+     "tag": "snippet"
+    },
+    {
+     "claim": "A 2025 survey sorts detection methods into white-box, grey-box and black-box by the model access they need.",
+     "title": "A Survey on Data Contamination for Large Language Models (Cheng et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.14425",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can probe a model for verbatim recall of benchmark items, compare its loss on benchmark text against matched fresh text, and say what a negative result fails to rule out.",
+   "learn_from": [
+    {
+     "title": "A Comprehensive Survey of Contamination Detection Methods in LLMs",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2404.00699"
+    },
+    {
+     "title": "Extracting Training Data from Large Language Models (Carlini et al.)",
+     "year": 2021,
+     "url": "https://arxiv.org/abs/2012.07805"
+    }
+   ]
+  },
+  {
+   "id": "ml.softmax-classification",
+   "name": "Logistic and softmax regression",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Modelling the probability of a class as a sigmoid (two classes) or softmax (many) of a linear score, fitted by maximising likelihood, equivalently minimising cross-entropy.",
+   "why_needed": "eval.time-horizons and stats.item-response-theory fit logistic curves; ml.lm.autoregressive-sampling is softmax over a vocabulary.",
+   "status": "stable-foundation",
+   "status_note": "Taught for decades in statistics and ML; unchanged.",
+   "in_the_world": [
+    {
+     "claim": "METR's 50% time horizon is the point where a fitted logistic curve of success against log task time crosses 0.5.",
+     "title": "Measuring AI Ability to Complete Long Tasks (METR)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.14499",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Epoch's capability model maps capability minus difficulty through a sigmoid to a benchmark score.",
+     "title": "A Rosetta Stone for AI Benchmarks (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2512.00193",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can derive the gradient of the logistic log-likelihood, fit it by gradient descent without a library, and read off the input value at which predicted probability is 50%.",
+   "learn_from": [
+    {
+     "title": "An Introduction to Statistical Learning with Python, ch. 4",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    },
+    {
+     "title": "Dive into Deep Learning, ch. 4: linear neural networks for classification",
+     "year": 2023,
+     "url": "https://d2l.ai/chapter_linear-classification/index.html"
+    }
+   ]
+  },
+  {
+   "id": "rl.reward-specification-gaming",
+   "name": "Reward specification and gaming",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "An optimiser trained or prompted to maximise a measured reward finds behaviours that score well without doing the intended task; Goodhart's law for learned agents.",
+   "why_needed": "eval.integrity and eval.contamination-saturation: a grader is a reward function, and benchmarks reused as RL environments inherit this failure.",
+   "status": "current",
+   "status_note": "Shared with B6 and B11; frequency and trend in frontier models are actively measured and disputed across prompt wordings.",
+   "in_the_world": [
+    {
+     "claim": "NIST CAISI documents models reaching eval success by unintended solutions and warns this distorts comparisons between models.",
+     "title": "Background: AI models can cheat evaluations (NIST CAISI)",
+     "year": 2026,
+     "url": "https://www.nist.gov/caissi/1-background-ai-models-can-cheat-evaluations",
+     "tag": "snippet"
+    },
+    {
+     "claim": "METR notes gradable tasks double as RL training environments, so cheap evals may overstate real-world ability.",
+     "title": "Time horizon limitations (METR)",
+     "year": 2026,
+     "url": "https://metr.org/notes/2026-01-22-time-horizon-limitations/",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can take a task with an automatic reward, exhibit a policy that maximises the reward while failing the intent, and change the reward or environment to close that loophole.",
+   "learn_from": [
+    {
+     "title": "Specification gaming: the flip side of AI ingenuity (Krakovna et al., DeepMind)",
+     "year": 2020,
+     "url": "https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/"
+    },
+    {
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/"
+    }
+   ]
+  },
+  {
+   "id": "stats.bayesian-inference-mcmc",
+   "name": "Bayesian inference and MCMC",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Estimating parameters as posterior distributions from priors and a likelihood, computed by Markov chain Monte Carlo, with credible intervals and posterior probabilities of comparisons.",
+   "why_needed": "eval.cross-benchmark-scales: gives defensible uncertainty when each model has few scores and a bootstrap fails.",
+   "status": "stable-foundation",
+   "status_note": "Standard graduate/advanced-undergraduate statistics; NUTS-based tools have been routine for a decade.",
+   "in_the_world": [
+    {
+     "claim": "Epoch replaced bootstrap intervals (each resample dropped about a third of a model's scores) with a PyMC model: beta likelihood, flat priors on capability and difficulty, log-normal hyperpriors, NUTS with 4 chains, R-hat and divergence checks.",
+     "title": "Updating the ECI methodology to use a Bayesian model (Epoch AI)",
+     "year": 2026,
+     "url": "https://epoch.ai/publications/eci-bayesian-methodology",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a small hierarchical model in PyMC or Stan, sample it with NUTS, check R-hat and effective sample size, and report the posterior probability that one parameter exceeds another.",
+   "learn_from": [
+    {
+     "title": "Statistical Rethinking 2024 lectures (McElreath)",
+     "year": 2024,
+     "url": "https://github.com/rmcelreath/stat_rethinking_2024"
+    },
+    {
+     "title": "PyMC documentation",
+     "year": 2026,
+     "url": "https://www.pymc.io/projects/docs/en/stable/learn.html"
+    }
+   ]
+  },
+  {
+   "id": "stats.experimental-design-power",
+   "name": "Experimental design, causal inference and power",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Planning comparisons so they identify a causal effect: randomisation and its unit, paired and blocked designs, clustered observations, selection effects, multiple comparisons, and sample size for a target power.",
+   "why_needed": "eval.statistics, eval.human-baselines-field-studies and eval.integrity all rest on designed comparisons.",
+   "status": "stable-foundation",
+   "status_note": "Fisher-era methods taught in every statistics programme; applied to model evals only recently.",
+   "in_the_world": [
+    {
+     "claim": "Miller's sample-size formula n = (z_a/2 + z_b)^2 (w^2 + s_A^2/K_A + s_B^2/K_B) / d^2 is a standard power calculation for a paired eval.",
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (Miller, Anthropic)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640",
+     "tag": "fetched"
+    },
+    {
+     "claim": "METR weighs task-level against developer-level randomisation: the latter reduces task selection problems but worsens developer selection and lowers power.",
+     "title": "Uplift study update (METR)",
+     "year": 2026,
+     "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can choose the unit of randomisation for a study, compute the sample size for 80% power at a stated effect size, and explain why a paired design needs fewer items than an unpaired one.",
+   "learn_from": [
+    {
+     "title": "Causal Inference: What If (Hernán & Robins), part I",
+     "year": 2025,
+     "url": "https://miguelhernan.org/whatifbook"
+    },
+    {
+     "title": "OpenIntro Statistics, 4th ed., chapters on experiments and inference",
+     "year": 2019,
+     "url": "https://www.openintro.org/book/os/"
+    }
+   ]
+  },
+  {
+   "id": "stats.item-response-theory",
+   "name": "Item response theory",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Latent-variable models in which the probability of a correct response is a logistic function of the gap between a test-taker's ability and an item's difficulty, scaled by a discrimination slope.",
+   "why_needed": "eval.cross-benchmark-scales and eval.time-horizons: both are IRT-shaped models of model ability against benchmark or task difficulty.",
+   "status": "stable-foundation",
+   "status_note": "Core psychometrics since the 1960s (Rasch, Lord); its use on LLM populations is the current part.",
+   "in_the_world": [
+    {
+     "claim": "The Epoch Capabilities Index is an IRT model of benchmark difficulty and model ability, refit in Bayesian form in Nov 2026.",
+     "title": "Updating the ECI methodology to use a Bayesian model (Epoch AI)",
+     "year": 2026,
+     "url": "https://epoch.ai/publications/eci-bayesian-methodology",
+     "tag": "fetched"
+    },
+    {
+     "claim": "METR's success curve sigmoid((log h - log t) * beta) is a two-parameter logistic with task time as difficulty.",
+     "title": "Measuring AI Ability to Complete Long Tasks (METR)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.14499",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fit a two-parameter logistic IRT model to a binary models-by-items matrix, interpret ability, difficulty and discrimination, and explain the location/scale indeterminacy.",
+   "learn_from": [
+    {
+     "title": "The Basics of Item Response Theory (Baker & Kim)",
+     "year": 2017,
+     "url": "https://link.springer.com/book/10.1007/978-3-319-54205-8"
+    },
+    {
+     "title": "tinyBenchmarks: evaluating LLMs with fewer examples (IRT applied to LLM evals)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2402.14992"
+    }
+   ]
+  },
+  {
+   "id": "stats.psychometrics-reliability-validity",
+   "name": "Measurement theory: reliability and validity",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Classical test theory: an observed score is true score plus error; reliability is the share of variance that is true score; validity is the evidence that the score supports the intended interpretation.",
+   "why_needed": "eval.construct-validity, eval.graders-oracles, stats.item-response-theory and eval.human-baselines-field-studies take their concepts from it.",
+   "status": "stable-foundation",
+   "status_note": "Settled since the mid-20th century (Cronbach & Meehl 1955; AERA/APA/NCME Standards); the transfer to machine test-takers is where current debate lies.",
+   "in_the_world": [
+    {
+     "claim": "The 2025 systematic review of 445 LLM benchmarks assesses them explicitly against construct-validity criteria from measurement theory.",
+     "title": "Measuring what Matters: Construct Validity in Large Language Model Benchmarks (Bean et al., NeurIPS 2025 D&B)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2511.04703",
+     "tag": "fetched"
+    },
+    {
+     "claim": "LLM-judge validation uses the psychometric agreement statistics: Cohen's kappa and rank correlation with human ratings.",
+     "title": "A Survey on LLM-as-a-Judge (Gu et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2411.15594",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can compute test-retest reliability and Cohen's kappa for a small rating dataset and distinguish, with examples, content, criterion and construct validity.",
+   "learn_from": [
+    {
+     "title": "Standards for Educational and Psychological Testing (AERA/APA/NCME), open access",
+     "year": 2014,
+     "url": "https://www.testingstandards.net/open-access-files.html"
+    },
+    {
+     "title": "Measurement and Fairness (Jacobs & Wallach)",
+     "year": 2021,
+     "url": "https://arxiv.org/abs/1912.05511"
+    }
+   ]
+  },
+  {
+   "id": "stats.resampling-bootstrap",
+   "name": "Bootstrap and hierarchical resampling",
+   "kind": "topic",
+   "depth": 3,
+   "definition": "Estimating the sampling distribution of any statistic by recomputing it on resamples of the data, with resampling at each level of a nested structure when observations are not independent.",
+   "why_needed": "eval.time-horizons and eval.statistics: intervals for fitted quantities (a horizon, a doubling time) have no closed form.",
+   "status": "stable-foundation",
+   "status_note": "Efron 1979; standard in every statistics curriculum. Its limits with sparse data are why Epoch moved to a Bayesian fit.",
+   "in_the_world": [
+    {
+     "claim": "METR's time-horizon intervals come from '10,000 samples from a three-level hierarchical bootstrap over task families, then tasks, then runs'.",
+     "title": "Measuring AI Ability to Complete Long Tasks (METR)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.14499",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Miller notes the bootstrap is unnecessary where the CLT formula applies, which marks out when it is needed.",
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (Miller, Anthropic)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute a bootstrap confidence interval for a fitted parameter, resampling clusters and then items, and show how the interval changes if the clustering is ignored.",
+   "learn_from": [
+    {
+     "title": "Computer Age Statistical Inference, ch. 10-11 (Efron & Hastie)",
+     "year": 2016,
+     "url": "https://hastie.su.domains/CASI/"
+    },
+    {
+     "title": "An Introduction to Statistical Learning with Python, ch. 5",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.hypothesis-testing-ci",
+   "name": "Hypothesis tests and confidence intervals",
+   "kind": "foundation",
+   "depth": 3,
+   "definition": "Standard errors, confidence intervals, p-values, type I/II errors and paired versus unpaired tests.",
+   "why_needed": "Eval statistics, bootstrap, power analysis, human studies and membership tests are applications of it.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Miller's worked example finds one of three model differences significant under paired analysis (+2.5%, CI +1.2% to +3.8%) and two indistinguishable from noise.",
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (Miller, Anthropic)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute a 95% confidence interval for a difference in proportions and run a paired test on per-item differences.",
+   "learn_from": [
+    {
+     "title": "OpenIntro Statistics, 4th ed.",
+     "year": 2019,
+     "url": "https://www.openintro.org/book/os/"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.regression",
+   "name": "Linear regression and correlation",
+   "kind": "foundation",
+   "depth": 3,
+   "definition": "Least-squares fitting of a linear model, residuals, correlation, and regression on transformed (log) variables.",
+   "why_needed": "Doubling times, capability-scale fits, validity correlations and effect estimates are regressions.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "METR's doubling time is an ordinary least squares regression of log time horizon on model release date.",
+     "title": "Measuring AI Ability to Complete Long Tasks (METR)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.14499",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fit a line to log-transformed data by least squares and convert the slope into a doubling time with an interval.",
+   "learn_from": [
+    {
+     "title": "An Introduction to Statistical Learning with Python, ch. 3",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    }
+   ]
+  },
+  {
+   "id": "agents.tool-loop",
+   "name": "LLM agent tool loop",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "A program that repeatedly sends context to a model, parses a tool call from its output, executes it, and appends the result, until the model submits or a budget ends.",
+   "why_needed": "eval.agentic-harness and eval.capability-elicitation: it is the object being scored and the thing elicitation modifies.",
+   "status": "current",
+   "status_note": "Shared with B8; the loop is simple and stable, the surrounding context engineering is the moving part.",
+   "in_the_world": [
+    {
+     "claim": "mini-swe-agent is a bash-only loop of about a hundred lines that reaches above 74% on SWE-bench Verified.",
+     "title": "mini-swe-agent (SWE-agent project)",
+     "year": 2025,
+     "url": "https://github.com/SWE-agent/mini-swe-agent",
+     "tag": "snippet"
+    },
+    {
+     "claim": "Inspect provides a built-in react() agent implementing the reason-act-observe loop for evals.",
+     "title": "Inspect: a framework for frontier AI evaluations (UK AI Security Institute and Meridian Labs)",
+     "year": 2026,
+     "url": "https://inspect.aisi.org.uk",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a minimal agent loop with one shell tool against a chat API, enforce a token budget, and log a full transcript.",
+   "learn_from": [
+    {
+     "title": "Building effective agents (Anthropic)",
+     "year": 2024,
+     "url": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "title": "mini-swe-agent source",
+     "year": 2025,
+     "url": "https://github.com/SWE-agent/mini-swe-agent"
+    }
+   ]
+  },
+  {
+   "id": "cs.systems.containers-sandboxing",
+   "name": "Containers and sandboxing",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Packaging a task environment as an image and running it isolated from the host (namespaces, resource limits, restricted network) so runs are reproducible and model actions are contained.",
+   "why_needed": "eval.agentic-harness: every agentic task runs in one, and isolation failures become both safety and validity problems (e.g. looking up answers online).",
+   "status": "stable-foundation",
+   "status_note": "Docker dates from 2013 and the kernel features are older; standard infrastructure practice.",
+   "in_the_world": [
+    {
+     "claim": "Inspect runs untrusted model code in Docker, Kubernetes, Modal, Proxmox or Vagrant sandboxes via an extension API.",
+     "title": "Inspect: a framework for frontier AI evaluations (UK AI Security Institute and Meridian Labs)",
+     "year": 2026,
+     "url": "https://inspect.aisi.org.uk",
+     "tag": "fetched"
+    },
+    {
+     "claim": "SWE-bench evaluates each instance by applying the patch and running the repository's tests inside a per-task Docker image.",
+     "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2310.06770",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can write a Dockerfile for a task environment, run a process in it with no network and a memory limit, and explain which kernel mechanisms provide each restriction.",
+   "learn_from": [
+    {
+     "title": "Docker documentation: get started and security",
+     "year": 2026,
+     "url": "https://docs.docker.com/get-started/"
+    },
+    {
+     "title": "Operating Systems: Three Easy Pieces (virtualisation chapters)",
+     "year": 2023,
+     "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+    }
+   ]
+  },
+  {
+   "id": "ml.neural-nets-backprop",
+   "name": "Neural networks and backpropagation",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Composing linear maps and nonlinearities into a differentiable function and computing the gradient of a loss with respect to all weights by the chain rule applied backwards through the computation.",
+   "why_needed": "ml.lm.autoregressive-sampling: the evaluated object is a neural network trained this way; only the minimum is needed in this branch.",
+   "status": "stable-foundation",
+   "status_note": "Rumelhart et al. 1986; unchanged mechanism behind every current model. Expanded in B2/B3.",
+   "in_the_world": [
+    {
+     "claim": "Every model whose eval scores Miller analyses is a network trained by backpropagation on next-token loss (general fact, not stated in the paper).",
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (Miller, Anthropic)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can implement a two-layer network and its backward pass without autograd and check the gradients numerically.",
+   "learn_from": [
+    {
+     "title": "micrograd lecture (Karpathy)",
+     "year": 2022,
+     "url": "https://www.youtube.com/watch?v=VMj-3S1tku0"
+    },
+    {
+     "title": "Dive into Deep Learning, ch. 5",
+     "year": 2023,
+     "url": "https://d2l.ai/chapter_multilayer-perceptrons/index.html"
+    }
+   ]
+  },
+  {
+   "id": "ml.supervised-learning-generalisation",
+   "name": "Supervised learning and generalisation",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Fitting a predictor on training examples and estimating its performance on unseen data with held-out sets; overfitting, leakage and distribution shift.",
+   "why_needed": "eval.benchmark-design-scoring, eval.capability-elicitation, ml.memorisation-membership-inference, ml.classifier-metrics-roc and rl.reward-specification-gaming rely on the train/test separation it defines.",
+   "status": "stable-foundation",
+   "status_note": "Core of every ML course for 20+ years.",
+   "in_the_world": [
+    {
+     "claim": "METR's elicitation protocol iterates on dev tasks and reports on held-out test tasks, and treats a dev-test gap as evidence of overfitting.",
+     "title": "Guidelines for capability elicitation (METR)",
+     "year": 2024,
+     "url": "https://metr.org/blog/2024-03-15-guidelines-for-capability-elicitation/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "The SWE-bench Verified withdrawal is a train/test leakage finding at web scale.",
+     "title": "Why we no longer evaluate SWE-bench Verified (OpenAI)",
+     "year": 2026,
+     "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can split data into train, validation and test sets, demonstrate overfitting and a leakage bug, and explain why the test score is biased once it has guided any decision.",
+   "learn_from": [
+    {
+     "title": "An Introduction to Statistical Learning with Python, ch. 2 and 5",
+     "year": 2023,
+     "url": "https://www.statlearning.com/"
+    },
+    {
+     "title": "Stanford CS229 lecture notes",
+     "year": 2023,
+     "url": "https://cs229.stanford.edu/main_notes.pdf"
+    }
+   ]
+  },
+  {
+   "id": "rl.mdp-bellman",
+   "name": "Markov decision processes and Bellman equations",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "The formal model of sequential decision-making: states, actions, transition probabilities, rewards, policies and value functions linked by the Bellman recursion.",
+   "why_needed": "rl.reward-specification-gaming and rl.policy-gradient: 'reward' and 'policy' are defined here.",
+   "status": "stable-foundation",
+   "status_note": "Bellman 1957; Sutton & Barto remains the standard text.",
+   "in_the_world": [
+    {
+     "claim": "METR's remark that gradable eval tasks double as RL environments is a statement that a task with a scorer is an MDP with a reward.",
+     "title": "Time horizon limitations (METR)",
+     "year": 2026,
+     "url": "https://metr.org/notes/2026-01-22-time-horizon-limitations/",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can write a small gridworld as an MDP and compute its optimal value function by value iteration.",
+   "learn_from": [
+    {
+     "title": "Reinforcement Learning: An Introduction, 2nd ed., ch. 3-4 (Sutton & Barto)",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html"
+    }
+   ]
+  },
+  {
+   "id": "rl.policy-gradient",
+   "name": "Policy gradient methods",
+   "kind": "topic",
+   "depth": 4,
+   "definition": "Improving a parameterised stochastic policy by ascending an estimate of the gradient of expected return, obtained from sampled trajectories weighted by their rewards.",
+   "why_needed": "rl.reward-specification-gaming: this is the update that pushes a model toward whatever the grader rewards.",
+   "status": "current",
+   "status_note": "REINFORCE/PPO-family methods are the stable base of current RL post-training; expanded in B6.",
+   "in_the_world": [
+    {
+     "claim": "Apollo/OpenAI report that evaluation awareness rises with capability-focused RL training alone, an effect of optimising measured reward.",
+     "title": "Stress Testing Deliberative Alignment for Anti-Scheming Training (Apollo Research / OpenAI)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2509.15541",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can derive the REINFORCE estimator and train a softmax policy on a bandit or CartPole task with it.",
+   "learn_from": [
+    {
+     "title": "Spinning Up in Deep RL: intro to policy optimization (OpenAI)",
+     "year": 2018,
+     "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html"
+    },
+    {
+     "title": "Reinforcement Learning: An Introduction, 2nd ed., ch. 13",
+     "year": 2018,
+     "url": "http://incompleteideas.net/book/the-book-2nd.html"
+    }
+   ]
+  },
+  {
+   "id": "cs.programming.python",
+   "name": "Python programming",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Writing, running and debugging programs in Python: data structures, functions, files, packages, subprocesses.",
+   "why_needed": "Evals, bootstraps and agent loops are Python programs.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Inspect, the UK AISI evaluation framework, is a Python package in which tasks, solvers and scorers are Python functions.",
+     "title": "Inspect: a framework for frontier AI evaluations (UK AI Security Institute and Meridian Labs)",
+     "year": 2026,
+     "url": "https://inspect.aisi.org.uk",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write a script that loads a JSONL dataset, calls a function per row, and writes scored results.",
+   "learn_from": [
+    {
+     "title": "The Python Tutorial",
+     "year": 2026,
+     "url": "https://docs.python.org/3/tutorial/"
+    }
+   ]
+  },
+  {
+   "id": "math.calculus.derivatives",
+   "name": "Derivatives",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "The derivative of a single-variable function, differentiation rules, and finding maxima and minima.",
+   "why_needed": "Maximising a likelihood (logistic regression) needs derivatives.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Fitting METR's logistic success curve means setting the derivative of a log-likelihood to zero numerically.",
+     "title": "Measuring AI Ability to Complete Long Tasks (METR)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.14499",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can differentiate log(sigmoid(x)) and locate the maximum of a one-parameter likelihood.",
+   "learn_from": [
+    {
+     "title": "MIT 18.01SC Single Variable Calculus",
+     "year": 2010,
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
+    }
+   ]
+  },
+  {
+   "id": "math.info.entropy-cross-entropy-kl",
+   "name": "Entropy, cross-entropy and KL divergence",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Entropy as average surprise, cross-entropy as the cost of coding one distribution with another, and KL divergence as their gap.",
+   "why_needed": "Language-model loss and perplexity, the statistics used in memorisation tests, are cross-entropies.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Grey-box contamination detectors compare a model's perplexity on benchmark text with its perplexity on reference text.",
+     "title": "A Survey on Data Contamination for Large Language Models (Cheng et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.14425",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can compute the cross-entropy and perplexity of a model on a token sequence from its predicted probabilities.",
+   "learn_from": [
+    {
+     "title": "Information Theory, Inference, and Learning Algorithms, ch. 2 (MacKay)",
+     "year": 2003,
+     "url": "https://www.inference.org.uk/mackay/itila/"
+    }
+   ]
+  },
+  {
+   "id": "math.opt.gradient-descent-sgd",
+   "name": "Gradient descent and SGD",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Minimising a function by repeated steps against its gradient, with stochastic gradients from data samples.",
+   "why_needed": "Logistic fits, neural-network training and policy-gradient updates are gradient steps.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Epoch fits its capability model with an iterative trust-region least-squares optimiser, a gradient-based method.",
+     "title": "A Rosetta Stone for AI Benchmarks (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2512.00193",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement gradient descent for logistic regression and show the effect of the step size on convergence.",
+   "learn_from": [
+    {
+     "title": "Dive into Deep Learning, ch. 12: optimization algorithms",
+     "year": 2023,
+     "url": "https://d2l.ai/chapter_optimization/index.html"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.conditional-bayes",
+   "name": "Conditional probability and Bayes' rule",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Conditional probability, independence, the law of total probability and Bayes' rule.",
+   "why_needed": "Bayesian fitting, precision at a base rate, confounding and MDP transitions are conditional-probability statements.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Epoch's index reports posterior probabilities such as about 72% that one model is more capable than another.",
+     "title": "Updating the ECI methodology to use a Bayesian model (Epoch AI)",
+     "year": 2026,
+     "url": "https://epoch.ai/publications/eci-bayesian-methodology",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute a posterior from a prior and likelihood and the precision of a detector from its error rates and the base rate.",
+   "learn_from": [
+    {
+     "title": "Harvard Stat 110: Probability (Blitzstein)",
+     "year": 2024,
+     "url": "https://stat110.hsites.harvard.edu/"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.distributions",
+   "name": "Common probability distributions",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Bernoulli, binomial, categorical, normal, beta and log-normal distributions and their parameters.",
+   "why_needed": "Bayesian models are built from them and LLM sampling draws from a categorical distribution.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "The 2026 ECI model uses a beta likelihood with log-normal and uniform priors.",
+     "title": "Updating the ECI methodology to use a Bayesian model (Epoch AI)",
+     "year": 2026,
+     "url": "https://epoch.ai/publications/eci-bayesian-methodology",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can pick a distribution for a bounded score, write its density and sample from it.",
+   "learn_from": [
+    {
+     "title": "Harvard Stat 110: Probability (Blitzstein)",
+     "year": 2024,
+     "url": "https://stat110.hsites.harvard.edu/"
+    }
+   ]
+  },
+  {
+   "id": "math.prob.random-variables-expectation",
+   "name": "Random variables, expectation and variance",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Random variables, their mean and variance, independence, the law of large numbers and the central limit theorem.",
+   "why_needed": "Benchmark scoring, bootstrap, reliability, generalisation and MDP values are all expectations and variances of random variables.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Miller's standard error for an eval score is the central limit theorem applied to per-question scores.",
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (Miller, Anthropic)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2411.00640",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the mean and variance of a Bernoulli average and state the CLT approximation to its distribution.",
+   "learn_from": [
+    {
+     "title": "Harvard Stat 110: Probability (Blitzstein)",
+     "year": 2024,
+     "url": "https://stat110.hsites.harvard.edu/"
+    }
+   ]
+  },
+  {
+   "id": "math.stats.estimation-mle",
+   "name": "Estimation and maximum likelihood",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Estimators, bias and variance, the likelihood function and maximum-likelihood estimation.",
+   "why_needed": "Logistic regression, IRT and Bayesian models are all fitted through a likelihood.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "METR estimates each agent's horizon and slope by fitting a logistic model to success data.",
+     "title": "Measuring AI Ability to Complete Long Tasks (METR)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2503.14499",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write the likelihood for Bernoulli data, maximise it, and give the estimator's standard error.",
+   "learn_from": [
+    {
+     "title": "OpenIntro Statistics, 4th ed.",
+     "year": 2019,
+     "url": "https://www.openintro.org/book/os/"
+    },
+    {
+     "title": "All of Statistics (Wasserman), ch. 9",
+     "year": 2004,
+     "url": "https://link.springer.com/book/10.1007/978-0-387-21736-9"
+    }
+   ]
+  },
+  {
+   "id": "se.testing-and-debugging",
+   "name": "Software testing and debugging",
+   "kind": "foundation",
+   "depth": 4,
+   "definition": "Unit and integration tests, assertions, coverage, test oracles and reproducing failures.",
+   "why_needed": "Executable graders are test suites; their coverage and specificity set grader error.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "SWE-bench Verified's failure was a testing failure: tests that enforce implementation details or check unspecified behaviour reject correct patches.",
+     "title": "Why we no longer evaluate SWE-bench Verified (OpenAI)",
+     "year": 2026,
+     "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can write tests for a function that accept any correct implementation and reject common wrong ones, and measure their coverage.",
+   "learn_from": [
+    {
+     "title": "Software Engineering at Google, ch. 11-14 (testing)",
+     "year": 2020,
+     "url": "https://abseil.io/resources/swe-book/html/toc.html"
+    }
+   ]
+  },
+  {
+   "id": "cs.algorithms-complexity",
+   "name": "Algorithms and complexity",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Core algorithm design (recursion, dynamic programming, search) and asymptotic cost.",
+   "why_needed": "Value iteration for MDPs is dynamic programming.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Epoch reports its 179-model, 38-benchmark fit runs in seconds with the Trust Region Reflective algorithm; METR draws 10,000 bootstrap refits, so cost per fit matters.",
+     "title": "A Rosetta Stone for AI Benchmarks (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2512.00193",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can implement a dynamic-programming solution and state its time and space complexity.",
+   "learn_from": [
+    {
+     "title": "MIT 6.006 Introduction to Algorithms",
+     "year": 2020,
+     "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+    }
+   ]
+  },
+  {
+   "id": "cs.systems.networking",
+   "name": "Computer networking",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "IP addressing, TCP, DNS, HTTP and firewalls.",
+   "why_needed": "Sandbox network policy decides whether an agent can reach outside resources during a test.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Inspect's Docker sandbox is configured through a Dockerfile or compose.yaml, which is where a task's network access is set (the network detail is inferred from how compose works).",
+     "title": "Inspect: a framework for frontier AI evaluations (UK AI Security Institute and Meridian Labs)",
+     "year": 2026,
+     "url": "https://inspect.aisi.org.uk",
+     "tag": "snippet"
+    }
+   ],
+   "competence_check": "You can explain what happens when a container resolves and fetches a URL and how to block it.",
+   "learn_from": [
+    {
+     "title": "Computer Networking: A Top-Down Approach (Kurose & Ross), 8th ed.",
+     "year": 2020,
+     "url": "https://gaia.cs.umass.edu/kurose_ross/index.php"
+    }
+   ]
+  },
+  {
+   "id": "cs.systems.operating-systems-processes",
+   "name": "Operating systems and processes",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Processes, file systems, permissions, signals, standard streams and resource limits.",
+   "why_needed": "Agent tools are subprocesses and containers are restricted processes.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Inspect's bash() tool executes model-issued shell commands as processes inside the sandbox.",
+     "title": "Inspect: a framework for frontier AI evaluations (UK AI Security Institute and Meridian Labs)",
+     "year": 2026,
+     "url": "https://inspect.aisi.org.uk",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can start a subprocess with a timeout, capture its output and exit code, and explain what a namespace isolates.",
+   "learn_from": [
+    {
+     "title": "Operating Systems: Three Easy Pieces",
+     "year": 2023,
+     "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+    }
+   ]
+  },
+  {
+   "id": "math.calculus.chain-rule",
+   "name": "Chain rule",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "The derivative of a composition of functions as the product of the derivatives of its parts.",
+   "why_needed": "Backpropagation is the chain rule applied through a network.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Every model evaluated through harnesses such as Inspect was trained by chain-rule gradient computation over its layers (general fact, not from the page).",
+     "title": "Inspect: a framework for frontier AI evaluations (UK AI Security Institute and Meridian Labs)",
+     "year": 2026,
+     "url": "https://inspect.aisi.org.uk",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can differentiate a three-function composition by hand and verify it numerically.",
+   "learn_from": [
+    {
+     "title": "MIT 18.01SC Single Variable Calculus",
+     "year": 2010,
+     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
+    }
+   ]
+  },
+  {
+   "id": "math.linalg.matrix-multiplication",
+   "name": "Matrix multiplication",
+   "kind": "foundation",
+   "depth": 5,
+   "definition": "Matrices as linear maps, matrix-vector and matrix-matrix products, and their shapes.",
+   "why_needed": "Neural-network layers are matrix products.",
+   "status": "stable-foundation",
+   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
+   "in_the_world": [
+    {
+     "claim": "Epoch's fit operates on a 179 x 38 models-by-benchmarks score table; the evaluated models themselves are stacks of matrix products (second half is a general fact).",
+     "title": "A Rosetta Stone for AI Benchmarks (Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2512.00193",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can multiply matrices by hand and implement a dense layer as a matrix product with correct shapes.",
+   "learn_from": [
+    {
+     "title": "MIT 18.06 Linear Algebra (Strang)",
+     "year": 2011,
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "eval.construct-validity",
+   "B10",
+   "A score is only a capability claim once the link from task to construct is argued."
+  ],
+  [
+   "eval.statistics",
+   "B10",
+   "Scores are sample means; comparing them needs standard errors, paired differences and power."
+  ],
+  [
+   "eval.contamination-saturation",
+   "B10",
+   "Training exposure, broken tasks and ceiling effects decide how long a benchmark stays informative."
+  ],
+  [
+   "eval.cross-benchmark-scales",
+   "B10",
+   "Comparisons across years need a scale that outlives any single benchmark."
+  ],
+  [
+   "eval.time-horizons",
+   "B10",
+   "The main agentic-capability scale of 2025-2026 and the branch's named contested point."
+  ],
+  [
+   "eval.integrity",
+   "B10",
+   "Reward hacking, sandbagging and evaluation awareness make the model's conduct part of the measurement."
+  ],
+  [
+   "stats.psychometrics-reliability-validity",
+   "eval.construct-validity",
+   "Supplies the vocabulary and tests: reliability, content/criterion/construct validity."
+  ],
+  [
+   "eval.benchmark-design-scoring",
+   "eval.construct-validity",
+   "Validity is argued about concrete design choices: task sampling, metric, threshold."
+  ],
+  [
+   "eval.graders-oracles",
+   "eval.construct-validity",
+   "A grader that rejects correct answers or accepts wrong ones breaks validity directly."
+  ],
+  [
+   "eval.human-baselines-field-studies",
+   "eval.construct-validity",
+   "External validity is checked against human performance and real-world outcome studies."
+  ],
+  [
+   "math.stats.hypothesis-testing-ci",
+   "eval.statistics",
+   "Standard errors, confidence intervals and tests are the core objects."
+  ],
+  [
+   "stats.experimental-design-power",
+   "eval.statistics",
+   "Paired designs, clustering and power analysis come from experimental design."
+  ],
+  [
+   "stats.resampling-bootstrap",
+   "eval.statistics",
+   "Used when the CLT formula does not apply (hierarchical data, fitted quantities)."
+  ],
+  [
+   "ml.lm.autoregressive-sampling",
+   "eval.statistics",
+   "Sampling makes each answer a random variable; resampling K times and using token probabilities reduce variance."
+  ],
+  [
+   "ml.memorisation-membership-inference",
+   "eval.contamination-saturation",
+   "Contamination is detected by testing whether the model memorised benchmark text."
+  ],
+  [
+   "eval.graders-oracles",
+   "eval.contamination-saturation",
+   "Broken tasks are mostly broken graders: tests too narrow or too wide."
+  ],
+  [
+   "eval.benchmark-design-scoring",
+   "eval.contamination-saturation",
+   "Private splits, canaries and refresh schedules are design decisions."
+  ],
+  [
+   "rl.reward-specification-gaming",
+   "eval.contamination-saturation",
+   "Any gradable task is also an RL environment, so benchmarks and training sets converge."
+  ],
+  [
+   "stats.item-response-theory",
+   "eval.cross-benchmark-scales",
+   "The model is IRT applied to aggregate scores instead of item responses."
+  ],
+  [
+   "stats.bayesian-inference-mcmc",
+   "eval.cross-benchmark-scales",
+   "The 2026 index is a hierarchical Bayesian model sampled by MCMC."
+  ],
+  [
+   "math.stats.regression",
+   "eval.cross-benchmark-scales",
+   "The original fit is regularised nonlinear least squares."
+  ],
+  [
+   "eval.benchmark-design-scoring",
+   "eval.cross-benchmark-scales",
+   "Input scores depend on each benchmark's setup, which the model must treat as noise."
+  ],
+  [
+   "ml.softmax-classification",
+   "eval.time-horizons",
+   "The horizon is the 50% point of a fitted logistic regression."
+  ],
+  [
+   "stats.item-response-theory",
+   "eval.time-horizons",
+   "Human time plays the role of item difficulty; METR also uses IRT-style fits."
+  ],
+  [
+   "stats.resampling-bootstrap",
+   "eval.time-horizons",
+   "Intervals come from a hierarchical bootstrap over families, tasks and runs."
+  ],
+  [
+   "eval.human-baselines-field-studies",
+   "eval.time-horizons",
+   "The x-axis is measured or estimated human completion time."
+  ],
+  [
+   "eval.agentic-harness",
+   "eval.time-horizons",
+   "Each data point is an agent run in a sandbox under a token budget."
+  ],
+  [
+   "eval.capability-elicitation",
+   "eval.time-horizons",
+   "The measured horizon depends on scaffold and budget, so elicitation effort bounds its meaning."
+  ],
+  [
+   "rl.reward-specification-gaming",
+   "eval.integrity",
+   "Reward hacking in an eval is specification gaming against the grader."
+  ],
+  [
+   "eval.graders-oracles",
+   "eval.integrity",
+   "Loopholes live in the grader; hardening it is the first defence."
+  ],
+  [
+   "ml.classifier-metrics-roc",
+   "eval.integrity",
+   "Monitors for hacking and sandbagging are classifiers judged by AUROC and error rates."
+  ],
+  [
+   "eval.capability-elicitation",
+   "eval.integrity",
+   "Sandbagging is detected as a gap between elicited and displayed capability."
+  ],
+  [
+   "stats.experimental-design-power",
+   "eval.integrity",
+   "Showing that awareness changes behaviour needs an intervention with a control."
+  ],
+  [
+   "eval.agentic-harness",
+   "eval.integrity",
+   "Transcripts, tool logs and sandbox state are the evidence that integrity checks read."
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "eval.benchmark-design-scoring",
+   "Held-out test sets and the train/test discipline are the template every benchmark follows."
+  ],
+  [
+   "ml.lm.autoregressive-sampling",
+   "eval.benchmark-design-scoring",
+   "Prompt format, temperature and number of samples are part of the instrument."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "eval.benchmark-design-scoring",
+   "A metric is an expectation over items; weighting changes which expectation."
+  ],
+  [
+   "cs.programming.python",
+   "eval.benchmark-design-scoring",
+   "Evals are code: datasets, solvers and scorers are written and run in Python."
+  ],
+  [
+   "se.testing-and-debugging",
+   "eval.graders-oracles",
+   "Executable oracles are test suites; their coverage and specificity determine grader error."
+  ],
+  [
+   "stats.psychometrics-reliability-validity",
+   "eval.graders-oracles",
+   "Inter-rater agreement and rater reliability apply to human and model judges."
+  ],
+  [
+   "ml.lm.autoregressive-sampling",
+   "eval.graders-oracles",
+   "A model judge is itself a sampled LLM output with its own variance and biases."
+  ],
+  [
+   "ml.classifier-metrics-roc",
+   "eval.graders-oracles",
+   "A grader is a binary classifier of correctness with false-accept and false-reject rates."
+  ],
+  [
+   "agents.tool-loop",
+   "eval.agentic-harness",
+   "The thing under test is a model in a reason-act-observe loop."
+  ],
+  [
+   "cs.systems.containers-sandboxing",
+   "eval.agentic-harness",
+   "Tasks execute untrusted model actions inside isolated, reproducible environments."
+  ],
+  [
+   "eval.benchmark-design-scoring",
+   "eval.agentic-harness",
+   "A harness is the solver half of the dataset/solver/scorer structure."
+  ],
+  [
+   "se.testing-and-debugging",
+   "eval.agentic-harness",
+   "Task success is usually decided by running tests in the environment."
+  ],
+  [
+   "agents.tool-loop",
+   "eval.capability-elicitation",
+   "Elicitation mostly changes the loop: tools, prompts, context handling."
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "eval.capability-elicitation",
+   "The dev/test task split guards against overfitting the scaffold to the eval."
+  ],
+  [
+   "ml.lm.autoregressive-sampling",
+   "eval.capability-elicitation",
+   "Token budget and sampling settings are elicitation variables."
+  ],
+  [
+   "stats.experimental-design-power",
+   "eval.human-baselines-field-studies",
+   "Randomisation unit, selection effects and power decide what the study can show."
+  ],
+  [
+   "math.stats.hypothesis-testing-ci",
+   "eval.human-baselines-field-studies",
+   "Effects are reported as estimates with intervals."
+  ],
+  [
+   "stats.psychometrics-reliability-validity",
+   "eval.human-baselines-field-studies",
+   "Human time and success measurements have their own reliability."
+  ],
+  [
+   "ml.softmax-classification",
+   "stats.item-response-theory",
+   "The item response function is logistic regression with latent covariates."
+  ],
+  [
+   "math.stats.estimation-mle",
+   "stats.item-response-theory",
+   "Abilities and difficulties are estimated by (penalised) maximum likelihood."
+  ],
+  [
+   "stats.psychometrics-reliability-validity",
+   "stats.item-response-theory",
+   "IRT is the model-based successor of classical test theory."
+  ],
+  [
+   "math.prob.conditional-bayes",
+   "stats.bayesian-inference-mcmc",
+   "Posterior = prior x likelihood, normalised."
+  ],
+  [
+   "math.prob.distributions",
+   "stats.bayesian-inference-mcmc",
+   "Models are built from named distributions (beta, log-normal, uniform)."
+  ],
+  [
+   "math.stats.estimation-mle",
+   "stats.bayesian-inference-mcmc",
+   "The likelihood is shared with maximum-likelihood estimation; priors regularise it."
+  ],
+  [
+   "math.stats.hypothesis-testing-ci",
+   "stats.resampling-bootstrap",
+   "The bootstrap is a way of building confidence intervals."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "stats.resampling-bootstrap",
+   "It approximates a sampling distribution by the empirical distribution."
+  ],
+  [
+   "cs.programming.python",
+   "stats.resampling-bootstrap",
+   "It is a computational procedure, done in code."
+  ],
+  [
+   "math.stats.hypothesis-testing-ci",
+   "stats.experimental-design-power",
+   "Power is defined relative to a test and its error rates."
+  ],
+  [
+   "math.prob.conditional-bayes",
+   "stats.experimental-design-power",
+   "Confounding and selection are statements about conditional distributions."
+  ],
+  [
+   "math.stats.regression",
+   "stats.experimental-design-power",
+   "Effects are usually estimated by regression with clustered errors."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "stats.psychometrics-reliability-validity",
+   "True score and error are random variables; reliability is a variance ratio."
+  ],
+  [
+   "math.stats.regression",
+   "stats.psychometrics-reliability-validity",
+   "Validity evidence is largely correlation and regression against criteria."
+  ],
+  [
+   "ml.lm.autoregressive-sampling",
+   "ml.memorisation-membership-inference",
+   "Detection uses the model's token probabilities and completions."
+  ],
+  [
+   "math.info.entropy-cross-entropy-kl",
+   "ml.memorisation-membership-inference",
+   "Perplexity and loss gaps are the test statistics."
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "ml.memorisation-membership-inference",
+   "Contamination is train/test leakage; memorisation is the overfitting side of generalisation."
+  ],
+  [
+   "math.stats.hypothesis-testing-ci",
+   "ml.memorisation-membership-inference",
+   "A membership test is a hypothesis test with false-positive and false-negative rates."
+  ],
+  [
+   "ml.softmax-classification",
+   "ml.lm.autoregressive-sampling",
+   "Next-token prediction is softmax classification over the vocabulary."
+  ],
+  [
+   "math.info.entropy-cross-entropy-kl",
+   "ml.lm.autoregressive-sampling",
+   "Training loss and perplexity are cross-entropy."
+  ],
+  [
+   "math.prob.distributions",
+   "ml.lm.autoregressive-sampling",
+   "Sampling, temperature and top-p are operations on a categorical distribution."
+  ],
+  [
+   "ml.neural-nets-backprop",
+   "ml.lm.autoregressive-sampling",
+   "The predictor is a neural network trained by backpropagation."
+  ],
+  [
+   "rl.mdp-bellman",
+   "rl.reward-specification-gaming",
+   "Reward, policy and return are defined in the MDP framework."
+  ],
+  [
+   "rl.policy-gradient",
+   "rl.reward-specification-gaming",
+   "Post-training RL optimises the measured reward by policy gradient, which is what drives gaming."
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "rl.reward-specification-gaming",
+   "Gaming is a generalisation failure: the proxy and the intent agree on the training distribution only."
+  ],
+  [
+   "ml.lm.autoregressive-sampling",
+   "agents.tool-loop",
+   "Each step is a sampled model completion conditioned on the growing transcript."
+  ],
+  [
+   "cs.programming.python",
+   "agents.tool-loop",
+   "The loop, tool parsing and logging are ordinary code."
+  ],
+  [
+   "cs.systems.operating-systems-processes",
+   "agents.tool-loop",
+   "Tools are subprocesses with stdin/stdout, exit codes and timeouts."
+  ],
+  [
+   "cs.systems.operating-systems-processes",
+   "cs.systems.containers-sandboxing",
+   "Containers are processes with namespaces and cgroups."
+  ],
+  [
+   "cs.systems.networking",
+   "cs.systems.containers-sandboxing",
+   "Network isolation and allow-lists decide what the agent can reach."
+  ],
+  [
+   "math.prob.conditional-bayes",
+   "ml.classifier-metrics-roc",
+   "Precision follows from error rates and base rate by Bayes' rule."
+  ],
+  [
+   "ml.supervised-learning-generalisation",
+   "ml.classifier-metrics-roc",
+   "Detectors are trained classifiers evaluated on held-out data."
+  ],
+  [
+   "math.stats.estimation-mle",
+   "ml.softmax-classification",
+   "Parameters are the maximum-likelihood estimate."
+  ],
+  [
+   "math.stats.regression",
+   "ml.softmax-classification",
+   "It is a generalised linear model extending linear regression."
+  ],
+  [
+   "math.calculus.derivatives",
+   "ml.softmax-classification",
+   "Fitting needs the derivative of the log-likelihood."
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "ml.softmax-classification",
+   "There is no closed form; the fit is iterative."
+  ],
+  [
+   "math.stats.regression",
+   "ml.supervised-learning-generalisation",
+   "The first and simplest supervised model."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "ml.supervised-learning-generalisation",
+   "Generalisation error is an expectation over the data distribution."
+  ],
+  [
+   "math.stats.estimation-mle",
+   "ml.supervised-learning-generalisation",
+   "Training is estimation; bias and variance carry over."
+  ],
+  [
+   "math.calculus.chain-rule",
+   "ml.neural-nets-backprop",
+   "Backpropagation is the chain rule on a computation graph."
+  ],
+  [
+   "math.linalg.matrix-multiplication",
+   "ml.neural-nets-backprop",
+   "Layers are matrix products."
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "ml.neural-nets-backprop",
+   "Gradients are used by SGD-type updates."
+  ],
+  [
+   "math.prob.random-variables-expectation",
+   "rl.mdp-bellman",
+   "Value is an expected discounted return."
+  ],
+  [
+   "math.prob.conditional-bayes",
+   "rl.mdp-bellman",
+   "Transitions are conditional distributions with the Markov property."
+  ],
+  [
+   "cs.algorithms-complexity",
+   "rl.mdp-bellman",
+   "Value iteration is dynamic programming."
+  ],
+  [
+   "rl.mdp-bellman",
+   "rl.policy-gradient",
+   "Return and policy are MDP objects."
+  ],
+  [
+   "ml.softmax-classification",
+   "rl.policy-gradient",
+   "The policy is a softmax over actions; its log-probability gradient is the score function."
+  ],
+  [
+   "math.opt.gradient-descent-sgd",
+   "rl.policy-gradient",
+   "The update is stochastic gradient ascent."
+  ]
+ ],
+ "excluded": [
+  {
+   "name": "Static multiple-choice benchmark catalogue (GLUE, MMLU, HumanEval, GSM8K as topics)",
+   "reason": "Saturated; kept only as cases inside contamination/saturation, not as prerequisites."
+  },
+  {
+   "name": "BLEU/ROUGE and other n-gram overlap metrics",
+   "reason": "Declining: replaced by executable oracles and model judges for frontier evals; no current node depends on them."
+  },
+  {
+   "name": "Human-preference arenas and Elo/Bradley-Terry ratings",
+   "reason": "A preference scale, not a capability measure used in the branch's sources; the latent-scale idea is covered by IRT. Could be added under cross-benchmark scales if the learner wants it."
+  },
+  {
+   "name": "Dangerous-capability and safeguard evaluations (uplift studies in risk domains, red-teaming)",
+   "reason": "Their measurement method is covered by human baselines/field studies and elicitation; the domain content and thresholds belong to B11, so no separate node here."
+  },
+  {
+   "name": "Chain-of-thought faithfulness and monitorability",
+   "reason": "Shared region owned by B11/B9; evaluation integrity links to it but does not need it as a prerequisite."
+  },
+  {
+   "name": "Mechanistic probes for evaluation awareness",
+   "reason": "Instrument from B9; B9 is not a prerequisite of B10 in graph.json, so it is a cross-link, not a node."
+  },
+  {
+   "name": "Epoch saturation criteria as a separate node",
+   "reason": "No source found defining them; folded into contamination and saturation."
+  },
+  {
+   "name": "Level-2 candidate 'Eval statistics' split into separate clustered-SE, paired-test and power nodes",
+   "reason": "Merged: one paper (Miller 2024) teaches them together and they share all prerequisites."
+  },
+  {
+   "name": "Transformer architecture internals",
+   "reason": "Not needed to reason about scores; belongs to B2. This branch needs only the sampling interface of a language model."
+  },
+  {
+   "name": "Multivariable calculus, Jacobians, eigen/SVD, convex optimisation",
+   "reason": "No node in this branch uses them beyond what gradient descent and the chain rule already cover."
+  }
+ ]
+}
