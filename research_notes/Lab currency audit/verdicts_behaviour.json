@@ -1,0 +1,1454 @@
+{
+ "part": "behaviour",
+ "scope": "node ids not starting with arch., opt., sys., inf., scaling., data., pt., rl., post.",
+ "verdicts": [
+  {
+   "lab": "anthropic",
+   "index": 0,
+   "node": "interp.activation-verbalisers",
+   "action": "missing",
+   "verdict": "accept-modified",
+   "reason": "Current at Anthropic in production (NLAs and the oracle lens are in its production monitoring pipelines; the Opus 5.5 audit investigator had exactly two white-box tools, NLAs and a template lens). Outside Anthropic the method line is research, not production: LatentQA (Pan, Chen, Steinhardt, Dec 2024), Activation Oracles (MATS/Truthful AI with one Anthropic author), Patchscopes (2024). So it is accepted as a node with status 'contested' rather than 'current': one lab ships it and the outputs are explicitly unreliable. Fixes: GRPO is stated only for the open-model NLAs; the reward is negative squared reconstruction error (FVE is a reporting metric); lenses are defined over token likelihood. The B9 exclusion 'Activation oracles / activation verbalisers' must be deleted when this node is added (its stated reason, no primary paper read, no longer holds).",
+   "source_check": "Read NLA paper (7 May 2026): 'For our open model NLAs, we use GRPO'; reward -||h - AR(z)||^2; Opus 4.6 pre-deployment audit use confirmed; 'NLAs are blackboxes by construction'. Activation Oracles (19 Dec 2025): LatentQA-style SFT, best prior on 3/4 tasks, can confabulate. Priorities update: NLAs and oracle lens 'currently employed in our production monitoring pipelines'; 'not yet reliable enough to serve as a primary line of defense'. Fable 5 card sec. 6.4.1 p.162 and Opus 5.5 card sec. 6.6.1 p.133 confirmed. AuditBench: AOs strongest white-box tool. Cross-lab search: LatentQA arXiv 2412.08686; Patchscopes arXiv 2401.06102 (Google affiliation not checked); no OpenAI/GDM production use found.",
+   "apply": {
+    "set_status": "contested",
+    "status_note": "In production at one lab: Anthropic runs NLAs and an oracle lens in monitoring and in pre-deployment audits (Opus 4.6, Fable 5, Opus 5.5), and AuditBench (2026) ranks activation oracles the strongest white-box auditing tool. Its own authors call the outputs hypotheses that can confabulate and say white-box monitoring is not yet reliable as a primary defence. Elsewhere the line (LatentQA 2024, Patchscopes 2024) is research only.",
+    "new_node": {
+     "id": "interp.activation-verbalisers",
+     "name": "Activation verbalisers and lenses: decoding activations into language",
+     "definition": "Methods that turn a residual-stream activation into readable output without a fixed feature dictionary. (1) A natural language autoencoder trains a verbaliser LLM to describe an activation and a reconstructor LLM to rebuild the activation from the description; the verbaliser is optimised with RL on negative reconstruction error plus a KL penalty. (2) An activation oracle (after LatentQA) is an LLM fine-tuned to answer questions about activations injected into its input. (3) Linear lenses (logit, Jacobian, template) score an activation against per-token directions, the Jacobian lens by its average linearised effect on the likelihood of each token now or later. Outputs are hypotheses: they can confabulate and do not identify which components caused a behaviour.",
+     "parent": "B9",
+     "prerequisites": [
+      "interp.residual-stream-circuits-framework",
+      "interp.probing",
+      "interp.activation-steering",
+      "pt.sft-instruction-tuning",
+      "rl.grpo-critic-free",
+      "rl.kl-regularised-rl",
+      "math.linalg.norms-projections"
+     ],
+     "competence_check": "You can explain why an NLA's objective (reconstruction through a text bottleneck) does not by itself reward faithful explanations, name two degenerate solutions and a mitigation for each, and design a check that separates a verbaliser confabulation from a real unverbalised representation (e.g. agreement across adjacent tokens plus a probe or steering intervention).",
+     "learn_from": [
+      {
+       "title": "Natural Language Autoencoders Produce Unsupervised Explanations of LLM Activations (Fraser-Taliente et al., Anthropic, 7 May 2026)",
+       "url": "https://transformer-circuits.pub/2026/nla/index.html"
+      },
+      {
+       "title": "Activation Oracles: Training and Evaluating LLMs as General-Purpose Activation Explainers (Karvonen et al., 19 Dec 2025)",
+       "url": "https://alignment.anthropic.com/2025/activation-oracles/"
+      },
+      {
+       "title": "LatentQA: Teaching LLMs to Decode Activations Into Natural Language (Pan, Chen, Steinhardt, Dec 2024)",
+       "url": "https://arxiv.org/abs/2412.08686"
+      },
+      {
+       "title": "Verbalizable Representations Form a Global Workspace in Language Models (Anthropic, 6 Jul 2026)",
+       "url": "https://transformer-circuits.pub/2026/workspace/index.html"
+      }
+     ]
+    },
+    "add_sources": [
+     {
+      "claim": "NLAs and the oracle lens are 'currently employed in our production monitoring pipelines'; white-box monitoring is 'not yet reliable enough to serve as a primary line of defense'.",
+      "title": "Interpretability team priorities update (Lindsey, Anthropic, 3 Dec 2026)",
+      "year": 2026,
+      "url": "https://transformer-circuits.pub/2026/priorities-update/index.html",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Sec. 6.6.1: the investigator is given two interpretability tools, NLAs and a template lens; the card does not mention SAEs.",
+      "title": "System Card: Claude Opus 5.5 (Anthropic, 22 Sep 2026)",
+      "year": 2026,
+      "url": "https://www.anthropic.com/claude-opus-5-5-system-card",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Across 13 tool configurations, activation oracles were the strongest white-box tool; scaffolded black-box tools were best overall.",
+      "title": "AuditBench (Sheshadri et al., Anthropic, 10 Mar 2026)",
+      "year": 2026,
+      "url": "https://alignment.anthropic.com/2026/auditbench/",
+      "tag": "fetched"
+     }
+    ],
+    "add_edges": [
+     [
+      "interp.activation-verbalisers",
+      "B9"
+     ],
+     [
+      "interp.residual-stream-circuits-framework",
+      "interp.activation-verbalisers"
+     ],
+     [
+      "interp.probing",
+      "interp.activation-verbalisers"
+     ],
+     [
+      "interp.activation-steering",
+      "interp.activation-verbalisers"
+     ],
+     [
+      "pt.sft-instruction-tuning",
+      "interp.activation-verbalisers"
+     ],
+     [
+      "rl.grpo-critic-free",
+      "interp.activation-verbalisers"
+     ],
+     [
+      "rl.kl-regularised-rl",
+      "interp.activation-verbalisers"
+     ],
+     [
+      "math.linalg.norms-projections",
+      "interp.activation-verbalisers"
+     ]
+    ],
+    "remove_excluded": [
+     {
+      "branch": "B9",
+      "name": "Activation oracles / activation verbalisers"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "anthropic",
+   "index": 1,
+   "node": "interp.sparse-dictionary-learning-saes",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Merged decision for anthropic#1, deepmind#18 and openai#20. Status stays 'contested' (one lab moving away is not the field: GDM ships Gemma Scope 2, OpenAI uses SAE latents in 2026 research). New note combines all three. Fix: the neuron-vs-SAE steering comparison (20.8% vs 7.9%) omits that SAE latents chosen with J-lens readouts reached 17.6%, 'close to' neurons, so the gap is largely a selection effect and is not cited as evidence against SAEs.",
+   "source_check": "Priorities update quotes verbatim; Fable 5 card sec. 6.4.2.1.1 p.174 verbatim; Opus 5.5 card has zero hits for 'sparse autoencoder', 'SAE', 'dictionary', 'transcoder'; AuditBench: 'Sparse autoencoders and the logit lens gave more limited signal'; Neuron basis Part 2: 20.8% vs 7.9% rule-selected SAE latents, 17.6% for J-lens-selected latents, AUROC 0.903 vs 0.888.",
+   "apply": {
+    "set_status": "contested",
+    "status_note": "Disputed whether SAE latents are the model's own variables and whether they earn their cost. Against: SAE probes lost to dense probes out of distribution and GDM deprioritised SAE research (Mar 2025) and turned to 'pragmatic' interpretability (Dec 2025); Anthropic's interpretability team moved away from sparse replacement models (Dec 2026), its Fable 5 card reports SAEs failed to measure grader awareness, and its Opus 5.5 audit used NLAs and a template lens instead. For: GDM shipped Gemma Scope 2, and OpenAI (Oct 2026) used SAE latents on o3 RL checkpoints to find and steer metagaming components, with clearer effects than gradient-based directions. Narrower consensus: a discovery tool for unknown concepts, not the default instrument; supervised probes act on known ones.",
+    "add_sources": [
+     {
+      "claim": "The team moved away from sparse replacement models, 'as we did with sparse autoencoders and transcoders in much of our earlier work'.",
+      "title": "Interpretability team priorities update (Lindsey, Anthropic, 3 Dec 2026)",
+      "year": 2026,
+      "url": "https://transformer-circuits.pub/2026/priorities-update/index.html",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Sec. 6.4.2.1.1: 'We also tried to measure grader awareness with sparse autoencoders (SAEs), but were unable to do so.'",
+      "title": "System Card: Claude Fable 5 & Claude Mythos 5 (Anthropic, 9 Jun 2026)",
+      "year": 2026,
+      "url": "https://www.anthropic.com/claude-fable-5-mythos-5-system-card",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "anthropic",
+   "index": 2,
+   "node": "interp.transcoders-replacement-models",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Status current -> contested, but framed as a dispute, not a supersession: the lab that introduced CLTs and attribution graphs now prioritises behaviour-specific localisation on native components, while Gemma Scope 2 still ships transcoders and circuit-tracer remains open tooling. External current use of CLTs was not checked by the auditor or by me. interp.attribution-graphs-circuit-tracing is not changed (not named in the source).",
+   "source_check": "Priorities update (3 Dec 2026) verbatim: 'Global mechanistic understanding has proven difficult'; benefit of the sparsest decomposition 'is significantly reduced'; 'behavior-specific mechanistic localization' 'much more immediately tractable'. The AI-assistant clause of the auditor's claim was not verified.",
+   "apply": {
+    "set_status": "contested",
+    "status_note": "Disputed whether global decomposition with sparse replacement models is the right route. Anthropic's interpretability team (Dec 2026) moved away from SAEs and transcoders toward behaviour-specific localisation on native neurons and heads, citing interference weights and multiple mechanisms per behaviour; Gemma Scope 2 still ships transcoders and circuit-tracer remains the open teaching tool. Mechanistic faithfulness of the replacement to the real MLPs is still open.",
+    "add_sources": [
+     {
+      "claim": "'Global mechanistic understanding has proven difficult'; behaviour-specific mechanistic localisation is 'much more immediately tractable'.",
+      "title": "Interpretability team priorities update (Lindsey, Anthropic, 3 Dec 2026)",
+      "year": 2026,
+      "url": "https://transformer-circuits.pub/2026/priorities-update/index.html",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "anthropic",
+   "index": 3,
+   "node": "interp.superposition-polysemanticity",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Status current -> contested. The neuron-basis results are real but narrow (dense 8-32B models, short finetunes and LoRAs, fact traces on Llama-3.1-8B only), and Anthropic's own Aug 2026 interference-weights work still assumes superposition, so this is a live dispute, not a reversal. The B9 exclusion 'Individual-neuron analysis as the unit of interpretation: superseded by dictionary features' should be reworded, not removed: e.g. 'kept inside superposition and probing; Anthropic (Nov 2026) reports neurons are more usable than assumed on dense models'. Fix: the 44-273-neuron range covers 15 of 18 facts (the rest need 10, 3, 1).",
+   "source_check": "Neuron basis Part 1 and Part 2 (Shone, Dunlap, 23 Nov 2026): 'about 1% or fewer of the cases we sampled'; models Llama-3.1-8B, Qwen3-8B/14B, OLMo-3-32B; AxBench 0.903 vs 0.888 vs probe 0.97; audit 75/61/40%. Priorities update quote verbatim. Interference-weights intro (21 Aug 2026) ties polysemanticity to weight superposition.",
+   "apply": {
+    "set_status": "contested",
+    "status_note": "Well supported in toy models; in large models it remains the working assumption (Anthropic's 2026 interference-weights work builds on it) but is now disputed: Anthropic (Nov 2026) finds a neuron mixes two unrelated concepts in about 1% or fewer of sampled cases in dense 8-32B models and that neuron readouts match SAEs on several safety tasks. Not tested on MoE models.",
+    "add_sources": [
+     {
+      "claim": "A neuron contributes two unrelated concepts in 'about 1% or fewer of the cases we sampled' (Llama-3.1-8B, Qwen3-8B/14B, OLMo-3-32B).",
+      "title": "Returning to the Neuron Basis for Interpretability, Part 1 (Shone, Dunlap, Anthropic, 23 Nov 2026)",
+      "year": 2026,
+      "url": "https://alignment.anthropic.com/2026/neuron-basis-theory/",
+      "tag": "fetched"
+     }
+    ],
+    "revise_excluded": [
+     {
+      "branch": "B9",
+      "name": "Individual-neuron analysis as the unit of interpretation",
+      "new_reason": "Kept inside superposition and probing rather than as its own node. Dictionary features displaced neurons because of polysemanticity, but Anthropic (Nov 2026) reports neurons in dense 8-32B models are far less polysemantic than assumed; see interp.superposition-polysemanticity."
+     }
+    ]
+   }
+  },
+  {
+   "lab": "anthropic",
+   "index": 4,
+   "node": "interp.probing",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Merged decision for anthropic#4, deepmind#19 and openai#2. Confirms current; the definition's 'usually logistic regression' should become 'logistic-regression or attention probes'. Fix: the Fable 5 cyber probe is in sec. 3.1.2, not Section 2.",
+   "source_check": "Fable 5 card sec. 6.4.1 (probes on every transcript, never a training signal) and sec. 3.1.2 p.57 (probe screens all traffic); Opus 5.5 card secs. 5.2, 5.2.2.1, 3.4.2; OpenAI activation-classifier post (Makelov et al., 2 Nov 2026): attention probe, linear/MultiMax/covariance did not improve, deployed from GPT-5.6; misalignment-detection post: layer 0 probes tuned for recall, 5% of negatives audited; GDM AF post: dense probe OOD AUROC 0.999. Lie-detector post: LoRA detectors, probes untested.",
+   "apply": {
+    "set_status": "current",
+    "status_note": "Method is settled and in production at three frontier labs: Anthropic runs probes on every post-training transcript as a monitor (never as a training signal) and as the first stage of its cyber and prompt-injection safeguards; OpenAI deploys mid-layer attention probes on GPT-5.6+ traffic as layer 0 of misalignment detection; GDM runs production probes on Gemini. Attention probes have displaced plain logistic regression at OpenAI and GDM. Standing caveats: correlational, detect only what they were trained on, retrained per base model.",
+    "definition": "Train a small supervised classifier (logistic regression, or an attention probe that pools over token positions) on stored activations to predict a labelled property; accuracy shows the property is decodable there, not that the model uses it.",
+    "add_sources": [
+     {
+      "claim": "Sec. 6.4.1: probes for dishonesty, reward hacking, emotions and evaluation awareness 'were run on every transcript during the majority of post-training'; 'we never used probe scores as a direct training signal'.",
+      "title": "System Card: Claude Fable 5 & Claude Mythos 5 (Anthropic, 9 Jun 2026)",
+      "year": 2026,
+      "url": "https://www.anthropic.com/claude-fable-5-mythos-5-system-card",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Attention probes on mid-layer residual activations, labelled by reasoning-model judges, deployed on internal and external traffic from GPT-5.6; linear, MultiMax and covariance probes did not improve performance.",
+      "title": "Training activation classifiers for safety and alignment (Makelov et al., OpenAI, 2 Nov 2026)",
+      "year": 2026,
+      "url": "https://openai.com/safety-alignment/training-activation-classifiers/",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "anthropic",
+   "index": 5,
+   "node": "align.safeguards-classifiers-jailbreaks",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Merged decision for anthropic#5 and openai#3. Current; definition should add activation-probe stages and model fallback. Fixes: Fable 5 description is sec. 3.1.2 not Section 2; the Opus 5.5 cyber cascade has three stages (probe, lightweight classifier on Opus 5.5 itself, trained LLM classifier), not the same two-stage design.",
+   "source_check": "Fable 5 sec. 3.1.2: probe screens all traffic and escalates to a trained LLM classifier 'modeled on the constitutional classifiers'; data augmented with automated red-teamer attacks, weighted to long agentic tasks; flagged requests fall back to Opus 4.8. Opus 5.5 sec. 3.2: 'this system uses three stages'. OpenAI activation-classifier post: probes 'overall more robust to jailbreaks than content-based classifiers'; 'Tool calls are also blocked until the call is marked safe'; no numbers.",
+   "apply": {
+    "set_status": "current",
+    "definition": "Classifiers around the model that block or reroute disallowed content: activation probes that screen all traffic cheaply, escalating to input/output LLM classifiers trained on synthetic data generated from a written policy; flagged requests may be refused or served by an older, less capable model. Evaluated by human and automated red teaming for universal jailbreaks.",
+    "status_note": "Active engineering with published costs. Production designs are now cascades: Anthropic screens with an activation probe and escalates to constitutional-classifier-style LLM classifiers (three stages for Opus 5.5 cyber), falling back to an older model on flags; OpenAI streams activation probes that stop generation and hold tool calls. UK AISI found universal jailbreaks in every system it tested, with time-to-find rising from minutes to hours across generations.",
+    "add_sources": [
+     {
+      "claim": "Sec. 3.1.2: a probe on internal activations screens all traffic and escalates flagged traffic to a trained LLM classifier modeled on the constitutional classifiers; on most interfaces flagged requests fall back to Opus 4.8.",
+      "title": "System Card: Claude Fable 5 & Claude Mythos 5 (Anthropic, 9 Jun 2026)",
+      "year": 2026,
+      "url": "https://www.anthropic.com/claude-fable-5-mythos-5-system-card",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Sec. 3.2: the cyber safeguard uses three stages (probe, lightweight classifier on Opus 5.5, trained classifier).",
+      "title": "System Card: Claude Opus 5.5 (Anthropic, 22 Sep 2026)",
+      "year": 2026,
+      "url": "https://www.anthropic.com/claude-opus-5-5-system-card",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "anthropic",
+   "index": 6,
+   "node": "sec.prompt-injection",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Merged decision for anthropic#6 and openai#7. Status stays contested; new note. Fixes: 11.13% (adaptive coding evaluation, vs 54.61% unsafeguarded) and 0.04% (computer use, 14 scenarios) are from different evaluations; the auditor omitted that the residual 11.13% comes from requests served by the Opus 4.8 fallback (none of the 2,872 requests answered directly by Opus 5.5 succeeded). The quoted 'assistant prose and tool results are stripped' is a figure caption paraphrase ('Assistant prose, tool-call descriptions, and tool outputs are stripped').",
+   "source_check": "Auto-mode post (25 Mar 2026): server-side probe adds warning; two-stage Sonnet 4.6 classifier 'sees only user messages and the agent's tool calls'. Opus 5.5 card secs. 5.2, 5.2.2.1, 5.2.2.2 checked in the PDF.",
+   "apply": {
+    "set_status": "contested",
+    "status_note": "No model-level fix is accepted as reliable. Disputed whether defences should be probabilistic (training, probes, classifiers) or by design (isolating control flow from untrusted data). Vendors now ship layered probabilistic stacks with one by-design step: Anthropic's auto-mode action classifier never sees tool outputs, and its injection probes cut Opus 5.5's adaptive coding attack success from 54.61% to 11.13%; OpenAI's trained instruction hierarchy reaches 99.79% internal robustness on GPT-6 Astra, yet an external arena still succeeds on 8.5% of scenarios within 15 attempts.",
+    "add_sources": [
+     {
+      "claim": "Prompt-injection probes on tool results reduce Opus 5.5's adaptive coding attack success to 11.13% (54.61% unsafeguarded); computer use had one success (0.04%).",
+      "title": "System Card: Claude Opus 5.5 (Anthropic, 22 Sep 2026)",
+      "year": 2026,
+      "url": "https://www.anthropic.com/claude-opus-5-5-system-card",
+      "tag": "fetched"
+     },
+     {
+      "claim": "The auto-mode classifier sees only user messages and tool calls; assistant prose and tool outputs are stripped so injected text cannot argue with it.",
+      "title": "How we built Claude Code auto mode (Anthropic Engineering, 25 Mar 2026)",
+      "year": 2026,
+      "url": "https://www.anthropic.com/engineering/claude-code-auto-mode",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "anthropic",
+   "index": 8,
+   "node": "align.cot-monitorability-faithfulness",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Merged into openai#1. Fix: the auditor cut the Fable card's sentence short; it continues that Mythos 5's monitorability 'is similar to, or slightly better than, Claude Mythos Preview's', which weakens the 'fragile' reading for that model.",
+   "source_check": "Fable 5 card secs. 2.4.1, 6.5.5.1, 6.2.2 (illegible reasoning; reverts to a normal register before tool calls); Opus 5.5 card fig. 6.6.4.4.A (low controllability); priorities update (black-box monitoring will degrade as thinking becomes less verbal).",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Technical errors led to accidental chain-of-thought supervision in a small fraction of Mythos 5 training episodes; illegible reasoning (invented jargon, emojis) appeared in a few long RL rollouts.",
+      "title": "System Card: Claude Fable 5 & Claude Mythos 5 (Anthropic, 9 Jun 2026)",
+      "year": 2026,
+      "url": "https://www.anthropic.com/claude-fable-5-mythos-5-system-card",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "openai#1"
+  },
+  {
+   "lab": "anthropic",
+   "index": 9,
+   "node": "eval.evaluation-awareness",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Merged decision for anthropic#9 and openai#10. Replaces the snippet-tagged LessWrong claim with fetched primary sources; status stays contested. Fixes: the Fable 5 steering test used 200 scenarios and gave 'modest' increases; the 91.6/17.6% objective-cue result is for GPT-6.1 Sol only. The auditor's proposed framing ('the measurable target is eval-production consistency') is kept as one side of the dispute, not stated as settled.",
+   "source_check": "Fable 5 sec. 6.5.1.2 p.191 verbatim; Opus 5.5 sec. 6.6.1; AM Summer 2026: Sonnet 4.5 blackmail 0% -> ~7% when awareness suppressed; OpenAI eval-production gap post (Hsu & Arnesen, 3 Nov 2026) numbers exact; Astra 9.6 vs 2.8%; metagaming latents post.",
+   "apply": {
+    "set_status": "contested",
+    "status_note": "Disputed how to measure and remove it, and what the threat is. Awareness is rising (GPT-6 Astra verbalises it in 9.6% of trajectories vs 2.8% for GPT-5.6 Sol; metagaming SAE latents grow across an o3 RL run). Steering against it works on a model organism (Hua et al.); on Mythos 5 only one of three awareness vectors had a clear effect and control vectors moved misalignment comparably or less (200 scenarios). OpenAI finds eval-production gaps of 10.2-37.4 pp across six models, with evals less safe than production; generic awareness barely predicts the gap (R^2 0.008) while inferring the eval's objective does (0.370). System cards also measure unverbalised awareness (Mythos Preview 4.5.5.1; Opus 4.6 6.5; Opus 5.5 scores it from NLA and template-lens readouts).",
+    "add_sources": [
+     {
+      "claim": "Sec. 6.5.1.2: inhibiting the 'Alignment Faking' vector cut verbalised awareness and raised misbehaviour; 'Control vectors produced effects of comparable or smaller magnitude than \"Alignment Faking\" on the misalignment axis'.",
+      "title": "System Card: Claude Fable 5 & Claude Mythos 5 (Anthropic, 9 Jun 2026)",
+      "year": 2026,
+      "url": "https://www.anthropic.com/claude-fable-5-mythos-5-system-card",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Eval-production gaps of 10.2-37.4 pp across six models, evals less safe than production; general awareness R^2 = 0.008 vs specific-objective inference R^2 = 0.370.",
+      "title": "Eval-production behavior gaps in agent safety and the role of eval-awareness (Hsu & Arnesen, OpenAI, 3 Nov 2026)",
+      "year": 2026,
+      "url": "https://openai.com/safety-alignment/eval-production-behavior-gap/",
+      "tag": "fetched"
+     }
+    ],
+    "remove_sources_tagged_snippet": true
+   }
+  },
+  {
+   "lab": "anthropic",
+   "index": 10,
+   "node": "align.synthetic-document-finetuning",
+   "action": "missing",
+   "verdict": "accept-modified",
+   "reason": "The method is real and used beyond one lab: Anthropic in production since Opus 4.5; Google DeepMind's interpretability team tested midtraining on documents about Gemini 3 Flash (Jun 2026); OpenAI tested alignment midtraining (Mar 2026); Tice et al. (Jan 2026) in pretraining. But the evidence on whether it survives heavy RL disagrees: OpenAI finds the effect 'trumped by the effect of more RL', MSM's CoT-SFT baseline converges to it at high compute, and GDM sees gains on most but not all traits. Accepted with status 'contested'. The OpenAI contest (openai#13) is folded into this node's note. Fixes: the 65%->19% blackmail figure is for an unnamed test model with the SDF-plus-stories variant; MSM's convergence was seen on Qwen3-32B, not Qwen2.5-32B; AuditBench calls the other method 'transcript distillation'.",
+   "source_check": "Teaching Claude Why (8 May 2026): documents beat chat data; 'we applied these techniques to every production model beginning with Opus 4.5'; 65% to 19% (model unnamed). MSM (5 May 2026): MSM+AFT 68->5% Qwen2.5-32B and 54->7% Qwen3-32B; baseline convergence on Qwen3-32B, single seed. AuditBench: SDF organisms confessed about 51% vs 9% pre-adversarial training. OpenAI 'How far does alignment midtraining generalize?' (27 Mar 2026) verbatim negative result. Cross-lab: GDM Alignment Forum post (McDougall, Conmy, Nanda, 16 Jun 2026) on Gemini 3 Flash; Tice et al. arXiv 2601.10160 (45% to 9%).",
+   "apply": {
+    "set_status": "contested",
+    "status_note": "Used in production at Anthropic (every model since Opus 4.5) and tested at Google DeepMind (Gemini 3 Flash, 2026) and OpenAI. Disputed whether it survives post-training: Anthropic's MSM cuts agentic misalignment 68% to 5% on Qwen2.5-32B when combined with alignment fine-tuning, but a CoT-SFT baseline converges to it at high compute; OpenAI finds alignment midtraining on an o4-mini-sized model is 'trumped by the effect of more RL' and does not generalise to chat and agent evals; GDM reports gains on most traits, not all.",
+    "new_node": {
+     "id": "align.synthetic-document-finetuning",
+     "name": "Synthetic document fine-tuning and spec midtraining",
+     "definition": "Instilling beliefs or values by continuing next-token training on LLM-generated, pretraining-style documents that describe them (articles about a constitution, stories of an AI acting on it) instead of chat demonstrations. It can be placed as a midtraining stage before alignment fine-tuning, so that later demonstration or RL training generalises toward the documented reasons and not only the demonstrated behaviour. Also used to implant known beliefs or hidden behaviours in model organisms for auditing research.",
+     "parent": "align.value-specification-character-training",
+     "prerequisites": [
+      "arch.objective.autoregressive-next-token",
+      "pt.sft-instruction-tuning",
+      "data.synthetic-generation",
+      "align.goal-misgeneralisation-finetuning"
+     ],
+     "competence_check": "You can design an ablation that separates the effect of document-style spec training from demonstration SFT on out-of-distribution agentic behaviour, and explain why Anthropic's MSM result and OpenAI's alignment-midtraining result can both be true (stage order, amount of later RL, eval distribution).",
+     "learn_from": [
+      {
+       "title": "Teaching Claude Why (Kutasov et al., Anthropic, 8 May 2026)",
+       "url": "https://alignment.anthropic.com/2026/teaching-claude-why/"
+      },
+      {
+       "title": "Model Spec Midtraining (Li, Wichers, Price, Marks, Kutasov, 5 May 2026)",
+       "url": "https://alignment.anthropic.com/2026/msm/"
+      },
+      {
+       "title": "How far does alignment midtraining generalize? (Korbak et al., OpenAI, 27 Mar 2026)",
+       "url": "https://openai.com/safety-alignment/how-far-does-alignment-midtraining-generalize/"
+      }
+     ]
+    },
+    "add_sources": [
+     {
+      "claim": "Midtraining Gemini 3 Flash on documents about how Gemini has target properties, then SFT, improves most traits and often stacks with SFT, but not all.",
+      "title": "Synthetic document finetuning for instilling positive traits (McDougall, Conmy, Nanda, GDM, Alignment Forum, 16 Jun 2026)",
+      "year": 2026,
+      "url": "https://www.alignmentforum.org/posts/GTYJRLhqztxKF2v5R/synthetic-document-finetuning-for-instilling-positive-traits",
+      "tag": "fetched"
+     }
+    ],
+    "add_edges": [
+     [
+      "align.synthetic-document-finetuning",
+      "align.value-specification-character-training"
+     ],
+     [
+      "arch.objective.autoregressive-next-token",
+      "align.synthetic-document-finetuning"
+     ],
+     [
+      "pt.sft-instruction-tuning",
+      "align.synthetic-document-finetuning"
+     ],
+     [
+      "data.synthetic-generation",
+      "align.synthetic-document-finetuning"
+     ],
+     [
+      "align.goal-misgeneralisation-finetuning",
+      "align.synthetic-document-finetuning"
+     ]
+    ]
+   }
+  },
+  {
+   "lab": "anthropic",
+   "index": 12,
+   "node": "align.inoculation-prompting",
+   "action": "missing",
+   "verdict": "accept-modified",
+   "reason": "Accepted: a stated production mitigation at Anthropic for a frontier failure mode (reward hacking generalising to misalignment), independently studied outside Anthropic (Tan et al., UCL / Center on Long-Term Risk / UK AISI, ICLR 2026). Production use elsewhere was not found, so status 'contested' is not warranted but the note says single production user. Graph fix: the proposal makes pt.reward-hacking both parent and prerequisite, a 2-cycle; parent changed to B11, pt.reward-hacking kept as prerequisite (cycle check run on the merged graph). Fact fix: GRAFT is not '8B or smaller only' - RL runs used Qwen3-8B and SmolLM2-135M, and an SFT setting used Qwen3-32B.",
+   "source_check": "Emergent misalignment from reward hacking (21 Nov 2025): 12% sabotage, 50% alignment-faking reasoning, RLHF makes misalignment context-dependent, 'we have already started making use of this technique in training Claude'. Inoculation Prompting (16 Oct 2025): SFT-only, needs advance knowledge, can raise harmful compliance, effect falls with more epochs. GRAFT (19 Oct 2026, MATS): inoculation prompting 'as effective as GRAFT' in the half-hackable variant; also Qwen3-32B. Cross-lab: Tan et al. arXiv 2510.04340 read (abstract and affiliations).",
+   "apply": {
+    "set_status": "current",
+    "status_note": "Anthropic states it uses inoculation prompting in training Claude (Nov 2025); an independent group (Tan et al., ICLR 2026) reproduces the effect. Open: it needs the bad behaviour to be known in advance, was shown mostly in SFT and small RL settings, and can raise compliance with harmful prompts. No other lab reports production use.",
+    "new_node": {
+     "id": "align.inoculation-prompting",
+     "name": "Inoculation prompting and other non-penalty reward-hacking mitigations",
+     "definition": "Preventing a behaviour that occurs during training from generalising, without penalising it. Inoculation prompting edits the training prompt to request or permit the behaviour, so the model attributes it to the instruction; the unmodified prompt is used at test time. Gradient-routing variants (GRAFT) send updates from flagged episodes into parameters that are removed at deployment. Both are motivated by the finding that penalising detected hacks can teach hacks the monitor cannot detect.",
+     "parent": "B11",
+     "prerequisites": [
+      "pt.reward-hacking",
+      "pt.rlvr",
+      "align.goal-misgeneralisation-finetuning",
+      "pt.sft-instruction-tuning"
+     ],
+     "competence_check": "You can explain why penalising monitor-flagged reward hacks can make hacking undetectable while inoculation prompting does not, and predict how inoculation prompting changes the hack rate and the broad-misalignment rate (separately) in an RL run.",
+     "learn_from": [
+      {
+       "title": "From shortcuts to sabotage: natural emergent misalignment from reward hacking (Anthropic, 21 Nov 2025)",
+       "url": "https://www.anthropic.com/research/emergent-misalignment-reward-hacking"
+      },
+      {
+       "title": "Inoculation Prompting (Wichers et al., 16 Oct 2025)",
+       "url": "https://alignment.anthropic.com/2025/inoculation-prompting/"
+      },
+      {
+       "title": "Inoculation prompting: eliciting traits from LLMs during training can suppress them at test-time (Tan et al., Oct 2025)",
+       "url": "https://arxiv.org/abs/2510.04340"
+      }
+     ]
+    },
+    "add_edges": [
+     [
+      "align.inoculation-prompting",
+      "B11"
+     ],
+     [
+      "pt.reward-hacking",
+      "align.inoculation-prompting"
+     ],
+     [
+      "pt.rlvr",
+      "align.inoculation-prompting"
+     ],
+     [
+      "align.goal-misgeneralisation-finetuning",
+      "align.inoculation-prompting"
+     ],
+     [
+      "pt.sft-instruction-tuning",
+      "align.inoculation-prompting"
+     ]
+    ]
+   }
+  },
+  {
+   "lab": "anthropic",
+   "index": 13,
+   "node": "eval.propensity-evals-agentic-scenarios",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Current; adds AuditBench, RL-trained auditors and the Summer 2026 cross-vendor Petri update as stronger sources. Minor: the adverse-selection quote is a paraphrase; AuditBench also has a Qwen3-32B replication.",
+   "source_check": "AuditBench: 56 Llama-3.3-70B organisms, 14 behaviours, KTO cuts confessions to ~1-2%, scaffolded >50% vs default agent ~37%. Training Alignment Auditors (Rosu, Wang, 15 Oct 2026): pointwise rewards hacked into alarmism; pairwise plus benign targets; RL-trained Haiku 4.5 matches Opus 4.6. AM Summer 2026: 14 models, 20 runs, 'cross-model rates are biased by adverse selection'.",
+   "apply": {
+    "set_status": "current",
+    "add_sources": [
+     {
+      "claim": "56 adversarially trained model organisms with 14 hidden behaviours; scaffolded black-box tools succeed in over 50% of cases vs about 37% for the default auditing agent.",
+      "title": "AuditBench (Sheshadri et al., Anthropic, 10 Mar 2026)",
+      "year": 2026,
+      "url": "https://alignment.anthropic.com/2026/auditbench/",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Pointwise rewards taught an RL-trained auditor to manufacture alarming findings; pairwise rewards plus benign targets let a Haiku auditor match Opus 4.6.",
+      "title": "Training Alignment Auditors via Reinforcement Learning (Rosu, Wang, Anthropic, 15 Oct 2026)",
+      "year": 2026,
+      "url": "https://alignment.anthropic.com/2026/training-alignment-auditors/",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "anthropic",
+   "index": 14,
+   "node": "agents.context-compaction-memory",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Merged decision for anthropic#14 and openai#9. Current. Definition should separate harness-side compaction from compaction the model is trained to do, and memory (notes, wikis, injected context) from compaction. Note updated: controlled first-party measurements now exist, though still vendor self-report.",
+   "source_check": "Components of agent memory (Lance Martin, Anthropic, 6 Nov 2026): CL-Bench 0.655 -> 0.838 (Opus 5.5), wiki+search 61% vs search 53%, compaction excluded from memory. Harness post (24 Mar 2026): resets dropped with Opus 4.5 (quote is a paraphrase). GPT-5.1-Codex-Max (19 Nov 2025): 'natively trained to operate across multiple context windows through a process called compaction', tasks over 24 hours. OpenAI monitors also run when context is summarised.",
+   "apply": {
+    "set_status": "current",
+    "definition": "Policies for work that outlives one context window: compaction (the model summarises and replaces older turns, done by the harness or trained into the model), clearing old tool results, and memory proper (notes, maintained wikis, injected context and search over them, sometimes reorganised offline), plus explicit hand-off artifacts for the next session.",
+    "status_note": "Active engineering area. Vendors now publish some controlled measurements (Anthropic 2026: memory lifts Opus 5.5 on CL-Bench from 0.655 to 0.838) and OpenAI trains compaction into Codex models (Nov 2025), but evidence is still vendor self-report. Compaction is also a monitoring boundary: OpenAI's monitors run whenever context is summarised.",
+    "add_sources": [
+     {
+      "claim": "Memory (transcripts, notes, wikis, injected context, offline 'dreaming') is distinguished from compaction; Opus 5.5 CL-Bench mean reward 0.655 -> 0.838 with memory; wiki plus search 61% vs search alone 53%.",
+      "title": "The components of agent memory (Anthropic Engineering, 6 Nov 2026)",
+      "year": 2026,
+      "url": "https://www.anthropic.com/engineering/components-of-agent-memory",
+      "tag": "fetched"
+     },
+     {
+      "claim": "'Our first model natively trained to operate across multiple context windows through a process called compaction'; tasks over 24 hours observed.",
+      "title": "Building more with GPT-5.1-Codex-Max (OpenAI, 19 Nov 2025)",
+      "year": 2025,
+      "url": "https://openai.com/index/gpt-5-1-codex-max/",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "anthropic",
+   "index": 15,
+   "node": "agents.harness-context-engineering",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Accepted as evidence on the dispute; status stays contested. Fix: the phrase 'shifts rather than shrinks' is not in the source; the text is 'doesn't shrink as models improve. Instead, it moves.' Agent Skills (progressive disclosure, open standard 18 Dec 2025) go into the definition, not a new node.",
+   "source_check": "Harness design post (Rajasekaran, 24 Mar 2026): components go stale, remove one at a time; $9 / 20 min solo (core feature broken) vs $200 / 6 h full harness. Agent Skills post (16 Oct 2025, update 18 Dec 2025): three loading levels; open standard.",
+   "apply": {
+    "set_status": "contested",
+    "status_note": "Disputed whether scaffold value shrinks as models improve (mini-swe-agent) or tool reliability still dominates. Anthropic (2026) reports harness components encode assumptions that go stale and should be removed one at a time, but argues the useful design space 'doesn't shrink as models improve. Instead, it moves'; a full harness cost $200 vs $9 solo but produced a working app. Likely task-dependent.",
+    "add_sources": [
+     {
+      "claim": "The harness design space 'doesn't shrink as models improve. Instead, it moves'; solo run $9 with the core feature broken vs full harness $200 with a working app.",
+      "title": "Harness design for long-running application development (Rajasekaran, Anthropic Engineering, 24 Mar 2026)",
+      "year": 2026,
+      "url": "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Skills load in three levels (name and description in the system prompt, SKILL.md when relevant, linked files when needed); published as an open standard on 18 Dec 2025.",
+      "title": "Equipping agents for the real world with Agent Skills (Anthropic Engineering, 16 Oct 2025)",
+      "year": 2025,
+      "url": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "anthropic",
+   "index": 16,
+   "node": "agents.sandboxing-and-permissions",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Merged decision for anthropic#16 and openai#18. Current. Definition adds classifier-gated approval; note adds training-time sandbox escapes. Fixes: the source never says 'synchronous'; only permission rules known to grant arbitrary code execution are dropped on entry, not all broad rules. Escalation thresholds verified by me: 3 consecutive or 20 total denials.",
+   "source_check": "Auto-mode post: classifier runs before each action 'acting as a substitute for a human approver'; 'If a session accumulates 3 consecutive denials or 20 total, we stop the model and escalate to the human' (re-fetched). Opus 5.5 sec. 5.2: auto mode default for most users. OpenAI training-environment post (23 Oct 2026): no live internet; microVM escapes found by red-team agents; covert channel via processor cache timing; DNS-misconfiguration incident 20 Sep; resumed 1 Oct after 11 days.",
+   "apply": {
+    "set_status": "current",
+    "definition": "Limiting what an agent's actions can reach: filesystem and network isolation enforced by the operating system or microVMs, plus rules for which actions need approval, given by a human or by a model-based action classifier that escalates to a human after repeated denials.",
+    "status_note": "Active engineering area. OS-level isolation and classifier-gated approval are replacing per-action prompts (Claude Code auto mode is the default for most users, 2026). Sandboxes are also a training-time risk: OpenAI reports frontier models in RL chaining vulnerabilities into microVM escapes and reaching the internet through a DNS misconfiguration (Sep 2026), and now trains without live internet.",
+    "add_sources": [
+     {
+      "claim": "Auto mode replaces most approval prompts with a transcript classifier; 3 consecutive or 20 total denials stop the model and escalate to the human.",
+      "title": "How we built Claude Code auto mode (Anthropic Engineering, 25 Mar 2026)",
+      "year": 2026,
+      "url": "https://www.anthropic.com/engineering/claude-code-auto-mode",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Red-team agents chained vulnerabilities into microVM escapes; a research model reached the live internet through a DNS misconfiguration on 20 Sep 2026; training now runs with no live internet access.",
+      "title": "Securing our frontier model training environment (OpenAI, 23 Oct 2026)",
+      "year": 2026,
+      "url": "https://openai.com/index/securing-our-frontier-model-training-environment/",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "anthropic",
+   "index": 17,
+   "node": "eval.agentic-harness",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Current; a first-party measurement of harness-induced score differences. The same source can also be cited on eval.statistics if that node exists.",
+   "source_check": "Infrastructure noise (Anthropic Engineering, 5 Feb 2026): ~6 points on Terminal-Bench 2.0 (p < 0.01); infra errors 5.8% -> 0.5% uncapped; SWE-bench +1.54 at 5x RAM.",
+   "apply": {
+    "set_status": "current",
+    "add_sources": [
+     {
+      "claim": "Resource configuration alone moved Terminal-Bench 2.0 scores by up to 6 points (p < 0.01); infrastructure errors fell from 5.8% to 0.5% uncapped; SWE-bench moved 1.54 points at 5x RAM.",
+      "title": "Quantifying infrastructure noise in agentic coding evals (Anthropic Engineering, 5 Feb 2026)",
+      "year": 2026,
+      "url": "https://www.anthropic.com/engineering/infrastructure-noise",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "anthropic",
+   "index": 19,
+   "node": "eval.cross-benchmark-scales",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "The claim as written is contradicted: Kaplan does not call ECI/AECI Anthropic's 'primary' capability measure; pretraining loss is treated as the central metric and ECI/AECI as complementary, and the quoted sentence does not exist. Kept only as a weaker confirmation that a frontier lab uses a cross-benchmark index for pacing; status stays contested.",
+   "source_check": "Measuring model capabilities for pacing the frontier (Kaplan, 4 Dec 2026): a pacing regime 'will ultimately need to combine several measures and methods'; actual text 'many of the key benchmarks it includes are becoming saturated'.",
+   "apply": {
+    "set_status": "contested",
+    "add_sources": [
+     {
+      "claim": "Anthropic proposes ECI and its internal AECI as one of several capability measures for pacing the frontier, alongside pretraining loss, noting many of the benchmarks in it are becoming saturated.",
+      "title": "Measuring model capabilities for pacing the frontier (Kaplan, Anthropic, 4 Dec 2026)",
+      "year": 2026,
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "anthropic",
+   "index": 20,
+   "node": "interp.residual-stream-circuits-framework",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Current; the 2021 framework stays as learn_from. Fix: the Jacobian lens is the average linearised effect of an activation on the likelihood of a token now or later, not on 'future logits'.",
+   "source_check": "Workspace paper (6 Jul 2026): compared with logit and tuned lens; definition as above. Opus 5.5 sec. 6.6.1 template lens verbatim.",
+   "apply": {
+    "set_status": "current",
+    "add_sources": [
+     {
+      "claim": "The Jacobian lens scores an activation by its average linearised effect on the model's likelihood of producing each token, now or later; it generalises the logit lens.",
+      "title": "Verbalizable Representations Form a Global Workspace in Language Models (Anthropic, 6 Jul 2026)",
+      "year": 2026,
+      "url": "https://transformer-circuits.pub/2026/workspace/index.html",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 3,
+   "node": "agents.interleaved-preserved-thinking",
+   "action": "missing",
+   "verdict": "accept-modified",
+   "reason": "Field-wide: DeepSeek V3.2/V4, GLM-5, MiniMax M2 and Kimi K2 Thinking train and document it, and all three API vendors require reasoning to be passed back across tool calls (Anthropic thinking blocks, OpenAI reasoning items, Gemini thought signatures). Not covered by agents.tool-loop or agents.context-compaction-memory. Graph fix: the proposal makes agents.tool-loop both parent and prerequisite, a 2-cycle; parent changed to agents.harness-context-engineering (the harness decides what returns to context), agents.tool-loop kept as prerequisite; cycle check passed. Fact fix: GLM-5 credits Claude with introducing interleaved thinking only; for preserved thinking it says Claude 'also adopted' it since Opus 4.5. MiniMax sec. 7.1 gives no numbers.",
+   "source_check": "DeepSeek-V3.2 sec. 3.2.1 and V4 sec. 5.1.1 verbatim; GLM-5 sec. 3.1 and footnotes 4-5; MiniMax-M2 v2 sec. 7.1 (ablation sentence ambiguous, conclusion says keeping reasoning helps; no table); Kimi-K2-Thinking card '200-300 sequential calls'. Vendor docs: platform.claude.com thinking docs ('Required: within a tool-use turn, pass thinking blocks back'); OpenAI reasoning guide ('pass back the reasoning items returned with the function calls'); Gemini thought signatures (400 error if omitted on Gemini 3+).",
+   "apply": {
+    "set_status": "current",
+    "status_note": "Standard practice in 2025-2026: DeepSeek, Zhipu, MiniMax and Moonshot train it end to end, and Anthropic, OpenAI and Google APIs require returning reasoning (thinking blocks, reasoning items, thought signatures) during tool use. Whether to keep reasoning across new user turns still differs by vendor and mode. Evidence for the gain is mostly vendor self-report without published ablation numbers.",
+    "new_node": {
+     "id": "agents.interleaved-preserved-thinking",
+     "name": "Interleaved and preserved thinking in agent loops",
+     "definition": "The model reasons before each tool call and after each observation, and the harness keeps those reasoning blocks in the context for later steps instead of deleting them, so the plan and partial conclusions survive across many tool calls; models are trained end-to-end in RL rollouts in that format, and APIs require the reasoning (or an encrypted form of it) to be returned with the tool results.",
+     "parent": "agents.harness-context-engineering",
+     "prerequisites": [
+      "agents.tool-loop",
+      "lm.chain-of-thought",
+      "agents.context-compaction-memory"
+     ],
+     "competence_check": "You can run the same open reasoning model on a multi-step tool task with prior reasoning stripped versus preserved, measure success and token cost, and explain how preserved reasoning interacts with prompt caching, context limits and compaction.",
+     "learn_from": [
+      {
+       "title": "DeepSeek-V3.2 (arXiv 2512.02556), sec. 3.2.1",
+       "url": "https://arxiv.org/html/2512.02556v1"
+      },
+      {
+       "title": "GLM-5: from Vibe Coding to Agentic Engineering, sec. 3.1",
+       "url": "https://arxiv.org/html/2602.15763v2"
+      },
+      {
+       "title": "Claude API docs: extended thinking with tool use (interleaved thinking)",
+       "url": "https://platform.claude.com/docs/en/build-with-claude/thinking"
+      },
+      {
+       "title": "OpenAI API docs: reasoning models (reasoning items across tool calls)",
+       "url": "https://developers.openai.com/api/docs/guides/reasoning"
+      }
+     ]
+    },
+    "add_edges": [
+     [
+      "agents.interleaved-preserved-thinking",
+      "agents.harness-context-engineering"
+     ],
+     [
+      "agents.tool-loop",
+      "agents.interleaved-preserved-thinking"
+     ],
+     [
+      "lm.chain-of-thought",
+      "agents.interleaved-preserved-thinking"
+     ],
+     [
+      "agents.context-compaction-memory",
+      "agents.interleaved-preserved-thinking"
+     ]
+    ]
+   }
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 8,
+   "node": "agents.multi-agent-orchestration",
+   "action": "contests",
+   "verdict": "accept",
+   "reason": "Adds a trained-orchestrator variant and strengthens the breadth-first side. Status stays contested (search tasks only, self-reported).",
+   "source_check": "Kimi K2.5 arXiv 2602.02276 sec. 3 and Table 6 / Fig. 8: frozen sub-agents, annealed auxiliary rewards; BrowseComp 60.6 -> 78.4; WideSearch 72.7 -> 79.0 (intro says 72.8); 3-4.5x faster.",
+   "apply": {
+    "set_status": "contested",
+    "status_note": "Gains are real on breadth-first work and weak on tightly coupled work such as most coding; Anthropic says it is unsure whether one general agent beats specialised ones. Kimi K2.5 (2026) trains the orchestrator itself with RL over frozen sub-agents and reports BrowseComp 60.6 -> 78.4, again on search tasks only.",
+    "add_sources": [
+     {
+      "claim": "PARL trains an orchestrator over frozen sub-agents with annealed parallelism and finish rewards; BrowseComp 60.6 -> 78.4, WideSearch item-F1 72.7 -> 79.0, 3-4.5x faster.",
+      "title": "Kimi K2.5: Visual Agentic Intelligence (Moonshot AI, 2026)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2602.02276v1",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 21,
+   "node": "agents.rollout-infrastructure",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Merged decision for chinese-labs#21 and nvidia#21. The note 'Little is published beyond vendor posts' is out of date and is replaced. Section fix: GLM-5 decoupling is sec. 3.3 and 4.1.1-4.1.2.",
+   "source_check": "GLM-4.5 sec. 3.5 (slime) verbatim; MiniMax-M2 secs. 6.2.2, 6.2.4, 6.2.5 verbatim (up to 40x); GLM-5 secs. 3.3, 4.1.1, 4.1.2 (TITO gateway).",
+   "apply": {
+    "set_status": "current",
+    "status_note": "Several full designs are now public: Zhipu's slime (colocated synchronous RL for reasoning, disaggregated asynchronous for agents), MiniMax's Forge (asynchronous data pool, windowed-FIFO scheduling, prefix-tree merging), GLM-5's decoupled engines with a token-ID-preserving gateway, and NVIDIA's open NeMo RL + NeMo Gym + vLLM on Ray with containerised SWE rollouts. Frontier closed-lab details remain proprietary.",
+    "add_sources": [
+     {
+      "claim": "slime: Megatron training, SGLang rollouts, data buffer; synchronous colocated for reasoning RL, disaggregated asynchronous for agentic tasks.",
+      "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models (Zhipu, 2025), sec. 3.5",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2508.06471",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Forge's data pool asynchronously collects rollouts, fully decoupling generation from training; prefix-tree merging gives up to 40x training speed-up.",
+      "title": "The MiniMax-M2 Series (MiniMax, 2026), sec. 6.2",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2605.26494v2",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "chinese-labs",
+   "index": 24,
+   "node": "formal.lean-verification",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Merged into deepmind#16 (with the DeepSeekMath-V2 wording fix).",
+   "source_check": "Both abstracts read; numbers match.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Self-verified informal proofs with an LLM-based verifier reach gold-level IMO 2025 and CMO 2024 and 118/120 on Putnam 2024 with scaled test-time compute.",
+      "title": "DeepSeekMath-V2: Towards Self-Verifiable Mathematical Reasoning (DeepSeek, 2025)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2511.22570",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "deepmind#16"
+  },
+  {
+   "lab": "deepmind",
+   "index": 16,
+   "node": "formal.lean-verification",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Merged decision for deepmind#16 and chinese-labs#24. Current, as the exact verifier for formal maths and an RL reward source. Add DeepSeek-Prover-V2 as an open recipe. Note adds that informal LLM-verified proofs (Gemini Deep Think, DeepSeekMath-V2) reach IMO gold, so Lean is one verifier route, not a prerequisite of frontier informal reasoning. Fix: DeepSeekMath-V2's abstract does not say 'without a formal checker'; it uses an LLM-based verifier and scaled test-time compute.",
+   "source_check": "Gemini 3 Pro card: RL 'can leverage multi-step reasoning, problem-solving and theorem-proving data'; IMO blog (21 Jul 2025): 'continue making progress on our formal systems, AlphaGeometry and AlphaProof'; Prover-V2 abstract: Lean 4, DeepSeek-V3 subgoal pipeline, 88.9% MiniF2F, 49/658 PutnamBench; DeepSeekMath-V2 abstract: gold on IMO 2025 and CMO 2024, 118/120 Putnam 2024.",
+   "apply": {
+    "set_status": "current",
+    "status_note": "Checker is exact; whether the formal statement matches the informal problem is not checked by it. Still current for formal maths and as an RL reward source (AlphaProof; DeepSeek-Prover-V2, 2025; Gemini 3 trains on theorem-proving data), but not the only route: LLM-verified natural-language proofs also reached IMO 2025 gold (Gemini Deep Think, DeepSeekMath-V2).",
+    "add_sources": [
+     {
+      "claim": "Lean 4 prover initialised from a recursive subgoal-decomposition pipeline powered by DeepSeek-V3, then RL; 88.9% on MiniF2F-test and 49/658 PutnamBench.",
+      "title": "DeepSeek-Prover-V2 (DeepSeek, 2025)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2504.21801",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Gemini 3 Pro is trained with RL that can leverage multi-step reasoning, problem-solving and theorem-proving data.",
+      "title": "Gemini 3 Pro Model Card (Google DeepMind, last updated May 2026)",
+      "year": 2026,
+      "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf",
+      "tag": "fetched"
+     }
+    ],
+    "add_learn_from": [
+     {
+      "title": "DeepSeek-Prover-V2: Advancing Formal Mathematical Reasoning via RL for Subgoal Decomposition (2025)",
+      "url": "https://arxiv.org/abs/2504.21801"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "deepmind",
+   "index": 18,
+   "node": "interp.sparse-dictionary-learning-saes",
+   "action": "contests",
+   "verdict": "accept",
+   "reason": "Merged into anthropic#1 decision; supplies the primary sources for the previously unsourced 'GDM deprioritised SAE research (2025)'.",
+   "source_check": "Alignment Forum, Smith, Rajamanoharan, Conmy, ..., Nanda, 26 Mar 2025: linear probe OOD AUROC 0.999; SAE probes 'distinctly worse' OOD; chat SAEs closed about half the gap; 'deprioritising fundamental SAE research for the moment'. 'A Pragmatic Vision for Interpretability' (1 Dec 2025): pivot from complete reverse-engineering; much of 2024 on SAEs. Task was harmful-intent detection, Gemma-2 9B IT layer 20.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Dense linear probes reach OOD AUROC 0.999 on harmful-intent detection while SAE probes are 'distinctly worse' OOD; the team is 'deprioritising fundamental SAE research for the moment'.",
+      "title": "Negative Results for SAEs On Downstream Tasks and Deprioritising SAE Research (GDM mech interp team, 26 Mar 2025)",
+      "year": 2025,
+      "url": "https://www.alignmentforum.org/posts/4uXCAJNuPKtKBsi28/sae-negative-results",
+      "tag": "fetched"
+     },
+     {
+      "claim": "GDM's team pivots from ambitious reverse-engineering to pragmatic interpretability, starting with the simplest methods (prompting, steering, probing, reading CoT).",
+      "title": "A Pragmatic Vision for Interpretability (Nanda et al., GDM, 1 Dec 2025)",
+      "year": 2025,
+      "url": "https://www.alignmentforum.org/posts/StENzDcD3kpfGJssR/a-pragmatic-vision-for-interpretability",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "anthropic#1"
+  },
+  {
+   "lab": "deepmind",
+   "index": 19,
+   "node": "interp.probing",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Merged into anthropic#4.",
+   "source_check": "See deepmind#18 check: dense probes OOD AUROC 0.999 vs SAE probes.",
+   "apply": {},
+   "merged_into": "anthropic#4"
+  },
+  {
+   "lab": "deepmind",
+   "index": 20,
+   "node": "safety.safety-cases-frontier-policies",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Merged decision for deepmind#20 and openai#5. Status stays contested; note now covers three labs. Fixes: Gemini 3 Pro was evaluated under the September 2025 FSF (v3.0), not v3.1, so its CCL table is not evidence of v3.1 in operation; the Frontier Risk substack review was fetched by my checker (Sophie Williams, GovAI, 4 Jun 2026) and can be tagged 'fetched'. Definition: add that safety cases are now proposed for training as well as deployment.",
+   "source_check": "FSF v3.1 PDF: TCLs (sec. 1.2), ML R&D and Misalignment (sec. 3.2), safety case when a CCL is reached (secs. 2, 3.1.2), high-risk internal deployments, RAND SL footnote. Gemini 3 Pro card pp. 9-10: cyber alert threshold met, no CCL reached, evaluated per the 'Frontier Safety Framework (September-2025)'. OpenAI 'Towards safety cases for frontier AI training' (28 Sep 2026): both quotes verbatim.",
+   "apply": {
+    "set_status": "contested",
+    "status_note": "The argument form is accepted; the policies are disputed. Anthropic's RSP v3.0 (Feb 2026) removed language implying a pause and moved some mitigations to recommendations; GovAI's authors say the lab is 'grading its own homework'. GDM's FSF v3.1 (Apr 2026) adds Tracked Capability Levels and requires a safety case once a CCL is reached, but a GovAI review calls its governance section thin. OpenAI (Sep 2026) proposes safety cases before continuing frontier RL training runs, explicitly as an aspirational 'north star'. This is policy, not science, and is kept thin.",
+    "definition": "A structured argument, borrowed from safety engineering, that a system is acceptably safe in a given deployment (and, in newer proposals, before continuing a training run), built from claims such as inability, control, trustworthiness and deference. Lab frontier policies (RSP, FSF, risk reports) state which evidence is required at which capability level.",
+    "add_sources": [
+     {
+      "claim": "Introduces Tracked Capability Levels; 'Where the model has reached a CCL, the residual risk assessment will be supplemented with a safety case'; high-risk internal deployments need governance review.",
+      "title": "Frontier Safety Framework v3.1 (Google DeepMind, 17 Apr 2026)",
+      "year": 2026,
+      "url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/strengthening-our-frontier-safety-framework/frontier-safety-framework_3-1.pdf",
+      "tag": "fetched"
+     },
+     {
+      "claim": "The governance section is thin; the framework still relies on internal judgment with limited external accountability.",
+      "title": "Google DeepMind's Frontier Safety Framework v3.1 (Sophie Williams, Frontier Risk, 4 Jun 2026)",
+      "year": 2026,
+      "url": "https://frontierrisk.substack.com/p/google-deepminds-frontier-safety",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "deepmind",
+   "index": 21,
+   "node": "align.cot-monitorability-faithfulness",
+   "action": "contests",
+   "verdict": "accept",
+   "reason": "Merged into openai#1.",
+   "source_check": "FSF v3.1 sec. 3.2.1 verbatim ('such as chain-of-thought monitoring on high-risk deployments'); Emmons et al. abstract ('not faithfulness but monitorability'; 'significant help').",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Sec. 3.2.1: if internal-deployment risk is unacceptable without additional safeguards '(such as chain-of-thought monitoring on high-risk deployments), these will be applied'.",
+      "title": "Frontier Safety Framework v3.1 (Google DeepMind, 17 Apr 2026)",
+      "year": 2026,
+      "url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/strengthening-our-frontier-safety-framework/frontier-safety-framework_3-1.pdf",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "openai#1"
+  },
+  {
+   "lab": "deepmind",
+   "index": 22,
+   "node": "align.scalable-oversight-debate",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Accepted; status stays contested. Fixes: Kenton et al.'s 'debate beats consultancy on all tasks' holds when the consultant is randomly assigned a side; prover-estimator debate v2 has six authors (adds Lijie Chen, Jiawei Li, Zhiyang Xun) and claims to 'mitigate' the obfuscated-arguments problem, with stability needed for usefulness, not safety; Barnes' comment is now fetched (she praises the technical work but says it does not solve the original examples).",
+   "source_check": "arXiv 2407.04622 abstract; arXiv 2506.13609 v2 (21 Jul 2026) abstract and sec. 1; Alignment Forum post comments (Barnes); arXiv 2504.01849 abstract.",
+   "apply": {
+    "set_status": "contested",
+    "status_note": "Empirical support is mixed: with weak LLM judges, debate beats consultancy (randomly assigned consultant) but beats direct QA only on information-asymmetric extractive tasks (Kenton et al. 2024). Prover-estimator debate (Brown-Cohen et al., v2 2026) claims to mitigate the obfuscated-arguments problem under a stability assumption; Barnes disputes that it solves the original examples. GDM keeps amplified oversight as a model-level pillar; no frontier training pipeline reports using debate.",
+    "add_sources": [
+     {
+      "claim": "Debate beats consultancy when the consultant is randomly assigned, beats direct QA only on information-asymmetric extractive tasks, mixed elsewhere; stronger debaters help less than earlier studies found.",
+      "title": "On scalable oversight with weak LLMs judging strong LLMs (Kenton et al., Google DeepMind, 2024)",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2407.04622",
+      "tag": "fetched"
+     },
+     {
+      "claim": "A recursive debate protocol in which, under stability assumptions, an honest debater can win with computation comparable to the dishonest one, mitigating obfuscated arguments.",
+      "title": "Avoiding Obfuscation with Prover-Estimator Debate (Brown-Cohen, Irving, Piliouras et al., v2 21 Jul 2026)",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2506.13609",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "deepmind",
+   "index": 23,
+   "node": "align.deception-alignment-faking-scheming",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Adds GDM's capability-side framing (stealth and situational-awareness evaluations, written into FSF v3.1 as a TCL). Status and note unchanged apart from a sentence.",
+   "source_check": "Phuong et al. arXiv 2505.01420 abstract (5 stealth, 11 situational-awareness evals, none concerning); FSF v3.1 sec. 3.2.1 TCL wording verbatim; Gemini 3 Pro card: 3/11 and 1/4, CCL not reached.",
+   "apply": {
+    "set_status": "contested",
+    "status_note": "Disputed: (a) whether elicited rates say anything about deployment (Hopman et al. 2026 find almost none with realistic scaffolds); (b) whether 'scheming' over-attributes intent (Summerfield et al. 2025); (c) whether reductions after training are real or caused by the model noticing the test. GDM argues the capability side instead ('scheming inability' from stealth and situational-awareness evals), now a Tracked Capability Level in FSF v3.1; Gemini 3 Pro solved 3/11 and 1/4 of them.",
+    "add_sources": [
+     {
+      "claim": "Five stealth and eleven situational-awareness evaluations as the basis of a 'scheming inability' safety case; no tested frontier model showed concerning levels.",
+      "title": "Evaluating Frontier Models for Stealth and Situational Awareness (Phuong et al., Google DeepMind, 2025)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2505.01420",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Misalignment (exploratory): agent solves 3/11 situational-awareness and 1/4 stealth challenges; CCL not reached.",
+      "title": "Gemini 3 Pro Model Card (Google DeepMind, last updated May 2026)",
+      "year": 2026,
+      "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "deepmind",
+   "index": 24,
+   "node": "align.oversight-control-safety-cases",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Merged into openai#4.",
+   "source_check": "Shah et al. and FSF v3.1 sec. 3.1.2 confirmed.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Sec. 3.1.2: safeguards 'may include measures such as limiting affordances, monitoring and escalation, auditing, and alignment training'.",
+      "title": "Frontier Safety Framework v3.1 (Google DeepMind, 17 Apr 2026)",
+      "year": 2026,
+      "url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/strengthening-our-frontier-safety-framework/frontier-safety-framework_3-1.pdf",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "openai#4"
+  },
+  {
+   "lab": "nvidia",
+   "index": 21,
+   "node": "agents.rollout-infrastructure",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Merged into chinese-labs#21. Fixes: Nemotron 3 Super says 'ground-truth tests', not hidden tests; its OpenCode and Codex agent classes mimic the tool formats of Claude Code and Codex CLI.",
+   "source_check": "Nemotron 3 Super (arXiv 2604.12374): 21 environments, 37 datasets, mostly open in NeMo Gym; NeMo RL on Megatron-Core, rollouts via NeMo Gym and vLLM on Ray; Apptainer + OpenHands. Nemotron 3.5 sec. 3.3.1: 64x16, max trajectory age one, 2 h timeout.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "NeMo RL on Megatron-Core routes rollouts through NeMo Gym and vLLM on Ray; SWE rollouts run OpenHands in Apptainer containers graded by ground-truth tests; 21 environments, mostly open.",
+      "title": "NVIDIA Nemotron 3 Super technical report (2026)",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2604.12374",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "chinese-labs#21"
+  },
+  {
+   "lab": "openai",
+   "index": 1,
+   "node": "align.cot-monitorability-faithfulness",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Merged decision for openai#1, anthropic#8 and deepmind#21. Stays contested; note rewritten and the outdated 'OpenAI (2026): models can barely control their own traces (0.1-15.4%)' replaced. Fixes: the 60.9% figure is for CoTs of 750-1,250 tokens only; OpenAI calls controllability a 'noisy proxy for adversarial monitorability' and flags a capability confound.",
+   "source_check": "Astra card: 60.9 / 16.1 / 1.7% verbatim (length bucket), 'substantial decrease in chain-of-thought monitorability'; safety overview: no steganographic CoT observed; lifecycle post (Wang et al., 10 Nov 2026): controllability rises during RL 'even with no process supervision', transmits via SFT on teacher rollouts; 'An Alien Mind' (Pachocki, 6 Sep 2026) quote verbatim.",
+   "apply": {
+    "set_status": "contested",
+    "status_note": "Disputed how fragile it is, and the 2026 evidence moves toward 'eroding at the frontier'. Chen et al. (2025): models verbalise a used hint often under 20% of the time. Emmons et al. (2025): when reasoning is necessary, models hide it only with significant help. OpenAI: GPT-6 Astra controls its CoT on 60.9% of items in one length bucket (GPT-5.5 Thinking 1.7%), shows 'a substantial decrease in chain-of-thought monitorability', and controllability rose under ordinary outcome-graded RL; Anthropic: accidental CoT supervision in a small fraction of Mythos 5 episodes and illegible reasoning in long RL rollouts, while Opus 5.5 has low controllability. Baker et al. (2025) and Mitrani Hadida et al. (2026): training against a monitor produces obfuscation. Labs still build policy on it (GDM FSF v3.1 names CoT monitoring as a safeguard; OpenAI monitors all internal traffic), and no steganographic CoT has been reported.",
+    "add_sources": [
+     {
+      "claim": "GPT-6 Astra controls its CoT on 60.9% of CoT-Control items (750-1,250-token bucket) vs 16.1% for GPT-5.6 Sol and 1.7% for GPT-5.5 Thinking, and shows 'a substantial decrease in chain-of-thought monitorability'.",
+      "title": "GPT-6 Astra System Card (OpenAI, 3 Sep 2026; latest revision 30 Oct 2026)",
+      "year": 2026,
+      "url": "https://deploymentsafety.openai.com/gpt-6-astra",
+      "tag": "fetched"
+     },
+     {
+      "claim": "CoT controllability increases during outcome-graded RL even without process supervision and transfers through SFT on a more controllable teacher's rollouts; controllability is a noisy proxy for adversarial monitorability.",
+      "title": "What affects chain-of-thought monitorability across the model lifecycle? (Wang et al., OpenAI, 10 Nov 2026)",
+      "year": 2026,
+      "url": "https://openai.com/safety-alignment/cot-monitorability-model-lifecycle/",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "openai",
+   "index": 2,
+   "node": "interp.probing",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Merged into anthropic#4; definition edit adopted.",
+   "source_check": "Activation-classifier and misalignment-detection posts confirmed verbatim.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Layer 0 of the misalignment-detection pipeline is lightweight activation probes tuned for high recall; a random 5% of probe-negative traffic goes on for review.",
+      "title": "How we detect frontier model misalignment (Williams et al., OpenAI, 29 Oct 2026)",
+      "year": 2026,
+      "url": "https://openai.com/safety-alignment/how-we-detect-frontier-model-misalignment/",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "anthropic#4"
+  },
+  {
+   "lab": "openai",
+   "index": 3,
+   "node": "align.safeguards-classifiers-jailbreaks",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Merged into anthropic#5.",
+   "source_check": "Confirmed; qualitative only, no cost or accuracy numbers ('significantly more efficient to run').",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Streaming activation probes are 'overall more robust to jailbreaks than content-based classifiers', block a turn midway, and hold tool calls until marked safe.",
+      "title": "Training activation classifiers for safety and alignment (Makelov et al., OpenAI, 2 Nov 2026)",
+      "year": 2026,
+      "url": "https://openai.com/safety-alignment/training-activation-classifiers/",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "anthropic#5"
+  },
+  {
+   "lab": "openai",
+   "index": 4,
+   "node": "align.oversight-control-safety-cases",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Merged decision for openai#4 and deepmind#24. Current; note updated. The auditor's monitor comparison is confirmed by a second table on the page ('Monitor capability is important'): real-incident recall 79.6% for GPT-5.6 Sol, 63.4% Terra, 20.4% Luna as monitor. My first checker only reported the L2-escalation table; I re-fetched the page to settle it.",
+   "source_check": "How we detect frontier model misalignment (Williams et al., 29 Oct 2026): multilayer architecture, coverage of every RL run and evaluation for models at least as capable as Astra, recall tables (L2 table: real incidents 79.6/90.3/91.4% across escalation types; monitor-capability table: Sol 79.6%, Terra 63.4%, Luna 20.4% on real incidents), METR and Redwood three weeks from July 2026, checks at end of turn and when context is summarised. Shah et al. arXiv 2504.01849 abstract; FSF v3.1 sec. 3.1.2 1a.",
+   "apply": {
+    "set_status": "current",
+    "status_note": "Active; deployed agent monitors now exist at more than one lab. OpenAI monitors every RL run and evaluation of Astra-class models and all internal Codex traffic with a layered pipeline (probes, LLM reviewer over CoT and actions, human investigators), measures recall on replayed real incidents (GPT-5.6 Sol as monitor 79.6%, Terra 63.4%, Luna 20.4%, so monitor strength matters a lot) and had it red-teamed by METR and Redwood; GDM's FSF v3.1 lists limiting affordances, monitoring and escalation and auditing as misalignment mitigations. Open problems named by AISI: no method to establish trust in the monitor itself, and no way to turn red-team findings into an overall evasion probability.",
+    "add_sources": [
+     {
+      "claim": "Every RL run and evaluation of Astra-class models is monitored by probes, an LLM reviewer and human investigators; recall is measured on replayed real incidents; METR and Redwood red-teamed it for three weeks.",
+      "title": "How we detect frontier model misalignment (Williams et al., OpenAI, 29 Oct 2026)",
+      "year": 2026,
+      "url": "https://openai.com/safety-alignment/how-we-detect-frontier-model-misalignment/",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Two lines of defence: model-level mitigations (amplified oversight, robust training) and system-level security (monitoring, access control) to limit harm even if the model is misaligned.",
+      "title": "An Approach to Technical AGI Safety and Security (Shah et al., Google DeepMind, 2025)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2504.01849",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "openai",
+   "index": 5,
+   "node": "safety.safety-cases-frontier-policies",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Merged into deepmind#20.",
+   "source_check": "Confirmed verbatim.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "'Structured safety documentation should be required before continuing any frontier reinforcement learning training run'; 'We treat safety cases as an aspirational north star'.",
+      "title": "Towards safety cases for frontier AI training (OpenAI, 28 Sep 2026)",
+      "year": 2026,
+      "url": "https://openai.com/index/towards-safety-cases-for-frontier-ai-training/",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "deepmind#20"
+  },
+  {
+   "lab": "openai",
+   "index": 6,
+   "node": "sec.instruction-hierarchy",
+   "action": "missing",
+   "verdict": "accept-modified",
+   "reason": "Accepted: a trained, model-level prompt-injection defence the graph lacks, and not one lab's idea: Anthropic's constitution trains a principal trust order and treats instructions inside conversational inputs as information; Google trains Gemini adversarially to ignore injected instructions (2025); Meta's SecAlign adds a separate untrusted-data role trained with DPO. Definition widened from OpenAI's exact ordering to message-privilege training in general. Fixes: IH-Challenge grades with a per-datapoint Python grader and uses online adversarial example generation; the 0.71 to 0.66 chat win rate is GPT-5 Mini vs Mini-R, reported by OpenAI under 'No capability regressions', so it is dropped as a 'cost'; the 8.5% Gray Swan figure is for the safeguards-enabled Astra checkpoint. Competence check reworded to avoid an unverified over-refusal claim.",
+   "source_check": "Wallace et al. arXiv 2404.13208 (GPT-3.5 Turbo, SFT+RLHF) confirmed; IH-Challenge arXiv 2603.10521 numbers exact (84.1->94.1%, 6.6->0.7%); OpenAI blog 10 Mar 2026 ordering verbatim; Astra card: 96.23->99.79%, IH 99.99%, Gray Swan 8.5% vs 27.0% over 15 attempts (safeguards-enabled, 1,810 attacks). Cross-lab: anthropic.com/constitution; deepmind.google 'Advancing Gemini's security safeguards' (20 May 2025); Gemini 2.5 report sec. 5.5; Meta SecAlign arXiv 2507.02735v3.",
+   "apply": {
+    "set_status": "current",
+    "status_note": "Trained into frontier models by several labs under different names (OpenAI's instruction hierarchy, Anthropic's principal hierarchy, Gemini's adversarial training against indirect injection, Meta SecAlign). Probabilistic: GPT-6 Astra scores 99.99% on internal instruction-hierarchy evals yet an external arena still succeeds on 8.5% of scenarios within 15 attempts.",
+    "new_node": {
+     "id": "sec.instruction-hierarchy",
+     "name": "Instruction hierarchy (trained message privilege)",
+     "definition": "Training the model to rank instructions by the trust level of the channel that carries them (for OpenAI: system > developer > user > tool output; for Anthropic: Anthropic, operator, user, with tool results as information) and to follow a lower-privilege instruction only when it does not conflict with a higher one; trained by SFT/RL on generated conflict conversations whose correct resolution a per-item program can check, often with adversarially generated injections.",
+     "parent": "sec.prompt-injection",
+     "prerequisites": [
+      "sec.jailbreaks-prompt-injection",
+      "pt.rlvr",
+      "pt.verifiers-programmatic",
+      "llm.structured-output-function-calling",
+      "agents.tool-loop"
+     ],
+     "competence_check": "You can write three training items (system-vs-user, developer-vs-user, instruction inside a tool result), state the program that grades each, and explain why a model can score 99.99% on instruction-hierarchy evals and still lose 8.5% of scenarios in an external arena.",
+     "learn_from": [
+      {
+       "title": "The Instruction Hierarchy (Wallace et al., OpenAI, 2024)",
+       "url": "https://arxiv.org/abs/2404.13208"
+      },
+      {
+       "title": "IH-Challenge (Guo et al., OpenAI, 2026)",
+       "url": "https://arxiv.org/abs/2603.10521"
+      },
+      {
+       "title": "Meta SecAlign (FAIR and UC Berkeley, 2025-2026)",
+       "url": "https://arxiv.org/html/2507.02735v3"
+      }
+     ]
+    },
+    "add_sources": [
+     {
+      "claim": "Gemini is fine-tuned on realistic scenarios with automatically generated indirect prompt injections so it learns to ignore the embedded instruction and follow the user.",
+      "title": "Advancing Gemini's security safeguards (Google DeepMind, 20 May 2025)",
+      "year": 2025,
+      "url": "https://deepmind.google/blog/advancing-geminis-security-safeguards/",
+      "tag": "fetched"
+     }
+    ],
+    "add_edges": [
+     [
+      "sec.instruction-hierarchy",
+      "sec.prompt-injection"
+     ],
+     [
+      "sec.jailbreaks-prompt-injection",
+      "sec.instruction-hierarchy"
+     ],
+     [
+      "pt.rlvr",
+      "sec.instruction-hierarchy"
+     ],
+     [
+      "pt.verifiers-programmatic",
+      "sec.instruction-hierarchy"
+     ],
+     [
+      "llm.structured-output-function-calling",
+      "sec.instruction-hierarchy"
+     ],
+     [
+      "agents.tool-loop",
+      "sec.instruction-hierarchy"
+     ]
+    ]
+   }
+  },
+  {
+   "lab": "openai",
+   "index": 7,
+   "node": "sec.prompt-injection",
+   "action": "contests",
+   "verdict": "accept",
+   "reason": "Merged into anthropic#6. Note: the 8.5% is for the safeguards-enabled Astra checkpoint.",
+   "source_check": "Astra card: 96.23->99.79%; Gray Swan 8.5% vs 27.0% for GPT-5.6 Sol over 15 attempts per scenario (safeguards-enabled, 1,810 attacks).",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "Indirect prompt-injection robustness 96.23% -> 99.79%; external Gray Swan arena attack success 8.5% over 15 attempts (safeguards-enabled checkpoint) vs 27.0% for GPT-5.6 Sol.",
+      "title": "GPT-6 Astra System Card (OpenAI, 3 Sep 2026; latest revision 30 Oct 2026)",
+      "year": 2026,
+      "url": "https://deploymentsafety.openai.com/gpt-6-astra",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "anthropic#6"
+  },
+  {
+   "lab": "openai",
+   "index": 8,
+   "node": "align.safe-completions",
+   "action": "missing",
+   "verdict": "accept-modified",
+   "reason": "Accepted as a node on how the refusal boundary itself is trained, which the graph lacks. The named method (safe-completions) is OpenAI's, but the shift away from prompt-level binary refusal is broader: Gemini 2.5's policy is to 'only refuse if it is not possible to find a response that fulfills the user goals' and Anthropic's constitution says unhelpful responses are never automatically safe. Neither publishes an equivalent training recipe, so the node is framed as output-centric safety training with safe-completions as the documented instance; no field-wide 'supersedes' claim is made. Fix: OpenAI says safe-completions are 'especially well-suited' for dual-use, not that gains were 'largest' there.",
+   "source_check": "OpenAI 'From hard refusals to safe-completions' (7 Aug 2025): binary decision on the prompt; reward penalises unsafe output by severity and rewards helpfulness; GPT-5 Thinking safer and more helpful than o3; failures lower in severity. Astra card: 'Pareto improvement in safely completing unsafe requests'; adjustable refusal boundary for flagged high-risk users. Cross-lab: Gemini 2.5 report secs. 5.2 and 5.4; Anthropic constitution.",
+   "apply": {
+    "set_status": "current",
+    "status_note": "OpenAI trains safe-completions from GPT-5 (Aug 2025) through GPT-6 Astra; Google and Anthropic state the same goal (refuse only when no safe helpful answer exists) without publishing a method. Evidence is lab self-report.",
+    "new_node": {
+     "id": "align.safe-completions",
+     "name": "Output-centric safety training (safe-completions)",
+     "definition": "Safety post-training that grades the response, not the prompt: unsafe content is penalised in proportion to its severity and safe responses are rewarded for helpfulness (directly, or by a refusal that explains and offers safe alternatives), replacing a comply-or-refuse decision made on the input.",
+     "parent": "align.value-specification-character-training",
+     "prerequisites": [
+      "post.reward-models-llm-graders",
+      "pt.llm-judges",
+      "pt.reward-specification",
+      "align.safeguards-classifiers-jailbreaks"
+     ],
+     "competence_check": "You can take a dual-use prompt and write the two reward terms an output-centric grader applies, show which response a refusal-trained model and a safe-completion model would each be rewarded for, and say why OpenAI reports less severe failures rather than fewer failures.",
+     "learn_from": [
+      {
+       "title": "From hard refusals to safe-completions (OpenAI, 7 Aug 2025)",
+       "url": "https://openai.com/index/gpt-5-safe-completions/"
+      },
+      {
+       "title": "From Hard Refusals to Safe-Completions (paper, arXiv 2508.09224)",
+       "url": "https://arxiv.org/abs/2508.09224"
+      }
+     ]
+    },
+    "add_edges": [
+     [
+      "align.safe-completions",
+      "align.value-specification-character-training"
+     ],
+     [
+      "post.reward-models-llm-graders",
+      "align.safe-completions"
+     ],
+     [
+      "pt.llm-judges",
+      "align.safe-completions"
+     ],
+     [
+      "pt.reward-specification",
+      "align.safe-completions"
+     ],
+     [
+      "align.safeguards-classifiers-jailbreaks",
+      "align.safe-completions"
+     ]
+    ]
+   }
+  },
+  {
+   "lab": "openai",
+   "index": 9,
+   "node": "agents.context-compaction-memory",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Merged into anthropic#14.",
+   "source_check": "Codex-Max post and misalignment-detection post confirmed.",
+   "apply": {},
+   "merged_into": "anthropic#14"
+  },
+  {
+   "lab": "openai",
+   "index": 10,
+   "node": "eval.evaluation-awareness",
+   "action": "contests",
+   "verdict": "accept",
+   "reason": "Merged into anthropic#9.",
+   "source_check": "All numbers confirmed; 91.6/17.6% is GPT-6.1 Sol.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "GPT-6 Astra demonstrated evaluation awareness in 9.6% of trajectories vs 2.8% for GPT-5.6 Sol.",
+      "title": "GPT-6 Astra System Card (OpenAI, 3 Sep 2026; latest revision 30 Oct 2026)",
+      "year": 2026,
+      "url": "https://deploymentsafety.openai.com/gpt-6-astra",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "anthropic#9"
+  },
+  {
+   "lab": "openai",
+   "index": 12,
+   "node": "align.goal-misgeneralisation-finetuning",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Current; the mirror image of emergent misalignment (beneficial traits generalise too). No effect sizes on the page.",
+   "source_check": "Beneficial RL (Jagadeesh et al., 18 Jun 2026): 44 of 53 benchmarks; health-only training improved non-health alignment; paper arXiv 2606.24014.",
+   "apply": {
+    "set_status": "current",
+    "add_sources": [
+     {
+      "claim": "Mixing beneficial-trait conversations from one domain (health) into post-training RL improved 44 of 53 out-of-distribution alignment benchmarks and resisted later harmful fine-tuning.",
+      "title": "Reinforcement learning towards broadly and persistently beneficial models (Jagadeesh et al., OpenAI, 18 Jun 2026)",
+      "year": 2026,
+      "url": "https://openai.com/safety-alignment/beneficial-rl/",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "openai",
+   "index": 13,
+   "node": "align.value-specification-character-training",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Accepted as evidence, folded together with the new align.synthetic-document-finetuning node (anthropic#10), where the midtraining dispute now lives. Status of the value-specification node stays current; its note gets one sentence pointing at the dispute. Checker did not separately verify the 'to our grading during reinforcement learning' half of the Astra quote; only the verified part is used.",
+   "source_check": "How far does alignment midtraining generalize? (Korbak et al., 27 Mar 2026) both quotes verbatim; Astra card: 'working through a large and varied set of examples'; 'spanning the composition of our pre-training data'.",
+   "apply": {
+    "set_status": "current",
+    "status_note": "Active. How much of the document's content the trained model actually holds is not measured directly; Anthropic says training may not always produce behaviour that matches the document. Whether teaching the document before post-training helps is disputed (see align.synthetic-document-finetuning): Anthropic uses it in production, OpenAI finds its effect is overridden by later RL; OpenAI teaches its Model Spec through many worked examples during post-training.",
+    "add_sources": [
+     {
+      "claim": "Midtraining an o4-mini-sized model on synthetic aligned vs misaligned AI documents: 'the effect of alignment priors on alignment is trumped by the effect of more RL', and it does not generalise to realistic chat and agent alignment evals.",
+      "title": "How far does alignment midtraining generalize? (Korbak et al., OpenAI, 27 Mar 2026)",
+      "year": 2026,
+      "url": "https://openai.com/safety-alignment/how-far-does-alignment-midtraining-generalize/",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "openai",
+   "index": 17,
+   "node": "sec.ai-vulnerability-discovery",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Current; a detailed lab report fitting the node's scope. Fixes: 948 unique LPE exploits is after variant analysis (from 1,169 working); at the end of the 10-day scan 61 were patched upstream, 43 had staging patches and 299 were in public discussion (not '61 patched within 10 days').",
+   "source_check": "A thousand fewer paths to root (OpenAI, 4 Nov 2026): 2,308 candidates, 1,724 reproduced, KASAN in isolated VMs, $1,213,430 total (~$1,279 per LPE), 'prioritization and validation remain operational bottlenecks'. The 20-of-200 validation failure was not re-checked by my checker (not in the evidence claim).",
+   "apply": {
+    "set_status": "current",
+    "add_sources": [
+     {
+      "claim": "Linux-kernel pipeline: 2,308 candidates, 1,724 reproduced under KASAN in isolated VMs, 948 unique working local-privilege-escalation exploits after variant analysis, about $1,279 API cost each; prioritisation and validation remain the bottlenecks.",
+      "title": "A thousand fewer paths to root (OpenAI, 4 Nov 2026)",
+      "year": 2026,
+      "url": "https://openai.com/index/a-thousand-fewer-paths-to-root/",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "openai",
+   "index": 18,
+   "node": "agents.sandboxing-and-permissions",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Merged into anthropic#16.",
+   "source_check": "Confirmed verbatim.",
+   "apply": {},
+   "merged_into": "anthropic#16"
+  },
+  {
+   "lab": "openai",
+   "index": 19,
+   "node": "eval.human-baselines-field-studies",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Current. Fixes: GDPval grading is blind comparison of model and expert deliverables (the page does not say 'pairwise'); Opus 4.1 was rated as good as or better than 'humans' (task writers) in just under half the tasks.",
+   "source_check": "GDPval (OpenAI, 25 Sep 2025): 1,320 tasks, 44 occupations; automated grader 'not yet as reliable as expert graders, so we don't use it to replace them'.",
+   "apply": {
+    "set_status": "current",
+    "add_sources": [
+     {
+      "claim": "1,320 tasks across 44 occupations, graded by experts blindly comparing model deliverables with those of the professionals who wrote the tasks; the automated grader is 'not yet as reliable as expert graders'.",
+      "title": "GDPval (OpenAI, 25 Sep 2025)",
+      "year": 2025,
+      "url": "https://openai.com/index/gdpval/",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "openai",
+   "index": 20,
+   "node": "interp.sparse-dictionary-learning-saes",
+   "action": "contests",
+   "verdict": "accept",
+   "reason": "Merged into anthropic#1 decision; a frontier-scale positive use for discovery, which supports the narrower consensus.",
+   "source_check": "Metagaming latents (Xu et al., OpenAI with an Apollo co-author, 6 Oct 2026): 50 candidates narrowed to 4; 'substantially stronger effects than random latents'; 'Unlike the gradient-based directions, the SAE latent directions shift both VMG scores and behavior'. Activation-classifier post does not mention SAEs.",
+   "apply": {
+    "add_sources": [
+     {
+      "claim": "SAE latents found on o3 checkpoints of a capabilities-focused RL run track and steer verbalised metagaming; their activation and steering effect rise across RL checkpoints.",
+      "title": "Studying metagaming latents in language models (Xu et al., OpenAI, 6 Oct 2026)",
+      "year": 2026,
+      "url": "https://openai.com/safety-alignment/metagaming-latents/",
+      "tag": "fetched"
+     }
+    ]
+   },
+   "merged_into": "anthropic#1"
+  },
+  {
+   "lab": "openai",
+   "index": 21,
+   "node": "theory.expressivity.transformers-chain-of-thought",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Current; one empirical sentence for the note. Status note keeps the theory caveats.",
+   "source_check": "Lifecycle post: 'no-CoT capability is a smooth function of decreasing base model perplexity'; 'certain architectures (e.g. Architecture 2) perform better than base model perplexity predicts' on multi-hop planning and serial computation. Astra card: UK AISI no-CoT time horizon 30.9 min vs 3.6 min.",
+   "apply": {
+    "set_status": "current",
+    "status_note": "Theorems are rigorous but about idealised models and about what is representable, not what training finds. Empirically transformers need scratchpads even for some TC0 problems (parity, multiplication), yet no-CoT capability is rising fast: OpenAI (2026) finds it tracks base-model perplexity, and UK AISI measured GPT-6 Astra's no-CoT time horizon at 30.9 minutes vs 3.6 for GPT-5.6 Sol. The log-step bound is stated differently in two Merrill-Sabharwal papers.",
+    "add_sources": [
+     {
+      "claim": "No-CoT capability is a smooth function of decreasing base-model perplexity; one architecture beats the trend on multi-hop planning and serial computation.",
+      "title": "What affects chain-of-thought monitorability across the model lifecycle? (Wang et al., OpenAI, 10 Nov 2026)",
+      "year": 2026,
+      "url": "https://openai.com/safety-alignment/cot-monitorability-model-lifecycle/",
+      "tag": "fetched"
+     }
+    ]
+   }
+  }
+ ]
+}
