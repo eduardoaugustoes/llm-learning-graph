@@ -1,5 +1,5 @@
 {
- "B9": "done",
+ "B9": "verified",
  "B5": "verified",
  "B10": "verified",
  "B1": "verified",
@@ -7,8 +7,8 @@
  "B3": "verified",
  "B6": "verified",
  "B2": "verified",
- "B11": "done",
- "B8": "done",
+ "B11": "verified",
+ "B8": "verified",
  "B4": "verified",
  "linalg": "running",
  "calculus": "done"

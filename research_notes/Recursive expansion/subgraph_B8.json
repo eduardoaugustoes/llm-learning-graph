@@ -664,7 +664,7 @@
      "tag": "fetched"
     },
     {
-     "claim": "2026 follow-up with 57 developers, 143 repositories and 800+ tasks: task time changed by -18% (CI -38% to +9%) for returning developers and -4% (CI -15% to +9%) for new ones, i.e. weak evidence of a speed-up, reversing the 2025 slowdown; 30-50% of developers said they withheld tasks they did not want to do without AI, so METR calls the estimate a likely lower bound.",
+     "claim": "2026 follow-up with 57 developers, 143 repositories and 800+ tasks: task time changed by -18% (CI -38% to +9%) for returning developers and -4% (CI -15% to +9%) for new ones, i.e. point estimates now favour a speed-up but both intervals include zero; 30-50% of developers said they withheld tasks they did not want to do without AI, so METR calls the estimate a likely lower bound.",
      "title": "Developer productivity uplift update (METR)",
      "year": 2026,
      "url": "https://metr.org/blog/2026-02-24-uplift-update/",

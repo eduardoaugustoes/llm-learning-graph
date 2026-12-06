@@ -1,0 +1,2845 @@
+{
+ "area": "probability",
+ "expands": [
+  "math.prob.conditional-bayes",
+  "math.prob.distributions",
+  "math.prob.random-variables-expectation",
+  "math.game-theory.zero-sum-minimax"
+ ],
+ "nodes": [
+  {
+   "id": "elem.counting-and-place-value",
+   "name": "Counting and place value",
+   "kind": "elementary",
+   "definition": "Counting objects one by one and reading/comparing whole numbers by their digits.",
+   "necessity": "Bottom layer: needed by the probability atoms that list it as a prerequisite.",
+   "used_in": [],
+   "competence_check": "You can count a collection of 37 objects and say which of two numbers is larger.",
+   "learn_from": [
+    {
+     "title": "Math is Fun, Place Value",
+     "url": "https://www.mathsisfun.com/place-value.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Primary-school mathematics."
+  },
+  {
+   "id": "elem.addition-subtraction",
+   "name": "Addition and subtraction",
+   "kind": "elementary",
+   "definition": "Putting together and taking apart quantities.",
+   "necessity": "Bottom layer: needed by the probability atoms that list it as a prerequisite.",
+   "used_in": [],
+   "competence_check": "You can add a column of five numbers and subtract to find a difference.",
+   "learn_from": [
+    {
+     "title": "Math is Fun, Addition",
+     "url": "https://www.mathsisfun.com/numbers/addition.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Primary-school mathematics."
+  },
+  {
+   "id": "elem.multiplication-division",
+   "name": "Multiplication and division",
+   "kind": "elementary",
+   "definition": "Repeated addition and fair sharing.",
+   "necessity": "Bottom layer: needed by the probability atoms that list it as a prerequisite.",
+   "used_in": [],
+   "competence_check": "You can compute 12 x 7 and share 84 sweets among 7 children.",
+   "learn_from": [
+    {
+     "title": "Math is Fun, Multiplication",
+     "url": "https://www.mathsisfun.com/numbers/multiplication.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Primary-school mathematics."
+  },
+  {
+   "id": "elem.negative-numbers",
+   "name": "Negative numbers",
+   "kind": "elementary",
+   "definition": "Numbers below zero; gains and losses; distance from zero.",
+   "necessity": "Bottom layer: needed by the probability atoms that list it as a prerequisite.",
+   "used_in": [],
+   "competence_check": "You can compute 3 - 8 and say that a loss of 5 is the same as a gain of -5.",
+   "learn_from": [
+    {
+     "title": "Math is Fun, Adding and Subtracting Positive and Negative Numbers",
+     "url": "https://www.mathsisfun.com/positive-negative-integers.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Primary-school mathematics."
+  },
+  {
+   "id": "elem.fractions-ratios-percentages",
+   "name": "Fractions, ratios and percentages",
+   "kind": "elementary",
+   "definition": "Parts of a whole written as a fraction, a ratio or a percentage.",
+   "necessity": "Bottom layer: needed by the probability atoms that list it as a prerequisite.",
+   "used_in": [],
+   "competence_check": "You can say that 3 out of 12 is 1/4, 25% and a ratio of 1:3.",
+   "learn_from": [
+    {
+     "title": "Math is Fun, Fractions",
+     "url": "https://www.mathsisfun.com/fractions.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Primary-school mathematics."
+  },
+  {
+   "id": "elem.decimals-and-rounding",
+   "name": "Decimals and rounding",
+   "kind": "elementary",
+   "definition": "Numbers between whole numbers written with a decimal point; rounding to a given place.",
+   "necessity": "Bottom layer: needed by the probability atoms that list it as a prerequisite.",
+   "used_in": [],
+   "competence_check": "You can write 3/8 as 0.375 and round it to 0.38.",
+   "learn_from": [
+    {
+     "title": "Math is Fun, Decimals",
+     "url": "https://www.mathsisfun.com/decimals.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Primary-school mathematics."
+  },
+  {
+   "id": "elem.powers-and-roots",
+   "name": "Powers and roots",
+   "kind": "elementary",
+   "definition": "Repeated multiplication (squares, cubes, x^n) and undoing it with roots.",
+   "necessity": "Bottom layer: needed by the probability atoms that list it as a prerequisite.",
+   "used_in": [],
+   "competence_check": "You can compute 0.9^3 and the square root of 49.",
+   "learn_from": [
+    {
+     "title": "Math is Fun, Exponents",
+     "url": "https://www.mathsisfun.com/exponent.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Primary-school mathematics."
+  },
+  {
+   "id": "elem.variables-and-expressions",
+   "name": "Variables and expressions",
+   "kind": "elementary",
+   "definition": "Letters standing for numbers in a recipe-like formula.",
+   "necessity": "Bottom layer: needed by the probability atoms that list it as a prerequisite.",
+   "used_in": [],
+   "competence_check": "You can evaluate 3a + 2b when a = 4 and b = 5.",
+   "learn_from": [
+    {
+     "title": "Math is Fun, Introduction to Algebra",
+     "url": "https://www.mathsisfun.com/algebra/introduction.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Primary-school mathematics."
+  },
+  {
+   "id": "elem.solving-simple-equations",
+   "name": "Solving simple equations",
+   "kind": "elementary",
+   "definition": "Finding the unknown that makes both sides equal.",
+   "necessity": "Bottom layer: needed by the probability atoms that list it as a prerequisite.",
+   "used_in": [],
+   "competence_check": "You can solve 3p + 1 = 2 - p for p.",
+   "learn_from": [
+    {
+     "title": "Math is Fun, Solving Equations",
+     "url": "https://www.mathsisfun.com/algebra/equations-solving.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Primary-school mathematics."
+  },
+  {
+   "id": "elem.coordinate-plane",
+   "name": "The coordinate plane",
+   "kind": "elementary",
+   "definition": "Points located by an (x, y) pair on two perpendicular number lines.",
+   "necessity": "Bottom layer: needed by the probability atoms that list it as a prerequisite.",
+   "used_in": [],
+   "competence_check": "You can plot (2, 3) and read the coordinates of a marked point.",
+   "learn_from": [
+    {
+     "title": "Math is Fun, Cartesian Coordinates",
+     "url": "https://www.mathsisfun.com/data/cartesian-coordinates.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Primary-school mathematics."
+  },
+  {
+   "id": "elem.functions-as-rules",
+   "name": "Functions as rules",
+   "kind": "elementary",
+   "definition": "A rule that turns each input into exactly one output.",
+   "necessity": "Bottom layer: needed by the probability atoms that list it as a prerequisite.",
+   "used_in": [],
+   "competence_check": "You can fill in a table for the rule 'double it and add one'.",
+   "learn_from": [
+    {
+     "title": "Math is Fun, What is a Function?",
+     "url": "https://www.mathsisfun.com/sets/function.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Primary-school mathematics."
+  },
+  {
+   "id": "elem.reading-graphs-and-tables",
+   "name": "Reading graphs and tables",
+   "kind": "elementary",
+   "definition": "Reading values off rows, columns, bar charts and line graphs.",
+   "necessity": "Bottom layer: needed by the probability atoms that list it as a prerequisite.",
+   "used_in": [],
+   "competence_check": "You can read a two-way table and add up one of its rows.",
+   "learn_from": [
+    {
+     "title": "Math is Fun, Data Graphs (Bar, Line and Pie)",
+     "url": "https://www.mathsisfun.com/data/data-graph.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Primary-school mathematics."
+  },
+  {
+   "id": "elem.patterns-and-sequences",
+   "name": "Patterns and sequences",
+   "kind": "elementary",
+   "definition": "Ordered lists that follow a rule.",
+   "necessity": "Bottom layer: needed by the probability atoms that list it as a prerequisite.",
+   "used_in": [],
+   "competence_check": "You can continue 1, 2, 4, 8, ... and state its rule.",
+   "learn_from": [
+    {
+     "title": "Math is Fun, Sequences",
+     "url": "https://www.mathsisfun.com/algebra/sequences-series.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Primary-school mathematics."
+  },
+  {
+   "id": "elem.sorting-and-grouping",
+   "name": "Sorting and grouping",
+   "kind": "elementary",
+   "definition": "Putting things into groups by a property, and ordering them.",
+   "necessity": "Bottom layer: needed by the probability atoms that list it as a prerequisite.",
+   "used_in": [],
+   "competence_check": "You can sort 10 cards into groups and order each group from largest to smallest.",
+   "learn_from": [
+    {
+     "title": "Math is Fun, Sets (introduction)",
+     "url": "https://www.mathsisfun.com/sets/sets-introduction.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Primary-school mathematics."
+  },
+  {
+   "id": "elem.chance-and-likelihood",
+   "name": "Chance and likelihood",
+   "kind": "elementary",
+   "definition": "Describing how likely something is, from impossible to certain, and comparing chances.",
+   "necessity": "Bottom layer: needed by the probability atoms that list it as a prerequisite.",
+   "used_in": [],
+   "competence_check": "You can say whether rolling a 6 or rolling an even number is more likely, and why.",
+   "learn_from": [
+    {
+     "title": "Math is Fun, Probability",
+     "url": "https://www.mathsisfun.com/data/probability.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Primary-school mathematics."
+  },
+  {
+   "id": "elem.averages",
+   "name": "Averages",
+   "kind": "elementary",
+   "definition": "The mean as 'add them up and divide by how many'.",
+   "necessity": "Bottom layer: needed by the probability atoms that list it as a prerequisite.",
+   "used_in": [],
+   "competence_check": "You can find the mean of 4, 7 and 10.",
+   "learn_from": [
+    {
+     "title": "Math is Fun, How to Calculate the Mean",
+     "url": "https://www.mathsisfun.com/mean.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Primary-school mathematics."
+  },
+  {
+   "id": "elem.shapes-angles-area",
+   "name": "Shapes, angles and area",
+   "kind": "elementary",
+   "definition": "Area of rectangles and triangles as counted unit squares.",
+   "necessity": "Bottom layer: needed by the probability atoms that list it as a prerequisite.",
+   "used_in": [],
+   "competence_check": "You can find the area of a 3 x 0.5 rectangle and of a triangle.",
+   "learn_from": [
+    {
+     "title": "Math is Fun, Area",
+     "url": "https://www.mathsisfun.com/area.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Primary-school mathematics."
+  },
+  {
+   "id": "elem.if-then-logic",
+   "name": "If-then logic",
+   "kind": "elementary",
+   "definition": "Rules of the form 'if this, then that'; and, or, not.",
+   "necessity": "Bottom layer: needed by the probability atoms that list it as a prerequisite.",
+   "used_in": [],
+   "competence_check": "You can follow 'if the number is below 0.3, say yes, otherwise say no' for five numbers.",
+   "learn_from": [
+    {
+     "title": "Math is Fun, Introduction to Logic (and, or, not)",
+     "url": "https://www.mathsisfun.com/sets/logic.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Primary-school mathematics."
+  },
+  {
+   "id": "elem.step-by-step-instructions",
+   "name": "Following step-by-step instructions",
+   "kind": "elementary",
+   "definition": "Carrying out a recipe of steps in order.",
+   "necessity": "Bottom layer: needed by the probability atoms that list it as a prerequisite.",
+   "used_in": [],
+   "competence_check": "You can follow a 6-step recipe exactly and repeat it.",
+   "learn_from": [
+    {
+     "title": "Code.org, CS Fundamentals: algorithms unplugged",
+     "url": "https://code.org/curriculum/unplugged"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Primary-school mathematics."
+  },
+  {
+   "id": "math.prob.outcomes-events",
+   "name": "Outcomes, sample space and events",
+   "kind": "atom",
+   "definition": "A random experiment has a set of possible outcomes (the sample space); an event is a group of outcomes; 'and', 'or', 'not' combine events (Venn diagrams).",
+   "necessity": "Every probability statement in the three probability leaves is about events; without naming outcomes and events you cannot write P(A | B) or a pmf.",
+   "used_in": [
+    {
+     "claim": "Chain to parent: a next-token prediction is a random experiment whose sample space is the ~100K-200K-token vocabulary -> math.prob.distributions.",
+     "title": "DeepSeek-V3 Technical Report",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched",
+     "via": "graph evidence (branch B1, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can list the sample space of two coin flips, write the event 'at least one head' as a set, and draw A and B, A or B, not A on a Venn diagram.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Definition of Probability'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part1/probability/"
+    },
+    {
+     "title": "Math is Fun, Sets and Venn Diagrams",
+     "url": "https://www.mathsisfun.com/sets/venn-diagrams.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.probability-axioms-complement",
+   "name": "Probability rules: 0 to 1, total 1, complement and 'or'",
+   "kind": "atom",
+   "definition": "Probabilities lie in [0,1], the whole sample space has probability 1, P(not A) = 1 - P(A), P(A or B) = P(A) + P(B) - P(A and B) (just the sum when disjoint).",
+   "necessity": "Needed by conditional-bayes (normalising, total probability) and distributions ('at least one of k succeeds' and 'zero hacks in 100 runs' are complements).",
+   "used_in": [
+    {
+     "claim": "Chain to parent: pass@k = 1 - P(all k samples fail), a complement -> eval.pass-at-k-statistics via math.prob.distributions.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched",
+     "via": "graph evidence (branch B11, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can compute P(not A) and P(A or B) for two overlapping events from a Venn diagram with probabilities.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Probability of or'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part1/prob_or/"
+    },
+    {
+     "title": "Math is Fun, Mutually Exclusive Events",
+     "url": "https://www.mathsisfun.com/data/probability-events-mutually-exclusive.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.equally-likely-outcomes",
+   "name": "Equally likely outcomes and relative frequency",
+   "kind": "atom",
+   "definition": "When outcomes are equally likely, P(A) = (outcomes in A)/(all outcomes); a probability can also be read as the long-run fraction of times an event happens.",
+   "necessity": "The combinations atom's check (chance that k random picks avoid the solved items, i.e. pass@k) is a ratio of equally likely counts.",
+   "used_in": [
+    {
+     "claim": "Chain to parent: a hack rate such as 8 of 1,087 runs is a relative frequency estimating a probability -> math.prob.distributions.",
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking",
+     "tag": "fetched",
+     "via": "graph evidence (branch B11, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can compute the probability of a sum of 7 with two dice by counting, and estimate it from 100 simulated rolls.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Equally Likely Outcomes'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part1/equally_likely/"
+    },
+    {
+     "title": "Math is Fun, Relative Frequency",
+     "url": "https://www.mathsisfun.com/data/relative-frequency.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.counting-product-rule-factorial",
+   "name": "Counting: the product rule and factorials",
+   "kind": "atom",
+   "definition": "If a task is a sequence of choices with m and n options, there are m x n ways; arranging n distinct items gives n! orders.",
+   "necessity": "The binomial coefficient (and so the binomial distribution and pass@k) is built from this counting.",
+   "used_in": [
+    {
+     "claim": "Chain to parent: the unbiased pass@k estimator 1 - C(n-c,k)/C(n,k) is a ratio of counts -> eval.pass-at-k-statistics via the binomial.",
+     "title": "Evaluating Large Language Models Trained on Code (Chen et al.), unbiased pass@k estimator",
+     "year": 2021,
+     "url": "https://arxiv.org/abs/2107.03374",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can count the 4-character strings over a 26-letter alphabet and the orderings of 5 books.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Counting'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part1/counting/"
+    },
+    {
+     "title": "Math is Fun, Factorial Function",
+     "url": "https://www.mathsisfun.com/numbers/factorial.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.combinations-binomial-coefficient",
+   "name": "Combinations: n choose k",
+   "kind": "atom",
+   "definition": "The number of ways to choose k items from n when order does not matter: C(n,k) = n!/(k!(n-k)!).",
+   "necessity": "The binomial pmf has C(n,k) in front of p^k(1-p)^(n-k); pass@k is a ratio of binomial coefficients.",
+   "used_in": [
+    {
+     "claim": "The unbiased pass@k estimator is 1 - C(n-c,k)/C(n,k) over n samples with c correct -> eval.pass-at-k-statistics.",
+     "title": "Evaluating Large Language Models Trained on Code (Chen et al.), unbiased pass@k estimator",
+     "year": 2021,
+     "url": "https://arxiv.org/abs/2107.03374",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can compute C(10,3), explain why it divides by 3!, and compute the chance that 3 random picks from 10 problems avoid the 4 solved ones.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Combinatorics'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part1/combinatorics/"
+    },
+    {
+     "title": "Math is Fun, Combinations and Permutations",
+     "url": "https://www.mathsisfun.com/combinatorics/combinations-permutations.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.joint-marginal-tables",
+   "name": "Joint and marginal probabilities in a two-way table",
+   "kind": "atom",
+   "definition": "The joint probability P(A and B) for every pair of values arranged in a table; a marginal P(A) is a row (or column) sum.",
+   "necessity": "Conditional probability is defined from the joint and a marginal; Bayes problems are easiest as a 2x2 table.",
+   "used_in": [
+    {
+     "claim": "A probe's '95-99% caught at 1% false-positive rate' fills two cells per row of a joint table of (deceptive?, flagged?) -> ml.classifier-metrics-roc.",
+     "title": "Detecting Strategic Deception Using Linear Probes (Goldowsky-Dill et al., Apollo)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.03407",
+     "tag": "fetched",
+     "via": "graph evidence (branch B11, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can fill a 2x2 table of P(attack, flagged) and read off P(flagged) as a column sum.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Joint Probability'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part3/joint/"
+    },
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Marginalization'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part3/marginalization/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.renormalisation",
+   "name": "Renormalising weights into probabilities",
+   "kind": "atom",
+   "definition": "Turning non-negative weights into probabilities by dividing each by their total; after removing options, re-dividing by the new total.",
+   "necessity": "Needed by conditional probability (restrict then renormalise), by categorical distributions built from scores, and by top-k/top-p and constrained decoding (B8 check: 'remove one option and renormalise').",
+   "used_in": [
+    {
+     "claim": "Constrained decoding renormalises the next-token distribution over the tokens the grammar allows -> lm.sampling-decoding.",
+     "title": "Introducing Structured Outputs in the API (OpenAI)",
+     "year": 2024,
+     "url": "https://openai.com/index/introducing-structured-outputs-in-the-api/",
+     "tag": "fetched",
+     "via": "graph evidence (branch B8, fetched there; not re-fetched in this pass)"
+    },
+    {
+     "claim": "Top-k and top-p 'redistribute' the probability mass among the kept tokens, i.e. renormalise -> lm.sampling-decoding.",
+     "title": "How to generate text: using different decoding methods (Hugging Face blog)",
+     "year": 2020,
+     "url": "https://huggingface.co/blog/how-to-generate",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can turn the scores (2, 5, 3) into probabilities, then drop the second option and renormalise the rest.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Categorical Distributions'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/categorical/"
+    },
+    {
+     "title": "Math is Fun, Fractions",
+     "url": "https://www.mathsisfun.com/fractions.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.conditional-probability",
+   "name": "Conditional probability P(A | B)",
+   "kind": "atom",
+   "definition": "The probability of A once B is known to have happened: P(A | B) = P(A and B)/P(B), i.e. keep only the B part of the world and renormalise.",
+   "necessity": "The core of math.prob.conditional-bayes; each next-token probability is a conditional.",
+   "used_in": [
+    {
+     "claim": "LLM compression codes each symbol with its conditional probability given the preceding context -> theory.info.source-coding-arithmetic-coding.",
+     "title": "Language Modeling Is Compression (Deletang et al., ICLR 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2309.10668",
+     "tag": "fetched",
+     "via": "graph evidence (branch B1, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can compute P(attack | flagged) and P(flagged | attack) from a joint table and explain why they differ.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Conditional Probability'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part1/cond_prob/"
+    },
+    {
+     "title": "Math is Fun, Conditional Probability",
+     "url": "https://www.mathsisfun.com/data/probability-events-conditional.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.product-rule-chain-rule",
+   "name": "Product rule and the chain rule of probability",
+   "kind": "atom",
+   "definition": "P(A and B) = P(A) P(B | A); repeated, P(x1,...,xn) = P(x1) P(x2 | x1) ... P(xn | x1..xn-1); drawn as a probability tree.",
+   "necessity": "The B1/B2/B4 checks ('factor a joint over four variables', 'compute a sequence probability from a table of next-token probabilities') are exactly this.",
+   "used_in": [
+    {
+     "claim": "Sequence probability under an LLM is the product of next-token conditionals; arithmetic coding narrows its interval by each factor -> arch.objective.autoregressive-next-token.",
+     "title": "Language Modeling Is Compression (Deletang et al., ICLR 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2309.10668",
+     "tag": "fetched",
+     "via": "graph evidence (branch B1, fetched there; not re-fetched in this pass)"
+    },
+    {
+     "claim": "GRPO's policy ratio is a ratio of sequence probabilities, each a product of next-token conditionals -> rl.policy-gradient.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched",
+     "via": "graph evidence (branch B11, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can factor P(x1,x2,x3,x4) left to right and compute the probability of a 4-token sequence from a table of next-token probabilities.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Probability of and'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part1/prob_and/"
+    },
+    {
+     "title": "Math is Fun, Probability Tree Diagrams",
+     "url": "https://www.mathsisfun.com/data/probability-tree-diagrams.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.independence",
+   "name": "Independent events",
+   "kind": "atom",
+   "definition": "A and B are independent when P(A | B) = P(A), equivalently P(A and B) = P(A) P(B); for k independent tries, P(at least one success) = 1 - (1 - p)^k.",
+   "necessity": "The leaves' checks use it directly: 'at least one of k Bernoulli(p) trials succeeds' (B6), 'zero hacks in 100 runs at 1%' (B11).",
+   "used_in": [
+    {
+     "claim": "The expected fraction of MoE parameters read by a batch of b tokens at sparsity s is 1 - (1 - 1/s)^b, an 'at least one' under independence -> arch.moe.routing-load-balancing.",
+     "title": "Inference Economics of Language Models (Erdil, Epoch AI)",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched",
+     "via": "graph evidence (branch B7, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can compute 0.99^100 as the chance of zero hacks in 100 runs and the chance at least one of 8 independent samples is correct at p = 0.2.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Independence'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part1/independence/"
+    },
+    {
+     "title": "Math is Fun, Independent Events",
+     "url": "https://www.mathsisfun.com/data/probability-events-independent.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.law-of-total-probability",
+   "name": "Law of total probability",
+   "kind": "atom",
+   "definition": "If cases B1..Bk split the world, P(A) = sum of P(A | Bi) P(Bi): add up the branches of a probability tree.",
+   "necessity": "It supplies the denominator of Bayes' rule (P(flagged) from recall, false-positive rate and base rate).",
+   "used_in": [
+    {
+     "claim": "A production probe's flag volume is dominated by false positives on benign traffic, a total-probability sum over attack/benign -> ml.classifier-metrics-roc.",
+     "title": "Building Production-Ready Probes For Gemini (Kramar et al., Google DeepMind)",
+     "year": 2026,
+     "url": "https://arxiv.org/abs/2601.11516",
+     "tag": "fetched",
+     "via": "graph evidence (branch B9, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can compute the overall flag rate of a monitor from its recall, false-positive rate and the attack base rate.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Law of Total Probability'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part1/law_total/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.bayes-rule-base-rates",
+   "name": "Bayes' rule and base rates",
+   "kind": "atom",
+   "definition": "P(H | E) = P(E | H) P(H) / P(E): invert a conditional; with a small base rate even an accurate detector yields mostly false alarms. Natural-frequency trees make it concrete.",
+   "necessity": "The leaf checks: 'precision of a detector from its error rates and base rate', 'posterior from prior and likelihood', 'share of true attacks among flagged transcripts'.",
+   "used_in": [
+    {
+     "claim": "'95-99% of deceptive responses caught at 1% FPR': how many flags are real depends on the base rate, by Bayes' rule -> ml.classifier-metrics-roc.",
+     "title": "Detecting Strategic Deception Using Linear Probes (Goldowsky-Dill et al., Apollo)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2502.03407",
+     "tag": "fetched",
+     "via": "graph evidence (branch B11, fetched there; not re-fetched in this pass)"
+    },
+    {
+     "claim": "In-context learning modelled as a posterior over a latent concept given the prompt -> theory.icl.bayesian-inference-account.",
+     "title": "An Explanation of In-context Learning as Implicit Bayesian Inference (Xie et al., ICLR 2022)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2111.02080",
+     "tag": "fetched",
+     "via": "graph evidence (branch B1, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can compute the share of true attacks among flagged transcripts for recall 0.95, false-positive rate 0.01, base rate 0.001, and compute a posterior over two hypotheses.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Bayes' Theorem'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part1/bayes_theorem/"
+    },
+    {
+     "title": "3Blue1Brown, The medical test paradox, and redesigning Bayes' rule",
+     "url": "https://www.youtube.com/watch?v=lG4VkPoG3ko"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.random-variable-pmf",
+   "name": "Random variables and the probability mass function",
+   "kind": "atom",
+   "definition": "A random variable is a rule that gives a number to each outcome; its pmf lists P(X = x) for every value, the values sum to 1, drawn as a bar chart.",
+   "necessity": "math.prob.random-variables-expectation and every named distribution start here.",
+   "used_in": [
+    {
+     "claim": "Each eval question's score is treated as a random draw from a super-population of questions -> eval.statistics.",
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (Miller, Anthropic)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2411.00640v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write the pmf of 'number of heads in 3 flips' as a table and bar chart and check it sums to 1.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Random Variables'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/rvs/"
+    },
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Probability Mass Functions'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/pmf/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.sigma-notation",
+   "name": "Sigma (summation) notation",
+   "kind": "atom",
+   "definition": "Writing 'add up f(i) for i from 1 to n' as a capital sigma; pulling constants out of sums.",
+   "necessity": "Expectation, variance and the law of total probability are written as sums over values.",
+   "used_in": [
+    {
+     "claim": "Chain: E[X] = sum x p(x) -> math.prob.expected-value -> math.prob.random-variables-expectation.",
+     "title": "(chain)",
+     "year": 2026,
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/expectation/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can expand and evaluate sum_{i=1}^{4} i^2 and rewrite sum 3 x_i as 3 sum x_i.",
+   "learn_from": [
+    {
+     "title": "Math is Fun, Sigma Notation",
+     "url": "https://www.mathsisfun.com/algebra/sigma-notation.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "School algebra. Likely alias candidate if another area defines a summation-notation atom."
+  },
+  {
+   "id": "math.prob.expected-value",
+   "name": "Expected value",
+   "kind": "atom",
+   "definition": "E[X] = sum of x P(X = x): the probability-weighted average, the long-run average of many draws; E[g(X)] = sum g(x) P(x).",
+   "necessity": "Mean of a distribution and every 'expected loss/reward/score' in the parents; the leaf check asks for means of sums.",
+   "used_in": [
+    {
+     "claim": "RL objectives and reported pass@1 are expected rewards over sampled answers -> rl.policy-gradient, eval.statistics.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched",
+     "via": "graph evidence (branch B11, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can compute the expected value of a die, of a 0/1 pass indicator with p = 0.7, and of a bet that pays 10 with probability 0.1 and costs 1 otherwise.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Expectation'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/expectation/"
+    },
+    {
+     "title": "Math is Fun, Random Variables: Mean, Variance, Standard Deviation",
+     "url": "https://www.mathsisfun.com/data/random-variables-mean-variance.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.linearity-of-expectation",
+   "name": "Linearity of expectation",
+   "kind": "atom",
+   "definition": "E[aX + bY + c] = a E[X] + b E[Y] + c, always, even for dependent X and Y.",
+   "necessity": "The mean of a sum (leaf check) and the mean of a binomial (np) follow from it; unbiasedness of a mini-batch gradient is linearity.",
+   "used_in": [
+    {
+     "claim": "Stochastic rounding is unbiased: E[round(x)] = x, so summed rounding errors cancel in expectation -> math.numerics.rounding-error-accumulation.",
+     "title": "Pretraining Large Language Models with NVFP4 (NVIDIA, v2)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2509.25149v2",
+     "tag": "fetched",
+     "via": "graph evidence (branch B7, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can find the expected number of passes in 50 tasks with different pass probabilities without knowing whether they are independent.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Expectation (properties)'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/expectation/"
+    },
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Expectation of Sum Proof'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/examples/expectation_of_sums/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.indicator-variables",
+   "name": "Indicator variables: counting with 0/1",
+   "kind": "atom",
+   "definition": "An indicator is 1 if an event happens and 0 otherwise; its mean is the event's probability, and a count is a sum of indicators, so E[count] = sum of probabilities.",
+   "necessity": "A pass rate is the mean of Bernoulli indicators (B11 check); it gives the binomial mean np and the expected number of experts hit.",
+   "used_in": [
+    {
+     "claim": "MinHash estimates Jaccard similarity as the average of 112 match indicators per pair -> data.minhash-lsh.",
+     "title": "The FineWeb Datasets (Hugging Face)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2406.17557v2",
+     "tag": "fetched",
+     "via": "graph evidence (branch B4, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can compute the expected number of distinct MoE experts used by 8 tokens routed uniformly over 64 experts, by summing indicators.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Bernoulli and Binomial (indicator random variables)'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/bernoulli/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.variance-standard-deviation",
+   "name": "Variance and standard deviation",
+   "kind": "atom",
+   "definition": "Var(X) = E[(X - mu)^2] = E[X^2] - mu^2; SD = sqrt(Var); Var(aX + b) = a^2 Var(X).",
+   "necessity": "Needed for every 'variance of', 'standard error' and 'init std' in the leaf checks.",
+   "used_in": [
+    {
+     "claim": "GRPO normalises each reward by the group mean and standard deviation -> rl.policy-gradient.",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2501.12948v1",
+     "tag": "fetched",
+     "via": "graph evidence (branch B11, fetched there; not re-fetched in this pass)"
+    },
+    {
+     "claim": "DeepSeek-V3 initialises all learnable parameters at standard deviation 0.006 -> opt.signal-propagation-init.",
+     "title": "DeepSeek-V3 Technical Report",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched",
+     "via": "graph evidence (branch B2, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can compute the variance of a die, of a 0/1 variable with p = 0.3, and say what happens to the SD when X is multiplied by 0.5.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Variance'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/variance/"
+    },
+    {
+     "title": "Math is Fun, Standard Deviation and Variance",
+     "url": "https://www.mathsisfun.com/data/standard-deviation.html"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.independent-random-variables",
+   "name": "Independent random variables",
+   "kind": "atom",
+   "definition": "X and Y are independent when every joint probability factorises: P(X=x, Y=y) = P(X=x) P(Y=y); then E[XY] = E[X] E[Y].",
+   "necessity": "Variance adds only for independent (uncorrelated) terms; i.i.d. samples are the setting of the sample-mean result.",
+   "used_in": [
+    {
+     "claim": "Clustered questions are not independent, so the naive SE is too small (clustered SEs 3.05x on DROP in the paper) -> eval.statistics.",
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (Miller, Anthropic)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2411.00640v1",
+     "tag": "fetched",
+     "via": "graph evidence (branch B10, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can check from a joint table whether two variables are independent and use it to compute E[XY].",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Independence in Variables'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part3/independent_vars/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.variance-of-sums",
+   "name": "Variance of a sum of independent variables",
+   "kind": "atom",
+   "definition": "For independent X and Y, Var(X + Y) = Var X + Var Y; a sum of n i.i.d. terms has variance n sigma^2; standard deviations do not add, variances do.",
+   "necessity": "Direct content of the leaf checks ('mean and variance of a sum of independent variables', 'variance of a linear layer's output given init std and fan-in').",
+   "used_in": [
+    {
+     "claim": "Trinity initialises weights with sigma = 0.5/sqrt(d): the 1/sqrt(d) cancels the d-fold growth of a sum's variance -> opt.signal-propagation-init.",
+     "title": "Arcee Trinity Large Technical Report",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.17004v1",
+     "tag": "fetched",
+     "via": "graph evidence (branch B2, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can compute the variance of a sum of 512 independent N(0, 0.02^2) products and the init std that keeps a layer's output variance at 1.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Adding Random Variables'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part4/summation_vars/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.sample-mean-standard-error",
+   "name": "The sample mean and its standard error",
+   "kind": "atom",
+   "definition": "The average of n i.i.d. draws has mean mu and variance sigma^2/n, so its SD (the standard error) is sigma/sqrt(n): 4x the samples halves the error. For 0/1 scores, SE = sqrt(p(1-p)/n).",
+   "necessity": "Leaf checks: 'why averaging n samples shrinks the SD by sqrt(n)', 'standard error of a pass rate over n tasks', 'quadrupling the batch halves the noise'.",
+   "used_in": [
+    {
+     "claim": "SE of a binary eval score = sqrt(s(1-s)/n); resampling K answers per question cuts the conditional variance by K -> eval.statistics.",
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (Miller, Anthropic)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2411.00640v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Llama 3 reports benchmark scores with 95% confidence intervals from sampling variance -> eval.statistics.",
+     "title": "The Llama 3 Herd of Models (Meta)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched",
+     "via": "graph evidence (branch B4, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can compute the standard error of an 80% pass rate over 400 tasks and how many tasks halve it.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Sampling'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part4/samples/"
+    },
+    {
+     "title": "Seeing Theory, Frequentist Inference",
+     "url": "https://seeing-theory.brown.edu/frequentist-inference/index.html"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.uniform-random-numbers-simulation",
+   "name": "Simulating chance with uniform random numbers",
+   "kind": "atom",
+   "definition": "A uniform random number in [0, 1) lands below p with probability p; repeating this simulates coin flips and dice, and the observed fractions approach the probabilities.",
+   "necessity": "Sampling from any distribution (categorical, normal) and checking the law of large numbers by simulation start from this primitive.",
+   "used_in": [
+    {
+     "claim": "Speculative decoding accepts a drafted token when a uniform draw falls below p(x)/q(x) -> sys.speculative-decoding.",
+     "title": "Fast Inference from Transformers via Speculative Decoding (Leviathan, Kalman, Matias, ICML 2023)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2211.17192",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can simulate 20 flips of a coin with P(heads) = 0.3 from a list of random decimals and compare the observed fraction with 0.3.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Uniform Distribution'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/uniform/"
+    },
+    {
+     "title": "Seeing Theory, Basic Probability (chance events)",
+     "url": "https://seeing-theory.brown.edu/basic-probability/index.html"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.law-of-large-numbers",
+   "name": "The law of large numbers",
+   "kind": "atom",
+   "definition": "The average of many independent draws settles near the expected value; the fraction of successes settles near p.",
+   "necessity": "Named in the leaf definitions; it justifies reading a pass rate or a long-run frequency as a probability.",
+   "used_in": [
+    {
+     "claim": "Eval scores are sample means taken to estimate the expected score over the question super-population -> eval.statistics.",
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (Miller, Anthropic)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2411.00640v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can simulate 10, 100 and 10,000 coin flips and show the running average approaching 0.5, at the rate the standard error predicts.",
+   "learn_from": [
+    {
+     "title": "Seeing Theory, Basic Probability (expectation and the law of large numbers)",
+     "url": "https://seeing-theory.brown.edu/basic-probability/index.html"
+    },
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Sampling'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part4/samples/"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.bernoulli",
+   "name": "Bernoulli distribution",
+   "kind": "atom",
+   "definition": "A 0/1 variable that is 1 with probability p: mean p, variance p(1-p).",
+   "necessity": "Leaf checks ask for the mean and variance of a Bernoulli outcome and a Bernoulli average; stochastic rounding is a two-point (Bernoulli-shaped) variable.",
+   "used_in": [
+    {
+     "claim": "Binary eval scores are Bernoulli; the SE formula sqrt(s(1-s)/n) is its variance over n -> eval.statistics.",
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (Miller, Anthropic)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2411.00640v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Stochastic rounding picks the upper or lower grid value with probabilities that make the result unbiased -> math.numerics.rounding-error-accumulation.",
+     "title": "Pretraining Large Language Models with NVFP4 (NVIDIA, v2)",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2509.25149v2",
+     "tag": "fetched",
+     "via": "graph evidence (branch B7, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can give the mean and variance of a pass/fail outcome with p = 0.8 and of a stochastically rounded value between two grid points.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Bernoulli and Binomial'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/bernoulli/"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.binomial",
+   "name": "Binomial distribution",
+   "kind": "atom",
+   "definition": "Number of successes in n independent Bernoulli(p) trials: P(k) = C(n,k) p^k (1-p)^(n-k), mean np, variance np(1-p).",
+   "necessity": "Leaf checks: 'which distribution models k hacks in n runs', per-item pass counts, normal approximation to a binomial.",
+   "used_in": [
+    {
+     "claim": "Hack counts such as 8 of 1,087 runs are binomial outcomes -> eval.statistics, align.reward-hacking evaluations.",
+     "title": "Recent Frontier Models Are Reward Hacking (METR)",
+     "year": 2025,
+     "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking",
+     "tag": "fetched",
+     "via": "graph evidence (branch B11, fetched there; not re-fetched in this pass)"
+    },
+    {
+     "claim": "pass@k is computed from n samples with c correct by binomial/hypergeometric counting -> eval.pass-at-k-statistics.",
+     "title": "Evaluating Large Language Models Trained on Code (Chen et al.), unbiased pass@k estimator",
+     "year": 2021,
+     "url": "https://arxiv.org/abs/2107.03374",
+     "tag": "memory"
+    }
+   ],
+   "competence_check": "You can compute P(0 hacks in 100 runs at 1%), P(exactly 2), and the mean and SD of the hack count.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Binomial'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/binomial/"
+    },
+    {
+     "title": "3Blue1Brown, Binomial distributions | Probabilities of probabilities, part 1",
+     "url": "https://www.youtube.com/watch?v=8idr1WZ1A7Q"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.geometric-series",
+   "name": "Geometric series",
+   "kind": "atom",
+   "definition": "1 + r + r^2 + ... + r^(n-1) = (1 - r^n)/(1 - r), and the infinite sum is 1/(1 - r) for |r| < 1.",
+   "necessity": "The mean of a (truncated) geometric count, such as tokens accepted per speculative-decoding step, is a geometric series.",
+   "used_in": [
+    {
+     "claim": "Expected tokens per speculative step is (1 - a^(gamma+1))/(1 - a), a finite geometric series -> sys.speculative-decoding.",
+     "title": "Fast Inference from Transformers via Speculative Decoding (Leviathan, Kalman, Matias, ICML 2023)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2211.17192",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can sum 1 + 0.8 + 0.8^2 + 0.8^3 + 0.8^4 by the formula and check it by adding.",
+   "learn_from": [
+    {
+     "title": "Math is Fun, Geometric Sequences and Sums",
+     "url": "https://www.mathsisfun.com/algebra/sequences-sums-geometric.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "School algebra. Likely alias candidate if a calculus/series area defines it."
+  },
+  {
+   "id": "math.prob.geometric-distribution",
+   "name": "Geometric distribution (waiting for the first success), including capped counts",
+   "kind": "atom",
+   "definition": "Number of trials until the first success: P(k) = (1-p)^(k-1) p, mean 1/p; a count capped at gamma+1 is a truncated geometric.",
+   "necessity": "B7 check: 'mean and variance of a truncated geometric count'; speculative decoding's accepted tokens are exactly this.",
+   "used_in": [
+    {
+     "claim": "The number of generated tokens per run is a capped geometric variable with success probability 1 - alpha and cap gamma + 1 -> sys.speculative-decoding.",
+     "title": "Fast Inference from Transformers via Speculative Decoding (Leviathan, Kalman, Matias, ICML 2023)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2211.17192",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compute the expected number of tokens per speculative-decoding step for acceptance rate 0.8 and draft length 4.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'More Discrete Distributions (geometric)'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/more_discrete/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.poisson",
+   "name": "Poisson distribution for counts of rare events",
+   "kind": "atom",
+   "definition": "Count of events in a window when they occur independently at rate lambda: P(k) = e^(-lambda) lambda^k / k!, mean = variance = lambda; the limit of a binomial with large n and small p.",
+   "necessity": "B7 'failure statistics' parent models interruption counts as Poisson; the leaf definition lists it.",
+   "used_in": [
+    {
+     "claim": "419 unexpected interruptions in 54 days, about one every 3 hours, modelled in this graph as a Poisson process -> sys.failure-statistics-mttf.",
+     "title": "The Llama 3 Herd of Models (Meta)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched",
+     "via": "graph evidence (branch B7, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can compute the probability of zero failures in a 3-hour window when failures arrive at one per 3.1 hours.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Poisson Distribution'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/poisson/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.categorical-distribution",
+   "name": "Categorical distribution",
+   "kind": "atom",
+   "definition": "One draw from K labelled outcomes with probabilities p1..pK summing to 1 (a Bernoulli with more than two sides); a one-hot vector per draw.",
+   "necessity": "The model's output is a categorical distribution over the vocabulary; leaf checks ask to normalise scores into one and sample from it.",
+   "used_in": [
+    {
+     "claim": "Each forward pass outputs a categorical distribution over a vocabulary of roughly 100K-200K tokens -> ml.softmax-classification, lm.sampling-decoding.",
+     "title": "DeepSeek-V3 Technical Report",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched",
+     "via": "graph evidence (branch B1, fetched there; not re-fetched in this pass)"
+    },
+    {
+     "claim": "A data mixture assigns each source family a sampling percentage (code 54.6%, STEM 15.8%, ...) -> data.mixtures-and-curricula.",
+     "title": "MAI-Thinking-1: Building a Hill-Climbing Machine (Microsoft AI)",
+     "year": 2026,
+     "url": "https://microsoft.ai/pdf/mai-thinking-1.pdf",
+     "tag": "fetched",
+     "via": "graph evidence (branch B4, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can write the categorical distribution for a 5-token vocabulary from weights, and give the mean of its one-hot indicator for token 3.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Categorical Distributions'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/categorical/"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.sampling-discrete-cumulative",
+   "name": "Sampling from a discrete distribution with cumulative sums",
+   "kind": "atom",
+   "definition": "Lay the probabilities end to end on [0, 1] (cumulative sums), draw a uniform number, and return the segment it lands in.",
+   "necessity": "Leaf checks: 'sample from a categorical', 'sample from it given weights'.",
+   "used_in": [
+    {
+     "claim": "The next token is sampled from the output categorical distribution -> sys.prefill-decode, lm.sampling-decoding.",
+     "title": "DeepSeek-V3 Technical Report",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched",
+     "via": "graph evidence (branch B1, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can sample by hand from probabilities (0.5, 0.3, 0.2) given the random numbers 0.62 and 0.91, and write the 6-line program.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Categorical Distributions (sampling)'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/categorical/"
+    },
+    {
+     "title": "Seeing Theory, Probability Distributions",
+     "url": "https://seeing-theory.brown.edu/probability-distributions/index.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.temperature-top-k-top-p",
+   "name": "Softmax with temperature, top-k and top-p truncation",
+   "kind": "atom",
+   "definition": "Turn logits into probabilities with exp-and-normalise (softmax); dividing logits by T < 1 sharpens and T > 1 flattens; top-k / top-p keep the most likely tokens and renormalise.",
+   "necessity": "Leaf checks: 'sample from a categorical with temperature', 'sample with temperature and top-k', 'sample from a categorical given logits'.",
+   "used_in": [
+    {
+     "claim": "Lowering the softmax temperature sharpens the distribution; top-k and top-p redistribute the mass over the kept tokens -> lm.sampling-decoding.",
+     "title": "How to generate text: using different decoding methods (Hugging Face blog)",
+     "year": 2020,
+     "url": "https://huggingface.co/blog/how-to-generate",
+     "tag": "fetched"
+    },
+    {
+     "claim": "A top-k sampling bug sometimes dropped the most probable token from the candidate set -> lm.sampling-decoding.",
+     "title": "A postmortem of three recent issues (Anthropic)",
+     "year": 2025,
+     "url": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
+     "tag": "fetched",
+     "via": "graph evidence (branch B7, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can compute the softmax of logits (2, 1, 0) at T = 1 and T = 0.5, apply top-2, renormalise, and sample.",
+   "learn_from": [
+    {
+     "title": "Hugging Face blog, How to generate text: using different decoding methods (sampling, top-k, top-p sections)",
+     "url": "https://huggingface.co/blog/how-to-generate"
+    },
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Categorical Distributions'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/categorical/"
+    }
+   ],
+   "hours": 2.5,
+   "status": "current",
+   "status_note": "The mechanics are settled; which truncation scheme labs use varies (min-p, top-p, none for RL rollouts)."
+  },
+  {
+   "id": "math.prob.empirical-distribution-histogram-distance",
+   "name": "Empirical distributions and distance from a target",
+   "kind": "atom",
+   "definition": "Turn sample counts into frequencies (a histogram that sums to 1) and measure how far it is from a target, e.g. total variation = half the sum of absolute differences, or max/mean load.",
+   "necessity": "B2 check: 'compute how far an empirical expert-load histogram is from uniform'.",
+   "used_in": [
+    {
+     "claim": "Auxiliary-loss-free balancing lowers a per-expert bias when an expert is overloaded relative to the batch average -> arch.moe.routing-load-balancing.",
+     "title": "DeepSeek-V3 Technical Report",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2412.19437v2",
+     "tag": "fetched",
+     "via": "graph evidence (branch B2, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can turn expert counts (30, 10, 40, 20) into frequencies and compute their total-variation distance from uniform and the max-to-mean load ratio.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Distance Between Distributions'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part4/divergence/"
+    },
+    {
+     "title": "Math is Fun, Frequency Distribution",
+     "url": "https://www.mathsisfun.com/data/frequency-distribution.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.likelihood-of-iid-data",
+   "name": "Probability of observed i.i.d. data (the likelihood)",
+   "kind": "atom",
+   "definition": "The probability of a whole dataset of independent draws is the product of each draw's probability; with counts n_i it is prod p_i^(n_i).",
+   "necessity": "B5 check: 'write the likelihood of observed counts'; it is also the bridge to math.stats.estimation-mle.",
+   "used_in": [
+    {
+     "claim": "Data decisions are driven by negative log-likelihood of held-out text, the sum of log next-token probabilities -> math.stats.estimation-mle.",
+     "title": "MAI-Thinking-1: Building a Hill-Climbing Machine (Microsoft AI)",
+     "year": 2026,
+     "url": "https://microsoft.ai/pdf/mai-thinking-1.pdf",
+     "tag": "fetched",
+     "via": "graph evidence (branch B4, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can write the probability of seeing counts (5, 3, 2) of three tokens under probabilities (0.5, 0.3, 0.2), and compare it with another candidate p.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Probability Mass Functions (likelihood functions)'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/pmf/"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.area-under-curve",
+   "name": "Area under a curve by thin rectangles",
+   "kind": "atom",
+   "definition": "The area between a curve and the x-axis over an interval, approximated by adding up the areas of thin rectangles; exact areas for rectangles and triangles.",
+   "necessity": "For continuous variables, probability is area under the density curve.",
+   "used_in": [
+    {
+     "claim": "Chain: P(a < X < b) = area under the pdf -> math.prob.continuous-density-cdf -> math.prob.distributions.",
+     "title": "(chain)",
+     "year": 2026,
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/continuous/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can estimate the area under y = x^2 from 0 to 1 with 5 rectangles and the area under a triangular density exactly.",
+   "learn_from": [
+    {
+     "title": "Math is Fun, Introduction to Integration",
+     "url": "https://www.mathsisfun.com/calculus/integration-introduction.html"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "Intuitive integration only. Likely alias candidate with a calculus integrals atom."
+  },
+  {
+   "id": "math.prob.continuous-density-cdf",
+   "name": "Continuous random variables: density and CDF",
+   "kind": "atom",
+   "definition": "A continuous variable has a density f(x) >= 0 with total area 1; P(a < X < b) is the area under f; the CDF F(x) = P(X <= x); any single value has probability 0; the uniform on [a,b] is the flat density.",
+   "necessity": "Leaf checks distinguish pmf from pdf and ask for normal, exponential and beta facts, all stated through densities and CDFs.",
+   "used_in": [
+    {
+     "claim": "Weights are drawn from a zero-mean truncated normal density, truncated at 3 sigma -> opt.signal-propagation-init.",
+     "title": "Arcee Trinity Large Technical Report",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.17004v1",
+     "tag": "fetched",
+     "via": "graph evidence (branch B4, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can compute P(0.2 < U < 0.5) for a uniform on [0,1], sketch its CDF, and explain why a density can exceed 1.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Continuous Distribution'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/continuous/"
+    },
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Uniform Distribution'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/uniform/"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.normal-distribution",
+   "name": "Normal (Gaussian) distribution",
+   "kind": "atom",
+   "definition": "The bell curve with mean mu and SD sigma; z = (x - mu)/sigma; about 68/95/99.7% within 1/2/3 SD; sample as mu + sigma Z; a sum of independent normals is normal with means and variances adding.",
+   "necessity": "Leaf checks: 'sample from a normal', 'variance of a sum of n independent N(0, sigma^2) terms', 'pdf, mean and variance' of the Gaussian.",
+   "used_in": [
+    {
+     "claim": "Init from a truncated normal with sigma = 0.5/sqrt(d) -> opt.signal-propagation-init.",
+     "title": "Arcee Trinity Large Technical Report",
+     "year": 2026,
+     "url": "https://arxiv.org/html/2602.17004v1",
+     "tag": "fetched",
+     "via": "graph evidence (branch B4, fetched there; not re-fetched in this pass)"
+    },
+    {
+     "claim": "Prior-data fitted networks are trained on tasks from Gaussian-process priors -> theory.icl.bayesian-inference-account.",
+     "title": "Transformers Can Do Bayesian Inference (Muller et al., rev. 2024)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2112.10510",
+     "tag": "fetched",
+     "via": "graph evidence (branch B1, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can compute P(X > mu + 2 sigma), turn a standard-normal draw into a N(0, 0.02^2) draw, and give the distribution of a sum of 4 independent N(0,1).",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Normal Distribution'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/normal/"
+    },
+    {
+     "title": "3Blue1Brown, A pretty reason why Gaussian + Gaussian = Gaussian",
+     "url": "https://www.youtube.com/watch?v=d_qvLDhkg00"
+    }
+   ],
+   "hours": 3,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.tails-and-truncation",
+   "name": "Tails, truncation and what resampling loses",
+   "kind": "atom",
+   "definition": "Tail probability P(X > t) measures rare values; truncating a distribution (dropping its tails) shrinks its variance, and refitting to truncated samples generation after generation loses the tails.",
+   "necessity": "B4 check: 'show what happens to a Gaussian's tails when you resample from a truncated fit'.",
+   "used_in": [
+    {
+     "claim": "In early model collapse the model loses information about the tails; in late collapse it converges to a distribution with much reduced variance; a recursively refitted Gaussian goes to zero variance -> data.model-collapse.",
+     "title": "AI models collapse when trained on recursively generated data (Shumailov et al., Nature 631)",
+     "year": 2024,
+     "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/460496122/ShumailovEtalNature2024AIModelsCollapseWhen.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can simulate 5 generations of fit-a-normal-then-sample-from-its-central-95% and report how the SD shrinks.",
+   "learn_from": [
+    {
+     "title": "Wikipedia, Truncated normal distribution (moments)",
+     "url": "https://en.wikipedia.org/wiki/Truncated_normal_distribution"
+    },
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Normal Distribution'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/normal/"
+    }
+   ],
+   "hours": 2,
+   "status": "current",
+   "status_note": "The arithmetic is settled; how much tail loss happens in real synthetic-data pipelines is contested (accumulating real data avoids collapse)."
+  },
+  {
+   "id": "math.prob.exponential-distribution",
+   "name": "Exponential distribution (waiting times)",
+   "kind": "atom",
+   "definition": "Waiting time between events at rate lambda: P(T > t) = e^(-lambda t), mean 1/lambda, memoryless; the minimum of N independent exponentials has rate N lambda.",
+   "necessity": "B7 check: 'show the minimum of N exponential lifetimes has rate N times larger'.",
+   "used_in": [
+    {
+     "claim": "With ~16K GPUs, interruptions arrived about every 3 hours: a cluster fails as the first of many component lifetimes -> sys.failure-statistics-mttf.",
+     "title": "The Llama 3 Herd of Models (Meta)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched",
+     "via": "graph evidence (branch B7, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can derive P(min of N lifetimes > t) = e^(-N lambda t) and the cluster MTTF from a per-GPU MTTF.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Exponential Distribution'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/exponential/"
+    }
+   ],
+   "hours": 2,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.log-normal",
+   "name": "Log-normal distribution",
+   "kind": "atom",
+   "definition": "X is log-normal when log X is normal: positive, right-skewed, arising from products of many positive factors.",
+   "necessity": "B10 leaf definition lists it; Bayesian eval models use log-normal priors.",
+   "used_in": [
+    {
+     "claim": "The 2026 Epoch Capabilities Index model uses a beta likelihood with log-normal and uniform priors -> stats.bayesian-inference-mcmc.",
+     "title": "Updating the ECI methodology to use a Bayesian model (Epoch AI)",
+     "year": 2026,
+     "url": "https://epoch.ai/publications/eci-bayesian-methodology",
+     "tag": "fetched",
+     "via": "graph evidence (branch B10, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can sample a log-normal by exponentiating normal draws and explain why its mean exceeds its median.",
+   "learn_from": [
+    {
+     "title": "Wikipedia, Log-normal distribution",
+     "url": "https://en.wikipedia.org/wiki/Log-normal_distribution"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.mixture-distributions",
+   "name": "Mixture distributions",
+   "kind": "atom",
+   "definition": "Sample by first picking a component from a categorical, then drawing from that component; the mixture's probability is the weighted sum of components' probabilities.",
+   "necessity": "Leaf definition ('mixtures'); data mixtures, ICL task mixtures and the beta-binomial are mixtures.",
+   "used_in": [
+    {
+     "claim": "A pretraining mixture samples a source family by its percentage, then a document from that source -> data.pretraining-mixtures.",
+     "title": "MAI-Thinking-1: Building a Hill-Climbing Machine (Microsoft AI)",
+     "year": 2026,
+     "url": "https://microsoft.ai/pdf/mai-thinking-1.pdf",
+     "tag": "fetched",
+     "via": "graph evidence (branch B4, fetched there; not re-fetched in this pass)"
+    },
+    {
+     "claim": "Pretraining documents are modelled as a mixture over latent concepts -> theory.icl.bayesian-inference-account.",
+     "title": "An Explanation of In-context Learning as Implicit Bayesian Inference (Xie et al., ICLR 2022)",
+     "year": 2022,
+     "url": "https://arxiv.org/abs/2111.02080",
+     "tag": "fetched",
+     "via": "graph evidence (branch B1, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can compute P(x) and the mean of a 70/30 mixture of two normals and sample from it in two steps.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Mixture Models'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/examples/mixture_models/"
+    },
+    {
+     "title": "Wikipedia, Mixture distribution",
+     "url": "https://en.wikipedia.org/wiki/Mixture_distribution"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.prob.beta-and-beta-binomial",
+   "name": "Beta distribution and the beta-binomial",
+   "kind": "atom",
+   "definition": "Beta(a, b) is a density on [0, 1] for an unknown probability (mean a/(a+b)); drawing p from a beta then k ~ Binomial(n, p) gives the beta-binomial, which has more spread than a binomial (overdispersion).",
+   "necessity": "B10 check: model per-item pass counts as Binomial vs Beta-Binomial and show which explains item-to-item difficulty spread.",
+   "used_in": [
+    {
+     "claim": "Epoch's 2026 capabilities index uses a beta likelihood for benchmark scores -> stats.bayesian-inference-mcmc.",
+     "title": "Updating the ECI methodology to use a Bayesian model (Epoch AI)",
+     "year": 2026,
+     "url": "https://epoch.ai/publications/eci-bayesian-methodology",
+     "tag": "fetched",
+     "via": "graph evidence (branch B10, fetched there; not re-fetched in this pass)"
+    },
+    {
+     "claim": "Per-question score variance across resamples is separated from variance across questions -> eval.statistics.",
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (Miller, Anthropic)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2411.00640v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can compare the variance of pass counts out of 10 samples per item under Binomial(10, 0.6) and Beta-Binomial with mean 0.6, and say which fits items that are all-or-nothing.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Beta Distribution'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part4/beta/"
+    },
+    {
+     "title": "Wikipedia, Beta-binomial distribution",
+     "url": "https://en.wikipedia.org/wiki/Beta-binomial_distribution"
+    }
+   ],
+   "hours": 3,
+   "status": "stable-foundation",
+   "status_note": "Standard; overdispersed models for eval items are a current practice choice."
+  },
+  {
+   "id": "math.prob.central-limit-theorem",
+   "name": "Central limit theorem and the normal approximation",
+   "kind": "atom",
+   "definition": "The sum or mean of many independent finite-variance terms is approximately normal with the mean and variance from the sum rules; a binomial is close to normal when np(1-p) is roughly 10 or more.",
+   "necessity": "Leaf checks: 'state the CLT approximation to a Bernoulli average', 'when a binomial is well approximated by a normal', 'use the CLT to approximate the distribution of a sample mean'.",
+   "used_in": [
+    {
+     "claim": "'The Central Limit Theorem is applicable to any evals having scores with finite variance and a large number of questions' -> eval.statistics.",
+     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (Miller, Anthropic)",
+     "year": 2024,
+     "url": "https://arxiv.org/html/2411.00640v1",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can approximate P(pass rate > 0.85) for 400 tasks at p = 0.8 with a normal and say when the approximation would fail.",
+   "learn_from": [
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Central Limit Theorem'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part4/clt/"
+    },
+    {
+     "title": "Piech, Probability for Computer Scientists (Stanford CS109 reader), 'Binomial Approximation'",
+     "url": "https://chrispiech.github.io/probabilityForComputerScientists/en/part2/binomial_approx/"
+    },
+    {
+     "title": "3Blue1Brown, But what is the Central Limit Theorem?",
+     "url": "https://www.youtube.com/watch?v=zeJD6dqJ5lo"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.game-theory.payoff-matrix-zero-sum",
+   "name": "Payoff matrices and zero-sum games",
+   "kind": "atom",
+   "definition": "A two-player game in which each picks a strategy at the same time, written as a table: rows are one player's strategies, columns the other's, and each cell is the row player's gain, which is the column player's loss.",
+   "necessity": "Every step of the parent's check (find the minimax strategy of a 2x2 game) works on the payoff matrix.",
+   "used_in": [
+    {
+     "claim": "A control evaluation pits a blue-team protocol against a red-team attack policy; safety is the blue team's payoff -> align.oversight-control-safety-cases.",
+     "title": "Evaluating Control Protocols for Untrusted AI Agents (Kutasov et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2511.02997",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write rock-paper-scissors and a 2x2 'monitor vs attacker' game as payoff matrices and read each player's payoff from a cell.",
+   "learn_from": [
+    {
+     "title": "Karlin & Peres, Game Theory, Alive (AMS 2017), Ch. 2 'Two-person zero-sum games', 2.1 Examples and 2.2 Definitions",
+     "url": "https://homes.cs.washington.edu/~karlin/GameTheoryBook.pdf"
+    },
+    {
+     "title": "Open Yale Courses, ECON 159 Game Theory, Lecture 1",
+     "url": "https://oyc.yale.edu/economics/econ-159/lecture-1"
+    }
+   ],
+   "hours": 1,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.game-theory.best-response-dominance",
+   "name": "Best responses and dominated strategies",
+   "kind": "atom",
+   "definition": "A best response is the strategy that does best against a fixed choice of the opponent; a strategy is dominated if another is at least as good against everything, and can be deleted.",
+   "necessity": "The parent's explanation ('score the defence against the attacker's best response') is this idea; domination shrinks a game to 2x2.",
+   "used_in": [
+    {
+     "claim": "A red team that knew when resampling occurred (a best response to the protocol) cut safety from 96% to 17% -> align.oversight-control-safety-cases.",
+     "title": "Evaluating Control Protocols for Untrusted AI Agents (Kutasov et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2511.02997",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can mark the column player's best response to each row, and delete a dominated row from a 3x2 game.",
+   "learn_from": [
+    {
+     "title": "Karlin & Peres, Game Theory, Alive (AMS 2017), Ch. 2 'Two-person zero-sum games', 2.4.3 The technique of domination",
+     "url": "https://homes.cs.washington.edu/~karlin/GameTheoryBook.pdf"
+    },
+    {
+     "title": "Open Yale Courses, ECON 159, Lecture 2: Putting yourselves into other people's shoes",
+     "url": "https://oyc.yale.edu/economics/econ-159/lecture-2"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.game-theory.maximin-saddle-points",
+   "name": "Worst-case (maximin) play and saddle points",
+   "kind": "atom",
+   "definition": "The row player's maximin is the best of the row minima (best guaranteed payoff); the column player's minimax is the smallest column maximum; when they are equal the game has a saddle point and that is its value.",
+   "necessity": "The parent check asks for the minimax value and why safety is the worst case over attacker strategies.",
+   "used_in": [
+    {
+     "claim": "Safety reported against the strongest red-team strategy is the number that counts for the protocol -> align.oversight-control-safety-cases.",
+     "title": "Evaluating Control Protocols for Untrusted AI Agents (Kutasov et al.)",
+     "year": 2025,
+     "url": "https://arxiv.org/abs/2511.02997",
+     "tag": "fetched"
+    },
+    {
+     "claim": "AI control evaluates a protocol against the red team's best attack policy -> align.oversight-control-safety-cases.",
+     "title": "AI Control: Improving Safety Despite Intentional Subversion (Greenblatt et al.)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2312.06942",
+     "tag": "fetched",
+     "via": "graph evidence (branch B11, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can find the maximin and minimax of a 3x3 matrix, decide whether it has a saddle point, and explain why a defence's reported safety should be its row minimum.",
+   "learn_from": [
+    {
+     "title": "Karlin & Peres, Game Theory, Alive (AMS 2017), Ch. 2 'Two-person zero-sum games', 2.3 The Minimax Theorem and its meaning; 2.4.1 Pure optimal strategies: Saddle points",
+     "url": "https://homes.cs.washington.edu/~karlin/GameTheoryBook.pdf"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.game-theory.mixed-strategies-expected-payoff",
+   "name": "Mixed strategies and expected payoff",
+   "kind": "atom",
+   "definition": "A mixed strategy randomises over pure strategies with chosen probabilities; its payoff against each opponent strategy is an expected value.",
+   "necessity": "2x2 zero-sum games without a saddle point (e.g. random audits vs attack timing) are solved only in mixed strategies.",
+   "used_in": [
+    {
+     "claim": "Protocols audit a random fraction of outputs and attackers choose when to insert backdoors: both sides randomise -> align.oversight-control-safety-cases.",
+     "title": "AI Control: Improving Safety Despite Intentional Subversion (Greenblatt et al.)",
+     "year": 2023,
+     "url": "https://arxiv.org/abs/2312.06942",
+     "tag": "fetched",
+     "via": "graph evidence (branch B11, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can compute the expected payoff of auditing with probability 0.3 against 'attack' and against 'behave' in a 2x2 game.",
+   "learn_from": [
+    {
+     "title": "Karlin & Peres, Game Theory, Alive (AMS 2017), Ch. 2 'Two-person zero-sum games', 2.2 Definitions (mixed strategies)",
+     "url": "https://homes.cs.washington.edu/~karlin/GameTheoryBook.pdf"
+    }
+   ],
+   "hours": 1.5,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  },
+  {
+   "id": "math.game-theory.solving-2x2-equalizing",
+   "name": "Solving a 2x2 zero-sum game by equalising payoffs",
+   "kind": "atom",
+   "definition": "With no saddle point, choose the mixing probability that makes the opponent indifferent between its two strategies (one linear equation per player); the resulting payoff is the game's value, and by von Neumann's minimax theorem maximin = minimax once mixing is allowed.",
+   "necessity": "This is the parent's check verbatim: 'find the minimax strategy of a 2x2 zero-sum game'.",
+   "used_in": [
+    {
+     "claim": "Debate is run as a game between two models arguing opposite answers before a judge; its safety claim is about equilibrium play -> align.scalable-oversight-debate.",
+     "title": "Debating with More Persuasive LLMs Leads to More Truthful Answers (Khan et al.)",
+     "year": 2024,
+     "url": "https://arxiv.org/abs/2402.06782",
+     "tag": "fetched",
+     "via": "graph evidence (branch B11, fetched there; not re-fetched in this pass)"
+    }
+   ],
+   "competence_check": "You can solve matching pennies and a 2x2 audit game for both players' optimal mixtures and the value, and verify it by plotting the two payoff lines.",
+   "learn_from": [
+    {
+     "title": "Karlin & Peres, Game Theory, Alive (AMS 2017), Ch. 2 'Two-person zero-sum games', 2.4.2 Equalizing payoffs; 2.5 Nash equilibria, equalizing payoffs, and optimal strategies",
+     "url": "https://homes.cs.washington.edu/~karlin/GameTheoryBook.pdf"
+    }
+   ],
+   "hours": 2.5,
+   "status": "stable-foundation",
+   "status_note": "Standard school/undergraduate material, unchanged for decades."
+  }
+ ],
+ "edges": [
+  [
+   "elem.chance-and-likelihood",
+   "math.prob.outcomes-events",
+   "Starts from the informal idea of chance."
+  ],
+  [
+   "elem.sorting-and-grouping",
+   "math.prob.outcomes-events",
+   "An event is a group of outcomes."
+  ],
+  [
+   "elem.if-then-logic",
+   "math.prob.outcomes-events",
+   "And/or/not combine events."
+  ],
+  [
+   "math.prob.outcomes-events",
+   "math.prob.probability-axioms-complement",
+   "The rules are about events."
+  ],
+  [
+   "elem.fractions-ratios-percentages",
+   "math.prob.probability-axioms-complement",
+   "Probabilities are fractions of the whole."
+  ],
+  [
+   "elem.addition-subtraction",
+   "math.prob.probability-axioms-complement",
+   "Complement and 'or' are additions and subtractions."
+  ],
+  [
+   "elem.decimals-and-rounding",
+   "math.prob.probability-axioms-complement",
+   "Probabilities are usually written as decimals."
+  ],
+  [
+   "math.prob.outcomes-events",
+   "math.prob.equally-likely-outcomes",
+   "Counts outcomes in an event."
+  ],
+  [
+   "elem.fractions-ratios-percentages",
+   "math.prob.equally-likely-outcomes",
+   "The answer is a fraction."
+  ],
+  [
+   "elem.counting-and-place-value",
+   "math.prob.equally-likely-outcomes",
+   "Requires counting outcomes."
+  ],
+  [
+   "elem.multiplication-division",
+   "math.prob.counting-product-rule-factorial",
+   "The product rule multiplies option counts."
+  ],
+  [
+   "elem.counting-and-place-value",
+   "math.prob.counting-product-rule-factorial",
+   "It is organised counting."
+  ],
+  [
+   "elem.patterns-and-sequences",
+   "math.prob.counting-product-rule-factorial",
+   "n! = n x (n-1) x ... is a pattern."
+  ],
+  [
+   "math.prob.counting-product-rule-factorial",
+   "math.prob.combinations-binomial-coefficient",
+   "Built from ordered counts divided by orderings."
+  ],
+  [
+   "math.prob.equally-likely-outcomes",
+   "math.prob.combinations-binomial-coefficient",
+   "Probabilities from counts of equally likely subsets (pass@k as C(n-c,k)/C(n,k))."
+  ],
+  [
+   "elem.multiplication-division",
+   "math.prob.combinations-binomial-coefficient",
+   "Divides out the k! orderings."
+  ],
+  [
+   "math.prob.probability-axioms-complement",
+   "math.prob.joint-marginal-tables",
+   "Cells add to 1; disjoint cells add."
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "math.prob.joint-marginal-tables",
+   "It is a table."
+  ],
+  [
+   "elem.addition-subtraction",
+   "math.prob.joint-marginal-tables",
+   "Marginals are sums."
+  ],
+  [
+   "elem.fractions-ratios-percentages",
+   "math.prob.renormalisation",
+   "Each weight becomes a fraction of the total."
+  ],
+  [
+   "elem.addition-subtraction",
+   "math.prob.renormalisation",
+   "The total is a sum."
+  ],
+  [
+   "elem.multiplication-division",
+   "math.prob.renormalisation",
+   "Divide each weight by the total."
+  ],
+  [
+   "math.prob.joint-marginal-tables",
+   "math.prob.conditional-probability",
+   "Defined as joint over marginal."
+  ],
+  [
+   "math.prob.renormalisation",
+   "math.prob.conditional-probability",
+   "Conditioning is restriction plus renormalisation."
+  ],
+  [
+   "math.prob.probability-axioms-complement",
+   "math.prob.conditional-probability",
+   "Uses the basic rules."
+  ],
+  [
+   "math.prob.conditional-probability",
+   "math.prob.product-rule-chain-rule",
+   "Rearranges its definition."
+  ],
+  [
+   "elem.multiplication-division",
+   "math.prob.product-rule-chain-rule",
+   "Multiplies conditionals."
+  ],
+  [
+   "elem.step-by-step-instructions",
+   "math.prob.product-rule-chain-rule",
+   "Applied one token at a time."
+  ],
+  [
+   "math.prob.product-rule-chain-rule",
+   "math.prob.independence",
+   "Independence makes the conditional factor equal to the unconditional one."
+  ],
+  [
+   "math.prob.conditional-probability",
+   "math.prob.independence",
+   "Defined via conditionals."
+  ],
+  [
+   "math.prob.probability-axioms-complement",
+   "math.prob.independence",
+   "'At least one' is a complement."
+  ],
+  [
+   "elem.powers-and-roots",
+   "math.prob.independence",
+   "(1-p)^k is a power."
+  ],
+  [
+   "math.prob.product-rule-chain-rule",
+   "math.prob.law-of-total-probability",
+   "Each branch is P(A | Bi) P(Bi)."
+  ],
+  [
+   "math.prob.probability-axioms-complement",
+   "math.prob.law-of-total-probability",
+   "Disjoint branches add."
+  ],
+  [
+   "math.prob.law-of-total-probability",
+   "math.prob.bayes-rule-base-rates",
+   "Gives the denominator P(E)."
+  ],
+  [
+   "math.prob.conditional-probability",
+   "math.prob.bayes-rule-base-rates",
+   "Inverts a conditional."
+  ],
+  [
+   "math.prob.product-rule-chain-rule",
+   "math.prob.bayes-rule-base-rates",
+   "Joint written both ways."
+  ],
+  [
+   "math.prob.outcomes-events",
+   "math.prob.random-variable-pmf",
+   "Assigns numbers to outcomes."
+  ],
+  [
+   "math.prob.probability-axioms-complement",
+   "math.prob.random-variable-pmf",
+   "The pmf sums to 1."
+  ],
+  [
+   "elem.functions-as-rules",
+   "math.prob.random-variable-pmf",
+   "A random variable is a function."
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "math.prob.random-variable-pmf",
+   "pmfs are tables and bar charts."
+  ],
+  [
+   "elem.addition-subtraction",
+   "math.prob.sigma-notation",
+   "Notation for repeated addition."
+  ],
+  [
+   "elem.variables-and-expressions",
+   "math.prob.sigma-notation",
+   "The index and terms are variables."
+  ],
+  [
+   "elem.patterns-and-sequences",
+   "math.prob.sigma-notation",
+   "Terms follow a rule in i."
+  ],
+  [
+   "math.prob.random-variable-pmf",
+   "math.prob.expected-value",
+   "Averages over the pmf."
+  ],
+  [
+   "math.prob.sigma-notation",
+   "math.prob.expected-value",
+   "Written as a sum."
+  ],
+  [
+   "elem.averages",
+   "math.prob.expected-value",
+   "Generalises the ordinary mean."
+  ],
+  [
+   "elem.multiplication-division",
+   "math.prob.expected-value",
+   "Weights each value."
+  ],
+  [
+   "elem.fractions-ratios-percentages",
+   "math.prob.expected-value",
+   "Weights are probabilities."
+  ],
+  [
+   "math.prob.expected-value",
+   "math.prob.linearity-of-expectation",
+   "A property of expectation."
+  ],
+  [
+   "elem.variables-and-expressions",
+   "math.prob.linearity-of-expectation",
+   "Manipulates aX + bY + c."
+  ],
+  [
+   "math.prob.linearity-of-expectation",
+   "math.prob.indicator-variables",
+   "Sums indicator means."
+  ],
+  [
+   "math.prob.random-variable-pmf",
+   "math.prob.indicator-variables",
+   "An indicator is a two-valued random variable."
+  ],
+  [
+   "math.prob.expected-value",
+   "math.prob.variance-standard-deviation",
+   "Variance is an expectation."
+  ],
+  [
+   "elem.powers-and-roots",
+   "math.prob.variance-standard-deviation",
+   "Squares and square roots."
+  ],
+  [
+   "elem.negative-numbers",
+   "math.prob.variance-standard-deviation",
+   "Deviations below the mean are negative."
+  ],
+  [
+   "math.prob.independence",
+   "math.prob.independent-random-variables",
+   "Extends event independence to variables."
+  ],
+  [
+   "math.prob.joint-marginal-tables",
+   "math.prob.independent-random-variables",
+   "Joint pmf as a table."
+  ],
+  [
+   "math.prob.expected-value",
+   "math.prob.independent-random-variables",
+   "E[XY] = E[X]E[Y]."
+  ],
+  [
+   "math.prob.variance-standard-deviation",
+   "math.prob.variance-of-sums",
+   "Variances of each term."
+  ],
+  [
+   "math.prob.independent-random-variables",
+   "math.prob.variance-of-sums",
+   "Cross terms vanish under independence."
+  ],
+  [
+   "math.prob.linearity-of-expectation",
+   "math.prob.variance-of-sums",
+   "Mean of the sum."
+  ],
+  [
+   "math.prob.variance-of-sums",
+   "math.prob.sample-mean-standard-error",
+   "The sum of n draws has variance n sigma^2."
+  ],
+  [
+   "math.prob.variance-standard-deviation",
+   "math.prob.sample-mean-standard-error",
+   "Dividing by n scales the variance by 1/n^2."
+  ],
+  [
+   "elem.powers-and-roots",
+   "math.prob.sample-mean-standard-error",
+   "sqrt(n)."
+  ],
+  [
+   "elem.chance-and-likelihood",
+   "math.prob.uniform-random-numbers-simulation",
+   "Chance as a quantity."
+  ],
+  [
+   "elem.decimals-and-rounding",
+   "math.prob.uniform-random-numbers-simulation",
+   "Random numbers are decimals in [0,1)."
+  ],
+  [
+   "elem.if-then-logic",
+   "math.prob.uniform-random-numbers-simulation",
+   "'If r < p then success'."
+  ],
+  [
+   "elem.step-by-step-instructions",
+   "math.prob.uniform-random-numbers-simulation",
+   "Repeat the recipe many times."
+  ],
+  [
+   "math.prob.sample-mean-standard-error",
+   "math.prob.law-of-large-numbers",
+   "The spread of the mean shrinks like 1/sqrt(n)."
+  ],
+  [
+   "math.prob.expected-value",
+   "math.prob.law-of-large-numbers",
+   "The target of the average."
+  ],
+  [
+   "math.prob.uniform-random-numbers-simulation",
+   "math.prob.law-of-large-numbers",
+   "Demonstrated by simulation."
+  ],
+  [
+   "math.prob.random-variable-pmf",
+   "math.prob.bernoulli",
+   "A two-valued pmf."
+  ],
+  [
+   "math.prob.expected-value",
+   "math.prob.bernoulli",
+   "Mean p."
+  ],
+  [
+   "math.prob.variance-standard-deviation",
+   "math.prob.bernoulli",
+   "Variance p(1-p)."
+  ],
+  [
+   "math.prob.bernoulli",
+   "math.prob.binomial",
+   "Sum of Bernoulli trials."
+  ],
+  [
+   "math.prob.combinations-binomial-coefficient",
+   "math.prob.binomial",
+   "Counts the orderings of k successes."
+  ],
+  [
+   "math.prob.independence",
+   "math.prob.binomial",
+   "Trials multiply."
+  ],
+  [
+   "math.prob.indicator-variables",
+   "math.prob.binomial",
+   "Mean np by summing indicators."
+  ],
+  [
+   "math.prob.variance-of-sums",
+   "math.prob.binomial",
+   "Variance np(1-p)."
+  ],
+  [
+   "elem.powers-and-roots",
+   "math.prob.geometric-series",
+   "Terms are powers of r."
+  ],
+  [
+   "elem.patterns-and-sequences",
+   "math.prob.geometric-series",
+   "A sequence with a constant ratio."
+  ],
+  [
+   "math.prob.sigma-notation",
+   "math.prob.geometric-series",
+   "Written as a sum."
+  ],
+  [
+   "elem.solving-simple-equations",
+   "math.prob.geometric-series",
+   "The formula comes from solving S - rS = 1 - r^n."
+  ],
+  [
+   "math.prob.bernoulli",
+   "math.prob.geometric-distribution",
+   "Repeated Bernoulli trials."
+  ],
+  [
+   "math.prob.independence",
+   "math.prob.geometric-distribution",
+   "Failures multiply."
+  ],
+  [
+   "math.prob.geometric-series",
+   "math.prob.geometric-distribution",
+   "The mean is a geometric sum."
+  ],
+  [
+   "math.prob.expected-value",
+   "math.prob.geometric-distribution",
+   "Mean of the count."
+  ],
+  [
+   "math.prob.binomial",
+   "math.prob.poisson",
+   "Limit of the binomial."
+  ],
+  [
+   "math.prob.expected-value",
+   "math.prob.poisson",
+   "Mean lambda."
+  ],
+  [
+   "math.calculus.exponentials-logarithms",
+   "math.prob.poisson",
+   "The pmf contains e^(-lambda)."
+  ],
+  [
+   "math.prob.random-variable-pmf",
+   "math.prob.categorical-distribution",
+   "A pmf over labels."
+  ],
+  [
+   "math.prob.renormalisation",
+   "math.prob.categorical-distribution",
+   "Weights become probabilities."
+  ],
+  [
+   "math.prob.bernoulli",
+   "math.prob.categorical-distribution",
+   "Generalises the two-outcome case."
+  ],
+  [
+   "math.prob.categorical-distribution",
+   "math.prob.sampling-discrete-cumulative",
+   "What is being sampled."
+  ],
+  [
+   "math.prob.uniform-random-numbers-simulation",
+   "math.prob.sampling-discrete-cumulative",
+   "The source of randomness."
+  ],
+  [
+   "elem.addition-subtraction",
+   "math.prob.sampling-discrete-cumulative",
+   "Running totals."
+  ],
+  [
+   "elem.if-then-logic",
+   "math.prob.sampling-discrete-cumulative",
+   "Find the first total above r."
+  ],
+  [
+   "math.prob.categorical-distribution",
+   "math.prob.temperature-top-k-top-p",
+   "Produces a categorical."
+  ],
+  [
+   "math.prob.renormalisation",
+   "math.prob.temperature-top-k-top-p",
+   "Normalise after exp and after truncation."
+  ],
+  [
+   "math.prob.sampling-discrete-cumulative",
+   "math.prob.temperature-top-k-top-p",
+   "Then sample."
+  ],
+  [
+   "math.calculus.exponentials-logarithms",
+   "math.prob.temperature-top-k-top-p",
+   "exp of logits."
+  ],
+  [
+   "elem.sorting-and-grouping",
+   "math.prob.temperature-top-k-top-p",
+   "Top-k sorts tokens by probability."
+  ],
+  [
+   "math.prob.renormalisation",
+   "math.prob.empirical-distribution-histogram-distance",
+   "Counts become frequencies."
+  ],
+  [
+   "math.prob.categorical-distribution",
+   "math.prob.empirical-distribution-histogram-distance",
+   "The target is a categorical."
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "math.prob.empirical-distribution-histogram-distance",
+   "Histograms."
+  ],
+  [
+   "elem.negative-numbers",
+   "math.prob.empirical-distribution-histogram-distance",
+   "Absolute differences."
+  ],
+  [
+   "math.prob.independent-random-variables",
+   "math.prob.likelihood-of-iid-data",
+   "Independent draws multiply."
+  ],
+  [
+   "math.prob.categorical-distribution",
+   "math.prob.likelihood-of-iid-data",
+   "Each draw's probability."
+  ],
+  [
+   "elem.powers-and-roots",
+   "math.prob.likelihood-of-iid-data",
+   "Repeated factors become powers."
+  ],
+  [
+   "elem.shapes-angles-area",
+   "math.prob.area-under-curve",
+   "Rectangle and triangle areas."
+  ],
+  [
+   "elem.coordinate-plane",
+   "math.prob.area-under-curve",
+   "The curve is drawn on axes."
+  ],
+  [
+   "elem.multiplication-division",
+   "math.prob.area-under-curve",
+   "Width x height."
+  ],
+  [
+   "elem.addition-subtraction",
+   "math.prob.area-under-curve",
+   "Add the strips."
+  ],
+  [
+   "math.prob.area-under-curve",
+   "math.prob.continuous-density-cdf",
+   "Probability is area."
+  ],
+  [
+   "math.prob.random-variable-pmf",
+   "math.prob.continuous-density-cdf",
+   "Continuous analogue of the pmf."
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "math.prob.continuous-density-cdf",
+   "Reading density and CDF plots."
+  ],
+  [
+   "math.prob.continuous-density-cdf",
+   "math.prob.normal-distribution",
+   "Defined by a density."
+  ],
+  [
+   "math.prob.variance-standard-deviation",
+   "math.prob.normal-distribution",
+   "Parameterised by mean and SD."
+  ],
+  [
+   "math.prob.variance-of-sums",
+   "math.prob.normal-distribution",
+   "Variances of sums add."
+  ],
+  [
+   "math.calculus.exponentials-logarithms",
+   "math.prob.normal-distribution",
+   "The density is exp(-z^2/2)."
+  ],
+  [
+   "math.prob.normal-distribution",
+   "math.prob.tails-and-truncation",
+   "The worked case."
+  ],
+  [
+   "math.prob.continuous-density-cdf",
+   "math.prob.tails-and-truncation",
+   "Tail probabilities are CDF values."
+  ],
+  [
+   "math.prob.variance-standard-deviation",
+   "math.prob.tails-and-truncation",
+   "Measures the shrinkage."
+  ],
+  [
+   "math.prob.uniform-random-numbers-simulation",
+   "math.prob.tails-and-truncation",
+   "Shown by simulation."
+  ],
+  [
+   "math.prob.continuous-density-cdf",
+   "math.prob.exponential-distribution",
+   "A continuous density."
+  ],
+  [
+   "math.prob.independence",
+   "math.prob.exponential-distribution",
+   "The minimum survives only if all survive."
+  ],
+  [
+   "math.calculus.exponentials-logarithms",
+   "math.prob.exponential-distribution",
+   "e^(-lambda t)."
+  ],
+  [
+   "math.prob.normal-distribution",
+   "math.prob.log-normal",
+   "Its log is normal."
+  ],
+  [
+   "math.calculus.exponentials-logarithms",
+   "math.prob.log-normal",
+   "exp and log."
+  ],
+  [
+   "math.prob.categorical-distribution",
+   "math.prob.mixture-distributions",
+   "Picks the component."
+  ],
+  [
+   "math.prob.law-of-total-probability",
+   "math.prob.mixture-distributions",
+   "Weighted sum over components."
+  ],
+  [
+   "math.prob.expected-value",
+   "math.prob.mixture-distributions",
+   "Mixture mean."
+  ],
+  [
+   "math.prob.continuous-density-cdf",
+   "math.prob.beta-and-beta-binomial",
+   "Beta is a density on [0,1]."
+  ],
+  [
+   "math.prob.binomial",
+   "math.prob.beta-and-beta-binomial",
+   "The inner count."
+  ],
+  [
+   "math.prob.mixture-distributions",
+   "math.prob.beta-and-beta-binomial",
+   "Beta-binomial is a mixture of binomials."
+  ],
+  [
+   "math.prob.variance-standard-deviation",
+   "math.prob.beta-and-beta-binomial",
+   "Overdispersion is extra variance."
+  ],
+  [
+   "math.prob.sample-mean-standard-error",
+   "math.prob.central-limit-theorem",
+   "Supplies mean and SD of the average."
+  ],
+  [
+   "math.prob.normal-distribution",
+   "math.prob.central-limit-theorem",
+   "The limiting shape."
+  ],
+  [
+   "math.prob.law-of-large-numbers",
+   "math.prob.central-limit-theorem",
+   "Sharpens it: the spread around the limit is normal."
+  ],
+  [
+   "math.prob.binomial",
+   "math.prob.central-limit-theorem",
+   "Normal approximation to the binomial."
+  ],
+  [
+   "elem.reading-graphs-and-tables",
+   "math.game-theory.payoff-matrix-zero-sum",
+   "The game is a table."
+  ],
+  [
+   "elem.negative-numbers",
+   "math.game-theory.payoff-matrix-zero-sum",
+   "One player's gain is the other's negative."
+  ],
+  [
+   "elem.addition-subtraction",
+   "math.game-theory.payoff-matrix-zero-sum",
+   "Payoffs sum to zero."
+  ],
+  [
+   "math.game-theory.payoff-matrix-zero-sum",
+   "math.game-theory.best-response-dominance",
+   "Compares cells of the matrix."
+  ],
+  [
+   "elem.if-then-logic",
+   "math.game-theory.best-response-dominance",
+   "'If they play X, I play Y'."
+  ],
+  [
+   "math.game-theory.payoff-matrix-zero-sum",
+   "math.game-theory.maximin-saddle-points",
+   "Row minima and column maxima of the matrix."
+  ],
+  [
+   "math.game-theory.best-response-dominance",
+   "math.game-theory.maximin-saddle-points",
+   "The worst case is the opponent's best response."
+  ],
+  [
+   "elem.sorting-and-grouping",
+   "math.game-theory.maximin-saddle-points",
+   "Picking minima and maxima."
+  ],
+  [
+   "math.game-theory.payoff-matrix-zero-sum",
+   "math.game-theory.mixed-strategies-expected-payoff",
+   "Payoffs being averaged."
+  ],
+  [
+   "math.prob.expected-value",
+   "math.game-theory.mixed-strategies-expected-payoff",
+   "Payoff of a mixed strategy is an expectation."
+  ],
+  [
+   "math.game-theory.mixed-strategies-expected-payoff",
+   "math.game-theory.solving-2x2-equalizing",
+   "Payoffs of the mixtures."
+  ],
+  [
+   "math.game-theory.maximin-saddle-points",
+   "math.game-theory.solving-2x2-equalizing",
+   "Only needed when there is no saddle point; value generalises maximin."
+  ],
+  [
+   "math.game-theory.best-response-dominance",
+   "math.game-theory.solving-2x2-equalizing",
+   "Indifference means every strategy is a best response."
+  ],
+  [
+   "elem.solving-simple-equations",
+   "math.game-theory.solving-2x2-equalizing",
+   "One linear equation per player."
+  ],
+  [
+   "elem.coordinate-plane",
+   "math.game-theory.solving-2x2-equalizing",
+   "Graphical check with payoff lines."
+  ],
+  [
+   "math.prob.conditional-probability",
+   "math.prob.conditional-bayes",
+   "Defines P(A | B)."
+  ],
+  [
+   "math.prob.product-rule-chain-rule",
+   "math.prob.conditional-bayes",
+   "Factorising a joint (sequence probability)."
+  ],
+  [
+   "math.prob.independence",
+   "math.prob.conditional-bayes",
+   "Independence is part of the leaf."
+  ],
+  [
+   "math.prob.law-of-total-probability",
+   "math.prob.conditional-bayes",
+   "Denominator of Bayes' rule."
+  ],
+  [
+   "math.prob.bayes-rule-base-rates",
+   "math.prob.conditional-bayes",
+   "Base-rate and posterior problems."
+  ],
+  [
+   "math.prob.bernoulli",
+   "math.prob.distributions",
+   "Named distribution."
+  ],
+  [
+   "math.prob.binomial",
+   "math.prob.distributions",
+   "Named distribution; k hacks in n runs."
+  ],
+  [
+   "math.prob.categorical-distribution",
+   "math.prob.distributions",
+   "The model's output distribution."
+  ],
+  [
+   "math.prob.sampling-discrete-cumulative",
+   "math.prob.distributions",
+   "Sampling from a categorical."
+  ],
+  [
+   "math.prob.temperature-top-k-top-p",
+   "math.prob.distributions",
+   "Sampling with temperature/top-k."
+  ],
+  [
+   "math.prob.continuous-density-cdf",
+   "math.prob.distributions",
+   "pmf vs pdf."
+  ],
+  [
+   "math.prob.normal-distribution",
+   "math.prob.distributions",
+   "Named distribution."
+  ],
+  [
+   "math.prob.exponential-distribution",
+   "math.prob.distributions",
+   "Min of N lifetimes."
+  ],
+  [
+   "math.prob.poisson",
+   "math.prob.distributions",
+   "Count model."
+  ],
+  [
+   "math.prob.geometric-distribution",
+   "math.prob.distributions",
+   "Waiting-time and capped counts."
+  ],
+  [
+   "math.prob.log-normal",
+   "math.prob.distributions",
+   "Named in B10."
+  ],
+  [
+   "math.prob.beta-and-beta-binomial",
+   "math.prob.distributions",
+   "B10 overdispersion check."
+  ],
+  [
+   "math.prob.mixture-distributions",
+   "math.prob.distributions",
+   "Mixtures in the leaf definition."
+  ],
+  [
+   "math.prob.tails-and-truncation",
+   "math.prob.distributions",
+   "B4 tails check."
+  ],
+  [
+   "math.prob.empirical-distribution-histogram-distance",
+   "math.prob.distributions",
+   "B2 load-histogram check."
+  ],
+  [
+   "math.prob.likelihood-of-iid-data",
+   "math.prob.distributions",
+   "B5 likelihood-of-counts check."
+  ],
+  [
+   "math.prob.central-limit-theorem",
+   "math.prob.distributions",
+   "B9/B1 normal approximation."
+  ],
+  [
+   "math.prob.random-variable-pmf",
+   "math.prob.random-variables-expectation",
+   "What a random variable is."
+  ],
+  [
+   "math.prob.expected-value",
+   "math.prob.random-variables-expectation",
+   "Expectation."
+  ],
+  [
+   "math.prob.linearity-of-expectation",
+   "math.prob.random-variables-expectation",
+   "Mean of a sum."
+  ],
+  [
+   "math.prob.indicator-variables",
+   "math.prob.random-variables-expectation",
+   "Pass rates as means of indicators."
+  ],
+  [
+   "math.prob.variance-standard-deviation",
+   "math.prob.random-variables-expectation",
+   "Variance."
+  ],
+  [
+   "math.prob.independent-random-variables",
+   "math.prob.random-variables-expectation",
+   "Independence of variables."
+  ],
+  [
+   "math.prob.variance-of-sums",
+   "math.prob.random-variables-expectation",
+   "Variance of a sum."
+  ],
+  [
+   "math.prob.sample-mean-standard-error",
+   "math.prob.random-variables-expectation",
+   "sqrt(n) shrinkage and standard error."
+  ],
+  [
+   "math.prob.law-of-large-numbers",
+   "math.prob.random-variables-expectation",
+   "Named in the leaf."
+  ],
+  [
+   "math.prob.central-limit-theorem",
+   "math.prob.random-variables-expectation",
+   "Named in B10/B11 definitions."
+  ],
+  [
+   "math.prob.bernoulli",
+   "math.prob.random-variables-expectation",
+   "Bernoulli mean and variance (B4, B5, B11 checks)."
+  ],
+  [
+   "math.prob.geometric-distribution",
+   "math.prob.random-variables-expectation",
+   "Truncated geometric count (B7 check)."
+  ],
+  [
+   "math.game-theory.payoff-matrix-zero-sum",
+   "math.game-theory.zero-sum-minimax",
+   "The game's representation."
+  ],
+  [
+   "math.game-theory.best-response-dominance",
+   "math.game-theory.zero-sum-minimax",
+   "Score against the best response."
+  ],
+  [
+   "math.game-theory.maximin-saddle-points",
+   "math.game-theory.zero-sum-minimax",
+   "Minimax value."
+  ],
+  [
+   "math.game-theory.mixed-strategies-expected-payoff",
+   "math.game-theory.zero-sum-minimax",
+   "Mixed strategies."
+  ],
+  [
+   "math.game-theory.solving-2x2-equalizing",
+   "math.game-theory.zero-sum-minimax",
+   "Solve a 2x2 game."
+  ]
+ ],
+ "excluded": [
+  {
+   "name": "Log probabilities / log-sum-exp as a probability atom",
+   "reason": "Parent checks (4-token sequence probabilities) can be done with products; numerical stability belongs to math.calculus.exponentials-logarithms and math.numerics.floating-point."
+  },
+  {
+   "name": "Measure-theoretic probability (sigma-algebras, Lebesgue integration)",
+   "reason": "No parent check needs it; the discrete and density treatment suffices."
+  },
+  {
+   "name": "Moment-generating functions and characteristic functions",
+   "reason": "Only used inside proofs of the CLT and concentration bounds; the leaf checks state and apply the CLT, they do not prove it."
+  },
+  {
+   "name": "Covariance and correlation as a separate atom",
+   "reason": "Leaf checks only need sums of independent variables; correlation is covered by math.stats.regression, which other branches already own."
+  },
+  {
+   "name": "Multinomial distribution",
+   "reason": "Counts over a vocabulary are handled by the likelihood-of-i.i.d.-data atom (product of p_i^n_i); the multinomial coefficient is not needed by any parent check."
+  },
+  {
+   "name": "Gamma, chi-squared, Student t, hypergeometric distributions",
+   "reason": "Not in any leaf check; t and chi-squared belong under math.stats.hypothesis-testing-ci; hypergeometric appears only implicitly in pass@k via binomial coefficients."
+  },
+  {
+   "name": "Combinatorial game theory, extensive-form games, general-sum Nash equilibria",
+   "reason": "The parent is two-player zero-sum matrix games; debate and control evaluations are modelled at that level."
+  },
+  {
+   "name": "Linear-programming solution of n x m zero-sum games and the proof of the minimax theorem",
+   "reason": "The check is 2x2; stating the minimax theorem suffices."
+  },
+  {
+   "name": "Classical-statistics 'z-table lookup' drills",
+   "reason": "Outdated method; the 68/95/99.7 rule plus software CDF calls replace it."
+  }
+ ]
+}
