@@ -114,9 +114,11 @@ See Structural below: the B1 root (it named no task and no pass condition), `cs.
 
 ### Sources removed or replaced
 
+None.
 
 ### Title/year-only fixes on confirmed claims
 
+None recorded in the log.
 
 ### Structural
 

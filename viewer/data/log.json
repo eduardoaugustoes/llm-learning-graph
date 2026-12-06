@@ -66,5 +66,9 @@
  {
   "t": 1796524000616,
   "text": "B4 and B6 verified: 243 claims checked, 19 corrected (e.g. MAI dedup count was English-only: 73.4B English + 116.5B non-English), 16 links replaced, 2 unneeded edges removed."
+ },
+ {
+  "t": 1796524085476,
+  "text": "B1, B5 and B10 verified: all 244 sources re-opened, 29 corrected (e.g. METR's ~40 h is one model, GPT-6 Astra; DeepSeek-R1 AIME now 77.9% in the current paper version, 71.0% in Jan 2025), 3 spurious edges and 3 orphaned nodes removed, 5 vague checks rewritten."
  }
 ]
