@@ -34,5 +34,9 @@
  {
   "t": 1796523214375,
   "text": "B3 optimisation researched: 40 nodes, 91 edges; the default optimiser moved to Muon for hidden matrices at several labs, making SVD and matrix norms hard prerequisites; Muon's gain is contested."
+ },
+ {
+  "t": 1796523215197,
+  "text": "B6 post-training researched: 68 nodes, 160 edges, 22 foundations; four chains (imitation, policy gradient, reward, inference) meet in shared nodes. Corrected METR reward-hacking figure (30.4% of RE-Bench runs, 0.7% of HCAST)."
  }
 ]
