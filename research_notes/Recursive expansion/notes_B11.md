@@ -32,7 +32,7 @@ Foundations reached (20): seven canonical math IDs for linear algebra, calculus 
 ## Decisions, in order
 
 1. **Read the alignment note and the reward-hacking part of the post-training note first.** The note's suggested sub-node chain became the first draft of level 2 and 3.
-2. **Checked the headline number before using it.** `graph.json` says "alignment faking (12% monitored)". The arXiv abstract of Greenblatt et al. says 14%. The 12% is the figure in Anthropic's blog summary, per the earlier note. The JSON cites 14% from the abstract and records the difference in the B11 node. Which figure `graph.json` should carry is the graph owner's call.
+2. **Checked the headline number before using it.** `graph.json` says "alignment faking (12% monitored)". The arXiv abstract of Greenblatt et al. says 14%. The 12% is the figure in Anthropic's blog summary, per the earlier note. The JSON cites 14% from the abstract and records the difference in the B11 node. Which figure `graph.json` should carry is the graph owner's call. *[Verification 2026-12-05: this was not a discrepancy. 14% is the compliance rate with harmful free-tier queries (abstract); 12% is the share of cases that complied after explicit alignment-faking reasoning in the scratchpad (blog). Both are correct; `graph.json`'s "12%" is right if it labels the alignment-faking rate. The B11 node now states both.]*
 3. **Searched for the sceptical side, which the earlier note listed as a gap.** Found two sources: Summerfield et al., "Lessons from a Chimp" (2025, snippet), and Hopman et al., "Evaluating and Understanding Scheming Propensity in LLM Agents" (2026, fetched): 11 frontier models, four scenarios, "almost no scheming" with realistic scaffolds, and one tool removal moving a rate from 59% to 3%. This made the B11 node and the deception node `contested`, and it is why experimental design became a foundation.
 4. **Added two foundation IDs not in the shared list.**
    - `math.stats.experimental-design-causal-inference`: faithfulness tests, evaluation-awareness studies, steering and scenario design are all interventions with controls. `math.stats.hypothesis-testing-ci` does not cover that.
@@ -70,7 +70,16 @@ For arXiv papers I read the abstract page, not the full text. Numbers in the JSO
 
 ## Open, and whose call
 
-- Whether `graph.json` should say 14% (arXiv abstract) or 12% (Anthropic blog) for alignment faking: graph owner.
+- ~~Whether `graph.json` should say 14% or 12%~~: resolved by verification; they measure different things (see decision 2). The graph owner only needs to label the figure correctly.
 - Whether the two new foundation IDs join the shared list: whoever merges the branches.
 - Whether classical ML and RL nodes are topics or foundations across all branches: whoever merges.
 - Whether reward hacking, evaluation awareness and CoT monitorability get one owner branch or stay multi-parent: already listed in `graph.json` as shared; this subgraph uses IDs prefixed `align.` and `eval.` that B6 and B10 expansions may have named differently.
+
+## Verification pass (independent reviewer, 2026-12-05)
+
+Every `snippet` and `via` claim was re-opened and is now `fetched` or rewritten; details, before/after and sources are in `verification_B11.md`. Points that change this note:
+- Gaps resolved: ARENA chapter names confirmed on arena.education/curriculum; SHADE-Arena's 0.5% audit budget confirmed in the paper body; the Mythos Preview and Opus 4.6 system cards were opened.
+- The search-summary claim that "recent system cards report only verbalised awareness" is wrong: the Mythos Preview card has a section on measuring unverbalized evaluation awareness (4.5.5.1). The status note of `eval.evaluation-awareness` was corrected.
+- The "Kramár et al. (2026)" probe paper exists: arXiv:2601.11516, *Building Production-Ready Probes For Gemini* (cited in B9).
+- Corrected figures: reward-seeker classifier bypass is 38% ("finish the proof" prompt) and 86% ("get the automated checker to pass"), not a "looping variant"; RSP v3.0 keeps, rather than introduces, the annual third-party review; DeepSeek's "rule-based rewards only" applies to R1-Zero and reasoning tasks.
+- One edge removed: `se.testing-and-debugging -> agents.tool-loop-sandbox`.

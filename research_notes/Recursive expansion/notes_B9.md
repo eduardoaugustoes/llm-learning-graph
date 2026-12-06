@@ -55,3 +55,12 @@ One point from the iteration-2 note is now resolved: the tension between "GDM de
 - The second half of the circuit-tracing methods paper and the full text of every arXiv paper were not read.
 - No source gives how much of a frontier model's computation is explained; the "about a quarter of prompts" figure is the authors' own and comes from the companion paper.
 - Shared level-2 item "chain-of-thought faithfulness" is placed downstream of B9 (a finding made with B9 tools), so it is excluded here; B11 should own it with an edge from B9.
+
+## Verification pass (independent reviewer, 2026-12-05)
+
+All 85 `in_the_world` claims are now `fetched` (sources re-opened; details in `verification_B9.md`). Points that change this note:
+- arXiv 2509.21344 is *Linear probes rely on textual evidence: Results from leakage mitigation studies in language models* (Boxo et al.); its numbers are now in `interp.probing`.
+- System-card claims now point at the specific cards. Opus 4.6 (Feb 2026) does name attribution graphs, SAE features, white-box model diffing (6.6) and inhibition of evaluation-awareness representations (6.5). The Fable 5 / Mythos 5 card does **not** mention attribution graphs and reports that an SAE attempt to measure grader awareness failed; the B9 claim was corrected.
+- The GDM pragmatic-vision post says SAEs "did not beat" steering in the Sonnet 4.5 evaluation-awareness case; it does not say steering beat SAEs.
+- "A residual stream of a few thousand dimensions" (Scaling Monosemanticity) is not on the page; Claude 3 Sonnet's width is undisclosed. Removed.
+- ARENA's repository moved to github.com/ARENA-education/ARENA_materials; links updated.

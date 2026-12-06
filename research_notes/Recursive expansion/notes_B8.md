@@ -28,7 +28,7 @@ One node is shared by four of the six: `se.test-oracles-adequacy`. A test suite 
 2. **Where to put what other branches own.** The transformer, backprop, softmax and policy gradient belong to B2, B3 and B6. They are included at interface level with the brief's shared IDs so the merge deduplicates them, and their `status_note` says who owns them. After the first build I compared IDs with the sibling subgraphs already in the folder and renamed four nodes to the sibling's ID where the concept was the same: `eval.time-horizons` and `cs.systems.containers-sandboxing` (B10), `rl.credit-assignment` and `pt.reward-hacking` (B6). The remaining near-duplicates are listed under "Merge table" below.
 3. **Foundation or topic.** `rl.policy-gradient`, `ml.neural-nets-backprop`, `ml.softmax-classification` and `sec.vulnerability-classes` are in the brief's shared list but have prerequisites beyond school level, so they are `topic` nodes with edges below them. `rl.mdp-bellman` and `se.testing-and-debugging` are foundations.
 4. **New foundation IDs** (no canonical ID fitted): `cs.systems.machine-level-programming`, `pl.compilers-program-representation`, `se.version-control-code-review`, `math.stats.experimental-design`, `logic.propositional-predicate-sat-smt`. The last is kept separate from `logic.formal-proof-type-theory`, which this branch does not use.
-5. **Symbolic execution** is marked `declining` and kept, because two current published systems name it or SMT solving (ATLANTIS, CodeMender).
+5. **Symbolic execution** is marked `declining` and kept, because two current published systems name it or SMT solving (ATLANTIS, CodeMender). *[Verification 2026-12-05: changed to `stable-foundation`; no source supported "declining", and MIT 6.566 Spring 2026 still runs a symbolic-execution lab.]*
 6. **Multi-agent orchestration is not a direct prerequisite of the security node**, to stay within six prerequisites. The Mythos scaffold does use parallel agents plus a reviewer; that dependency runs through the harness node at B8 level.
 7. **Cross-branch edges are not in the JSON**, since their endpoints are outside this file: B6 → `agents.training-in-executable-environments`; B7 → `agents.rollout-infrastructure`; B10 → `eval.agent-evaluation`; `pt.reward-hacking`, `sec.prompt-injection` and `agents.sandboxing-and-permissions` → B11; B2 → `ml.transformer-attention`, `llm.long-context-behaviour`.
 
@@ -97,3 +97,14 @@ Kind disagreements on shared IDs: `rl.mdp-bellman` and `ml.supervised-learning-g
 - Whether the five new foundation IDs join the canonical list: graph owner.
 
 Build script (temporary, validates acyclicity, 2–6 prerequisites per topic, zero per foundation, no orphans): `<scratchpad>/B8/build.py`.
+
+## Verification pass (independent reviewer, 2026-12-05)
+
+Details, before/after and sources are in `verification_B8.md`. Points that change this note:
+- **MCP is outdated in two claims.** The current spec revision (2026-07-28) replaced stateful connections with stateless, self-contained requests and per-request capability negotiation; client features now list only elicitation. The `agents.tool-protocols-mcp` and `cs.systems.networking` claims and the MCP `learn_from` link were updated. The trust-boundary sentences used by `sec.prompt-injection` are unchanged in the new revision.
+- **Reward-hacking counts are o3's**, not "mid-2025 models" in general (METR's table is titled "Tasks where o3 displayed reward-hacking behavior").
+- **The Anthropic multi-agent quote 'such as most coding work' does not occur on the page**; replaced with the page's sentence.
+- **METR's 13-2,645 h interval** is bootstrapped over task families and runs; only the doubling-time interval also resamples models.
+- **2026 uplift**: -18% / -4% are changes in task time (a speed-up); "30-50%" is the share of developers who withheld tasks.
+- Two edges removed (`rl.mdp-bellman -> agents.tool-loop`, `math.prob.random-variables-expectation -> sec.fuzzing`); `rl.mdp-bellman` depth is now 4.
+- Evidence counts after verification: 119 `in_the_world` entries (one added), 113 `fetched`, 6 `memory`, 0 `snippet`. All `learn_from` URLs were checked by HTTP status.
