@@ -18,5 +18,9 @@
  {
   "t": 1796523038739,
   "text": "B5 scaling science researched: 47 nodes, 101 edges, 13 foundations; only 11 of 34 topics are B5's own, which supports reading scaling as a cross-cutting method."
+ },
+ {
+  "t": 1796523081946,
+  "text": "B10 evaluation researched: 44 nodes, 100 edges, 16 foundations; mostly statistics (psychometrics, item response theory, bootstrap, power)."
  }
 ]
