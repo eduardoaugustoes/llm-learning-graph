@@ -1,6 +1,6 @@
 # B3 Optimisation and training dynamics: recursive expansion
 
-Research date: 2026-12-05. Model: claude-fable-5-2. Output: `subgraph_B3.json` (40 nodes, 91 edges, depth 1–6, 10 foundations).
+Research date: 2026-12-05. Model: claude-fable-5-2. Output: `subgraph_B3.json` (40 nodes, 89 edges after verification — see `verification_B3.md` — depth 1–6, 10 foundations).
 The JSON is generated and validated by a script (DAG check, 2–6 prerequisites per non-foundation node, every node reaches B3, depth by breadth-first search). The script is in the session scratchpad, not in the repository.
 
 ## The question
@@ -38,7 +38,7 @@ The longest chain is B3 → Muon → steepest descent under a norm → matrix no
 
 - **Overturned (earlier note): "QK-Clip in the optimiser vs QK-Norm in the architecture" as a two-way split.** There are now four solutions: QK-Norm (Qwen3), QK-Clip (Kimi K2), per-head orthogonalisation "Muon Split" with no clipping (GLM-5), RMSNorm on queries and KV entries with no QK-Clip (DeepSeek-V4). Sources: Qwen3 §architecture, K2 Algorithm 1, GLM-5 pretraining section, DeepSeek-V4 §2.4 (all fetched).
 - **Overturned (earlier note): the Muon definition was unsourced.** Keller Jordan's post was fetched this time: 5 Newton–Schulz steps, coefficients (3.4445, −4.7750, 2.0315), AdamW for embeddings, head, scalars and vectors, overhead below 1%.
-- **Overturned (my working assumption): "zero loss spikes" is the norm with Muon.** K2 and Trinity claim it; DeepSeek-V4 §4.2.3 reports spikes tied to MoE outliers that rollbacks did not cure, fixed by Anticipatory Routing and SwiGLU clamping, with the theory "an open question".
+- **Overturned (my working assumption): "zero loss spikes" is the norm with Muon.** Only K2 claims it (Trinity does not: it reports router drift, expert collapse and a loss plateau, fixed by six un-ablated changes — corrected in verification); DeepSeek-V4 §4.2.3 reports spikes tied to MoE outliers that rollbacks did not cure, fixed by Anticipatory Routing and SwiGLU clamping, with the theory "an open question".
 - **Corrected: Moonshot's efficiency claim.** The earlier note said "about 52% of the FLOPs"; the abstract fetched says "∼2× computational efficiency". Same claim, the abstract's wording is used.
 - **Not confirmed: the search summary said the MIT paper "Spectral Scaling Laws of Muon" names K2, GLM-5 and DeepSeek-V4.** The abstract only says "recent open-source state-of-the-art models". Each model was confirmed from its own report instead.
 - **Not confirmed: weight decay and BF16.** I expected D'Angelo et al. to tie weight decay to BF16 stability; the abstract does not mention precision, so the node does not claim it.
@@ -53,10 +53,10 @@ The longest chain is B3 → Muon → steepest descent under a norm → matrix no
 
 ## Evidence quality
 
-- 92 of 95 `in_the_world` entries are tagged `fetched`, 3 `snippet`. "Fetched" for arXiv abstract pages means only the abstract was read; those titles carry "(abstract)" in the JSON.
+- After verification all 95 `in_the_world` entries are tagged `fetched` (the 3 former `snippet` entries were read by the verifier; one unsupported claim was replaced). "Fetched" for arXiv abstract pages means only the abstract was read; those titles carry "(abstract)" in the JSON.
 - Full-text reads: DeepSeek-V4 (PDF converted with `pdftotext`, sections 2.2, 2.4, 3.4.1, 4.2 read), Kimi K2, DeepSeek-V3, Qwen3, GLM-5, Trinity (first 100,000 characters each), Keller Jordan's and Jeremy Bernstein's posts, Lee et al.
 - Llama 3 was read from the local copy `research_notes/Frontier LLM science branches/sources/llama3_herd_of_models_2024.txt` (lines 624–628, 734–738), not re-downloaded.
-- The DeepSeek-V4 PDF is stamped "arXiv:2606.19348v1 [cs.CL] 26 Apr 2026". The identifier implies June and the stamp says April. The content was read; the date mismatch is unresolved.
+- The DeepSeek-V4 PDF is stamped "arXiv:2606.19348v1 [cs.CL] 26 Apr 2026". The identifier implies June and the stamp says April. Verifier: the arXiv abstract page says "Submitted on 26 Apr 2026", the Hugging Face papers page is dated 19 Jun 2026, and DeepSeek's own release post (api-docs.deepseek.com/news/news260424) dates the preview report 24 Apr 2026. The report itself is a *preview*; why the ID carries 2606 is still unexplained.
 - `learn_from` URLs for textbooks and courses (Boyd, Strang, MML, Stat 110, UDL chapter numbers, Higham) are from memory and were not opened, except CS336 (schedule fetched). The CS336 2026 schedule has no lecture titled optimisation; the optimiser is in assignment 1 and lecture 3 "Architectures, hyperparameters".
 
 ## Gaps

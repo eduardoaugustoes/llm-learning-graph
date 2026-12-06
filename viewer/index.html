@@ -29,7 +29,7 @@ h1{font-weight:500;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 6p
 #tip b{display:block;font-size:14px}
 .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
 h2{font-size:20px;font-weight:500;margin:0 0 10px}
-.row{display:grid;grid-template-columns:3.2em minmax(0,1fr) 6.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.row{display:grid;grid-template-columns:minmax(3.2em,max-content) minmax(0,1fr) 6.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .row:focus-visible{outline:2px solid var(--s1)}.row.sel{background:light-dark(#fffbd0,#33310f)}
 .row .nm{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar{height:6px;background:var(--plane);border-radius:3px;margin-top:4px}.bar>div{height:100%;background:var(--ink);border-radius:3px;transition:width .6s}
@@ -48,13 +48,13 @@ th{font-weight:500;color:var(--mute)}
 <section class="band">
 <h1 id="title">The graph is growing</h1>
 <p class="sub">Prerequisites of “deep understanding of frontier LLMs”, from the goal at the top down to the foundations at the bottom. Each branch fills in as its researcher saves sources; nodes that just arrived glow yellow.</p>
-<div class="figs"><div><b id="fN">–</b><span>nodes</span></div><div><b id="fE">–</b><span>edges</span></div><div><b id="fF">–</b><span>foundations</span></div><div><b id="fB">–</b><span>branches done of 11</span></div></div>
-<div class="legend"><span><i style="background:var(--ink);width:12px;height:12px"></i>goal and branches</span><span><i style="background:var(--s1)"></i>current topic</span><span><i class="sq" style="background:var(--s3)"></i>foundation</span><span><i style="background:var(--s2)"></i>contested</span><span><i style="background:var(--decl)"></i>declining</span><span>Click a branch row or node to trace what it rests on.</span></div>
+<div class="figs"><div><b id="fN">–</b><span>nodes</span></div><div><b id="fE">–</b><span>edges</span></div><div><b id="fF">–</b><span>foundations and atoms</span></div><div><b id="fB">–</b><span>branches done of 11</span></div></div>
+<div class="legend"><span><i style="background:var(--ink);width:12px;height:12px"></i>goal and branches</span><span><i style="background:var(--s1)"></i>current topic</span><span><i style="background:var(--s3)"></i>atom</span><span><i class="sq" style="background:var(--s3)"></i>bottom: simple enough for a child</span><span>bigger = more of the graph rests on it</span><span><i style="background:var(--s2)"></i>contested</span><span><i style="background:var(--decl)"></i>declining</span><span>Click a branch row or node to trace what it rests on.</span></div>
 </section>
 <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Prerequisite graph"></svg><div id="tip"></div><p class="empty band" id="wait" style="position:absolute;inset:0;margin:0">Connecting to the live graph…</p></div>
 <section class="band cols">
 <div><h2>Branches</h2><div id="rows"></div></div>
-<div><h2>What happened</h2><ul id="log"><li class="empty">No events yet.</li></ul></div>
+<div><h2>Hot spots</h2><p class="sub" style="font-size:14px">Deepest nodes that the most of the graph rests on.</p><ol id="hot" style="padding-left:1.4em;margin:8px 0 20px"></ol><h2>What happened</h2><ul id="log"><li class="empty">No events yet.</li></ul></div>
 </section>
 <section class="band" style="padding-top:0">
 <details><summary>All nodes as a table</summary><div class="scroll"><table class="stack"><thead><tr><th>Node</th><th>Kind</th><th>Status</th><th>Branches</th><th>You can…</th></tr></thead><tbody id="tbody"></tbody></table></div></details>
@@ -63,14 +63,18 @@ th{font-weight:500;color:var(--mute)}
 <script>
 {
 const $=id=>document.getElementById(id);
-let level1={nodes:[],edges:[]},branches={},events=[],sel=null,firstSeen={},sim=null;
+let level1={nodes:[],edges:[]},branches={},events=[],merged=null,sel=null,firstSeen={},sim=null;
 const STATE={running:"researching",done:"researched",verified:"verified",flagged:"stopped",queued:"queued"};
-function colour(n){if(n.id==="ROOT"||/^B\d+$/.test(n.id))return"var(--ink)";if(n.status==="contested")return"var(--s2)";if(n.status==="declining")return"var(--decl)";if(n.kind==="foundation")return"var(--s3)";return"var(--s1)"}
+function colour(n){if(n.id==="ROOT"||/^B\d+$/.test(n.id))return"var(--ink)";if(n.status==="contested")return"var(--s2)";if(n.status==="declining")return"var(--decl)";if(n.kind==="foundation"||n.kind==="elementary")return"var(--s3)";if(n.kind==="atom")return"var(--s3)";return"var(--s1)"}
 function merge(){
   const nodes=new Map(),edges=new Map();
   for(const n of level1.nodes||[])nodes.set(n.id,{...n,br:new Set()});
   for(const e of level1.edges||[])edges.set(e[0]+"|"+e[1],{source:e[0],target:e[1]});
-  for(const [b,sg] of Object.entries(branches)){
+  if(merged){const KK={f:"foundation",t:"topic",a:"atom",e:"elementary"},SS={c:"current",s:"stable-foundation",x:"contested",d:"declining"};
+    for(const n of merged.nodes){if(!nodes.has(n[0]))nodes.set(n[0],{id:n[0],name:n[1],kind:KK[n[2]]||"topic",status:SS[n[3]]||"current",check:n[4]||"",heat:n[5]||0,br:new Set(n[6]?[n[6]]:[])})}
+    for(const e of merged.edges)edges.set(e[0]+"|"+e[1],{source:e[0],target:e[1]});
+  }
+  else for(const [b,sg] of Object.entries(branches)){
     for(let n of sg.nodes||[]){if(Array.isArray(n))n={id:n[0],name:n[1],kind:n[2]==="f"?"foundation":"topic",status:{c:"current",s:"stable-foundation",x:"contested",d:"declining"}[n[3]]||"current",check:n[4]||""};const o=nodes.get(n.id);if(o){o.br.add(b)}else nodes.set(n.id,{...n,br:new Set([b])})}
     for(const e of sg.edges||[])edges.set(e[0]+"|"+e[1],{source:e[0],target:e[1]});
   }
@@ -90,7 +94,7 @@ function draw(){
   const colX=new Map(bIds.map((b,i)=>[b,W*(i+.5)/bIds.length]));
   const yOf=d=>28+(H-56)*d/maxD;
   const old=new Map((sim?sim.nodes():[]).map(n=>[n.id,n]));
-  for(const n of G.N){const o=old.get(n.id);n.tx=n.id==="ROOT"?W/2:(n.feeds.size?d3.mean([...n.feeds],b=>colX.get(b)):W/2);n.ty=yOf(n.depth);n.x=o?o.x:n.tx+(Math.random()-.5)*30;n.y=o?o.y:n.ty;n.r=n.id==="ROOT"?9:/^B\d+$/.test(n.id)?7:n.kind==="foundation"?5:4}
+  for(const n of G.N){const o=old.get(n.id);n.tx=n.id==="ROOT"?W/2:(n.feeds.size?d3.mean([...n.feeds],b=>colX.get(b)):W/2);n.ty=yOf(n.depth);n.x=o?o.x:n.tx+(Math.random()-.5)*30;n.y=o?o.y:n.ty;n.r=n.id==="ROOT"?9:/^B\d+$/.test(n.id)?7:Math.min(9,3+Math.sqrt(n.heat||0)/3)}
   svg.selectAll("*").remove();
   const gE=svg.append("g").attr("stroke","var(--line)").attr("stroke-width",1);
   const gN=svg.append("g"),gL=svg.append("g").attr("font-size",12).attr("fill","var(--ink)");
@@ -98,7 +102,7 @@ function draw(){
   const fresh=n=>Date.now()-firstSeen[n.id]<90000;
   const dot=gN.selectAll("g").data(G.N,d=>d.id).join("g").style("cursor","pointer");
   dot.append("circle").attr("r",d=>d.r+5).attr("fill",d=>fresh(d)?"var(--hi)":"none").attr("opacity",.8);
-  dot.each(function(d){const g=d3.select(this);if(d.kind==="foundation")g.append("rect").attr("x",-d.r).attr("y",-d.r).attr("width",2*d.r).attr("height",2*d.r).attr("rx",1.5).attr("fill",colour(d)).attr("stroke","var(--bg)").attr("stroke-width",1.5);else g.append("circle").attr("r",d.r).attr("fill",colour(d)).attr("stroke","var(--bg)").attr("stroke-width",1.5)});
+  dot.each(function(d){const g=d3.select(this);if(d.kind==="foundation"||d.kind==="elementary")g.append("rect").attr("x",-d.r).attr("y",-d.r).attr("width",2*d.r).attr("height",2*d.r).attr("rx",1.5).attr("fill",colour(d)).attr("stroke","var(--bg)").attr("stroke-width",1.5);else g.append("circle").attr("r",d.r).attr("fill",colour(d)).attr("stroke","var(--bg)").attr("stroke-width",1.5)});
   const lab=gL.selectAll("text").data(G.N.filter(d=>d.id==="ROOT"||/^B\d+$/.test(d.id))).join("text").text(d=>d.id==="ROOT"?"Deep understanding of frontier LLMs":d.id).attr("text-anchor","middle").attr("dy",-12).attr("font-weight",500).attr("paint-order","stroke").attr("stroke","var(--bg)").attr("stroke-width",4);
   dot.on("mousemove",(ev,d)=>tip(ev,d)).on("mouseleave",()=>$("tip").style.display="none").on("click",(ev,d)=>{sel=sel===d.id?null:d.id;highlight()});
   if(sim)sim.stop();
@@ -120,10 +124,13 @@ function tip(ev,d){const t=$("tip"),box=$("fig").getBoundingClientRect();t.repla
   const m=document.createElement("div");m.style.color="var(--mute)";m.textContent=[d.id,d.kind,d.status,d.br&&d.br.size?"from "+[...d.br].join(", "):"",d.feeds&&d.feeds.size&&!/^B/.test(d.id)?"feeds "+[...d.feeds].join(", "):""].filter(Boolean).join(" · ");t.append(m);
   if(d.check){const c=document.createElement("div");c.style.marginTop="4px";c.textContent=d.check;t.append(c)}
   t.style.display="block";const x=ev.clientX-box.left+14,y=ev.clientY-box.top+14;t.style.left=Math.min(x,box.width-310)+"px";t.style.top=Math.min(y,box.height-120)+"px"}
-function figures(){const nonL1=G.N.filter(n=>n.id!=="ROOT"&&!/^B\d+$/.test(n.id));
-  $("fN").textContent=G.N.length;$("fE").textContent=G.E.length;$("fF").textContent=nonL1.filter(n=>n.kind==="foundation").length;
+function hot(){const H=G.N.filter(n=>["atom","elementary","foundation"].includes(n.kind)).sort((a,b)=>(b.heat||0)-(a.heat||0)).slice(0,12);
+  $("hot").replaceChildren(...H.map(n=>{const li=document.createElement("li");li.style.cursor="pointer";li.textContent=(n.name||n.id)+" — "+(n.heat||0)+" nodes above";li.onclick=()=>{sel=n.id;highlight()};return li}))}
+function figures(){hot();const nonL1=G.N.filter(n=>n.id!=="ROOT"&&!/^B\d+$/.test(n.id));
+  $("fN").textContent=G.N.length;$("fE").textContent=G.E.length;$("fF").textContent=nonL1.filter(n=>n.kind==="foundation"||n.kind==="elementary"||n.kind==="atom").length;
   $("fB").textContent=Object.values(branches).filter(s=>s.state==="done"||s.state==="verified").length}
-function rows(){const L=(level1.nodes||[]).filter(n=>/^B\d+$/.test(n.id)).sort((a,b)=>+a.id.slice(1)-+b.id.slice(1));
+function rows(){const L=(level1.nodes||[]).filter(n=>/^B\d+$/.test(n.id)).sort((a,b)=>+a.id.slice(1)-+b.id.slice(1)).map(n=>({...n}));
+  for(const [k,v] of Object.entries(branches))if(v.area)L.push({id:k,name:"Atoms: "+k});
   const max=Math.max(30,...Object.values(branches).map(s=>(s.nodes||[]).length));
   $("rows").replaceChildren(...L.map(n=>{const s=branches[n.id]||{state:"queued",nodes:[]},r=document.createElement("div");r.className="row";r.tabIndex=0;r.dataset.b=n.id;
     const id=document.createElement("b");id.textContent=n.id;
@@ -139,7 +146,7 @@ new ResizeObserver(redraw).observe($("fig"));
 setInterval(()=>{if(G.N.some(n=>Date.now()-firstSeen[n.id]<95000))draw()},30000);
 let built=0;
 async function pull(){try{const r=await fetch("data/live.json",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();
-  if(d.built===built)return;built=d.built;level1=d.level1||level1;branches=d.branches||{};events=d.log||[];redraw()}
+  if(d.built===built)return;built=d.built;level1=d.level1||level1;branches=d.branches||{};merged=d.merged||null;events=d.log||[];redraw()}
   catch(e){if(!built)$("wait").textContent="The graph data did not load. Reopen this page in a moment."}}
 pull();setInterval(pull,30000);
 }

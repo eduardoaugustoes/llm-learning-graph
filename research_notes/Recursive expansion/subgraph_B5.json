@@ -62,7 +62,7 @@
      "title": "Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws (Sardana et al.)",
      "year": 2024,
      "url": "https://arxiv.org/abs/2401.00448",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "Perturbation analysis of the Chinchilla parameters concludes the compute-optimal tokens-per-parameter prescription is robust to sizable errors.",
@@ -97,8 +97,8 @@
    "status_note": "Open issue: mixtures optimised on small models do not always transfer to large ones (2026 capacity-aware follow-up, seen as a search result only).",
    "in_the_world": [
     {
-     "claim": "'Scaling laws for data mix': Meta runs scaling-law experiments to choose the pretraining data mix, and notes that this is too costly to repeat for every small dataset.",
-     "title": "The Llama 3 Herd of Models (Meta), section 3.2.1 Scaling Laws",
+     "claim": "'Scaling laws for data mix' (Sec 3.1.2): Meta runs scaling-law experiments to choose the pretraining data mix, and (Sec 3.1.3) evaluates small new datasets by annealing instead, which it says is more efficient than running scaling-law experiments for every small dataset.",
+     "title": "The Llama 3 Herd of Models (Meta), sections 3.1.2-3.1.3 (Determining the Data Mix; Annealing Data)",
      "year": 2024,
      "url": "https://arxiv.org/html/2407.21783",
      "tag": "fetched"
@@ -108,14 +108,14 @@
      "title": "Scaling Laws for Optimal Data Mixtures (Shukor et al., NeurIPS 2025)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2507.09404",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "Up to about 4 epochs of repeated data costs almost nothing in loss versus unique data; beyond that returns decay, and a data-constrained law favours smaller models trained for more epochs.",
      "title": "Scaling Data-Constrained Language Models (Muennighoff et al., NeurIPS 2023; JMLR 2025)",
      "year": 2023,
      "url": "https://arxiv.org/abs/2305.16264",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can fit a mixing law from small runs at five mixture ratios of two domains, predict the per-domain validation losses at an unseen ratio, and choose the ratio that minimises a stated weighted target.",
@@ -147,14 +147,14 @@
      "title": "Qwen3 Technical Report",
      "year": 2025,
      "url": "https://arxiv.org/html/2505.09388v1",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
-     "claim": "120 LLMs trained from scratch: optimal learning rate follows a power law in N and D, optimal batch size depends mainly on D; the law transfers to a 6.5B MoE model.",
-     "title": "Predictable Scale: Part I, Step Law - Optimal Hyperparameter Scaling Law in LLM Pre-training (Li et al.)",
+     "claim": "Over 3,700 LLMs trained from scratch (about 1M H800 GPU-hours): optimal learning rate follows a power law in N and D, optimal batch size depends mainly on D; the law transfers to a 6.5B MoE model.",
+     "title": "Predictable Scale: Part I, Step Law -- Optimal Hyperparameter Scaling Law in Large Language Model Pretraining (Li et al.)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2503.04715",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "Derives scaling laws for optimal learning rate and batch size as a by-product, and finds tuning AdamW beta2 matters at small batch sizes.",
@@ -225,14 +225,14 @@
      "title": "Kimi K2: Open Agentic Intelligence (Moonshot AI)",
      "year": 2025,
      "url": "https://arxiv.org/html/2507.20534v2",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "Finds an optimal sparsity under parameter or compute constraints; optimal sparsity rises with model size toward 1, and parameters matter more than FLOPs per example in pretraining.",
      "title": "Parameters vs FLOPs: Scaling Laws for Optimal Sparsity for Mixture-of-Experts Language Models (Abnar et al.)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2501.12370",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can state total and active parameters and FLOPs per token for an MoE configuration, and explain from a fitted law why raising the expert count at fixed active parameters lowers loss at nearly constant training FLOPs.",
@@ -310,7 +310,7 @@
      "title": "Kimi K2: Open Agentic Intelligence (Moonshot AI)",
      "year": 2025,
      "url": "https://arxiv.org/html/2507.20534v2",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can compute total parameters, active parameters and sparsity for a given expert count and top-k, and say which of the three drives memory, training FLOPs and loss.",
@@ -377,11 +377,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "DeepSeek-R1 reports AIME 2024 pass@1 rising from 15.6% to 71.0% during RL, a curve of exactly this kind. (via the branch research note, where the page was fetched)",
+     "claim": "DeepSeek-R1 reports R1-Zero's AIME 2024 pass@1 rising from 15.6% to 77.9% during RL (71.0% in the January 2025 v1), a curve of exactly this kind.",
      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
      "year": 2025,
      "url": "https://arxiv.org/abs/2501.12948",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can attach a standard error to a pass rate on n items, decide whether two points on a scaling curve differ beyond noise, and explain why accuracy near 0 or 1 cannot follow a power law.",
@@ -421,7 +421,7 @@
     {
      "title": "Introduction to Probability, 2nd ed. (Blitzstein and Hwang) / Harvard Stat 110",
      "year": 2019,
-     "url": "https://projects.iq.harvard.edu/stat110"
+     "url": "https://stat110.hsites.harvard.edu/"
     }
    ]
   },
@@ -500,11 +500,11 @@
    "status_note": "Owned by B6. Contested there: whether it adds reasoning ability or sharpens what the base model has.",
    "in_the_world": [
     {
-     "claim": "GRPO with a group-of-samples baseline, no critic, rule-based rewards; R1-Zero's AIME 2024 pass@1 rose from 15.6% to 71.0%. (via the branch research note, where the page was fetched)",
+     "claim": "GRPO with a group-of-samples baseline, no critic, rule-based rewards; R1-Zero's AIME 2024 pass@1 rose from 15.6% to 77.9% (71.0% in the January 2025 v1).",
      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
      "year": 2025,
      "url": "https://arxiv.org/abs/2501.12948",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can implement a minimal group-baseline policy-gradient loop on a small model with an exact-match checker and plot pass rate against GPU-hours.",
@@ -543,7 +543,7 @@
      "title": "DeepSeek-V3 Technical Report",
      "year": 2024,
      "url": "https://arxiv.org/html/2412.19437v2",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can count the parameters of a given transformer configuration by hand, estimate training FLOPs for a token budget, convert to GPU-hours for a stated accelerator and utilisation, and say how much the estimate changes if embeddings are excluded.",
@@ -660,14 +660,14 @@
      "title": "Scaling Laws Are Unreliable for Downstream Tasks: A Reality Check (Lourie, Hu, Cho)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2507.00885",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "Argues the two-stage route is unnecessary and models benchmark performance directly from training budget.",
      "title": "Revisiting the Scaling Properties of Downstream Metrics in Large Language Model Training (Krajewski et al.)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2512.08894",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can take loss and benchmark accuracy from a model family, fit the loss-to-accuracy map, and state with evidence whether the map is stable enough to extrapolate one model size up.",
@@ -765,7 +765,7 @@
      "title": "Kimi K2: Open Agentic Intelligence (Moonshot AI)",
      "year": 2025,
      "url": "https://arxiv.org/html/2507.20534v2",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can write the parameter count of a decoder-only transformer as a function of depth, width, MLP ratio and vocabulary size.",
@@ -797,7 +797,7 @@
      "title": "Stanford CS336: Language Modeling from Scratch, Spring 2026 schedule (two 'Scaling laws' lectures; scaling assignment)",
      "year": 2026,
      "url": "https://cs336.stanford.edu",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can write a training loop for a small transformer LM in PyTorch that logs validation loss against tokens seen, and launch it over a grid of sizes.",
@@ -829,7 +829,7 @@
      "title": "DeepSeek-V3 Technical Report",
      "year": 2024,
      "url": "https://arxiv.org/html/2412.19437v2",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can train a BPE tokeniser on a small corpus, report bytes per token, and convert a per-token loss to bits per byte so two tokenisers can be compared.",
@@ -857,11 +857,11 @@
    "status_note": "Robbins and Monro 1951; core of every training run.",
    "in_the_world": [
     {
-     "claim": "The optimal learning rate and batch size, the two knobs of minibatch gradient descent, follow power laws in N and D.",
+     "claim": "The optimal learning rate, one of the two knobs of minibatch gradient descent, follows a power law in N and D; the optimal batch size depends mainly on D.",
      "title": "Predictable Scale: Part I, Step Law - Optimal Hyperparameter Scaling Law in LLM Pre-training (Li et al.)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2503.04715",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can implement minibatch SGD on linear regression and show how the largest stable learning rate changes with batch size.",
@@ -985,10 +985,10 @@
    "status_note": "Rumelhart, Hinton and Williams 1986; unchanged in principle.",
    "in_the_world": [
     {
-     "claim": "The standard compute estimate C≈6ND used across the surveyed papers assumes one forward and one backward pass per token.",
-     "title": "(Mis)Fitting: A Survey of Scaling Laws (Li, Kudugunta, Zettlemoyer)",
-     "year": 2025,
-     "url": "https://arxiv.org/html/2502.18969v1",
+     "claim": "The C≈6N FLOPs-per-token convention still used to budget scaling sweeps comes from counting about 2N FLOPs for the forward pass and about twice that for the backward pass.",
+     "title": "Scaling Laws for Neural Language Models (Kaplan et al.), Sec 2.1",
+     "year": 2020,
+     "url": "https://arxiv.org/abs/2001.08361",
      "tag": "fetched"
     }
    ],
@@ -1085,7 +1085,7 @@
      "title": "Kimi K2: Open Agentic Intelligence (Moonshot AI)",
      "year": 2025,
      "url": "https://arxiv.org/html/2507.20534v2",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can plot training and validation loss against model size and data size on a small task and identify which regime each point is in.",
@@ -1117,7 +1117,7 @@
      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
      "year": 2025,
      "url": "https://arxiv.org/abs/2501.12948",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can derive the REINFORCE estimator from the definition of expected return and show numerically that subtracting a baseline lowers variance without bias.",
@@ -1226,10 +1226,10 @@
    "status_note": "Standard undergraduate topic, settled for well over 10 years.",
    "in_the_world": [
     {
-     "claim": "The C≈6ND convention counts roughly 2 FLOPs per parameter per token forward and 4 backward, the cost of matrix products.",
-     "title": "(Mis)Fitting: A Survey of Scaling Laws (Li, Kudugunta, Zettlemoyer)",
-     "year": 2025,
-     "url": "https://arxiv.org/html/2502.18969v1",
+     "claim": "Forward cost is counted as 2N + 2·n_layer·n_ctx·d_attn FLOPs per token, 2 FLOPs (multiply and add) per weight of each matrix product; the backward pass is taken as about twice that, giving C≈6N per token.",
+     "title": "Scaling Laws for Neural Language Models (Kaplan et al.), Sec 2.1, Table 1",
+     "year": 2020,
+     "url": "https://arxiv.org/abs/2001.08361",
      "tag": "fetched"
     }
    ],
@@ -1257,7 +1257,7 @@
      "title": "Scaling Laws for Optimal Data Mixtures (Shukor et al., NeurIPS 2025)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2507.09404",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can sample from a categorical distribution and write the likelihood of observed counts.",
@@ -1265,7 +1265,7 @@
     {
      "title": "Introduction to Probability, 2nd ed. (Blitzstein and Hwang) / Harvard Stat 110",
      "year": 2019,
-     "url": "https://projects.iq.harvard.edu/stat110"
+     "url": "https://stat110.hsites.harvard.edu/"
     }
    ]
   },
@@ -1292,7 +1292,7 @@
     {
      "title": "Introduction to Probability, 2nd ed. (Blitzstein and Hwang) / Harvard Stat 110",
      "year": 2019,
-     "url": "https://projects.iq.harvard.edu/stat110"
+     "url": "https://stat110.hsites.harvard.edu/"
     }
    ]
   },
@@ -1351,7 +1351,7 @@
     {
      "title": "Introduction to Probability, 2nd ed. (Blitzstein and Hwang) / Harvard Stat 110",
      "year": 2019,
-     "url": "https://projects.iq.harvard.edu/stat110"
+     "url": "https://stat110.hsites.harvard.edu/"
     },
     {
      "title": "An Introduction to Statistical Learning, with Applications in Python (James et al.)",
@@ -1375,7 +1375,7 @@
      "title": "The Art of Scaling Reinforcement Learning Compute for LLMs (Khatri, Madaan et al.)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2510.13786",
-     "tag": "memory"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can formalise 'generate a solution, get 1 if the checker passes' as an episodic MDP and compute the expected return of a given policy on a toy case.",
@@ -1398,11 +1398,11 @@
    "status_note": "Standard undergraduate topic, settled for well over 10 years.",
    "in_the_world": [
     {
-     "claim": "Every run in a scaling sweep is trained by reverse-mode differentiation in PyTorch.",
-     "title": "Stanford CS336: Language Modeling from Scratch, Spring 2026 schedule (two 'Scaling laws' lectures; scaling assignment)",
+     "claim": "PyTorch, the framework used for open scaling sweeps, describes autograd as 'a reverse automatic differentiation system' that records a DAG of operations and computes gradients 'by tracing this graph from roots to leaves ... using the chain rule'.",
+     "title": "Autograd mechanics (PyTorch documentation, v2.15)",
      "year": 2026,
-     "url": "https://cs336.stanford.edu",
-     "tag": "snippet"
+     "url": "https://docs.pytorch.org/docs/stable/notes/autograd.html",
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can differentiate a three-function composition by hand and match a numerical finite-difference check.",
@@ -1429,7 +1429,7 @@
      "title": "Training Compute-Optimal Large Language Models (Hoffmann et al.)",
      "year": 2022,
      "url": "https://arxiv.org/abs/2203.15556",
-     "tag": "memory"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can differentiate A/N^alpha + B·(6N/C)^beta with respect to N and solve for the minimum.",
@@ -1456,7 +1456,7 @@
      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
      "year": 2025,
      "url": "https://arxiv.org/abs/2501.12948",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can compute the gradient of L(N,D) = E + A/N^alpha + B/D^beta and sketch its contour lines.",
@@ -1488,7 +1488,7 @@
      "title": "Kimi K2: Open Agentic Intelligence (Moonshot AI)",
      "year": 2025,
      "url": "https://arxiv.org/html/2507.20534v2",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can compute a dot product, a norm and the angle between two vectors by hand.",
@@ -1516,11 +1516,11 @@
    "status_note": "Standard undergraduate topic, settled for well over 10 years.",
    "in_the_world": [
     {
-     "claim": "The parametric fit minimises a Huber loss between a log-sum-exp of the three terms and the log of the observed loss; optimiser precision in this fit was part of the later replication discussion.",
+     "claim": "The parametric fit minimises a Huber loss between a log-sum-exp of the three terms and the log of the observed loss (L-BFGS); the later replication (Besiroglu et al., 2024) argued the optimiser stopped before convergence because of a poor loss scale and that the reported estimates were over-rounded.",
      "title": "Training Compute-Optimal Large Language Models (Hoffmann et al.)",
      "year": 2022,
      "url": "https://arxiv.org/abs/2203.15556",
-     "tag": "memory"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can show a case where naive log(exp(a)+exp(b)) overflows and fix it with the log-sum-exp trick.",
@@ -1547,7 +1547,7 @@
      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
      "year": 2025,
      "url": "https://arxiv.org/abs/2501.12948",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can factor a joint probability of a three-token sequence into conditionals and apply Bayes' rule to a two-hypothesis example.",
@@ -1555,7 +1555,7 @@
     {
      "title": "Introduction to Probability, 2nd ed. (Blitzstein and Hwang) / Harvard Stat 110",
      "year": 2019,
-     "url": "https://projects.iq.harvard.edu/stat110"
+     "url": "https://stat110.hsites.harvard.edu/"
     }
    ]
   }

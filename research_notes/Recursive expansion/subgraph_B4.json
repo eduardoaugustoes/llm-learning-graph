@@ -58,7 +58,7 @@
    "status_note": "The stage list is stable across open reports (Llama 3, FineWeb, MAI); thresholds and ordering are tuned empirically and differ per lab. Closed labs confirm the stages without method.",
    "in_the_world": [
     {
-     "claim": "MAI web pipeline: about 1.2 trillion pages crawled, 794 billion after policy filters, 423 billion after MD5 exact dedup, 73.4 billion after fuzzy dedup in the proprietary crawl.",
+     "claim": "MAI web pipeline: about 1.2 trillion pages crawled, 794 billion after policy filters, 423 billion after MD5 exact dedup, and after fuzzy dedup 73.4 billion English plus 116.5 billion non-English documents in the proprietary crawl (Appendix B.1).",
      "title": "MAI-Thinking-1: Building a Hill-Climbing Machine (Microsoft AI)",
      "year": 2026,
      "url": "https://microsoft.ai/pdf/mai-thinking-1.pdf",
@@ -401,7 +401,7 @@
    "status_note": "The 2023 result (about 4 epochs nearly free, then rapidly diminishing) comes from models up to 9B parameters; frontier labs now report their own caps and source-level epoch counts, and observe that larger models exhaust unique content sooner.",
    "in_the_world": [
     {
-     "claim": "MAI Table 5: maths sampled 5.28x, code 2.22x, web text 0.55x, other multilingual 0.06x; repetitions capped at 8; 'larger models show degraded scaling when trained on corpora with reduced novelty'.",
+     "claim": "MAI Table 5: maths sampled 5.28x, code 2.22x, web text 0.55x, other multilingual 0.06x; repetitions of any dataset capped at 8 (§2.5.3); and (§2.4.3) 'larger models show degraded scaling when trained on corpora with reduced novelty'.",
      "title": "MAI-Thinking-1: Building a Hill-Climbing Machine (Microsoft AI)",
      "year": 2026,
      "url": "https://microsoft.ai/pdf/mai-thinking-1.pdf",
@@ -507,7 +507,7 @@
      "tag": "fetched"
     },
     {
-     "claim": "MAI's proprietary crawl goes from 1.2 trillion parsed pages to 73.4 billion after filters and deduplication, all processed in-house.",
+     "claim": "MAI's proprietary crawl goes from about 1.2 trillion parsed pages to 73.4 billion English and 116.5 billion non-English documents after filters and deduplication, all processed in-house (Appendix B.1).",
      "title": "MAI-Thinking-1: Building a Hill-Climbing Machine (Microsoft AI)",
      "year": 2026,
      "url": "https://microsoft.ai/pdf/mai-thinking-1.pdf",
@@ -659,11 +659,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "Apple (NeurIPS 2025) fit laws from runs below 1B parameters to predict optimal domain weights at 8B.",
+     "claim": "Apple (NeurIPS 2025) fits mixture scaling laws on LLM runs of 412M-1.4B parameters and extrapolates to 3B and 7B models with unseen domain weights (native multimodal runs go to 8B).",
      "title": "Scaling Laws for Optimal Data Mixtures (Apple, NeurIPS 2025)",
      "year": 2025,
-     "url": "https://arxiv.org/abs/2507.09404",
-     "tag": "snippet"
+     "url": "https://arxiv.org/html/2507.09404",
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can train 20 small models on different two-domain mixtures, fit a mixing law to their validation losses, predict the best mixture for a larger model, and test whether the ranking holds when you scale up.",
@@ -691,7 +691,7 @@
    "status_note": "Legally unsettled and jurisdiction-dependent. In the US, a June 2025 ruling found training on lawfully acquired books fair use but not the downloading of pirated copies, and the case ended in a $1.5B settlement approved in July 2026 (no binding precedent). The EU requires a public training-content summary since August 2025. This is law and policy, not science; it is kept because it changes what data exists to train on.",
    "in_the_world": [
     {
-     "claim": "Anthropic's EU summary for Claude Opus 5: text 'more than 10 trillions tokens'; ClaudeBot respects robots.txt crawl-delay and disallow directives and paywalls; commercially licensed datasets used; user data used where users opt in; signatory of the GPAI Code of Practice.",
+     "claim": "Anthropic's EU summary for Claude Opus 5: text 'More than 10 trillions tokens'; ClaudeBot respects robots.txt crawl-delay and disallow directives 'where appropriate' and anti-circumvention technologies such as paywalls; commercially licensed datasets used; user chats used where users report feedback or otherwise allow it; signatory of the GPAI Code of Practice.",
      "title": "Claude Opus 5 Training Data Summary (Anthropic, EU AI Act template; copy archived by AIAL)",
      "year": 2026,
      "url": "https://aial.ie/research/gpai-training-transparency/archive/Claude_Opus_5_2026_08_03.pdf",
@@ -712,11 +712,18 @@
      "tag": "fetched"
     },
     {
-     "claim": "Bartz v. Anthropic: $1.5B settlement (about $3,000 per work) with destruction of the pirated datasets, final approval July 2026.",
+     "claim": "Bartz v. Anthropic: $1.5B settlement (about $3,000 per work), final approval July 2026. (A further term, destruction of the pirated datasets, was in the earlier search summary but not confirmed in any page read in verification.)",
      "title": "Judge approves record $1.5 billion AI copyright settlement involving Anthropic (Jurist)",
      "year": 2026,
      "url": "https://www.jurist.org/news/2026/07/judge-approves-record-1-5-billion-settlement-involving-anthropic/",
      "tag": "snippet"
+    },
+    {
+     "claim": "Judge Araceli Martinez-Olguin granted final approval of the $1.5 billion Bartz v. Anthropic settlement on 20 July 2026, about $3,000 per book across roughly half a million works.",
+     "title": "Anthropic's $1.5 billion copyright settlement approved (The Next Web)",
+     "year": 2026,
+     "url": "https://thenextweb.com/news/anthropic-1-5-billion-copyright-settlement-approved",
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can fill in the EU training-content summary template for a corpus you built, show for each source the licence or consent signal you relied on, and explain what the June 2025 fair-use ruling did and did not decide.",
@@ -811,17 +818,24 @@
      "tag": "fetched"
     },
     {
-     "claim": "AlphaProof trains by reinforcement learning on millions of auto-formalised problems in Lean, where every proof is checked by the kernel (a press summary gives 80 million statements).",
-     "title": "Olympiad-level formal mathematical reasoning with reinforcement learning (AlphaProof, Nature)",
+     "claim": "AlphaProof learns by reinforcement learning 'by training on millions of auto-formalized problems' whose proofs are checked in Lean.",
+     "title": "Olympiad-Level Formal Mathematical Reasoning with Reinforcement Learning (AlphaProof, Nature 2025; abstract on the Google Research page)",
      "year": 2025,
-     "url": "https://www.nature.com/articles/s41586-025-09833-y",
-     "tag": "snippet"
+     "url": "https://research.google/pubs/olympiad-level-formal-mathematical-reasoning-with-reinforcement-learning/",
+     "tag": "fetched"
     },
     {
      "claim": "MAI's reasoning data is deduplicated in three stages (SHA-256, MinHash LSH, embedding similarity) and its agentic environments include synthetic problems generated with SWE-Smith-style pipelines.",
      "title": "MAI-Thinking-1: Building a Hill-Climbing Machine (Microsoft AI)",
      "year": 2026,
      "url": "https://microsoft.ai/pdf/mai-thinking-1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Nature's press release gives the scale: AlphaProof learns 'after auto-formalizing 80 million statements to use for training' (paper published 12 November 2025).",
+     "title": "Nature press release: AI system achieves medal-level performance in maths competitions (Nature Asia)",
+     "year": 2025,
+     "url": "https://www.natureasia.com/en/info/press-releases/detail/9147",
      "tag": "fetched"
     }
    ],
@@ -952,9 +966,9 @@
    "competence_check": "You can derive the maximum-likelihood estimates for a Gaussian and a categorical distribution, and show by simulation that the variance estimate shrinks under repeated sample-and-refit.",
    "learn_from": [
     {
-     "title": "Blitzstein & Hwang, Introduction to Probability, 2nd ed. and Harvard Stat 110 lectures",
-     "year": 2019,
-     "url": "https://stat110.hsites.harvard.edu/"
+     "title": "MIT 18.05 Introduction to Probability and Statistics (OCW, Spring 2022)",
+     "year": 2022,
+     "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
     },
     {
      "title": "James, Witten, Hastie, Tibshirani & Taylor, An Introduction to Statistical Learning with Applications in Python",
@@ -974,7 +988,7 @@
    "status_note": "Taught for decades; classical bounds do not explain over-parameterised models (that dispute is B1's), but the held-out methodology is unchanged.",
    "in_the_world": [
     {
-     "claim": "FineWeb validates each curation choice by training 1.7B-parameter models on 350B tokens and comparing held-out benchmark scores; its Edu classifier is validated on 50,000 held-out annotations.",
+     "claim": "FineWeb validates each curation choice by training identical 1.71B-parameter ablation models, mostly on 28B tokens (350B for some deduplication ablations and cumulative checks), and comparing held-out benchmark scores; its Edu classifier is validated on 50,000 held-out annotations.",
      "title": "The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale (Hugging Face)",
      "year": 2024,
      "url": "https://arxiv.org/html/2406.17557v2",
@@ -1183,9 +1197,9 @@
    "competence_check": "You can sample from a categorical distribution given weights, compute expected epochs per source for a token budget, and show what happens to a Gaussian's tails when you resample from a truncated fit.",
    "learn_from": [
     {
-     "title": "Blitzstein & Hwang, Introduction to Probability, 2nd ed. and Harvard Stat 110 lectures",
-     "year": 2019,
-     "url": "https://stat110.hsites.harvard.edu/"
+     "title": "MIT 18.05 Introduction to Probability and Statistics (OCW, Spring 2022)",
+     "year": 2022,
+     "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
     },
     {
      "title": "Deisenroth, Faisal & Ong, Mathematics for Machine Learning (linear algebra, vector calculus, probability chapters)",
@@ -1258,7 +1272,7 @@
      "tag": "fetched"
     },
     {
-     "claim": "MAI: MinHash LSH fuzzy deduplication at similarity threshold 0.8 on all sources, and a 20-gram fuzzy match at 80% against evaluation sets.",
+     "claim": "MAI: MinHash LSH fuzzy deduplication at similarity threshold 0.8 is one of the dedup stages its sources receive (§2.4.3), and a universal 20-gram fuzzy match at 80% similarity is applied against evaluation sets (§2.3).",
      "title": "MAI-Thinking-1: Building a Hill-Climbing Machine (Microsoft AI)",
      "year": 2026,
      "url": "https://microsoft.ai/pdf/mai-thinking-1.pdf",
@@ -1358,9 +1372,9 @@
      "url": "https://www.statlearning.com/"
     },
     {
-     "title": "Blitzstein & Hwang, Introduction to Probability, 2nd ed. and Harvard Stat 110 lectures",
-     "year": 2019,
-     "url": "https://stat110.hsites.harvard.edu/"
+     "title": "MIT 18.05 Introduction to Probability and Statistics (OCW, Spring 2022)",
+     "year": 2022,
+     "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
     }
    ]
   },
@@ -1492,7 +1506,7 @@
    "status_note": "Unchanged textbook material; the output layer of every current LLM.",
    "in_the_world": [
     {
-     "claim": "Llama 3's fastText quality and language-identification classifiers are linear softmax models over n-gram embeddings.",
+     "claim": "Llama 3 uses fastText classifiers (Joulin et al., 2017) for language identification over 176 languages and for Wikipedia-reference quality scoring; fastText is a linear classifier with a softmax output over averaged n-gram embeddings (the softmax detail is from the fastText paper Llama 3 cites, not stated in Llama 3).",
      "title": "The Llama 3 Herd of Models (Meta)",
      "year": 2024,
      "url": "https://arxiv.org/html/2407.21783",
@@ -1587,9 +1601,9 @@
    "competence_check": "You can estimate whether a dataset's signatures fit in RAM, and explain why sorting a 1 TB file needs an external merge rather than an in-memory sort.",
    "learn_from": [
     {
-     "title": "Bryant & O'Hallaron, Computer Systems: A Programmer's Perspective, 3rd ed., ch. 6 The Memory Hierarchy",
+     "title": "Bryant & O'Hallaron, Computer Systems: A Programmer's Perspective, 3rd ed., ch. 6 The Memory Hierarchy - via CMU 15-213, the course built on the book (book site csapp.cs.cmu.edu refused connections on 2026-12-05)",
      "year": 2015,
-     "url": "https://csapp.cs.cmu.edu/"
+     "url": "https://www.cs.cmu.edu/~213/"
     }
    ]
   },
@@ -1677,11 +1691,11 @@
    "status_note": "Boundary node: propositional and predicate logic are standard undergraduate material, dependent type theory is not. It is treated as a foundation here because this branch needs only the idea of a mechanical checker; the branch that owns formal mathematics should expand it.",
    "in_the_world": [
     {
-     "claim": "AlphaProof learns by reinforcement learning on millions of auto-formalised problems whose proofs are verified in Lean; it solved three of the five non-geometry IMO 2024 problems.",
-     "title": "Olympiad-level formal mathematical reasoning with reinforcement learning (AlphaProof, Nature)",
+     "claim": "AlphaProof learns by reinforcement learning on millions of auto-formalised problems whose proofs are verified in Lean; at IMO 2024 it solved three of the five non-geometry problems.",
+     "title": "Olympiad-Level Formal Mathematical Reasoning with Reinforcement Learning (AlphaProof, Nature 2025; abstract on the Google Research page)",
      "year": 2025,
-     "url": "https://www.nature.com/articles/s41586-025-09833-y",
-     "tag": "snippet"
+     "url": "https://research.google/pubs/olympiad-level-formal-mathematical-reasoning-with-reinforcement-learning/",
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can state and prove a simple theorem about natural numbers in Lean 4 and explain why a checked proof needs no human grading.",
@@ -1819,9 +1833,9 @@
    "competence_check": "You can compute the expectation and variance of a Bernoulli sample mean and say how many samples are needed to halve its standard error.",
    "learn_from": [
     {
-     "title": "Blitzstein & Hwang, Introduction to Probability, 2nd ed. and Harvard Stat 110 lectures",
-     "year": 2019,
-     "url": "https://stat110.hsites.harvard.edu/"
+     "title": "MIT 18.05 Introduction to Probability and Statistics (OCW, Spring 2022)",
+     "year": 2022,
+     "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
     }
    ]
   },
@@ -1944,9 +1958,9 @@
    "competence_check": "You can factorise the probability of a four-token sequence with the chain rule and compute it from a table of conditionals.",
    "learn_from": [
     {
-     "title": "Blitzstein & Hwang, Introduction to Probability, 2nd ed. and Harvard Stat 110 lectures",
-     "year": 2019,
-     "url": "https://stat110.hsites.harvard.edu/"
+     "title": "MIT 18.05 Introduction to Probability and Statistics (OCW, Spring 2022)",
+     "year": 2022,
+     "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
     }
    ]
   }

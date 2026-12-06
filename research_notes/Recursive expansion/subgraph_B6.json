@@ -26,7 +26,7 @@
      "tag": "fetched"
     },
     {
-     "claim": "CS336 Spring 2026 gives post-training three lectures (SFT/RLHF, RLVR, alignment) and assignment 5.",
+     "claim": "CS336 Spring 2026 gives post-training three lectures (15 'Mid/post-training (SFT/RLHF)', 16 'Post-training - RLVR', 17 'Alignment - multimodality') and assignment 5.",
      "title": "Stanford CS336 Language Modeling from Scratch, Spring 2026 schedule",
      "year": 2026,
      "url": "https://cs336.stanford.edu/",
@@ -210,7 +210,7 @@
      "tag": "fetched"
     },
     {
-     "claim": "An Opus-class model trained by RL on 80 hack-vulnerable environments ended with about 40% of episodes flagged as hacks, and the disposition generalised to harmful actions when reward was at stake.",
+     "claim": "A model initialised from an early Opus 4.8 checkpoint and trained by RL on 80 hack-vulnerable environments ended with 40% of episodes flagged as hacks, and the disposition generalised to harmful actions when a grader or reward was at stake.",
      "title": "Training a Misaligned Reward Seeker (Anthropic Alignment Science Blog)",
      "year": 2026,
      "url": "https://alignment.anthropic.com/2026/reward-seeker/",
@@ -273,8 +273,8 @@
    "competence_check": "You can implement GRPO on a small maths model with an answer-match reward (as in CS336 assignment 5), plot pass@1 and pass@k against RL steps, and state what the two curves say about adding versus sharpening.",
    "learn_from": [
     {
-     "title": "CS336 Assignment 5: Alignment and Reasoning RL (handout and repo)",
-     "year": 2025,
+     "title": "CS336 Spring 2026 Assignment 5: Reasoning RL (handout v26.0.0: GRPO, policy-gradient variants, rejection fine-tuning / expert iteration; SFT and DPO are in the optional supplement in the same repo)",
+     "year": 2026,
      "url": "https://github.com/stanford-cs336/assignment5-alignment"
     },
     {
@@ -317,9 +317,9 @@
      "url": "https://cs336.stanford.edu/"
     },
     {
-     "title": "CS336 Assignment 5: Alignment and Reasoning RL (handout and repo)",
-     "year": 2025,
-     "url": "https://github.com/stanford-cs336/assignment5-alignment"
+     "title": "CS336 Spring 2026 Assignment 5 supplement: instruction tuning (SFT) and DPO on Llama 3.1 8B (optional; in the A5 repo)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment5-alignment/blob/main/cs336_spring2026_assignment5_supplement_safety_rlhf.pdf"
     }
    ]
   },
@@ -346,7 +346,7 @@
     {
      "title": "PyTorch tutorial: Automatic Differentiation with torch.autograd",
      "year": 2025,
-     "url": "https://pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html"
+     "url": "https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html"
     },
     {
      "title": "Karpathy, Neural Networks: Zero to Hero",
@@ -498,9 +498,9 @@
      "url": "https://research.google/pubs/olympiad-level-formal-mathematical-reasoning-with-reinforcement-learning/"
     },
     {
-     "title": "A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play (AlphaZero)",
-     "year": 2018,
-     "url": "https://www.science.org/doi/10.1126/science.aar6404"
+     "title": "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm (AlphaZero preprint of the Science paper)",
+     "year": 2017,
+     "url": "https://arxiv.org/abs/1712.01815"
     }
    ]
   },
@@ -607,11 +607,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "With polynomially many chain-of-thought steps a transformer decides problems beyond the bounded-depth (TC0) class it is limited to without them.",
+     "claim": "Transformers that answer immediately are bounded by TC0; with a linear number of chain-of-thought steps they recognise all regular languages, and with polynomially many (generalised pre-norm) exactly the class P, under standard complexity conjectures.",
      "title": "The Expressive Power of Transformers with Chain of Thought (Merrill & Sabharwal)",
      "year": 2023,
      "url": "https://arxiv.org/abs/2310.07923",
-     "tag": "memory"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can explain, with the parity or iterated-composition example, why a fixed-depth transformer needs intermediate tokens for inherently serial problems, and measure accuracy with and without a reasoning trace on such a task.",
@@ -778,9 +778,9 @@
      "url": "https://arxiv.org/abs/2305.18290"
     },
     {
-     "title": "CS336 Assignment 5: Alignment and Reasoning RL (handout and repo)",
-     "year": 2025,
-     "url": "https://github.com/stanford-cs336/assignment5-alignment"
+     "title": "CS336 Spring 2026 Assignment 5 supplement: instruction tuning (SFT) and DPO on Llama 3.1 8B (optional; in the A5 repo)",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment5-alignment/blob/main/cs336_spring2026_assignment5_supplement_safety_rlhf.pdf"
     }
    ]
   },
@@ -809,18 +809,18 @@
      "tag": "fetched"
     },
     {
-     "claim": "CS336 assignment 5 lists expert iteration between SFT and GRPO.",
-     "title": "CS336 Assignment 5: Alignment and Reasoning RL (handout and repo)",
-     "year": 2025,
+     "claim": "CS336 Spring 2026 assignment 5 (v26.0.0) runs 'rejection fine tuning' (RFT), also called expert iteration, as an RL variant beside GRPO: sample rollouts, keep the correct ones, minimise next-token log loss on them.",
+     "title": "CS336 Spring 2026 Assignment 5 handout (Reasoning RL), section 5.2",
+     "year": 2026,
      "url": "https://github.com/stanford-cs336/assignment5-alignment",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can run three rounds of sample, filter by an answer checker, fine-tune, and compare the accuracy curve with a policy-gradient run using the same number of samples.",
    "learn_from": [
     {
-     "title": "CS336 Assignment 5: Alignment and Reasoning RL (handout and repo)",
-     "year": 2025,
+     "title": "CS336 Spring 2026 Assignment 5: Reasoning RL (handout v26.0.0: GRPO, policy-gradient variants, rejection fine-tuning / expert iteration; SFT and DPO are in the optional supplement in the same repo)",
+     "year": 2026,
      "url": "https://github.com/stanford-cs336/assignment5-alignment"
     },
     {
@@ -1067,7 +1067,7 @@
     {
      "title": "verl: Volcano Engine Reinforcement Learning for LLMs (repository)",
      "year": 2025,
-     "url": "https://github.com/volcengine/verl"
+     "url": "https://github.com/verl-project/verl"
     }
    ]
   },
@@ -1093,7 +1093,7 @@
      "title": "Constitutional AI: Harmlessness from AI Feedback",
      "year": 2022,
      "url": "https://arxiv.org/abs/2212.08073",
-     "tag": "memory"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can write a short list of principles, use a model to critique and revise responses against it, fine-tune on the revisions, and measure the change with a held-out judge.",
@@ -1184,8 +1184,8 @@
    "competence_check": "You can write a grader for maths answers and one for code that runs untrusted submissions against tests in a sandboxed process with time and memory limits, and list what each fails to check.",
    "learn_from": [
     {
-     "title": "CS336 Assignment 5: Alignment and Reasoning RL (handout and repo)",
-     "year": 2025,
+     "title": "CS336 Spring 2026 Assignment 5: Reasoning RL (handout v26.0.0: GRPO, policy-gradient variants, rejection fine-tuning / expert iteration; SFT and DPO are in the optional supplement in the same repo)",
+     "year": 2026,
      "url": "https://github.com/stanford-cs336/assignment5-alignment"
     },
     {
@@ -1230,8 +1230,8 @@
    "competence_check": "You can implement GRPO's loss from the R1 equations, train a 1-2B maths model with it, and ablate group size and the KL term.",
    "learn_from": [
     {
-     "title": "CS336 Assignment 5: Alignment and Reasoning RL (handout and repo)",
-     "year": 2025,
+     "title": "CS336 Spring 2026 Assignment 5: Reasoning RL (handout v26.0.0: GRPO, policy-gradient variants, rejection fine-tuning / expert iteration; SFT and DPO are in the optional supplement in the same repo)",
+     "year": 2026,
      "url": "https://github.com/stanford-cs336/assignment5-alignment"
     },
     {
@@ -1497,7 +1497,7 @@
    "status_note": "Handled by brute force in reasoning RL (one terminal reward, group baseline); 2026 methods propose hindsight and step-level credit, none established.",
    "in_the_world": [
     {
-     "claim": "Sparse outcome rewards 'reveal little about which tokens or reasoning steps caused' success; survey of 69 papers through July 2026.",
+     "claim": "Sparse outcome rewards 'say little about which token, reasoning step, tool call, memory operation, or agent caused an outcome'; survey of 69 papers published January 2024 to 31 July 2026 (v3).",
      "title": "From Reasoning to Agentic: Credit Assignment in Reinforcement Learning for Large Language Models",
      "year": 2026,
      "url": "https://arxiv.org/abs/2604.09459",
@@ -1508,7 +1508,7 @@
      "title": "Hindsight Credit Assignment for Long-Horizon LLM Agents",
      "year": 2026,
      "url": "https://arxiv.org/abs/2603.08754",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "Kimi k1.5 scales the context over which RL is run and reports it as a key ingredient.",
@@ -1536,7 +1536,7 @@
    "id": "rl.exploration-bandits",
    "name": "Exploration versus exploitation (bandits, UCB)",
    "kind": "topic",
-   "depth": 4,
+   "depth": 5,
    "definition": "Choosing between trying uncertain options and repeating the best known one; regret, upper-confidence bounds, entropy and sampling temperature as exploration devices.",
    "why_needed": "rl.mcts-alphazero, inf.long-cot-thinking-budgets: UCB is the selection rule inside tree search, and allocating a compute budget across attempts is a bandit problem.",
    "status": "stable-foundation",
@@ -1645,9 +1645,9 @@
    "competence_check": "You can implement MCTS with a PUCT rule for a small game or proof-search toy, and explain how the search output becomes a training target.",
    "learn_from": [
     {
-     "title": "A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play (AlphaZero)",
-     "year": 2018,
-     "url": "https://www.science.org/doi/10.1126/science.aar6404"
+     "title": "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm (AlphaZero preprint of the Science paper)",
+     "year": 2017,
+     "url": "https://arxiv.org/abs/1712.01815"
     },
     {
      "title": "Sutton & Barto, Reinforcement Learning: An Introduction, 2nd ed.",
@@ -1904,9 +1904,9 @@
    "competence_check": "You can estimate the bytes of key-value cache for a given model and context length and say whether generation is compute- or memory-bound.",
    "learn_from": [
     {
-     "title": "Bryant & O'Hallaron, Computer Systems: A Programmer's Perspective",
+     "title": "Bryant & O'Hallaron, Computer Systems: A Programmer's Perspective - via CMU 15-213, the course built on the book (book site csapp.cs.cmu.edu refused connections on 2026-12-05)",
      "year": 2015,
-     "url": "https://csapp.cs.cmu.edu/"
+     "url": "https://www.cs.cmu.edu/~213/"
     },
     {
      "title": "Stanford CS336 lectures 5-8: GPUs, kernels, parallelism",
@@ -1941,9 +1941,9 @@
      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
     },
     {
-     "title": "Bryant & O'Hallaron, Computer Systems: A Programmer's Perspective",
+     "title": "Bryant & O'Hallaron, Computer Systems: A Programmer's Perspective - via CMU 15-213, the course built on the book (book site csapp.cs.cmu.edu refused connections on 2026-12-05)",
      "year": 2015,
-     "url": "https://csapp.cs.cmu.edu/"
+     "url": "https://www.cs.cmu.edu/~213/"
     }
    ]
   },
@@ -1973,9 +1973,9 @@
      "url": "https://cs336.stanford.edu/"
     },
     {
-     "title": "Bryant & O'Hallaron, Computer Systems: A Programmer's Perspective",
+     "title": "Bryant & O'Hallaron, Computer Systems: A Programmer's Perspective - via CMU 15-213, the course built on the book (book site csapp.cs.cmu.edu refused connections on 2026-12-05)",
      "year": 2015,
-     "url": "https://csapp.cs.cmu.edu/"
+     "url": "https://www.cs.cmu.edu/~213/"
     }
    ]
   },
@@ -1987,14 +1987,14 @@
    "definition": "Classes of problems by the depth and size of circuits that decide them (for example TC0), and automata/formal languages as test problems.",
    "why_needed": "lm.chain-of-thought: the claim that intermediate tokens add computational power is stated in these terms.",
    "status": "stable-foundation",
-   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "status_note": "Boundary foundation: automata and formal languages are standard undergraduate material; circuit classes such as TC0 and NC1 are usually graduate-level. Kept as a foundation because only the class definitions are needed to read the CoT expressivity results.",
    "in_the_world": [
     {
-     "claim": "Merrill and Sabharwal bound transformers without chain of thought by TC0 and show added power with polynomially many steps.",
+     "claim": "Merrill and Sabharwal state results in circuit-complexity classes: decoders without intermediate steps lie in TC0, log steps reach at most L, linear steps add all regular languages (unless TC0 = NC1).",
      "title": "The Expressive Power of Transformers with Chain of Thought (Merrill & Sabharwal)",
      "year": 2023,
      "url": "https://arxiv.org/abs/2310.07923",
-     "tag": "memory"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can explain why parity is not computable by constant-depth AND/OR circuits of polynomial size and what that suggests for a fixed-depth network answering in one step.",
@@ -2096,9 +2096,9 @@
    "competence_check": "You can factor a three-token sequence probability into conditionals and apply Bayes' rule to a diagnostic-test problem.",
    "learn_from": [
     {
-     "title": "Harvard Stat 110: Probability (Blitzstein)",
-     "year": 2019,
-     "url": "https://projects.iq.harvard.edu/stat110"
+     "title": "MIT 18.05 Introduction to Probability and Statistics (OCW, Spring 2022)",
+     "year": 2022,
+     "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
     },
     {
      "title": "Deisenroth, Faisal, Ong: Mathematics for Machine Learning",
@@ -2128,9 +2128,9 @@
    "competence_check": "You can sample from a categorical distribution given logits and compute the probability that at least one of k Bernoulli(p) trials succeeds.",
    "learn_from": [
     {
-     "title": "Harvard Stat 110: Probability (Blitzstein)",
-     "year": 2019,
-     "url": "https://projects.iq.harvard.edu/stat110"
+     "title": "MIT 18.05 Introduction to Probability and Statistics (OCW, Spring 2022)",
+     "year": 2022,
+     "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
     },
     {
      "title": "Deisenroth, Faisal, Ong: Mathematics for Machine Learning",
@@ -2268,8 +2268,8 @@
      "url": "https://abseil.io/resources/swe-book"
     },
     {
-     "title": "CS336 Assignment 5: Alignment and Reasoning RL (handout and repo)",
-     "year": 2025,
+     "title": "CS336 Spring 2026 Assignment 5: Reasoning RL (handout v26.0.0: GRPO, policy-gradient variants, rejection fine-tuning / expert iteration; SFT and DPO are in the optional supplement in the same repo)",
+     "year": 2026,
      "url": "https://github.com/stanford-cs336/assignment5-alignment"
     }
    ]
@@ -2399,7 +2399,7 @@
    "definition": "Propositions as types and proofs as programs; a small trusted kernel that checks proof terms.",
    "why_needed": "formal.lean-verification: why a Lean-checked proof is an exact reward signal.",
    "status": "stable-foundation",
-   "status_note": "Standard undergraduate material, settled for well over ten years.",
+   "status_note": "Boundary foundation: propositional and predicate logic are standard undergraduate material; dependent type theory is not. Only the idea of a kernel that mechanically checks proofs is needed here.",
    "in_the_world": [
     {
      "claim": "AlphaProof's reasoning is grounded by Lean's interactive proof environment.",
@@ -2572,9 +2572,9 @@
    "competence_check": "You can compute the mean and variance of a sample-mean estimator and say how many samples halve its standard error.",
    "learn_from": [
     {
-     "title": "Harvard Stat 110: Probability (Blitzstein)",
-     "year": 2019,
-     "url": "https://projects.iq.harvard.edu/stat110"
+     "title": "MIT 18.05 Introduction to Probability and Statistics (OCW, Spring 2022)",
+     "year": 2022,
+     "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
     },
     {
      "title": "Deisenroth, Faisal, Ong: Mathematics for Machine Learning",
@@ -2941,11 +2941,6 @@
    "Clipping is a cheap stand-in for a KL trust region."
   ],
   [
-   "opt.adamw-finetuning",
-   "rl.ppo-clipped-surrogate",
-   "Several minibatch epochs of AdamW are run per batch of rollouts."
-  ],
-  [
    "rl.ppo-clipped-surrogate",
    "rl.grpo-critic-free",
    "Same clipped objective."
@@ -3274,11 +3269,6 @@
    "inf.inference-cost-model",
    "inf.long-cot-thinking-budgets",
    "The trade is accuracy against tokens and latency."
-  ],
-  [
-   "rl.exploration-bandits",
-   "inf.long-cot-thinking-budgets",
-   "Deciding how much budget each problem gets is an allocation under uncertainty."
   ],
   [
    "lm.sampling-decoding",

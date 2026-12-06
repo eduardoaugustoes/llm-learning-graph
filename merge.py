@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 DIR = HERE / "research_notes" / "Recursive expansion"
-REQUIRED = ["in_the_world", "competence_check", "learn_from", "status"]
+REQUIRED = ["competence_check", "learn_from", "status"]
 
 base = json.loads((HERE / "graph.json").read_text())
 level1 = {n["id"]: n for n in base["nodes"] if n["id"] == "ROOT" or n["id"].startswith("B")}
@@ -20,12 +20,13 @@ AL = DIR / "aliases.json"
 aliases = {k: v["canonical"] for k, v in json.loads(AL.read_text()).items()} if AL.exists() else {}
 A = lambda i: aliases.get(i, i)
 nodes, edges, excluded, problems, sources = dict(level1), list(base_edges), [], [], {}
-for f in sorted(glob.glob(str(DIR / "subgraph_B*.json"))):
+ATOMS = HERE / "research_notes" / "Atoms"
+for f in sorted(glob.glob(str(DIR / "subgraph_B*.json"))) + sorted(glob.glob(str(ATOMS / "subgraph_*.json"))):
     try:
         sg = json.loads(Path(f).read_text())
     except Exception as e:
         problems.append(f"{Path(f).name}: invalid JSON ({e})"); continue
-    b = sg.get("branch")
+    b = sg.get("branch") or sg.get("area")
     sources[b] = len(sg.get("nodes", []))
     for n in sg.get("nodes", []):
         orig = n.get("id"); i = A(orig)
@@ -75,7 +76,8 @@ for x in nodes: visit(x, [])
 
 for x, n in nodes.items():
     if x == "ROOT" or x.startswith("B") and x[1:].isdigit(): continue
-    n["kind"] = "topic" if parents[x] else "foundation"
+    if n.get("kind") not in ("atom", "elementary") or not parents[x]:
+        n["kind"] = ("topic" if n.get("kind") not in ("atom", "elementary") else "atom") if parents[x] else ("elementary" if n.get("kind") in ("atom", "elementary") or x.startswith("elem.") else "foundation")
 edges = [e for e in edges if e[0] != e[1]]
 
 # depth from ROOT (shortest), reachability, foundations

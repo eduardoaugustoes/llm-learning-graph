@@ -115,7 +115,7 @@
    "definition": "How a model pretrained mostly at 4K tokens is made to work at 128K-1M: rescaling rotary frequencies (ABF, YaRN) with a short extension stage, and, since 2026, making attention itself sub-quadratic by compressing, windowing or sparsifying what each token can see.",
    "why_needed": "B2: context length is a headline property of every frontier model and the main driver of 2026 attention redesigns; B8 agents and B6 reasoning traces live or die on it.",
    "status": "contested",
-   "status_note": "Two eras coexist. 2024-25: dense attention plus positional extension (YaRN). 2026: architectural compression (DeepSeek-V4 CSA/HCA) or linear hybrids (Qwen3.5). Disputed: whether very long claimed windows are usable (Llama 4 Scout's 10M was self-reported and questioned), and how closed models reach 1M (undisclosed).",
+   "status_note": "Two eras coexist. 2024-25: dense attention plus positional extension (YaRN). 2026: architectural compression (DeepSeek-V4 CSA/HCA) or linear hybrids (Qwen3.5). Disputed: whether very long claimed windows are usable (Llama 4 Scout's 10M was self-reported; at launch hosted providers served 128K-328K and reviewers reported degradation, per Willison's April 2025 notes, https://simonwillison.net/2025/Apr/5/llama-4-notes; no controlled independent test found), and how closed models reach 1M (undisclosed).",
    "in_the_world": [
     {
      "claim": "DeepSeek-V3 pretrains at 4K then applies YaRN (s = 40, alpha = 1, beta = 32) in two 1,000-step phases, 4K -> 32K -> 128K, only on the decoupled rotary key.",
@@ -168,13 +168,20 @@
    "definition": "Layers that carry a fixed-size recurrent state instead of a growing KV cache (Mamba-style selective state-space models, linear attention, Gated DeltaNet), usually interleaved with a minority of full-attention layers.",
    "why_needed": "B2: needed to read 2026 model cards that are no longer attention-only (Qwen3.5, Ling 2.5, Granite 4.0) and to judge the main rival answer to long-context cost.",
    "status": "contested",
-   "status_note": "Disputed whether this is a frontier ingredient or a mid-tier efficiency play. For: Qwen3.5 (397B/17B MoE) put a 3:1 Gated DeltaNet:attention hybrid in Alibaba's main line in Feb 2026; a Meta study finds hybrids on the quality/efficiency frontier. Against: DeepSeek-V4, Kimi K2.5, GLM-5 and gpt-oss stayed attention-only; pure SSMs are in no flagship. The previous iteration of this graph listed it as an optional leaf; that is now too weak.",
+   "status_note": "Disputed whether this is a frontier ingredient or a mid-tier efficiency play. For: Qwen3.5 (397B/17B MoE) put a 3:1 Gated DeltaNet:attention hybrid in Alibaba's main line in Feb 2026 (model card); Bae et al. treat hybrids as worth a systematic design study, though their abstract gives no head-to-head numbers. Against: DeepSeek-V4, Kimi K2.5, GLM-5 and gpt-oss stayed attention-only; pure SSMs are in no flagship. The previous iteration of this graph listed it as an optional leaf; that is now too weak.",
    "in_the_world": [
     {
-     "claim": "Qwen3.5 (Feb 2026, 397B total / 17B active) uses the Gated DeltaNet hybrid from Qwen3-Next, about three linear layers per full-attention layer.",
+     "claim": "Qwen3.5 (Feb 2026, 397B total / 17B active) adopts the Gated DeltaNet + gated-attention hybrid of Qwen3-Next / Qwen3-Coder-Next (which Raschka describes as a 3:1 ratio).",
      "title": "A Dream of Spring for Open-Weight LLMs: 10 Architectures from Jan-Feb 2026 (Raschka)",
      "year": 2026,
      "url": "https://magazine.sebastianraschka.com/p/a-dream-of-spring-for-open-weight",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Qwen3.5-397B-A17B model card: 60 layers laid out as 15 x (3 x (Gated DeltaNet -> MoE) -> 1 x (Gated Attention -> MoE)), i.e. 45 linear and 15 attention layers; 512 experts with 10 routed + 1 shared active; 262,144-token native context.",
+     "title": "Qwen/Qwen3.5-397B-A17B model card (Hugging Face)",
+     "year": 2026,
+     "url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
      "tag": "fetched"
     },
     {
@@ -192,7 +199,7 @@
      "tag": "fetched"
     },
     {
-     "claim": "Bae et al. (Meta, v3 Apr 2026): hybrids of attention and Mamba-type layers give a 'compelling balance between modeling quality and computational efficiency'.",
+     "claim": "Bae et al. (v3, 21 Apr 2026) run a systematic comparison of inter-layer (sequential) and intra-layer (parallel) attention/Mamba hybrids on language modelling, long context, scaling and efficiency, and propose design recipes. The abstract's 'compelling balance between modeling quality and computational efficiency' summarises prior work; it reports no numbers of its own.",
      "title": "Hybrid Architectures for Language Models: Systematic Analysis and Design Insights (Bae et al., v3 Apr 2026)",
      "year": 2026,
      "url": "https://arxiv.org/abs/2510.04800",
@@ -312,7 +319,7 @@
      "tag": "fetched"
     }
    ],
-   "competence_check": "You can train a byte-level BPE tokeniser on a corpus, encode and decode arbitrary Unicode losslessly, measure bytes per token, and predict a prompt's token count and how it changes for a non-English language.",
+   "competence_check": "You can train a byte-level BPE tokeniser on a corpus, encode and decode arbitrary Unicode losslessly, measure bytes per token, and measure how many more tokens the same passage needs in a second language than in English.",
    "learn_from": [
     {
      "title": "minbpe and 'Let's build the GPT Tokenizer' (Karpathy)",
@@ -581,7 +588,7 @@
      "tag": "fetched"
     },
     {
-     "claim": "DeepSeek-V4 clamps SwiGLU to [-10, 10] for stability.",
+     "claim": "DeepSeek-V4 clamps the linear component of SwiGLU to [-10, 10] and caps the gate component at 10 for stability.",
      "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (arXiv 2606.19348, read via the Hugging Face papers mirror)",
      "year": 2026,
      "url": "https://huggingface.co/papers/2606.19348.md",
@@ -634,11 +641,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "DeepSeek-V3 recomputes MLA up-projections during backprop instead of caching them, to save memory.",
+     "claim": "DeepSeek-V3 recomputes all RMSNorm operations and MLA up-projections during back-propagation instead of storing their outputs, to save memory (sec. 3.2.3).",
      "title": "DeepSeek-V3 Technical Report",
      "year": 2024,
      "url": "https://arxiv.org/html/2412.19437v2",
-     "tag": "memory"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can factor a weight matrix by truncated SVD, state the error in terms of discarded singular values, and show that attention with W_K = U_K W_down only needs W_down x cached, absorbing U_K into the query side.",
@@ -740,7 +747,7 @@
      "tag": "fetched"
     }
    ],
-   "competence_check": "You can implement RMSNorm, show that its output is invariant to rescaling the input, and demonstrate on a 48-layer toy model that pre-norm trains without warmup tricks where post-norm diverges.",
+   "competence_check": "You can implement RMSNorm, show that its output is invariant to rescaling the input, and on a 48-layer toy transformer measure per-layer gradient norms at initialisation and the loss over the first 1,000 steps without warmup for pre-norm vs post-norm placement at the same learning rate, and explain the difference you see.",
    "learn_from": [
     {
      "title": "LLMs from Scratch bonus: RMSNorm (Raschka)",
@@ -815,7 +822,7 @@
    "definition": "Every block adds its output to a running vector per position (the residual stream); the identity path, together with the scale of initial weights, keeps activations and gradients from exploding or vanishing across 60-126 layers.",
    "why_needed": "Decoder block (why depth is trainable at all); also the vocabulary B9 uses for circuits ('reads from and writes to the residual stream').",
    "status": "stable-foundation",
-   "status_note": "Residual connections date from 2015 and were treated as fixed until recently. Now an active edge: DeepSeek-V4 replaces the single identity path with manifold-constrained hyper-connections (four parallel streams mixed by a doubly stochastic matrix); follow-ups (mHC-lite, sHC) dispute the construction.",
+   "status_note": "Residual connections date from 2015 and were treated as fixed until recently. Now an active edge: DeepSeek-V4 replaces the single identity path with manifold-constrained hyper-connections (four parallel streams mixed by a doubly stochastic matrix); follow-ups propose other constructions: mHC-lite (ICLR 2026, arXiv 2601.05732) builds an exactly doubly stochastic matrix as a mix of permutation matrices instead of 20 Sinkhorn-Knopp iterations; sHC (arXiv 2603.20896, search snippet only) targets identity degeneration.",
    "in_the_world": [
     {
      "claim": "DeepSeek-V4 replaces standard residual connections with mHC: expansion factor 4, residual mapping projected onto doubly stochastic matrices with 20 Sinkhorn-Knopp iterations.",
@@ -843,7 +850,7 @@
      "title": "mHC: Manifold-Constrained Hyper-Connections (DeepSeek-AI)",
      "year": 2025,
      "url": "https://arxiv.org/html/2512.24880v2",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can measure activation and gradient norms per layer at initialisation in a deep transformer, predict how they change when you remove the skip path or multiply the init std by 3, and explain why a doubly stochastic mixing of streams preserves the mean signal.",
@@ -917,7 +924,7 @@
    "status_note": "The mechanism is settled; its economics became a modelled subject in 2025 and its storage format is now a design variable (mixed-precision caches in DeepSeek-V4).",
    "in_the_world": [
     {
-     "claim": "Mistral Large 2 has about 360 KB of KV cache per token; at 100K context that is about 36 GB read per generated token, exceeding the 244 GB weight read above batch size about 77.",
+     "claim": "Mistral Large 2 has about 360 KB of KV cache per token; at 100K context that is about 36 GB read per generated token, exceeding the 244 GB weight read above batch size about 7.",
      "title": "Inference Economics of Language Models (Erdil, Epoch AI)",
      "year": 2025,
      "url": "https://arxiv.org/html/2506.04645v1",
@@ -1016,18 +1023,18 @@
      "tag": "fetched"
     },
     {
-     "claim": "A 2026 survey organises MoE systems around expert topology, routing, balance and expert parallelism, tying routing choices to token dispatch and all-to-all communication.",
+     "claim": "A single-author, non-peer-reviewed technical survey (Li, Aug 2026) analyses MoE systems through four 'control planes' (expert topology, routing, balance, expert parallelism) and discusses token dispatch and all-to-all communication as constraints on structure choice.",
      "title": "The Evolution of Mixture-of-Experts Architectures in Large Language Models: Routing, Topology, Load Balancing, and Expert Parallelism",
      "year": 2026,
      "url": "https://arxiv.org/pdf/2608.08650",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
-     "claim": "DeepSeek-V3 trains with 64-way expert parallelism and no tensor parallelism; its decode deployment unit is 320 GPUs with one expert per GPU (from the prior systems note, not re-read this session).",
+     "claim": "DeepSeek-V3 trains with 16-way pipeline, 64-way expert parallelism spanning 8 nodes and ZeRO-1 data parallelism, without tensor parallelism; its minimum decode deployment unit is 40 nodes / 320 GPUs with EP320, each GPU hosting one expert (secs. 3.2, 3.4.2).",
      "title": "DeepSeek-V3 Technical Report",
      "year": 2024,
      "url": "https://arxiv.org/html/2412.19437v2",
-     "tag": "memory"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can sketch the all-to-all exchange for one MoE layer with experts on 8 GPUs, compute bytes sent per token per layer for a given hidden size, and explain how unbalanced routing turns into a straggler.",
@@ -1289,7 +1296,7 @@
      "tag": "fetched"
     },
     {
-     "claim": "vLLM's Mamba and linear-attention kernels are implemented in Triton and integrated with torch.compile and CUDA Graphs.",
+     "claim": "vLLM: many of its Mamba and linear-attention variants are implemented as Triton kernels; moving hybrids to V1 lets them use torch.compile, and the team added staged CUDA Graph support to the Mamba backends.",
      "title": "Hybrid Models as First-Class Citizens in vLLM (PyTorch blog)",
      "year": 2025,
      "url": "https://pytorch.org/blog/hybrid-models-as-first-class-citizens-in-vllm/",
@@ -1382,8 +1389,8 @@
      "url": "https://web.stanford.edu/~jurafsky/slp3/"
     },
     {
-     "title": "Stanford CS229 Machine Learning lecture notes",
-     "year": 2023,
+     "title": "Stanford CS229 Machine Learning lecture notes (Ma & Ng, Aug 2026 revision)",
+     "year": 2026,
      "url": "https://cs229.stanford.edu/main_notes.pdf"
     }
    ]
@@ -1416,9 +1423,9 @@
    "competence_check": "You can compute how long it takes to stream a given number of gigabytes at a given bandwidth, and explain why a program that touches memory sequentially is faster than one that touches it at random.",
    "learn_from": [
     {
-     "title": "Bryant & O'Hallaron, Computer Systems: A Programmer's Perspective, 3rd ed. (ch. 6 The Memory Hierarchy)",
-     "year": 2015,
-     "url": "https://csapp.cs.cmu.edu/"
+     "title": "CMU 15-213 Introduction to Computer Systems (Fall 2026; textbook CS:APP 3e, ch. 6 The Memory Hierarchy)",
+     "year": 2026,
+     "url": "https://www.cs.cmu.edu/~213/"
     },
     {
      "title": "MIT 6.172 Performance Engineering of Software Systems",
@@ -1502,7 +1509,7 @@
    "status_note": "Standard undergraduate material, settled for decades; kept because the dependents use it directly.",
    "in_the_world": [
     {
-     "claim": "DeepSeek-V4 clamps SwiGLU to [-10, 10] for stability and switches router scores from sigmoid to sqrt(softplus).",
+     "claim": "DeepSeek-V4 clamps the linear component of SwiGLU to [-10, 10] and caps the gate component at 10 for stability and switches router scores from sigmoid to sqrt(softplus).",
      "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (arXiv 2606.19348, read via the Hugging Face papers mirror)",
      "year": 2026,
      "url": "https://huggingface.co/papers/2606.19348.md",
@@ -1729,7 +1736,7 @@
      "tag": "fetched"
     }
    ],
-   "competence_check": "You can compute dot products and cosine similarity by hand and explain geometrically why a larger dot product means 'more attention'.",
+   "competence_check": "You can compute dot products and cosine similarities by hand, and for one query and three keys compute the softmax attention weights, then show how they change when one key is scaled by 2.",
    "learn_from": [
     {
      "title": "Boyd & Vandenberghe, Introduction to Applied Linear Algebra (VMLS)",
@@ -1810,9 +1817,9 @@
    "competence_check": "You can normalise a vector of non-negative scores into a categorical distribution, sample from it, and compute how far an empirical expert-load histogram is from uniform.",
    "learn_from": [
     {
-     "title": "Harvard Stat 110: Probability (Blitzstein)",
-     "year": 2019,
-     "url": "https://projects.iq.harvard.edu/stat110"
+     "title": "MIT 18.05 Introduction to Probability and Statistics (OCW, Spring 2022)",
+     "year": 2022,
+     "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
     },
     {
      "title": "Bishop & Bishop, Deep Learning: Foundations and Concepts",
@@ -1849,9 +1856,9 @@
    "competence_check": "You can compute the mean and variance of a sum of independent variables and derive the variance of a linear layer's output given its init std and fan-in.",
    "learn_from": [
     {
-     "title": "Harvard Stat 110: Probability (Blitzstein)",
-     "year": 2019,
-     "url": "https://projects.iq.harvard.edu/stat110"
+     "title": "MIT 18.05 Introduction to Probability and Statistics (OCW, Spring 2022)",
+     "year": 2022,
+     "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
     },
     {
      "title": "Deisenroth, Faisal & Ong, Mathematics for Machine Learning",
@@ -1888,8 +1895,8 @@
    "competence_check": "You can split data into train/validation/test, fit a model by minimising a loss, plot both curves, and say from them whether a change helped or merely overfit.",
    "learn_from": [
     {
-     "title": "Stanford CS229 Machine Learning lecture notes",
-     "year": 2023,
+     "title": "Stanford CS229 Machine Learning lecture notes (Ma & Ng, Aug 2026 revision)",
+     "year": 2026,
      "url": "https://cs229.stanford.edu/main_notes.pdf"
     },
     {
@@ -1984,13 +1991,13 @@
    "competence_check": "You can implement mini-batch SGD with momentum for a small model and show the effect of a learning rate that is 10x too high and 10x too low.",
    "learn_from": [
     {
-     "title": "Dive into Deep Learning, ch. 12 Optimization Algorithms",
+     "title": "Dive into Deep Learning, Optimization Algorithms chapter (ch. 9 in the current online edition)",
      "year": 2023,
      "url": "https://d2l.ai/chapter_optimization/"
     },
     {
-     "title": "Stanford CS229 Machine Learning lecture notes",
-     "year": 2023,
+     "title": "Stanford CS229 Machine Learning lecture notes (Ma & Ng, Aug 2026 revision)",
+     "year": 2026,
      "url": "https://cs229.stanford.edu/main_notes.pdf"
     }
    ]
@@ -2016,9 +2023,9 @@
    "competence_check": "You can factor P(x1, x2, x3) into conditionals in any order and compute a sequence probability from a table of next-token probabilities.",
    "learn_from": [
     {
-     "title": "Harvard Stat 110: Probability (Blitzstein)",
-     "year": 2019,
-     "url": "https://projects.iq.harvard.edu/stat110"
+     "title": "MIT 18.05 Introduction to Probability and Statistics (OCW, Spring 2022)",
+     "year": 2022,
+     "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
     },
     {
      "title": "Jurafsky & Martin, Speech and Language Processing, 3rd ed. draft (19 Aug 2026)",
@@ -2048,8 +2055,8 @@
    "competence_check": "You can derive the MLE of a categorical distribution from counts and show it minimises cross-entropy with the empirical distribution.",
    "learn_from": [
     {
-     "title": "Stanford CS229 Machine Learning lecture notes",
-     "year": 2023,
+     "title": "Stanford CS229 Machine Learning lecture notes (Ma & Ng, Aug 2026 revision)",
+     "year": 2026,
      "url": "https://cs229.stanford.edu/main_notes.pdf"
     },
     {
@@ -2520,11 +2527,6 @@
    "ml.supervised-learning-generalisation",
    "ml.neural-nets-backprop",
    "supplies the loss, the data split and the reason to train"
-  ],
-  [
-   "cs.programming.pytorch-autodiff",
-   "ml.neural-nets-backprop",
-   "in practice backprop is run by autograd; you must be able to check it"
   ],
   [
    "math.prob.distributions",

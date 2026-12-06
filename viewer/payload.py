@@ -41,6 +41,25 @@ elif cmd == "bundle":
         r = subprocess.run([sys.executable, __file__, "branch", b, state], capture_output=True, text=True)
         try: out["branches"][b] = json.loads(r.stdout)
         except Exception: out["branches"][b] = {"state": state, "nodes": [], "edges": []}
+    # merged graph (aliases applied) for the drawing, with a heat score = how many nodes rest on each node
+    import importlib.util, io, contextlib
+    spec = importlib.util.spec_from_file_location("m", HERE / "merge.py"); m = importlib.util.module_from_spec(spec)
+    with contextlib.redirect_stdout(io.StringIO()): spec.loader.exec_module(m)
+    def down(x):
+        seen, st = set(), [x]
+        while st:
+            y = st.pop()
+            for c in m.children[y]:
+                if c not in seen: seen.add(c); st.append(c)
+        return len(seen)
+    K = {"foundation": "f", "topic": "t", "atom": "a", "elementary": "e"}; S = {"current": "c", "stable-foundation": "s", "contested": "x", "declining": "d"}
+    out["merged"] = {"nodes": [[x, (n.get("name") or x)[:60], K.get(n.get("kind"), "t"), S.get(n.get("status"), "c"),
+                                (n.get("competence_check") or "")[:160], down(x), (n.get("branches") or [""])[0]]
+                               for x, n in m.nodes.items() if not (x == "ROOT" or (x.startswith("B") and x[1:].isdigit()))],
+                     "edges": [e[:2] for e in m.edges]}
+    for f in sorted((HERE / "research_notes" / "Atoms").glob("subgraph_*.json")):
+        try: a = json.loads(f.read_text()); out["branches"][a.get("area", f.stem)] = {"state": st.get(a.get("area"), "running"), "nodes": [0]*len(a.get("nodes", [])), "edges": [], "area": True}
+        except Exception: pass
     (D / "live.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     print("live.json", len((D / "live.json").read_text()), "bytes;", ", ".join(f"{b}:{len(v['nodes'])}/{v['state']}" for b, v in out["branches"].items()))
 elif cmd == "state":  # payload.py state B9 done "log text"

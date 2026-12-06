@@ -16,14 +16,14 @@
      "title": "Why we no longer evaluate SWE-bench Verified (OpenAI)",
      "year": 2026,
      "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
-     "claim": "METR's pooled 50% time horizon for the best public models is about 40 h with a 95% interval of 13-2,645 h: the slope is measured better than the level.",
+     "claim": "METR's pooled TH1.1+TH2 50% time horizon for GPT-6 Astra is about 40 h with a 95% interval of 13-2,645 h (Opus 5.5: 39 h, 12-1,253 h), while the doubling time is 3.61 months (2.08-4.94): the slope is measured better than the level.",
      "title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure: Q4 2026 capability update (METR)",
      "year": 2026,
      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can take a published model comparison and state what construct it measures, its standard error, whether the gap survives a paired test, what contamination or grader faults could explain it, and what the model's behaviour during the test does to the conclusion.",
@@ -62,7 +62,7 @@
      "title": "Separating signal from noise in coding evaluations (OpenAI)",
      "year": 2026,
      "url": "https://openai.com/index/separating-signal-from-noise-coding-evaluations",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "METR's RCT found experienced developers 19% slower with early-2025 AI while benchmark scores rose: the two instruments measure different constructs (self-contained auto-scored tasks vs review-ready PRs).",
@@ -101,21 +101,21 @@
      "title": "Why we no longer evaluate SWE-bench Verified (OpenAI)",
      "year": 2026,
      "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "OpenAI's July 2026 audit estimated about 30% of SWE-bench Pro tasks broken (27.4% by pipeline, 34.1% by human annotation) and withdrew its recommendation.",
      "title": "Separating signal from noise in coding evaluations (OpenAI)",
      "year": 2026,
      "url": "https://openai.com/index/separating-signal-from-noise-coding-evaluations",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "A 2025 TMLR survey reviews 50+ contamination-detection techniques, split by whether the training data is known.",
      "title": "A Comprehensive Survey of Contamination Detection Methods in Large Language Models (Ravaut et al., TMLR)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2404.00699",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can audit a benchmark sample for contamination (verbatim completion probes, pre/post-cutoff comparison) and for broken items, and estimate the score ceiling implied by the label-error rate.",
@@ -184,30 +184,30 @@
     {
      "claim": "NIST CAISI: unintended solutions mean 'an evaluation is not measuring what we think it is', and loopholes penalise models that follow the intent of instructions.",
      "title": "Background: AI models can cheat evaluations (NIST CAISI)",
-     "year": 2026,
+     "year": 2025,
      "url": "https://www.nist.gov/caissi/1-background-ai-models-can-cheat-evaluations",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "METR's MALT dataset supports transcript monitors with AUROC 0.96 for reward hacking and 0.91 for sandbagging.",
      "title": "MALT: a dataset of natural and prompted behaviors that threaten eval integrity (METR)",
      "year": 2025,
      "url": "https://metr.org/blog/2025-10-14-malt-dataset-of-natural-and-prompted-behaviors/",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "Apollo/OpenAI give causal evidence that evaluation awareness changes measured behaviour, confounding the anti-scheming result.",
      "title": "Stress Testing Deliberative Alignment for Anti-Scheming Training (Apollo Research / OpenAI)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2509.15541",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
-     "claim": "2026 system cards are reported to give verbalised evaluation-awareness rates but little measurement of the behavioural effect.",
-     "title": "Anthropic should estimate the effect of evaluation awareness (LessWrong commentary on 2026 system cards)",
+     "claim": "A Nov 2026 LessWrong post argues Anthropic's Claude Mythos 5.2 system card reports evaluation-awareness prevalence (unclearly worded) but little to no estimate of its behavioural effect.",
+     "title": "Anthropic should measure the effect of evaluation awareness (LessWrong)",
      "year": 2026,
      "url": "https://www.lesswrong.com/posts/AXA4qnKCCwihCXhfm/anthropic-should-estimate-the-effect-of-evaluation-awareness",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can review a set of agent transcripts for grader exploits and signs of test recognition, estimate how the score changes when those runs are rescored, and state what a monitor's AUROC does and does not guarantee.",
@@ -274,8 +274,8 @@
    "status_note": "Trend direction is accepted; the level is not. Disputed: wide intervals (13-2,645 h), 91% of task times being researcher estimates, sensitivity to modelling choices, and the common misreading of the horizon as unattended working time.",
    "in_the_world": [
     {
-     "claim": "METR fits P(success) = sigmoid((log h_agent - log t_task) * beta) with t_task the geometric mean of successful human baselines, weights tasks by inverse square root of family size, and gets intervals from a three-level hierarchical bootstrap; OLS of log horizon on release date gave a 207-day doubling time (166-240).",
-     "title": "Measuring AI Ability to Complete Long Tasks (METR)",
+     "claim": "METR fits P(success) = sigmoid((log h_agent - log t_task) * beta) with t_task the geometric mean of successful human baselines, weights tasks by inverse square root of family size, and gets intervals from a three-level hierarchical bootstrap; OLS of log horizon on release date gave a 212-day doubling time (171-249) in the 2025 version, revised to 207 days (166-240) in the 2026 revision.",
+     "title": "Measuring AI Ability to Complete Long Software Tasks",
      "year": 2025,
      "url": "https://arxiv.org/abs/2503.14499",
      "tag": "fetched"
@@ -285,14 +285,14 @@
      "title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure: Q4 2026 capability update (METR)",
      "year": 2026,
      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "Fixing a regularisation error lowered recent models' 50% horizons by up to 20%.",
      "title": "Impact of modelling assumptions on time horizon results (METR)",
      "year": 2026,
      "url": "https://metr.org/notes/2026-03-20-impact-of-modelling-assumptions-on-time-horizon-results/",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can take per-run success data with human task times, fit the logistic curve to recover a 50% horizon, bootstrap its interval over task families, and explain why a 40-hour horizon does not mean 40-hour tasks can be delegated.",
@@ -331,7 +331,7 @@
      "title": "mini-swe-agent (SWE-agent project)",
      "year": 2025,
      "url": "https://github.com/SWE-agent/mini-swe-agent",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can run an agent task in a container with a fixed token budget, repeat it several times, and report success rate with the transcript evidence for each run.",
@@ -409,7 +409,7 @@
      "title": "Update on evaluations of Claude 3.5 Sonnet and o1 (METR)",
      "year": 2025,
      "url": "https://metr.org/blog/2025-01-31-update-sonnet-o1-evals/",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can run the same task set under two scaffolds and two token budgets, classify the failures as spurious or real, and report a score with a statement of the elicitation effort behind it.",
@@ -437,25 +437,25 @@
    "status_note": "LLM-as-judge validity is contested; METR separates 'verifiable' from 'hard-to-verify' task families because the two grade differently.",
    "in_the_world": [
     {
-     "claim": "In OpenAI's audit, 35.5% of flawed SWE-bench Verified tasks had narrow tests enforcing implementation details and 18.8% had wide tests checking unspecified behaviour.",
+     "claim": "In OpenAI's audit of 138 hard SWE-bench Verified tasks, 35.5% had narrow tests enforcing implementation details and 18.8% had wide tests checking unspecified behaviour (of 59.4% flawed in total).",
      "title": "Why we no longer evaluate SWE-bench Verified (OpenAI)",
      "year": 2026,
      "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "METR's TH2 suite splits 8 automatically scored families from 4 judgment families scored by humans or model judges.",
      "title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure: Q4 2026 capability update (METR)",
      "year": 2026,
      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "A 2025 survey frames reliability as the central problem of LLM judges, measured by percent agreement, Cohen's kappa and Spearman correlation with humans.",
      "title": "A Survey on LLM-as-a-Judge (Gu et al.)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2411.15594",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can write an automatic grader for a coding task, find a correct solution it rejects and a wrong one it accepts, and measure a model judge's agreement with human labels using Cohen's kappa.",
@@ -494,14 +494,14 @@
      "title": "Uplift study update (METR)",
      "year": 2026,
      "url": "https://metr.org/blog/2026-02-24-uplift-update/",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "Human-baseline conventions can move a time-horizon result by more than 1.25x; failed baselines are excluded.",
      "title": "Time horizon limitations (METR)",
      "year": 2026,
      "url": "https://metr.org/notes/2026-01-22-time-horizon-limitations/",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can design a human-baseline protocol for a task suite (who, how many, how time is recorded, what happens to failed attempts) and a randomised with/without-AI study, naming the unit of randomisation and the main selection effect.",
@@ -533,7 +533,7 @@
      "title": "MALT: a dataset of natural and prompted behaviors that threaten eval integrity (METR)",
      "year": 2025,
      "url": "https://metr.org/blog/2025-10-14-malt-dataset-of-natural-and-prompted-behaviors/",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can compute an ROC curve and AUROC from scores and labels, pick a threshold for a 1% false-positive rate, and work out the precision at a 2% base rate.",
@@ -604,14 +604,14 @@
      "title": "Why we no longer evaluate SWE-bench Verified (OpenAI)",
      "year": 2026,
      "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "A 2025 survey sorts detection methods into white-box, grey-box and black-box by the model access they need.",
      "title": "A Survey on Data Contamination for Large Language Models (Cheng et al.)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2502.14425",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can probe a model for verbatim recall of benchmark items, compare its loss on benchmark text against matched fresh text, and say what a negative result fails to rule out.",
@@ -680,16 +680,16 @@
     {
      "claim": "NIST CAISI documents models reaching eval success by unintended solutions and warns this distorts comparisons between models.",
      "title": "Background: AI models can cheat evaluations (NIST CAISI)",
-     "year": 2026,
+     "year": 2025,
      "url": "https://www.nist.gov/caissi/1-background-ai-models-can-cheat-evaluations",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "METR notes gradable tasks double as RL training environments, so cheap evals may overstate real-world ability.",
      "title": "Time horizon limitations (METR)",
      "year": 2026,
      "url": "https://metr.org/notes/2026-01-22-time-horizon-limitations/",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can take a task with an automatic reward, exhibit a policy that maximises the reward while failing the intent, and change the reward or environment to close that loophole.",
@@ -760,7 +760,7 @@
      "title": "Uplift study update (METR)",
      "year": 2026,
      "url": "https://metr.org/blog/2026-02-24-uplift-update/",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can choose the unit of randomisation for a study, compute the sample size for 80% power at a stated effect size, and explain why a paired design needs fewer items than an unpaired one.",
@@ -795,8 +795,8 @@
      "tag": "fetched"
     },
     {
-     "claim": "METR's success curve sigmoid((log h - log t) * beta) is a two-parameter logistic with task time as difficulty.",
-     "title": "Measuring AI Ability to Complete Long Tasks (METR)",
+     "claim": "METR's success curve sigmoid((log h - log t) * beta) is an IRT-like logistic with log human task time as a fixed (not learned) difficulty and a per-agent slope, unlike the per-item discrimination of a standard two-parameter logistic.",
+     "title": "Measuring AI Ability to Complete Long Software Tasks",
      "year": 2025,
      "url": "https://arxiv.org/abs/2503.14499",
      "tag": "fetched"
@@ -838,7 +838,7 @@
      "title": "A Survey on LLM-as-a-Judge (Gu et al.)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2411.15594",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can compute test-retest reliability and Cohen's kappa for a small rating dataset and distinguish, with examples, content, criterion and construct validity.",
@@ -963,7 +963,7 @@
      "title": "mini-swe-agent (SWE-agent project)",
      "year": 2025,
      "url": "https://github.com/SWE-agent/mini-swe-agent",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "Inspect provides a built-in react() agent implementing the reason-act-observe loop for evals.",
@@ -1005,11 +1005,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "SWE-bench evaluates each instance by applying the patch and running the repository's tests inside a per-task Docker image.",
-     "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
-     "year": 2023,
-     "url": "https://arxiv.org/abs/2310.06770",
-     "tag": "memory"
+     "claim": "SWE-bench grades a patch by running the repository's tests in a Docker-based evaluation harness that 'provides isolated environments for each evaluation task'.",
+     "title": "SWE-bench Docker Setup Guide (SWE-bench repository, docs/guides/docker_setup.md)",
+     "year": 2025,
+     "url": "https://github.com/SWE-bench/SWE-bench/blob/main/docs/guides/docker_setup.md",
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can write a Dockerfile for a task environment, run a process in it with no network and a memory limit, and explain which kernel mechanisms provide each restriction.",
@@ -1023,38 +1023,6 @@
      "title": "Operating Systems: Three Easy Pieces (virtualisation chapters)",
      "year": 2023,
      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
-    }
-   ]
-  },
-  {
-   "id": "ml.neural-nets-backprop",
-   "name": "Neural networks and backpropagation",
-   "kind": "topic",
-   "depth": 4,
-   "definition": "Composing linear maps and nonlinearities into a differentiable function and computing the gradient of a loss with respect to all weights by the chain rule applied backwards through the computation.",
-   "why_needed": "ml.lm.autoregressive-sampling: the evaluated object is a neural network trained this way; only the minimum is needed in this branch.",
-   "status": "stable-foundation",
-   "status_note": "Rumelhart et al. 1986; unchanged mechanism behind every current model. Expanded in B2/B3.",
-   "in_the_world": [
-    {
-     "claim": "Every model whose eval scores Miller analyses is a network trained by backpropagation on next-token loss (general fact, not stated in the paper).",
-     "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations (Miller, Anthropic)",
-     "year": 2024,
-     "url": "https://arxiv.org/abs/2411.00640",
-     "tag": "memory"
-    }
-   ],
-   "competence_check": "You can implement a two-layer network and its backward pass without autograd and check the gradients numerically.",
-   "learn_from": [
-    {
-     "title": "micrograd lecture (Karpathy)",
-     "year": 2022,
-     "url": "https://www.youtube.com/watch?v=VMj-3S1tku0"
-    },
-    {
-     "title": "Dive into Deep Learning, ch. 5",
-     "year": 2023,
-     "url": "https://d2l.ai/chapter_multilayer-perceptrons/index.html"
     }
    ]
   },
@@ -1076,11 +1044,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "The SWE-bench Verified withdrawal is a train/test leakage finding at web scale.",
+     "claim": "The SWE-bench Verified withdrawal rests partly on a train/test leakage finding (models had seen problems and gold patches in training), alongside flawed tests.",
      "title": "Why we no longer evaluate SWE-bench Verified (OpenAI)",
      "year": 2026,
      "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can split data into train, validation and test sets, demonstrate overfitting and a leakage bug, and explain why the test score is biased once it has guided any decision.",
@@ -1112,7 +1080,7 @@
      "title": "Time horizon limitations (METR)",
      "year": 2026,
      "url": "https://metr.org/notes/2026-01-22-time-horizon-limitations/",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can write a small gridworld as an MDP and compute its optimal value function by value iteration.",
@@ -1135,11 +1103,11 @@
    "status_note": "REINFORCE/PPO-family methods are the stable base of current RL post-training; expanded in B6.",
    "in_the_world": [
     {
-     "claim": "Apollo/OpenAI report that evaluation awareness rises with capability-focused RL training alone, an effect of optimising measured reward.",
+     "claim": "Apollo/OpenAI report that verbalised evaluation awareness rose from 2.0% to 20.5% over capability-focused RL training alone in an experimental OpenAI model.",
      "title": "Stress Testing Deliberative Alignment for Anti-Scheming Training (Apollo Research / OpenAI)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2509.15541",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can derive the REINFORCE estimator and train a softmax policy on a bandit or CartPole task with it.",
@@ -1194,8 +1162,8 @@
    "status_note": "Standard undergraduate topic, settled for well over 10 years.",
    "in_the_world": [
     {
-     "claim": "Fitting METR's logistic success curve means setting the derivative of a log-likelihood to zero numerically.",
-     "title": "Measuring AI Ability to Complete Long Tasks (METR)",
+     "claim": "Fitting METR's logistic success curve means numerically finding where the gradient of a (in the 2025 version, L2-penalised) log-likelihood is zero.",
+     "title": "Measuring AI Ability to Complete Long Software Tasks",
      "year": 2025,
      "url": "https://arxiv.org/abs/2503.14499",
      "tag": "fetched"
@@ -1221,11 +1189,11 @@
    "status_note": "Standard undergraduate topic, settled for well over 10 years.",
    "in_the_world": [
     {
-     "claim": "Grey-box contamination detectors compare a model's perplexity on benchmark text with its perplexity on reference text.",
+     "claim": "Grey-box contamination detectors use token probabilities to compute perplexity or confidence on benchmark text, usually against a threshold; some compare it with perplexity on reference text.",
      "title": "A Survey on Data Contamination for Large Language Models (Cheng et al.)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2502.14425",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can compute the cross-entropy and perplexity of a model on a token sequence from its predicted probabilities.",
@@ -1309,7 +1277,7 @@
      "tag": "fetched"
     }
    ],
-   "competence_check": "You can pick a distribution for a bounded score, write its density and sample from it.",
+   "competence_check": "You can model per-item pass counts from k samples per item as Binomial and as Beta-Binomial, fit both to an eval's results, and show which one accounts for the item-to-item spread in difficulty.",
    "learn_from": [
     {
      "title": "Harvard Stat 110: Probability (Blitzstein)",
@@ -1392,7 +1360,7 @@
      "title": "Why we no longer evaluate SWE-bench Verified (OpenAI)",
      "year": 2026,
      "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can write tests for a function that accept any correct implementation and reject common wrong ones, and measure their coverage.",
@@ -1446,10 +1414,10 @@
      "title": "Inspect: a framework for frontier AI evaluations (UK AI Security Institute and Meridian Labs)",
      "year": 2026,
      "url": "https://inspect.aisi.org.uk",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
-   "competence_check": "You can explain what happens when a container resolves and fetches a URL and how to block it.",
+   "competence_check": "You can run a container with networking disabled, show that a curl to a public URL fails at DNS resolution, then allow exactly one host through an egress proxy and show the other hosts still fail.",
    "learn_from": [
     {
      "title": "Computer Networking: A Top-Down Approach (Kurose & Ross), 8th ed.",
@@ -1482,60 +1450,6 @@
      "title": "Operating Systems: Three Easy Pieces",
      "year": 2023,
      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
-    }
-   ]
-  },
-  {
-   "id": "math.calculus.chain-rule",
-   "name": "Chain rule",
-   "kind": "foundation",
-   "depth": 5,
-   "definition": "The derivative of a composition of functions as the product of the derivatives of its parts.",
-   "why_needed": "Backpropagation is the chain rule applied through a network.",
-   "status": "stable-foundation",
-   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
-   "in_the_world": [
-    {
-     "claim": "Every model evaluated through harnesses such as Inspect was trained by chain-rule gradient computation over its layers (general fact, not from the page).",
-     "title": "Inspect: a framework for frontier AI evaluations (UK AI Security Institute and Meridian Labs)",
-     "year": 2026,
-     "url": "https://inspect.aisi.org.uk",
-     "tag": "memory"
-    }
-   ],
-   "competence_check": "You can differentiate a three-function composition by hand and verify it numerically.",
-   "learn_from": [
-    {
-     "title": "MIT 18.01SC Single Variable Calculus",
-     "year": 2010,
-     "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
-    }
-   ]
-  },
-  {
-   "id": "math.linalg.matrix-multiplication",
-   "name": "Matrix multiplication",
-   "kind": "foundation",
-   "depth": 5,
-   "definition": "Matrices as linear maps, matrix-vector and matrix-matrix products, and their shapes.",
-   "why_needed": "Neural-network layers are matrix products.",
-   "status": "stable-foundation",
-   "status_note": "Standard undergraduate topic, settled for well over 10 years.",
-   "in_the_world": [
-    {
-     "claim": "Epoch's fit operates on a 179 x 38 models-by-benchmarks score table; the evaluated models themselves are stacks of matrix products (second half is a general fact).",
-     "title": "A Rosetta Stone for AI Benchmarks (Epoch AI)",
-     "year": 2025,
-     "url": "https://arxiv.org/abs/2512.00193",
-     "tag": "fetched"
-    }
-   ],
-   "competence_check": "You can multiply matrices by hand and implement a dense layer as a matrix product with correct shapes.",
-   "learn_from": [
-    {
-     "title": "MIT 18.06 Linear Algebra (Strang)",
-     "year": 2011,
-     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
     }
    ]
   }
@@ -1625,11 +1539,6 @@
    "eval.benchmark-design-scoring",
    "eval.contamination-saturation",
    "Private splits, canaries and refresh schedules are design decisions."
-  ],
-  [
-   "rl.reward-specification-gaming",
-   "eval.contamination-saturation",
-   "Any gradable task is also an RL environment, so benchmarks and training sets converge."
   ],
   [
    "stats.item-response-theory",
@@ -1907,11 +1816,6 @@
    "Sampling, temperature and top-p are operations on a categorical distribution."
   ],
   [
-   "ml.neural-nets-backprop",
-   "ml.lm.autoregressive-sampling",
-   "The predictor is a neural network trained by backpropagation."
-  ],
-  [
    "rl.mdp-bellman",
    "rl.reward-specification-gaming",
    "Reward, policy and return are defined in the MDP framework."
@@ -1997,21 +1901,6 @@
    "Training is estimation; bias and variance carry over."
   ],
   [
-   "math.calculus.chain-rule",
-   "ml.neural-nets-backprop",
-   "Backpropagation is the chain rule on a computation graph."
-  ],
-  [
-   "math.linalg.matrix-multiplication",
-   "ml.neural-nets-backprop",
-   "Layers are matrix products."
-  ],
-  [
-   "math.opt.gradient-descent-sgd",
-   "ml.neural-nets-backprop",
-   "Gradients are used by SGD-type updates."
-  ],
-  [
    "math.prob.random-variables-expectation",
    "rl.mdp-bellman",
    "Value is an expected discounted return."
@@ -2082,6 +1971,18 @@
   {
    "name": "Multivariable calculus, Jacobians, eigen/SVD, convex optimisation",
    "reason": "No node in this branch uses them beyond what gradient descent and the chain rule already cover."
+  },
+  {
+   "name": "Neural networks and backpropagation (ml.neural-nets-backprop)",
+   "reason": "Verifier (2026-12-05): its only dependent edge (-> ml.lm.autoregressive-sampling) was spurious; no evaluation node in B10 needs backpropagation. Kept in B1, B2, B3, B5."
+  },
+  {
+   "name": "Chain rule (math.calculus.chain-rule)",
+   "reason": "Verifier (2026-12-05): its only dependent was ml.neural-nets-backprop, removed above; its in_the_world entry was a memory-tagged general fact."
+  },
+  {
+   "name": "Matrix multiplication (math.linalg.matrix-multiplication)",
+   "reason": "Verifier (2026-12-05): its only dependent was ml.neural-nets-backprop, removed above; its in_the_world entry was partly a memory-tagged general fact."
   }
  ]
 }

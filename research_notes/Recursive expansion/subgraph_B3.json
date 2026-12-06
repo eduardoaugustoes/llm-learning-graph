@@ -53,7 +53,7 @@
    "kind": "topic",
    "depth": 2,
    "definition": "Per-coordinate adaptive optimiser: exponential moving averages of the gradient and its square, update m/(sqrt(v)+eps), with weight decay applied to the weights directly (decoupled).",
-   "why_needed": "B3 needs it as the baseline optimiser and as the live optimiser for non-matrix parameters. opt.muon-orthogonalised-updates needs it because Muon's update RMS is rescaled to reuse AdamW learning rates. opt.training-stability needs it because one theory of loss spikes is specific to Adam's state.",
+   "why_needed": "B3 needs it as the baseline optimiser and as the live optimiser for non-matrix parameters. opt.muon-orthogonalised-updates needs it because every Muon deployment keeps AdamW for embeddings, head and norm gains, and K2 and DeepSeek-V4 rescale Muon's update RMS to reuse AdamW learning rates. opt.training-stability needs it because one theory of loss spikes (Molybog et al. 2023) is specific to Adam's state.",
    "status": "current",
    "status_note": "Stable as an algorithm (2014/2017). What is disputed is why it beats SGD on language (heavy-tailed token frequencies vs curvature arguments) and whether Muon really beats it once AdamW is tuned.",
    "in_the_world": [
@@ -157,7 +157,7 @@
    "status_note": "BF16 is the settled default. FP8 is used at the frontier by DeepSeek but an independent study finds current FP8 methods not robust enough to replace BF16, and Trinity Large fell back from MXFP8 to BF16 while stabilising.",
    "in_the_world": [
     {
-     "claim": "DeepSeek-V3 runs the three GEMMs of every Linear (Fprop, Dgrad, Wgrad) in FP8 with 1x128 tile scaling for activations and 128x128 block scaling for weights, relative loss error below 0.25% vs BF16; master weights and gradients stay FP32.",
+     "claim": "DeepSeek-V3 runs the three GEMMs of the Linear operator (Fprop, Dgrad, Wgrad) in FP8 with 1x128 tile scaling for activations and 128x128 block scaling for weights, relative loss error below 0.25% vs BF16; the embedding, output head, MoE gating, normalisation and attention operators stay in BF16/FP32, and master weights and gradients stay FP32.",
      "title": "DeepSeek-V3 Technical Report",
      "year": 2024,
      "url": "https://arxiv.org/html/2412.19437v2",
@@ -270,7 +270,7 @@
      "tag": "fetched"
     },
     {
-     "claim": "Kimi K2's MuonClip: O = NewtonSchulz(M) * sqrt(max(n,m)) * 0.2 ('match Adam RMS'), W <- W - eta (O + lambda W), then QK-Clip on every attention head.",
+     "claim": "Kimi K2's MuonClip: O = NewtonSchulz(M) * sqrt(max(n,m)) * 0.2 ('match Adam RMS'), W <- W - eta (O + lambda W); then, for each attention head whose max logit S_max^h exceeds tau, QK-Clip rescales that head's query/key weights by gamma_h = tau/S_max^h (split as sqrt(gamma) on each side).",
      "title": "Kimi K2: Open Agentic Intelligence",
      "year": 2025,
      "url": "https://arxiv.org/html/2507.20534v2",
@@ -316,7 +316,7 @@
    "status_note": "Largely empirical. DeepSeek-V4 states that a theoretical understanding of its two fixes 'remains an open question'. Trinity Large applied six changes at once and cannot attribute stability to any one.",
    "in_the_world": [
     {
-     "claim": "DeepSeek-V4: loss spikes were consistently tied to outliers in MoE layers; fixes were Anticipatory Routing (routing indices computed with parameters from step t - dt, switched on automatically after a short rollback) and SwiGLU clamping to [-10, 10].",
+     "claim": "DeepSeek-V4: loss spikes were consistently tied to outliers in MoE layers; fixes were Anticipatory Routing (routing indices computed with parameters from step t - dt, switched on automatically with a short rollback when a spike is detected) and SwiGLU clamping (linear component clamped to [-10, 10], gate component capped above at 10).",
      "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence",
      "year": 2026,
      "url": "https://arxiv.org/pdf/2606.19348",
@@ -330,7 +330,7 @@
      "tag": "fetched"
     },
     {
-     "claim": "Attention-logit growth and output-logit divergence can be reproduced in small models at high learning rates, and predicted from how activation and gradient norms scale.",
+     "claim": "Attention-logit growth and output-logit divergence reappear in small models trained at high learning rates, the large-scale mitigations work there too, and in two cases instabilities could be predicted before they emerged from how activation and gradient norms scale.",
      "title": "Small-scale proxies for large-scale Transformer training instabilities (abstract)",
      "year": 2023,
      "url": "https://arxiv.org/abs/2309.14322",
@@ -532,10 +532,10 @@
      "tag": "fetched"
     },
     {
-     "claim": "Contrast: Muon's two scaling fixes are weight decay and update-scale adjustment, not clipping; the update norm is fixed by orthogonalisation.",
-     "title": "Muon is Scalable for LLM Training (abstract)",
-     "year": 2025,
-     "url": "https://arxiv.org/abs/2502.16982",
+     "claim": "CS336 (Spring 2026) assignment 1 requires a from-scratch global-norm gradient clipping function (run_gradient_clipping(parameters, max_l2_norm)) alongside AdamW.",
+     "title": "stanford-cs336/assignment1-basics, tests/adapters.py",
+     "year": 2026,
+     "url": "https://github.com/stanford-cs336/assignment1-basics",
      "tag": "fetched"
     }
    ],
@@ -571,7 +571,7 @@
      "tag": "fetched"
     },
     {
-     "claim": "Trinity chose Muon because it 'enables a larger critical batch size and has higher sample efficiency'; its Random Sequential Document Buffer cut step-to-step variance by 2.4x.",
+     "claim": "Trinity was trained with Muon, which the report says 'enables a larger critical batch size and has higher sample efficiency' than AdamW; its Random Sequential Document Buffer cut step-to-step loss variance by 2.4x.",
      "title": "Arcee Trinity Large Technical Report",
      "year": 2026,
      "url": "https://arxiv.org/html/2602.17004v1",
@@ -658,7 +658,7 @@
    "kind": "topic",
    "depth": 3,
    "definition": "Sharpness is the largest Hessian eigenvalue of the loss. Gradient descent on a quadratic is stable only if the step is below 2/sharpness; real networks drift until sharpness sits near that threshold and then oscillate (edge of stability). Adaptive optimisers have a preconditioned version.",
-   "why_needed": "opt.lr-schedules-warmup needs it (why warmup, what decay does). opt.training-stability needs it (when a step is too large). opt.low-precision-training needs it (rounding noise diverges runs in sharp regions).",
+   "why_needed": "opt.lr-schedules-warmup needs it (why warmup, what decay does). opt.training-stability needs it (when a step is too large for the local curvature).",
    "status": "current",
    "status_note": "Shown at small and medium scale in full-batch or controlled settings; how much of it carries to stochastic, trillion-parameter training is not established.",
    "in_the_world": [
@@ -726,7 +726,7 @@
    "competence_check": "You can derive the effective averaging window 1/(1-beta) of an EMA, explain Adam's bias correction, and show on an ill-conditioned quadratic that momentum speeds convergence along the flat direction.",
    "learn_from": [
     {
-     "title": "Dive into Deep Learning, ch. 12 Optimization Algorithms (momentum, Adam, schedules)",
+     "title": "Dive into Deep Learning, chapter 'Optimization Algorithms' (momentum, Adam, schedules)",
      "year": 2023,
      "url": "https://d2l.ai/chapter_optimization/"
     },
@@ -835,7 +835,7 @@
    "kind": "topic",
    "depth": 3,
    "definition": "Choosing the update that most decreases the linearised loss for a given step size measured in a chosen norm: Euclidean norm gives gradient descent, max norm gives sign descent (Adam without averaging), spectral norm gives UV^T (Muon, and Shampoo without accumulation). Includes Kronecker-factored preconditioners (Shampoo, SOAP).",
-   "why_needed": "opt.muon-orthogonalised-updates needs it as its derivation. opt.adaptive-methods-adamw needs it to see Adam and Muon as members of one family, which is how 2025-2026 papers compare them.",
+   "why_needed": "opt.muon-orthogonalised-updates needs it as its derivation: UV^T is the steepest-descent direction under the spectral (RMS-to-RMS) norm. It also places Adam (sign descent without averaging) and Muon in one family, which is how 2025-2026 papers compare them.",
    "status": "current",
    "status_note": "Active theory: convergence of Muon is proved in nuclear-norm terms and only recently with inexact Newton-Schulz; whether the norm view or the second-order view explains the speedup is open.",
    "in_the_world": [
@@ -865,7 +865,7 @@
      "title": "Convergence of Muon with Newton-Schulz",
      "year": 2026,
      "url": "https://arxiv.org/html/2601.19156v1",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can solve argmin <G, dW> subject to ||dW|| <= 1 for the Frobenius, max-entry and spectral norms and show the answers are G/||G||, sign(G) and UV^T.",
@@ -888,7 +888,7 @@
    "kind": "topic",
    "depth": 3,
    "definition": "Shrinking weights by a factor (1 - eta*lambda) each step, applied outside the gradient-based update. In single-pass LLM training its role is to control the weight norm and the effective learning rate, not to regularise against overfitting.",
-   "why_needed": "opt.adaptive-methods-adamw and opt.muon-orthogonalised-updates both include it (0.1 in every report read). Moonshot names it as one of two changes that make Muon scale.",
+   "why_needed": "opt.adaptive-methods-adamw and opt.muon-orthogonalised-updates both include it (0.1 in DeepSeek-V3, Kimi K2 and DeepSeek-V4; Trinity and GLM-5 do not state a value in the text). Moonshot names it as one of two changes that make Muon scale.",
    "status": "current",
    "status_note": "The mechanism is debated: bias-variance trade-off of the stochastic optimiser (D'Angelo et al.) versus an implicit constraint on singular values under Muon (Lion-K analysis).",
    "in_the_world": [
@@ -1134,11 +1134,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "Muon with decoupled weight decay implicitly enforces a constraint on the singular values (spectral norm) of weight matrices; convergence is stated with the nuclear norm.",
+     "claim": "Muon corresponds to the Lion-K optimiser with K the nuclear norm; with decoupled weight decay it implicitly solves a problem with a constraint on the spectral norm of the weight matrices.",
      "title": "Muon Optimizes Under Spectral Norm Constraints",
      "year": 2025,
      "url": "https://arxiv.org/html/2506.15054v2",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can compute the Frobenius, spectral and nuclear norms of a matrix from its singular values and prove that the nuclear norm is the dual of the spectral norm.",
@@ -1244,18 +1244,18 @@
    "status_note": "Multinomial logistic regression; unchanged as the output layer and loss of every LLM.",
    "in_the_world": [
     {
-     "claim": "Kimi K2 monitors S_max, the largest pre-softmax attention logit per head, because logits above 1000 destabilised training.",
+     "claim": "Kimi K2 monitors S_max, the largest pre-softmax attention logit per head; in a 9B-active/53B-total run with vanilla Muon it quickly exceeded 1000, a level that 'usually result[s] in instability during training'.",
      "title": "Kimi K2: Open Agentic Intelligence",
      "year": 2025,
      "url": "https://arxiv.org/html/2507.20534v2",
      "tag": "fetched"
     },
     {
-     "claim": "CS336 assignment 1 (2026) lists the cross-entropy loss and the AdamW optimizer among the items to implement.",
+     "claim": "CS336 assignment 1 (2026 code version 26.0.x per CHANGELOG) has students implement softmax, cross-entropy, gradient clipping, AdamW and a cosine learning-rate schedule (tests/adapters.py: run_softmax, run_cross_entropy, run_gradient_clipping, get_adamw_cls).",
      "title": "Stanford CS336 Spring 2026, assignment 1 'Building a Transformer LM' (search result)",
      "year": 2026,
      "url": "https://github.com/stanford-cs336/assignment1-basics",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can derive the gradient of softmax cross-entropy with respect to the logits and implement a numerically stable log-softmax (log-sum-exp) without library calls.",
@@ -1329,7 +1329,7 @@
      "tag": "fetched"
     }
    ],
-   "competence_check": "You can explain all-reduce, estimate speedup with Amdahl's law, and say why a sum computed in different orders on different workers can differ in floating point.",
+   "competence_check": "You can implement ring all-reduce over 4 simulated workers in NumPy and check it against a direct sum, compute the Amdahl speedup for a 95%-parallel step on 8 and 64 workers, and show that summing the same 10,000 float32 values in two different orders gives different results.",
    "learn_from": [
     {
      "title": "Stanford CS336 (Spring 2026), lectures 7-8 'Parallelism' and assignment 2 (distributed training code)",
@@ -1366,7 +1366,7 @@
     {
      "title": "3Blue1Brown, Essence of Calculus",
      "year": 2017,
-     "url": "https://www.3blue1brown.com/topics/calculus"
+     "url": "https://www.3blue1brown.com/lessons/essence-of-calculus"
     },
     {
      "title": "MIT 18.01SC Single Variable Calculus",
@@ -1408,9 +1408,9 @@
      "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
     },
     {
-     "title": "3Blue1Brown, Essence of Linear Algebra",
+     "title": "3Blue1Brown, Essence of Linear Algebra (chapter 1 'Vectors'; series continues from there)",
      "year": 2016,
-     "url": "https://www.3blue1brown.com/topics/linear-algebra"
+     "url": "https://www.3blue1brown.com/lessons/vectors"
     }
    ]
   },
@@ -1482,8 +1482,8 @@
    "learn_from": [
     {
      "title": "Blitzstein, Harvard Stat 110: Probability (book and lectures)",
-     "year": 2019,
-     "url": "https://projects.iq.harvard.edu/stat110"
+     "year": 2025,
+     "url": "https://stat110.hsites.harvard.edu/"
     },
     {
      "title": "MIT 18.05 Introduction to Probability and Statistics",
@@ -1521,8 +1521,8 @@
    "learn_from": [
     {
      "title": "Blitzstein, Harvard Stat 110: Probability (book and lectures)",
-     "year": 2019,
-     "url": "https://projects.iq.harvard.edu/stat110"
+     "year": 2025,
+     "url": "https://stat110.hsites.harvard.edu/"
     },
     {
      "title": "MIT 18.05 Introduction to Probability and Statistics",
@@ -1620,12 +1620,12 @@
      "tag": "fetched"
     }
    ],
-   "competence_check": "You can compute dot products and angles by hand and explain why a dot product grows with both vectors' lengths.",
+   "competence_check": "You can compute dot products and angles of 3-D vectors by hand, and show numerically that scaling a query vector by 10 scales every attention logit q.k by 10.",
    "learn_from": [
     {
-     "title": "3Blue1Brown, Essence of Linear Algebra",
+     "title": "3Blue1Brown, Essence of Linear Algebra (chapter 1 'Vectors'; series continues from there)",
      "year": 2016,
-     "url": "https://www.3blue1brown.com/topics/linear-algebra"
+     "url": "https://www.3blue1brown.com/lessons/vectors"
     },
     {
      "title": "Deisenroth, Faisal, Ong, Mathematics for Machine Learning (free PDF), ch. 2-6",
@@ -1657,7 +1657,7 @@
     {
      "title": "3Blue1Brown, Essence of Calculus",
      "year": 2017,
-     "url": "https://www.3blue1brown.com/topics/calculus"
+     "url": "https://www.3blue1brown.com/lessons/essence-of-calculus"
     },
     {
      "title": "MIT 18.01SC Single Variable Calculus",
@@ -1709,11 +1709,6 @@
    "The W in AdamW: decay is applied outside the adaptive rescaling."
   ],
   [
-   "opt.steepest-descent-norms",
-   "opt.adaptive-methods-adamw",
-   "With the averages switched off Adam is sign descent, i.e. steepest descent under the max norm; this is the lens that connects it to Muon."
-  ],
-  [
    "ml.neural-nets-backprop",
    "opt.adaptive-methods-adamw",
    "The gradient that Adam consumes is produced by backpropagation."
@@ -1746,7 +1741,7 @@
   [
    "opt.adaptive-methods-adamw",
    "opt.muon-orthogonalised-updates",
-   "Every deployment is a hybrid; Muon's update scale is matched to Adam's RMS so one learning rate serves both."
+   "Every deployment is a hybrid (AdamW for embeddings, head and norm gains); Kimi K2 and DeepSeek-V4 rescale Muon's update RMS to Adam's so one learning rate serves both (Trinity uses a shape-based learning-rate rule instead)."
   ],
   [
    "sys.data-parallel-optimizer-state",
@@ -1827,11 +1822,6 @@
    "cs.programming.pytorch-autodiff",
    "opt.low-precision-training",
    "Mixed precision is applied through autocast around the forward and backward pass."
-  ],
-  [
-   "opt.loss-landscape-sharpness",
-   "opt.low-precision-training",
-   "Rounding noise diverges runs in sharp regions; Lee et al. use a sharpness metric to predict it."
   ],
   [
    "opt.adaptive-methods-adamw",
