@@ -2,7 +2,7 @@
 
 Run on 2026-12-05 (model claude-fable-5-2). Task as given: "Expand branch B1 recursively down to its
 foundations", following `BRIEF.md`, starting from `theory_curricula.md`. Output: `subgraph_B1.json`
-(48 nodes, 110 edges, 15 foundations, 13 exclusions; depths 1/6/19/18/4 at levels 1–5).
+(48 nodes, 109 edges after the 2026-12-05 verification (originally 110), 15 foundations, 13 exclusions; depths 1/6/19/18/4 at levels 1–5).
 
 ## How the branch decomposes
 
@@ -115,3 +115,7 @@ syllabus lists: theory of computation (for expressivity) and concentration inequ
 - For the graph owner to decide: (a) the foundation rule in decision 6; (b) whether the hallucination node
   stays in B1 or moves to B10/B11; (c) whether the induction-heads node lives in B1 or only in B9.
 - Nothing was committed to git.
+
+## Independent verification (2026-12-05)
+
+An independent verifier re-read every `in_the_world` source, link-checked every `learn_from` URL, and reviewed statuses, competence checks and edges. Every source now carries tag `fetched` because the verifier read it. Corrections, removals and what remains unverified are listed in `verification_B1.md`; where this note and that file disagree, that file is the later record.

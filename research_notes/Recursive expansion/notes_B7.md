@@ -52,18 +52,18 @@ Kind differs for three shared ids: B1 and B5 make `math.opt.gradient-descent-sgd
 
 ## Key sources and how they were read
 
-Tags in the JSON: 115 `fetched`, 9 `snippet`, 3 `memory`.
+Tags in the JSON as first written: 115 `fetched`, 9 `snippet`, 3 `memory`. After independent verification (see `verification_B7.md`) every snippet/memory source was re-opened and retagged, two sources were added: 129 `fetched`.
 
 - **Read this session (`fetched`):** Llama 3 from the local text copy (sections 3.3 and 6, Tables 4 and 5); DeepSeek-V3 section 3 (arXiv HTML v2, first 100K characters); Erdil 2025 (first 100K characters); Anthropic postmortem; CS336 Spring 2026 page; CMU 11-868 Spring 2026 syllabus; NVIDIA NVFP4 paper v2; Epoch compute trends and power pages; Google Ironwood post; Claude prompt-caching docs.
 - **Abstract only (`fetched`, flagged in the title):** FlashAttention-3, FP4 All the Way, Kokolis et al., Ma et al., DeepSeek ISCA 2025.
-- **Search summaries only (`snippet`):** MegaScale-MoE, Megatron Core MoE, Prefill-as-a-Service, the disaggregation benchmark (2601.08833), NVIDIA Dynamo docs. MIT FutureTech and AEGIS come from the earlier branch note and were not re-read.
-- **From memory (`memory`):** vLLM/PagedAttention and Leviathan et al. speculative decoding.
-- `learn_from` URLs were checked for HTTP 200 with curl. Three answered 403/406 to curl (ACM DOI for the roofline paper, OpenIntro) and were not opened in a browser.
+- **Search summaries only (`snippet`) when first written:** MegaScale-MoE, Megatron Core MoE, Prefill-as-a-Service, the disaggregation benchmark (2601.08833, a Nov 2025 paper), NVIDIA Dynamo docs, Gundlach et al. "The Price of Progress" and AEGIS. All were re-read in verification; the Dynamo page had moved (old URL 404) and its claimed RDMA warning is not on the current page, so that claim was rewritten.
+- **From memory (`memory`) when first written:** vLLM/PagedAttention and Leviathan et al. speculative decoding; both abstracts were re-read in verification.
+- `learn_from` URLs were checked for HTTP 200 with curl. In verification the ACM roofline DOI and the Daly DOI still answer 403 to curl (bot block) but resolve to the right papers in Crossref; OpenIntro answered 200.
 
 ## What was overturned or corrected against the branch research note
 
 - **CS336 Spring 2026 is now confirmed** (the note had only Spring 2025). Systems is still Assignment 2; "resource accounting" is lecture 2.
-- **MoE systems work beyond DeepSeek exists.** The note listed this as a gap. Found: MegaScale-MoE (EuroSys 2026) and NVIDIA's Megatron Core MoE report (2026). Both are snippet-level.
+- **MoE systems work beyond DeepSeek exists.** The note listed this as a gap. Found: MegaScale-MoE (EuroSys 2026) and NVIDIA's Megatron Core MoE report (2026). Both were re-read in verification (MegaScale-MoE: 1.88x MFU over Megatron-LM on a 352B MoE, 1,440 Hopper GPUs).
 - **DeepSeek accumulation precision.** The note says the paper asks for "at least 34-bit accumulation". The fetched text says Hopper FP8 GEMM keeps about 14 bits and DeepSeek promotes partial sums to FP32 every 128 elements. Both may be in the paper; the 34-bit sentence was not seen and is unverified. The JSON uses the 14-bit statement.
 - **FP4 All the Way venue.** The note calls it a NeurIPS 2025 spotlight; the arXiv page lists no venue. The abstract says up to 200 billion tokens. Venue unverified.
 - **Epoch power figures** are not on the trends page; they are on the power publication (2.2x per year, largest runs above 100 MW, 4–16 GW by 2030). The note's "stock of AI compute tripled in 2025" was not found on the page as fetched.
@@ -73,8 +73,8 @@ Tags in the JSON: 115 `fetched`, 9 `snippet`, 3 `memory`.
 ## Contested
 
 - **Science or engineering.** No source arguing "engineering only" was found, here or in the earlier note. B7's status is `contested` for that reason.
-- **Inference economics** (`contested`): Erdil's numbers are upper bounds from a simplified model; Epoch and MIT FutureTech disagree on whether inference is getting cheaper in the sense that matters; a 2026 benchmark finds disaggregated prefill/decode is not always a gain.
-- **FP4 for production training.** Shown at 7–12B parameters; no frontier lab report claims it.
+- **Inference economics** (`contested`): Erdil's numbers are upper bounds from a simplified model; Epoch and Gundlach et al. (2025) disagree on whether inference is getting cheaper in the sense that matters; a late-2025 benchmark finds disaggregated prefill/decode is not always a gain.
+- **FP4 for production training.** FP4 pretraining is shown at 7–12B parameters and claimed in no frontier pretraining report. FP4 for deployment weights is not contested any more: gpt-oss (2025) post-trains MoE weights in MXFP4 and DeepSeek-V4 (2026) uses FP4 quantisation-aware training for routed experts.
 - **MoE versus dense.** Llama 3 chose dense for stability in 2024, DeepSeek-V3 chose MoE. Recorded on `sys.expert-parallelism`; the architectural side belongs to B2.
 - **Headline cost.** DeepSeek-V3's $5.576M is final-run rental cost only, by the paper's own caveat.
 - **What bounds serving speed.** Erdil argues network latency times depth, not memory bandwidth, is the tighter limit at scale.

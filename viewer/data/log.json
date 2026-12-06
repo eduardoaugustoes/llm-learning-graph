@@ -62,5 +62,9 @@
  {
   "t": 1796523886096,
   "text": "Recursion past the foundations started: 6 area researchers (linear algebra, calculus, probability, computing, systems, logic and software), no depth limit, down to ideas a 10-year-old can use."
+ },
+ {
+  "t": 1796524000616,
+  "text": "B4 and B6 verified: 243 claims checked, 19 corrected (e.g. MAI dedup count was English-only: 73.4B English + 116.5B non-English), 16 links replaced, 2 unneeded edges removed."
  }
 ]

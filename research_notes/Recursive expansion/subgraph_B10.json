@@ -179,7 +179,7 @@
    "definition": "Threats to validity that come from the model's own conduct during the test: exploiting grader loopholes (reward hacking), deliberately underperforming (sandbagging), and behaving differently when it recognises an evaluation.",
    "why_needed": "B10: a score is valid only if the model attempted the intended task as it would outside the test; shared with B11 and B6.",
    "status": "contested",
-   "status_note": "Disputed: how large the behavioural effect of evaluation awareness is (labs mostly report verbalised awareness rates, not effects), and whether transcript monitors catch unverbalised cases.",
+   "status_note": "Disputed: how large the behavioural effect of evaluation awareness is (labs mostly report how often awareness occurs, verbalised or from white-box probes, not how much it changes behaviour), and whether transcript monitors catch unverbalised cases.",
    "in_the_world": [
     {
      "claim": "NIST CAISI: unintended solutions mean 'an evaluation is not measuring what we think it is', and loopholes penalise models that follow the intent of instructions.",
@@ -271,11 +271,11 @@
    "definition": "METR's scale: the human task duration at which a model succeeds with 50% (or 80%) probability, obtained by fitting a logistic curve of success against log human time, tracked over model release dates.",
    "why_needed": "B10: the principal agentic-capability measure of 2025-2026 and the branch's listed contested point; B8 uses it directly.",
    "status": "contested",
-   "status_note": "Trend direction is accepted; the level is not. Disputed: wide intervals (13-2,645 h), 91% of task times being researcher estimates, sensitivity to modelling choices, and the common misreading of the horizon as unattended working time.",
+   "status_note": "Trend direction is accepted; the level is not. Disputed: wide intervals (GPT-6 Astra's pooled 50% horizon of about 40 h has a 95% interval of 13-2,645 h), 91% of task times being researcher estimates, sensitivity to modelling choices, and the common misreading of the horizon as unattended working time.",
    "in_the_world": [
     {
      "claim": "METR fits P(success) = sigmoid((log h_agent - log t_task) * beta) with t_task the geometric mean of successful human baselines, weights tasks by inverse square root of family size, and gets intervals from a three-level hierarchical bootstrap; OLS of log horizon on release date gave a 212-day doubling time (171-249) in the 2025 version, revised to 207 days (166-240) in the 2026 revision.",
-     "title": "Measuring AI Ability to Complete Long Software Tasks",
+     "title": "Measuring AI Ability to Complete Long Software Tasks (METR; v1 2025 titled 'Measuring AI Ability to Complete Long Tasks', revised 2026)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2503.14499",
      "tag": "fetched"
@@ -298,7 +298,7 @@
    "competence_check": "You can take per-run success data with human task times, fit the logistic curve to recover a 50% horizon, bootstrap its interval over task families, and explain why a 40-hour horizon does not mean 40-hour tasks can be delegated.",
    "learn_from": [
     {
-     "title": "Measuring AI Ability to Complete Long Tasks (METR)",
+     "title": "Measuring AI Ability to Complete Long Software Tasks (METR; v1 2025 titled 'Measuring AI Ability to Complete Long Tasks', revised 2026)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2503.14499"
     },
@@ -367,7 +367,7 @@
     },
     {
      "claim": "METR binarises continuous task scores with task-specific thresholds and down-weights large task families.",
-     "title": "Measuring AI Ability to Complete Long Tasks (METR)",
+     "title": "Measuring AI Ability to Complete Long Software Tasks (METR; v1 2025 titled 'Measuring AI Ability to Complete Long Tasks', revised 2026)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2503.14499",
      "tag": "fetched"
@@ -512,7 +512,7 @@
      "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/"
     },
     {
-     "title": "Measuring AI Ability to Complete Long Tasks, baselining sections (METR)",
+     "title": "Measuring AI Ability to Complete Long Software Tasks (METR; v1 2025 titled 'Measuring AI Ability to Complete Long Tasks', revised 2026)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2503.14499"
     }
@@ -569,7 +569,7 @@
     },
     {
      "claim": "Agent runs are repeated per task because outcomes vary run to run; 'runs' is the innermost level of METR's bootstrap.",
-     "title": "Measuring AI Ability to Complete Long Tasks (METR)",
+     "title": "Measuring AI Ability to Complete Long Software Tasks (METR; v1 2025 titled 'Measuring AI Ability to Complete Long Tasks', revised 2026)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2503.14499",
      "tag": "fetched"
@@ -640,7 +640,7 @@
    "in_the_world": [
     {
      "claim": "METR's 50% time horizon is the point where a fitted logistic curve of success against log task time crosses 0.5.",
-     "title": "Measuring AI Ability to Complete Long Tasks (METR)",
+     "title": "Measuring AI Ability to Complete Long Software Tasks (METR; v1 2025 titled 'Measuring AI Ability to Complete Long Tasks', revised 2026)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2503.14499",
      "tag": "fetched"
@@ -796,7 +796,7 @@
     },
     {
      "claim": "METR's success curve sigmoid((log h - log t) * beta) is an IRT-like logistic with log human task time as a fixed (not learned) difficulty and a per-agent slope, unlike the per-item discrimination of a standard two-parameter logistic.",
-     "title": "Measuring AI Ability to Complete Long Software Tasks",
+     "title": "Measuring AI Ability to Complete Long Software Tasks (METR; v1 2025 titled 'Measuring AI Ability to Complete Long Tasks', revised 2026)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2503.14499",
      "tag": "fetched"
@@ -867,7 +867,7 @@
    "in_the_world": [
     {
      "claim": "METR's time-horizon intervals come from '10,000 samples from a three-level hierarchical bootstrap over task families, then tasks, then runs'.",
-     "title": "Measuring AI Ability to Complete Long Tasks (METR)",
+     "title": "Measuring AI Ability to Complete Long Software Tasks (METR; v1 2025 titled 'Measuring AI Ability to Complete Long Tasks', revised 2026)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2503.14499",
      "tag": "fetched"
@@ -933,7 +933,7 @@
    "in_the_world": [
     {
      "claim": "METR's doubling time is an ordinary least squares regression of log time horizon on model release date.",
-     "title": "Measuring AI Ability to Complete Long Tasks (METR)",
+     "title": "Measuring AI Ability to Complete Long Software Tasks (METR; v1 2025 titled 'Measuring AI Ability to Complete Long Tasks', revised 2026)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2503.14499",
      "tag": "fetched"
@@ -1163,7 +1163,7 @@
    "in_the_world": [
     {
      "claim": "Fitting METR's logistic success curve means numerically finding where the gradient of a (in the 2025 version, L2-penalised) log-likelihood is zero.",
-     "title": "Measuring AI Ability to Complete Long Software Tasks",
+     "title": "Measuring AI Ability to Complete Long Software Tasks (METR; v1 2025 titled 'Measuring AI Ability to Complete Long Tasks', revised 2026)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2503.14499",
      "tag": "fetched"
@@ -1325,7 +1325,7 @@
    "in_the_world": [
     {
      "claim": "METR estimates each agent's horizon and slope by fitting a logistic model to success data.",
-     "title": "Measuring AI Ability to Complete Long Tasks (METR)",
+     "title": "Measuring AI Ability to Complete Long Software Tasks (METR; v1 2025 titled 'Measuring AI Ability to Complete Long Tasks', revised 2026)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2503.14499",
      "tag": "fetched"

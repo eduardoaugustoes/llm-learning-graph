@@ -118,11 +118,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "MegaScale-MoE (EuroSys 2026) reports up to 1.88x higher MFU than Megatron-LM for production MoE training.",
+     "claim": "MegaScale-MoE (EuroSys 2026) reports up to 1.88x higher MFU than Megatron-LM when training a 352B MoE model on 1,440 Hopper GPUs.",
      "title": "MegaScale-MoE: Large-Scale Communication-Efficient Training of Mixture-of-Experts Models in Production (EuroSys 2026)",
      "year": 2026,
      "url": "https://arxiv.org/html/2505.11432v3",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can propose a (TP, CP, PP, DP, EP) plan for a given model, sequence length and cluster topology, estimate per-GPU memory, and explain why Llama 3 and DeepSeek-V3 chose opposite plans.",
@@ -193,7 +193,7 @@
    "definition": "A quantitative model of serving: tokens/s and dollars per million tokens as functions of model size, precision, context length, batch size and hardware.",
    "why_needed": "B7 needs it to explain prices users see: output about 3x input, cached input at 0.025-0.1x, long context surcharges, and why reasoning/agent workloads dominate cost.",
    "status": "contested",
-   "status_note": "Disputed: (1) Erdil's figures are theoretical upper bounds from a simplified model; (2) Epoch reports the price of a fixed capability falling fast, MIT FutureTech reports the cost of running frontier-level models rising; (3) 2026 benchmarks find prefill/decode disaggregation benefits are load-dependent, not guaranteed.",
+   "status_note": "Disputed: (1) Erdil's figures are theoretical upper bounds from a simplified model; (2) Epoch reports the price of a fixed capability falling fast, while Gundlach et al. (2025, rev. 2026) report the price of running frontier models rising 3-18x per year; (3) a late-2025 benchmark (arXiv 2601.08833) finds prefill/decode disaggregation benefits are load-dependent, not guaranteed.",
    "in_the_world": [
     {
      "claim": "Erdil: decode utilisation is about 17% for Llama 3 70B at 16 bit versus 50%+ in prefill, so input tokens should cost about a third of output tokens; dense-model speed scales about 1/sqrt(N_param).",
@@ -217,11 +217,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "MIT FutureTech: per-token prices fell, but the cost of running frontier-level models rose roughly exponentially.",
-     "title": "The Price of Progress: Algorithmic Efficiency and the Falling Cost of AI Inference (MIT FutureTech); taken from the branch research note, not re-read",
+     "claim": "The price for a fixed level of benchmark performance fell about 5-10x per year, but the price of running frontier models rose about 3-18x per year because of bigger models and longer reasoning.",
+     "title": "Gundlach, Lynch, Mertens, Thompson, The Price of Progress: Price Performance and the Future of AI (v2)",
      "year": 2025,
      "url": "https://arxiv.org/abs/2511.23455",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can predict within a factor of two the tokens/s and $/M tokens of a named open model on a named GPU at short and at 100K context, and explain each price ratio on a provider's price list.",
@@ -292,10 +292,10 @@
    "definition": "Running training and inference in 16-, 8- and 4-bit formats while keeping selected tensors and accumulations in higher precision.",
    "why_needed": "B7 needs it because precision sets memory, bandwidth and FLOP/s at once, and because which layers must stay high precision (attention, gating, embeddings, normalisation, last layers) is a fact about the model.",
    "status": "current",
-   "status_note": "BF16 and FP8 are in production reports. FP4 training is contested as production practice: demonstrated at 7-12B parameters (2025-2026), no frontier lab report claims it; NVFP4 loses about 3 points on a code average in NVIDIA's own run.",
+   "status_note": "BF16 and FP8 are in production reports. FP4 *pretraining* is contested as production practice: demonstrated at 7-12B parameters (2025-2026) and claimed in no frontier pretraining report; NVFP4 loses about 3 points on a code average (56.67 vs 59.52) in NVIDIA's own run. FP4 for *deployment* weights is already in frontier releases: gpt-oss (2025) post-trains MoE weights in MXFP4 and DeepSeek-V4 (2026) uses FP4 quantisation-aware training for routed experts.",
    "in_the_world": [
     {
-     "claim": "DeepSeek-V3 runs the three GEMMs of every Linear (Fprop, Dgrad, Wgrad) in FP8 E4M3 with 1x128 activation tiles and 128x128 weight blocks; relative loss error versus BF16 stays below 0.25%.",
+     "claim": "DeepSeek-V3 runs the three GEMMs of every Linear (Fprop, Dgrad, Wgrad) in FP8 E4M3 with 1x128 activation tiles and 128x128 weight blocks; in validation runs at DeepSeek-V2-Lite/V2 scale (about 1T tokens) the relative loss error versus BF16 stayed below 0.25%.",
      "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
      "year": 2024,
      "url": "https://arxiv.org/html/2412.19437v2",
@@ -309,10 +309,17 @@
      "tag": "fetched"
     },
     {
-     "claim": "Llama 3 trains in BF16 but accumulates gradients across micro-batches and reduce-scatters them in FP32; inference uses FP8 for feed-forward matmuls only.",
+     "claim": "Llama 3 trains in BF16 but accumulates gradients across micro-batches and reduce-scatters them in FP32; for inference it quantises most feed-forward-layer parameters and activations to FP8 (about 50% of inference compute) but leaves self-attention and the first and last layers unquantised.",
      "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
      "year": 2024,
      "url": "https://arxiv.org/abs/2407.21783",
+     "tag": "fetched"
+    },
+    {
+     "claim": "gpt-oss post-trains its MoE weights (90%+ of parameters) in MXFP4 at 4.25 bits per parameter, so the 120B model fits on one 80 GB GPU.",
+     "title": "gpt-oss-120b & gpt-oss-20b Model Card, sec. 2.1 Quantization",
+     "year": 2025,
+     "url": "https://arxiv.org/html/2508.10925v1",
      "tag": "fetched"
     }
    ],
@@ -341,7 +348,7 @@
    "status_note": "HBM per chip moved 80 GB (H100) -> 192 GB (B200, Ironwood) -> 288 GB; the reasoning is unchanged. Erdil argues network latency, not bandwidth, is the tighter bound when many GPUs serve one model.",
    "in_the_world": [
     {
-     "claim": "Erdil: per-token latency is at least precision x N_param / bandwidth; reading 80 GB at 3.3 TB/s takes about 24 ms, capping one H100 near 41 tokens/s.",
+     "claim": "Erdil: per-token latency is at least precision x N_param / bandwidth; reading all 80 GB of an H100's HBM at 3.3 TB/s takes about 24 ms, so above about 41 tokens/s per sequence memory capacity no longer shapes the cost-speed Pareto frontier (bandwidth and network latency do).",
      "title": "Erdil, Inference economics of language models (Epoch AI)",
      "year": 2025,
      "url": "https://arxiv.org/html/2506.04645v1",
@@ -447,18 +454,18 @@
      "tag": "fetched"
     },
     {
-     "claim": "vLLM's PagedAttention stores KV cache in non-contiguous pages, like OS virtual memory.",
+     "claim": "vLLM's PagedAttention manages the KV cache with an attention algorithm inspired by OS virtual memory and paging, giving near-zero KV-cache waste.",
      "title": "Kwon et al., Efficient Memory Management for LLM Serving with PagedAttention (vLLM)",
      "year": 2023,
      "url": "https://arxiv.org/abs/2309.06180",
-     "tag": "memory"
+     "tag": "fetched"
     },
     {
-     "claim": "NVIDIA Dynamo moves KV cache GPU-to-GPU between prefill and decode workers and warns the transfer becomes the bottleneck without RDMA.",
-     "title": "NVIDIA Dynamo docs, Disaggregated serving",
+     "claim": "NVIDIA Dynamo splits prefill and decode into separate workers and uses NIXL to move the KV cache directly from prefill-GPU to decode-GPU memory over the best available transport (NVLink, InfiniBand/UCX), non-blocking.",
+     "title": "NVIDIA Dynamo docs, Disaggregated Serving (knowledge base, system architecture)",
      "year": 2026,
-     "url": "https://docs.nvidia.com/dynamo/latest/design-docs/disaggregated-serving",
-     "tag": "snippet"
+     "url": "https://docs.nvidia.com/dynamo/latest/knowledge-base/concepts/system-architecture/disaggregated-serving",
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can implement continuous batching over a KV-cached decoder and plot throughput and latency versus batch size, locating the knee predicted by the roofline.",
@@ -533,10 +540,10 @@
     },
     {
      "claim": "Megatron Core MoE: expert parallelism requires all-to-all collectives to dispatch tokens to experts and collect results.",
-     "title": "NVIDIA, Megatron Core MoE report",
+     "title": "NVIDIA, Scalable Training of Mixture-of-Experts Models with Megatron Core (v2)",
      "year": 2026,
      "url": "https://arxiv.org/html/2603.07685v2",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can write the collectives issued in one training step for a given (TP, PP, DP, EP) plan and estimate bytes sent per step for each.",
@@ -614,7 +621,7 @@
      "title": "MegaScale-MoE: Large-Scale Communication-Efficient Training of Mixture-of-Experts Models in Production (EuroSys 2026)",
      "year": 2026,
      "url": "https://arxiv.org/html/2505.11432v3",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "DeepSeek presents MoE as the way to balance computation against communication under limited interconnect bandwidth.",
@@ -809,8 +816,8 @@
      "url": "https://arxiv.org/abs/2407.21783"
     },
     {
-     "title": "Kurose and Ross, Computer Networking: A Top-Down Approach, 8th ed. (author site with lectures)",
-     "year": 2021,
+     "title": "Kurose and Ross, Computer Networking: A Top-Down Approach, 9th ed. (author site with lectures)",
+     "year": 2025,
      "url": "https://gaia.cs.umass.edu/kurose_ross/index.php"
     }
    ]
@@ -886,11 +893,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "2026 work ships KV caches from compute-dense prefill clusters to decode clusters over Ethernet (reported +54% throughput).",
+     "claim": "Prefill-as-a-Service (2026) ships KV caches from compute-dense prefill clusters to decode clusters over commodity Ethernet; in a case study with an internal 1T-parameter hybrid-attention model it reports 54% higher serving throughput and 64% lower P90 TTFT than a homogeneous PD baseline.",
      "title": "Prefill-as-a-Service: KVCache of Next-Generation Models Could Go Cross-Datacenter",
      "year": 2026,
      "url": "https://arxiv.org/abs/2604.15039",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can compute KV-cache bytes per token for MHA, GQA and MLA variants of a model, find the context length at which KV reads exceed weight reads, and explain a provider's cache-read discount.",
@@ -971,7 +978,7 @@
      "tag": "fetched"
     },
     {
-     "claim": "DeepSeek-V3's DualPipe overlaps forward/backward computation with communication, at the cost of two parameter copies and P+1 peak activation memory.",
+     "claim": "DeepSeek-V3's DualPipe overlaps forward/backward computation with communication; per its Table 2 it keeps two copies of the parameters and PP+1 micro-batches of activations (versus PP for 1F1B), i.e. peak activation memory grows by only 1/PP.",
      "title": "DeepSeek-V3 Technical Report, sec. 3 Infrastructures",
      "year": 2024,
      "url": "https://arxiv.org/html/2412.19437v2",
@@ -1070,11 +1077,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "A 2026 benchmark finds disaggregation's benefit depends on request load and KV transfer medium.",
-     "title": "Benchmark of performance and energy of prefill/decode disaggregation (arXiv 2601.08833)",
-     "year": 2026,
+     "claim": "Benchmarking KV-transfer paths finds that prefill/decode disaggregation's performance benefit is not guaranteed and depends on request load and KV transfer medium, and that per-stage frequency scaling does not save energy.",
+     "title": "Revisiting Disaggregated Large Language Model Serving for Performance and Energy Implications",
+     "year": 2025,
      "url": "https://arxiv.org/abs/2601.08833",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can implement greedy and sampled decoding with a KV cache, measure prefill and decode tokens/s separately, and explain the gap.",
@@ -1113,7 +1120,7 @@
      "title": "MegaScale-MoE: Large-Scale Communication-Efficient Training of Mixture-of-Experts Models in Production (EuroSys 2026)",
      "year": 2026,
      "url": "https://arxiv.org/html/2505.11432v3",
-     "tag": "snippet"
+     "tag": "fetched"
     },
     {
      "claim": "CS336 Assignment 2 begins with profiling and benchmarking the student's own model.",
@@ -1145,7 +1152,7 @@
    "definition": "Mapping tensors to few-bit values using scale factors per tensor, row, tile or block, plus transforms (e.g. Hadamard) that spread outliers; applied in training or after it.",
    "why_needed": "sys.low-precision-numerics and sys.serving-correctness need it: scale granularity decides whether outliers destroy a block, and unbounded scale factors are what corrupted Llama 3's FP8 outputs.",
    "status": "current",
-   "status_note": "Block-scaled float formats (NVFP4: 16 E2M1 values + E4M3 scale) are the 2025-2026 direction; integer post-training methods (GPTQ, AWQ) remain for open-weight deployment.",
+   "status_note": "Block-scaled float formats (NVFP4: 16 E2M1 values + E4M3 scale) are the 2025-2026 direction; integer post-training methods (GPTQ, AWQ) remain for open-weight deployment. MXFP4 is now shipped for MoE expert weights in gpt-oss (2025) and DeepSeek-V4 (2026, via QAT).",
    "in_the_world": [
     {
      "claim": "Llama 3 FP8 inference uses row-wise scaling and caps dynamic scale factors at 1200; uncapped, the model occasionally produced corrupted responses that benchmarks did not reveal.",
@@ -1166,6 +1173,13 @@
      "title": "Erdil, Inference economics of language models (Epoch AI)",
      "year": 2025,
      "url": "https://arxiv.org/html/2506.04645v1",
+     "tag": "fetched"
+    },
+    {
+     "claim": "DeepSeek-V4 applies FP4 (MXFP4) quantisation-aware training in post-training to MoE expert weights and the indexer QK path; routed-expert parameters ship in FP4.",
+     "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence, sec. 5.2.1 FP4 Quantization-Aware Training",
+     "year": 2026,
+     "url": "https://arxiv.org/pdf/2606.19348",
      "tag": "fetched"
     }
    ],
@@ -1194,7 +1208,7 @@
    "status_note": "Taught as lecture 2 of CS336 Spring 2026 ('resource accounting: FLOPs, memory, arithmetic intensity').",
    "in_the_world": [
     {
-     "claim": "Llama 3 reports 430 TFLOPs/GPU and 43% BF16 MFU, a figure defined by model FLOPs per token times tokens/s over peak FLOP/s.",
+     "claim": "Llama 3 reports 380-430 TFLOPs/GPU and 38-43% BF16 MFU (Table 4), citing PaLM's definition of model FLOPs utilisation (model FLOPs per token x tokens/s over peak FLOP/s).",
      "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
      "year": 2024,
      "url": "https://arxiv.org/abs/2407.21783",
@@ -1332,11 +1346,11 @@
      "tag": "fetched"
     },
     {
-     "claim": "AEGIS (OSDI 2026) is reported as an online SDC detector deployed over about 3.5x10^7 GPU-hours.",
-     "title": "AEGIS, OSDI 2026 (online SDC detection); taken from the branch research note, not re-read",
+     "claim": "AEGIS, an online SDC detector deployed on LLM training spanning 3.5x10^7 GPU-hours, found 18 real SDC incidents and 13 faulty GPUs at 0.86% overhead on jobs of about 10,000 GPUs.",
+     "title": "Lei et al. (Tsinghua/ByteDance), Safeguarding LLM Training at Scale: Online SDC Detection and Insights from 35 Million GPU Hours (AEGIS), OSDI 2026",
      "year": 2026,
      "url": "https://www.usenix.org/system/files/osdi26-lei.pdf",
-     "tag": "snippet"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can design a check (recompute on a second device, checksum a GEMM, compare loss across replicas) that detects an injected bit flip in a training step and estimate its overhead.",
@@ -1375,7 +1389,7 @@
      "title": "Leviathan, Kalman, Matias, Fast Inference from Transformers via Speculative Decoding",
      "year": 2023,
      "url": "https://arxiv.org/abs/2211.17192",
-     "tag": "memory"
+     "tag": "fetched"
     }
    ],
    "competence_check": "You can implement speculative sampling, verify empirically that outputs match the target distribution, and derive expected accepted tokens per pass.",
@@ -1421,11 +1435,11 @@
    "learn_from": [
     {
      "title": "CMU 15-213 Introduction to Computer Systems (Bryant and O'Hallaron, CS:APP 3e)",
-     "year": 2025,
+     "year": 2026,
      "url": "https://www.cs.cmu.edu/~213/"
     },
     {
-     "title": "Dive into Deep Learning, ch. 13.4 Hardware",
+     "title": "Dive into Deep Learning, ch. 13.2 Hardware",
      "year": 2023,
      "url": "https://d2l.ai/chapter_computational-performance/hardware.html"
     }
@@ -1593,7 +1607,7 @@
      "tag": "fetched"
     }
    ],
-   "competence_check": "You can write and time a vectorised numerical routine and a small test for it.",
+   "competence_check": "You can write a NumPy-vectorised softmax over a (batch, vocab) array, time it against a pure-Python loop with timeit, and add a pytest that checks the two agree to 1e-6 and that each row sums to 1.",
    "learn_from": [
     {
      "title": "The Python Tutorial (python.org)",
@@ -1631,11 +1645,11 @@
    "learn_from": [
     {
      "title": "CMU 15-213 Introduction to Computer Systems (Bryant and O'Hallaron, CS:APP 3e)",
-     "year": 2025,
+     "year": 2026,
      "url": "https://www.cs.cmu.edu/~213/"
     },
     {
-     "title": "Dive into Deep Learning, ch. 13.4 Hardware",
+     "title": "Dive into Deep Learning, ch. 13.2 Hardware",
      "year": 2023,
      "url": "https://d2l.ai/chapter_computational-performance/hardware.html"
     }
@@ -1662,8 +1676,8 @@
    "competence_check": "You can compute transfer time for a message over a multi-hop path and explain why few large flows balance badly under ECMP hashing.",
    "learn_from": [
     {
-     "title": "Kurose and Ross, Computer Networking: A Top-Down Approach, 8th ed. (author site with lectures)",
-     "year": 2021,
+     "title": "Kurose and Ross, Computer Networking: A Top-Down Approach, 9th ed. (author site with lectures)",
+     "year": 2025,
      "url": "https://gaia.cs.umass.edu/kurose_ross/index.php"
     }
    ]
@@ -1683,7 +1697,7 @@
      "title": "Kwon et al., Efficient Memory Management for LLM Serving with PagedAttention (vLLM)",
      "year": 2023,
      "url": "https://arxiv.org/abs/2309.06180",
-     "tag": "memory"
+     "tag": "fetched"
     },
     {
      "claim": "Llama 3 training jobs are placed by a scheduler (MAST) and checkpoint to a distributed file system (Tectonic).",
@@ -1937,7 +1951,7 @@
      "tag": "fetched"
     },
     {
-     "claim": "419 unexpected interruptions in 54 days is the kind of count a Poisson model describes.",
+     "claim": "Llama 3 logged 419 unexpected interruptions in 54 days (Table 5); treating them as a Poisson process (this graph's modelling step, not the paper's) gives a mean of about one every 3.1 hours.",
      "title": "The Llama 3 Herd of Models (Meta), sec. 3.3 and 6; read from the local copy sources/llama3_herd_of_models_2024.txt",
      "year": 2024,
      "url": "https://arxiv.org/abs/2407.21783",
@@ -2116,7 +2130,7 @@
    "learn_from": [
     {
      "title": "CMU 15-213 Introduction to Computer Systems (Bryant and O'Hallaron, CS:APP 3e)",
-     "year": 2025,
+     "year": 2026,
      "url": "https://www.cs.cmu.edu/~213/"
     },
     {
@@ -2786,7 +2800,7 @@
   },
   {
    "name": "Inference price-trend series as a node",
-   "reason": "Contested measurement (Epoch versus MIT FutureTech), recorded under inference economics rather than as a prerequisite."
+   "reason": "Contested measurement (Epoch versus Gundlach et al. 2025), recorded under inference economics rather than as a prerequisite."
   },
   {
    "name": "Queueing theory as a separate foundation",

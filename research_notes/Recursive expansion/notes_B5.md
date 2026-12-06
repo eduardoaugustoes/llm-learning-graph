@@ -50,7 +50,7 @@ Tags as in the JSON: fetched = page read in this run; snippet = search result on
 | [Llama 3, 2024](https://arxiv.org/html/2407.21783) | Operational use: IsoFLOP from 6e18, budget 3.8e25, two-stage loss-to-benchmark, data-mix laws | fetched (local copy in `sources/`, lines 72–75, 282, 346–366, 399) |
 | [Abnar et al., 2025](https://arxiv.org/abs/2501.12370) | MoE optimal sparsity | snippet |
 | [Shukor et al., 2025](https://arxiv.org/abs/2507.09404), [Ye et al., 2024](https://arxiv.org/abs/2403.16952) | Mixture laws | snippet |
-| [Step Law, 2025](https://arxiv.org/abs/2503.04715) | Learning-rate and batch-size laws, 120 models | snippet |
+| [Step Law, 2025](https://arxiv.org/abs/2503.04715) | Learning-rate and batch-size laws, over 3,700 models (120 is the LR×BS grid of one 1B setting) | snippet |
 | [Lourie et al., 2025](https://arxiv.org/abs/2507.00885), [Krajewski et al., 2025](https://arxiv.org/abs/2512.08894) | Downstream scaling dispute | snippet |
 | [Muennighoff et al., 2023](https://arxiv.org/abs/2305.16264), [Sardana et al., 2024](https://arxiv.org/abs/2401.00448) | Repeated data; inference-aware allocation | snippet |
 | Kimi K2, Qwen3, DeepSeek-V3, DeepSeek-R1 | In-the-world uses | snippet (from the branch research notes, fetched there) |
@@ -86,3 +86,7 @@ Tags as in the JSON: fetched = page read in this run; snippet = search result on
 - B5 first had eight direct prerequisites; the brief caps a node at six, so the parametric form and the fitting procedure moved to level 3 (shared by several level-2 nodes) and loss-to-capability moved under validity.
 - Calculus, linear algebra and probability basics were first drafted as chained topics; they were made foundations to stop sprawl, as the brief's own shared-ID list implies.
 - No write-up artifact was published: the brief fixes the two output files, and this note sits beside the graph it documents. The build script is temporary, at `<scratchpad>/B5/build.py`.
+
+## Independent verification (2026-12-05)
+
+An independent verifier re-read every `in_the_world` source, link-checked every `learn_from` URL, and reviewed statuses, competence checks and edges. Every source now carries tag `fetched` because the verifier read it. Corrections, removals and what remains unverified are listed in `verification_B5.md`; where this note and that file disagree, that file is the later record.

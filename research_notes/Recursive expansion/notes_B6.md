@@ -112,3 +112,7 @@ Canonical IDs match across branches; typing of a few differs (for example `rl.md
 | `inf.inference-cost-model` | `sys.inference-mechanics-economics`, `sys.prefill-decode` (B7), `sys.inference.kv-cache-decoding` (B2) |
 
 Since B6 is the natural owner of the post-training and reward nodes, the merge could take the B6 definitions for the first five rows and the owners' definitions for the rest.
+
+## Independent verification (2026-12-05)
+
+See `verification_B6.md`. METR figures confirmed. Main fixes: misquote in the credit-assignment survey corrected; CS336 assignment 5 is now the Spring 2026 handout (GRPO plus rejection fine-tuning; SFT and DPO moved to an optional supplement); three `memory` and two `snippet` claims re-read and retagged `fetched`; two edges removed (`rl.exploration-bandits -> inf.long-cot-thinking-budgets`, `opt.adamw-finetuning -> rl.ppo-clipped-surrogate`), so the graph now has 158 edges; dead or blocked learn_from links replaced.

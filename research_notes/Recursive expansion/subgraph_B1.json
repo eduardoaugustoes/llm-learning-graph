@@ -727,7 +727,7 @@
      "tag": "fetched"
     }
    ],
-   "competence_check": "You can show numerically that gradient descent from zero on under-determined least squares converges to the minimum-norm solution, and explain why a network in the NTK parametrisation cannot learn features while one in μP can.",
+   "competence_check": "You can show numerically that gradient descent from zero on under-determined least squares converges to the minimum-norm solution, and show on an MLP of growing width that hidden features stop moving under the NTK parametrisation but keep moving under μP, explaining why this holds exactly only in the infinite-width limit.",
    "learn_from": [
     {
      "title": "Telgarsky, Deep learning theory lecture notes (the notes MIT 6.7960 points to)",
