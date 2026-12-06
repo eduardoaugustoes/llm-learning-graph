@@ -50,5 +50,9 @@
  {
   "t": 1796523287145,
   "text": "B8 agents researched: 64 nodes, 126 edges, 24 foundations; test oracles feed five nodes (RL reward, grader, reward hacking target, audited benchmarks); agent evaluation added as a missing core."
+ },
+ {
+  "t": 1796523319237,
+  "text": "B4 data researched: 47 nodes, 100 edges, 17 foundations; synthetic data now contested (MAI-Thinking-1 uses none in pre-training; Phi-4, Qwen3, Kimi K2 the opposite). All 11 branches expanded."
  }
 ]

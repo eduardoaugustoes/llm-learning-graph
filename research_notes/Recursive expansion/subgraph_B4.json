@@ -151,9 +151,9 @@
    "in_the_world": [
     {
      "claim": "OPT-125m fine-tuned on wikitext2 and retrained over generations on its own outputs (five-way beam search): with no original data retained, perplexity on the real test set rises from 20 to 28; errors are attributed to statistical approximation, functional expressivity and functional approximation.",
-     "title": "AI models collapse when trained on recursively generated data (Shumailov et al., Nature 631)",
+     "title": "AI models collapse when trained on recursively generated data (Shumailov et al., Nature 631; read from the Edinburgh repository copy)",
      "year": 2024,
-     "url": "https://www.nature.com/articles/s41586-024-07566-y",
+     "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/460496122/ShumailovEtalNature2024AIModelsCollapseWhen.pdf",
      "tag": "fetched"
     },
     {
@@ -865,9 +865,9 @@
     },
     {
      "claim": "Shumailov et al. generate each next-generation dataset with five-way beam search.",
-     "title": "AI models collapse when trained on recursively generated data (Shumailov et al., Nature 631)",
+     "title": "AI models collapse when trained on recursively generated data (Shumailov et al., Nature 631; read from the Edinburgh repository copy)",
      "year": 2024,
-     "url": "https://www.nature.com/articles/s41586-024-07566-y",
+     "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/460496122/ShumailovEtalNature2024AIModelsCollapseWhen.pdf",
      "tag": "fetched"
     }
    ],
@@ -936,9 +936,9 @@
    "in_the_world": [
     {
      "claim": "The Nature collapse paper names statistical approximation error from finite samples as the primary error source and derives the Gaussian case from repeated estimates of mean and variance.",
-     "title": "AI models collapse when trained on recursively generated data (Shumailov et al., Nature 631)",
+     "title": "AI models collapse when trained on recursively generated data (Shumailov et al., Nature 631; read from the Edinburgh repository copy)",
      "year": 2024,
-     "url": "https://www.nature.com/articles/s41586-024-07566-y",
+     "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/460496122/ShumailovEtalNature2024AIModelsCollapseWhen.pdf",
      "tag": "fetched"
     },
     {
@@ -1066,7 +1066,7 @@
      "tag": "fetched"
     },
     {
-     "claim": "CS336 Assignment 1 has students implement and optimise a BPE tokenizer trainer.",
+     "claim": "CS336 Spring 2026 Assignment 1 has students implement a tokenizer, Transformer components and an optimizer and train a minimal language model.",
      "title": "Stanford CS336: Language Modeling from Scratch, Spring 2026 (course page)",
      "year": 2026,
      "url": "https://cs336.stanford.edu",
@@ -1174,9 +1174,9 @@
     },
     {
      "claim": "Early model collapse is defined as the model 'losing information about the tails of the distribution'.",
-     "title": "AI models collapse when trained on recursively generated data (Shumailov et al., Nature 631)",
+     "title": "AI models collapse when trained on recursively generated data (Shumailov et al., Nature 631; read from the Edinburgh repository copy)",
      "year": 2024,
-     "url": "https://www.nature.com/articles/s41586-024-07566-y",
+     "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/460496122/ShumailovEtalNature2024AIModelsCollapseWhen.pdf",
      "tag": "fetched"
     }
    ],
@@ -1422,9 +1422,9 @@
     },
     {
      "claim": "The collapse experiments measure degradation as perplexity of each model generation on the real wikitext2 test set.",
-     "title": "AI models collapse when trained on recursively generated data (Shumailov et al., Nature 631)",
+     "title": "AI models collapse when trained on recursively generated data (Shumailov et al., Nature 631; read from the Edinburgh repository copy)",
      "year": 2024,
-     "url": "https://www.nature.com/articles/s41586-024-07566-y",
+     "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/460496122/ShumailovEtalNature2024AIModelsCollapseWhen.pdf",
      "tag": "fetched"
     }
    ],
@@ -1705,9 +1705,9 @@
    "in_the_world": [
     {
      "claim": "The Gaussian analysis of model collapse rests on closed-form estimates of mean and variance, which are the zero-derivative points of the log-likelihood.",
-     "title": "AI models collapse when trained on recursively generated data (Shumailov et al., Nature 631)",
+     "title": "AI models collapse when trained on recursively generated data (Shumailov et al., Nature 631; read from the Edinburgh repository copy)",
      "year": 2024,
-     "url": "https://www.nature.com/articles/s41586-024-07566-y",
+     "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/460496122/ShumailovEtalNature2024AIModelsCollapseWhen.pdf",
      "tag": "fetched"
     }
    ],
