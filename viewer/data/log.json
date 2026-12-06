@@ -38,5 +38,9 @@
  {
   "t": 1796523215197,
   "text": "B6 post-training researched: 68 nodes, 160 edges, 22 foundations; four chains (imitation, policy gradient, reward, inference) meet in shared nodes. Corrected METR reward-hacking figure (30.4% of RE-Bench runs, 0.7% of HCAST)."
+ },
+ {
+  "t": 1796523222588,
+  "text": "B2 architecture researched: 49 nodes, 104 edges, 23 foundations; 2026 sources overturned earlier notes: hybrids (Qwen3.5) and compressed/sparse attention for 1M context (DeepSeek-V4) are now real, contested branches."
  }
 ]
