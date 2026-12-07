@@ -32,7 +32,6 @@
    "reason": "Accepted as evidence for the 'loss does not track capability' side at the frontier, labelled as an opinion piece with internal numbers. The index is Anthropic's AECI, not ECI.",
    "source_check": "results.md an18: confirmed; the index is AECI, and o3's loss is about 0.902.",
    "apply": {
-    "status_note": "Disputed: Lourie et al. (2025) find downstream scaling fits a linear law in only 39% of cases and can reverse with the validation corpus; Krajewski et al. (2025) claim a direct power law in log accuracy works at fixed tokens-per-parameter. At the frontier, Anthropic (Kaplan, Dec 2026) reports Claude 3.5, 3.6 and 3.7 Sonnet with nearly the same pretraining loss but AECI 130, 133 and 140, and GPT-4.5 with lower loss than o3 but a lower index, arguing that post-training separates loss from capability. Those numbers are internal and cannot be checked independently.",
     "add_sources": [
      {
       "claim": "Claude 3.5, 3.6 and 3.7 Sonnet: AECI 130, 133, 140 at nearly identical pretraining loss; GPT-4.5 loss about 0.876 vs o3 about 0.902, with the lower index.",
@@ -41,7 +40,8 @@
       "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
       "tag": "fetched"
      }
-    ]
+    ],
+    "status_note_superseded_by": "pacing-debate#0 (07/12/2026): its note keeps every claim of this one and adds OpenAI's side; merge.py applies verdict files alphabetically, so this note would otherwise overwrite it"
    }
   },
   {

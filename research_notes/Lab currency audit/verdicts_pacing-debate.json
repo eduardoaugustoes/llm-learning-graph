@@ -1,0 +1,132 @@
+{
+ "part": "pacing-debate",
+ "scope": "Independent verification of proposals_pacing-debate.json (5 proposals) against both primary sources, fetched 07/12/2026: OpenAI 'Perplexity and Intelligence' (Pachocki, 22 Nov 2026) and Anthropic 'Measuring model capabilities for pacing the frontier' (Kaplan, 4 Dec 2026). Every number in the proposals matches the pages; corrections are about attribution, context and node fit. Known merge-order issue: this file sorts before verdicts_training.json, so anthropic#18's status_note on scaling.loss-to-capability overrides #0's.",
+ "verdicts": [
+  {
+   "lab": "pacing-debate",
+   "index": 0,
+   "node": "scaling.loss-to-capability",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Right node, right action: Pachocki's essay is the 'loss largely describes capability' side that the note (after anthropic#18) lacks. Modified: (1) the Kaplan URL is already on the node, so merge.py would silently drop the proposed second Anthropic source (it dedupes by url); the GPT-4o/o1/o3 numbers go into the status note instead. (2) 'smaller gains on perplexity will correspond to larger leaps' is stated about approaching the unknown entropy floor, not as a general law; the context is kept. (3) 'GPT-4o and o1 share a loss of about 0.904' is Kaplan's reading of OpenAI's plot, where they 'were presented as a single point'; the index is Anthropic's internal AECI, and OpenAI models are scored at public settings (Fig. 2 caption). (4) The essay is signed by Pachocki in the first person ('I propose', 'I believe'), so it is attributed to him, not to OpenAI as a whole. ORDER WARNING: merge.py applies verdict files in sorted filename order (behaviour, pacing-debate, training), so anthropic#18's status_note in verdicts_training.json overwrites this one. Only the OpenAI source lands unless that is fixed.",
+   "source_check": "Fetched both pages on 07/12/2026 (curl, text extracted). OpenAI essay, verbatim: 'GPT-3.5, at a log-perplexity of ~0.99 on our current main evaluation dataset', 'GPT-4, at ~0.91', 'as we have reached losses below 0.8', 'Once we upgraded to a model of log-perplexity ~0.76, it started producing groundbreaking results', 'chain-of-thought reasoning does not reduce perplexity achieved by the model, even though it leads to a drastic increase in capabilities', 'As we approach it [the floor], the apparent progress on perplexity will slow, but smaller gains on perplexity will correspond to larger leaps in model intelligence'; footnote 3: held-out datasets 'sourced from our internal codebase'. Kaplan, verbatim: 'GPT-4o and o1 were presented as a single point, with a loss of about 0.904. o3's loss was just slightly lower, at 0.902. Yet the score on the AECI for these models rose from 127 for GPT-4o, to 142.5 for o1, and to 149 for o3'; 'Each lab measures loss on its own codebase, so the scales cannot be compared, but the patterns can.' All numbers in the proposal match.",
+   "apply": {
+    "status_note": "Disputed: Lourie et al. (2025) find downstream scaling fits a linear law in only 39% of cases and can reverse with the validation corpus; Krajewski et al. (2025) claim a direct power law in log accuracy works at fixed tokens-per-parameter. At the frontier the two labs that have published loss curves disagree. OpenAI's chief scientist (Pachocki, Nov 2026) argues that capabilities are largely described by held-out loss on OpenAI's internal codebase (GPT-3.5 ~0.99, GPT-4 ~0.91, its maths results from a model at ~0.76), expects smaller loss gains to bring larger capability leaps as loss nears its unknown floor, and concedes that chain-of-thought reasoning raises capability without lowering perplexity. Anthropic (Kaplan, Dec 2026) replies that post-training separates loss from capability: GPT-4o and o1, one point at loss about 0.904 on OpenAI's plot, score 127 and 142.5 on Anthropic's internal index (AECI), and o3 scores 149 at 0.902; GPT-4.5 has lower loss (about 0.876) than o3 but AECI 137; Claude 3.5, 3.6 and 3.7 Sonnet have nearly the same loss but AECI 130, 133 and 140. Each lab measures loss on its own codebase, so the scales are not comparable between labs, and all these numbers are internal and cannot be checked independently.",
+    "add_sources": [
+     {
+      "claim": "Held-out loss on OpenAI's internal codebase: GPT-3.5 ~0.99, GPT-4 ~0.91, recent models below 0.8, maths results from a model at ~0.76; argues capabilities emerge from progress on this metric, while conceding 'chain-of-thought reasoning does not reduce perplexity achieved by the model, even though it leads to a drastic increase in capabilities'.",
+      "title": "Perplexity and Intelligence (Jakub Pachocki, OpenAI, 22 Nov 2026)",
+      "year": 2026,
+      "url": "https://openai.com/index/perplexity-and-intelligence/",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "pacing-debate",
+   "index": 1,
+   "node": "theory.emergence.emergent-abilities-debate",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Fits the node (emergence measured along a loss axis rather than a parameter axis) and keeps it contested. Modified: (1) the essay does not call GPT-4 'the first' to use chain of thought; it says GPT-4 'was proficient at utilizing chain-of-thought reasoning productively'; GPT-2 was 'arguably the first' to write coherent paragraphs. (2) Kaplan's 'large gains at constant loss' is not the metric-artefact argument (Schaeffer et al.: nonlinear metrics manufacture cliffs). It is a different objection: capability is not a function of pretraining loss alone, because RL adds capability without moving loss. Reframed as such. (3) Pachocki's thresholds are anecdotes about named capabilities, not measured capability curves, and the forecast window is on OpenAI's internal-codebase loss; this is said in the note.",
+   "source_check": "OpenAI essay, verbatim: 'GPT-2 was arguably the first model capable of consistently formulating coherent paragraphs of text'; 'GPT-4, at ~0.91, was proficient at utilizing chain-of-thought reasoning productively'; 'it was not at all clear a priori that these capabilities would appear once those precise perplexity thresholds are met—they can fundamentally be seen as emergent latent capabilities from progress on this one metric'; 'we should expect further transformative capabilities as we enter the ~0.68-0.7 log-perplexity window. I don't know what those capabilities will be, and we may not be testing for them today.' Kaplan, verbatim: 'The arrival of large-scale RL brought large gains in capability, as measured on metrics like the Epoch Capabilities Index (ECI), but almost no change in loss.'",
+   "apply": {
+    "status_note": "Disputed: real phase transitions versus artefacts of nonlinear metrics, problem type or training dynamics. The 2026 revision of the Berti survey calls it 'an intense scientific debate' and the term inconsistently used. A frontier lab's chief scientist takes the abrupt side: Pachocki (OpenAI, Nov 2026) says capabilities such as fluent conversation (GPT-3.5, ~0.99) and productive chain-of-thought use (GPT-4, ~0.91) emerged from progress on held-out loss and were 'hard-to-predict', and forecasts 'further transformative capabilities' in a ~0.68-0.7 log-perplexity window on OpenAI's internal codebase. The case rests on internal numbers and named examples, not measured capability curves. Anthropic's reply (Kaplan, Dec 2026) adds that large-scale RL brought large capability gains with almost no change in loss, so loss thresholds cannot account for every jump.",
+    "add_sources": [
+     {
+      "claim": "Names capabilities that appeared at held-out loss levels (GPT-3.5 ~0.99, GPT-4 ~0.91, below 0.8), says they 'can fundamentally be seen as emergent latent capabilities from progress on this one metric', and forecasts 'further transformative capabilities as we enter the ~0.68-0.7 log-perplexity window'.",
+      "title": "Perplexity and Intelligence (Jakub Pachocki, OpenAI, 22 Nov 2026)",
+      "year": 2026,
+      "url": "https://openai.com/index/perplexity-and-intelligence/",
+      "tag": "fetched"
+     },
+     {
+      "claim": "'The arrival of large-scale RL brought large gains in capability, as measured on metrics like the Epoch Capabilities Index (ECI), but almost no change in loss.'",
+      "title": "Measuring model capabilities for pacing the frontier (Jared Kaplan, Anthropic, 4 Dec 2026)",
+      "year": 2026,
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "pacing-debate",
+   "index": 2,
+   "node": "theory.info.prediction-as-compression",
+   "action": "confirms",
+   "verdict": "accept",
+   "reason": "Both quotes are verbatim and correctly attributed; the node is a stable foundation and this only shows the framing is in active use at two labs. The essay's footnote 1 adds that the 'compressor' is a predictor of unseen data, not a stored copy of the corpus, which matches the node. The capability claim in the OpenAI quote is Pachocki's opinion, not part of the node's mathematics; the note records only the framing.",
+   "source_check": "OpenAI essay, verbatim: 'Given that the main way new surprising capabilities emerge is by progress on compression, a measure rooted in perplexity could give us a shared benchmark for general intelligence'; opening paragraph 'training a compressor (or, equivalently, predictor)'. Kaplan, verbatim: 'Pretraining loss (often expressed as \"perplexity\") measures the ability of raw pretrained LLMs to compress information in text. Importantly, it does not depend on the second stage of training, reinforcement learning (RL).'",
+   "apply": {
+    "status_note": "Shannon 1948 mathematics; the LLM-scale measurements are 2023-2026 and active. In Nov-Dec 2026 OpenAI and Anthropic both published internal held-out pretraining-loss curves and both describe pretraining loss as compression.",
+    "add_sources": [
+     {
+      "claim": "Calls pretraining 'training a compressor (or, equivalently, predictor)' and argues 'a measure rooted in perplexity could give us a shared benchmark for general intelligence'; footnote 1: the compressor predicts unseen data and is not a compressed copy of the corpus.",
+      "title": "Perplexity and Intelligence (Jakub Pachocki, OpenAI, 22 Nov 2026)",
+      "year": 2026,
+      "url": "https://openai.com/index/perplexity-and-intelligence/",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Pretraining loss 'measures the ability of raw pretrained LLMs to compress information in text' and 'does not depend on the second stage of training, reinforcement learning (RL)'.",
+      "title": "Measuring model capabilities for pacing the frontier (Jared Kaplan, Anthropic, 4 Dec 2026)",
+      "year": 2026,
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "pacing-debate",
+   "index": 3,
+   "node": "safety.safety-cases-frontier-policies",
+   "action": "contests",
+   "verdict": "accept-modified",
+   "reason": "Not a duplicate of openai#5/deepmind#20 (those are safety cases and the FSF; this is the gate for pacing). It fits: Pachocki explicitly asks for shared norms to 'red-team safety cases' and for common limits. Kept to one sentence per the node's 'kept thin' rule. Modified: (1) the limits are Pachocki's personal proposal ('I further propose'), not stated OpenAI policy. (2) Kaplan proposes his measures 'in addition to pretraining loss', not instead of it, and calls loss 'an excellent research tool'; 'weak gate' is the proposer's gloss. (3) 'Raising loss costs a lab nothing' paraphrases 'Making loss look worse is effectively \"free\"', fine. (4) The delay proposal is cited as 'Dario's recent essay'; that essay was not fetched and is left out of the note.",
+   "source_check": "OpenAI essay, verbatim: 'I further propose common limits, based on perplexity and other measurements, that developers are committed to not crossing until our ability to understand and monitor AI behavior achieves a certain concrete milestone (such as the development of a successor to CoT monitors).' No numeric limit is set; the 0.68-0.7 window is a forecast, not a limit. Kaplan, verbatim: 'It is easy to game or Goodhart.'; 'If only pretraining is limited, labs will scale up RL instead.'; 'In addition to pretraining loss, we might want to track several metrics'; overall capability ('something like ECI'), 'Whether models can evade monitors', 'How much AI is speeding up AI research ... might be the most important thing to limit'; 'The proposal in Dario's recent essay, where AI companies would not use frontier-advancing internal models for research and development on AI capabilities for a set number of days after training'.",
+   "apply": {
+    "status_note": "The argument form is accepted; the policies are disputed. Anthropic's RSP v3.0 (Feb 2026) removed language implying a pause and moved some mitigations to recommendations; GovAI's authors say the lab is 'grading its own homework'. GDM's FSF v3.1 (Apr 2026) adds Tracked Capability Levels and requires a safety case once a CCL is reached, but a GovAI review calls its governance section thin. OpenAI (Sep 2026) proposes safety cases before continuing frontier RL training runs, explicitly as an aspirational 'north star'. On pacing, OpenAI's chief scientist (Pachocki, Nov 2026) proposes shared limits based on perplexity and other measurements until monitoring reaches a set milestone; Anthropic (Kaplan, Dec 2026) replies that loss misses RL and is cheap to game, and would add overall capability, monitor evasion and AI acceleration of AI research as measures. This is policy, not science, and is kept thin.",
+    "add_sources": [
+     {
+      "claim": "Proposes 'common limits, based on perplexity and other measurements, that developers are committed to not crossing until our ability to understand and monitor AI behavior achieves a certain concrete milestone (such as the development of a successor to CoT monitors)', and shared norms to 'red-team safety cases'. No limit value is set.",
+      "title": "Perplexity and Intelligence (Jakub Pachocki, OpenAI, 22 Nov 2026)",
+      "year": 2026,
+      "url": "https://openai.com/index/perplexity-and-intelligence/",
+      "tag": "fetched"
+     },
+     {
+      "claim": "Loss as a limit 'is easy to game or Goodhart' and 'If only pretraining is limited, labs will scale up RL instead'; proposes tracking, in addition to loss, overall capability (ECI-like), monitor evasion, and how much AI is speeding up AI research ('might be the most important thing to limit').",
+      "title": "Measuring model capabilities for pacing the frontier (Jared Kaplan, Anthropic, 4 Dec 2026)",
+      "year": 2026,
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "tag": "fetched"
+     }
+    ]
+   }
+  },
+  {
+   "lab": "pacing-debate",
+   "index": 4,
+   "node": "sys.accelerators-compute-budget",
+   "action": "confirms",
+   "verdict": "accept-modified",
+   "reason": "Moved from sys.resource-accounting: that node is counting FLOPs and bytes from the architecture, while this is a lab's statement about the total training compute of its models, which matches sys.accelerators-compute-budget ('headline cost figures are contested'). Corrected: the overestimation remark is attributed by Kaplan to Sam McCandlish and is about Anthropic's own models ('training compute for our models has typically been overestimated'), not training compute in general. It is a self-report with no per-model figures, so it is labelled unverifiable. Kaplan's surrounding point (loss is 'a far better metric for model capabilities than total training compute' because algorithmic progress dominates) is the policy relevance; the proposer's 'policy proposals that gate on training compute depend on this count' is a gloss, not in the text.",
+   "source_check": "Kaplan, verbatim: 'As Sam McCandlish noted earlier, training compute for our models has typically been overestimated in public discussions. To provide one data point, most of the Claude models Anthropic released this year, including ones that have pushed the frontier of capabilities, were trained with less compute than 1e26 FLOPs (the number of calculations in a training run). In many cases they used considerably less.'; 'Note that loss is still a far better metric for model capabilities than total training compute.' The ellipsis in the proposal drops 'including ones that have pushed the frontier of capabilities'; the summary keeps that meaning, so no distortion there.",
+   "apply": {
+    "status_note": "Chip generations change yearly (H100 -> Blackwell -> Rubin; TPU Ironwood; Trainium2); the accounting method is stable. Headline cost figures are contested: DeepSeek-V3's $5.576M is final-run rental only, by its own caveat. Frontier compute totals are disputed too: Anthropic (Kaplan, Dec 2026) says most Claude models it released in 2026, frontier ones included, were trained with under 1e26 FLOPs and that public estimates of its training compute have typically been too high; it gives no per-model figures, so this cannot be checked.",
+    "add_sources": [
+     {
+      "claim": "Citing Sam McCandlish, 'training compute for our models has typically been overestimated in public discussions'; most Claude models released in 2026, including frontier-pushing ones, 'were trained with less compute than 1e26 FLOPs', many 'considerably less'; loss is 'a far better metric for model capabilities than total training compute'.",
+      "title": "Measuring model capabilities for pacing the frontier (Jared Kaplan, Anthropic, 4 Dec 2026)",
+      "year": 2026,
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "tag": "fetched"
+     }
+    ]
+   }
+  }
+ ]
+}

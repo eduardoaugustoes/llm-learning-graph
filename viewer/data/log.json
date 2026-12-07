@@ -118,5 +118,9 @@
  {
   "t": 1796526834384,
   "text": "Currency audit applied: 119 of 125 proposals verified (0 rejected, 76 corrected). New nodes include on-policy distillation, multi-token prediction drafting, train-inference mismatch correction, weight averaging, evolutionary program search; verifier-guided search now declining; PPO stays declining (ByteDance still uses it). Six chain-of-thought / process-supervision proposals deferred after two safeguard stops."
+ },
+ {
+  "t": 1796638322443,
+  "text": "Pacing debate (OpenAI 'Perplexity and Intelligence', 22 Nov 2026; Anthropic 'Measuring model capabilities for pacing the frontier', 4 Dec 2026): 5 proposals verified against both pages, 1 accepted as written, 4 corrected (one moved to the compute-budget node). Loss-to-capability now carries both labs' sides; emergence debate gains OpenAI's 0.68-0.7 forecast."
  }
 ]
