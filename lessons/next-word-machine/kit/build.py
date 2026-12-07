@@ -1,9 +1,10 @@
-"""Build the printable kit for The next-word machine: python3 build.py -> index.html.
+"""Build the print sheets P1-P9 for The next-word machine: python3 build.py -> sheets.html.
 
-Every table, slip, count and Hexapawn card is computed here from the story and the game rules, and the
-answers quoted in the session cards are asserted against that data, so the text cannot drift from it."""
+Every table, slip, count and Hexapawn card is computed here from the story and the game rules. The sheets printed
+ are frozen by hash (printed-sheets.sha256): the build fails if one of them changes."""
 from collections import Counter, defaultdict
 from html import escape
+import hashlib
 from pathlib import Path
 import hexapawn as hx
 
@@ -133,126 +134,10 @@ def nexts(counter):
     return " &nbsp; ".join(f"<b>{escape(w)}</b> {tally(k)}" for w, k in counter.most_common())
 
 
-def check(title, question, options, answer, why):
-    opts = "".join(f"<li>{escape(o)}</li>" for o in options)
-    return (f'<div class="check"><div class="ck">Check · {escape(title)}</div><p>{question}</p><ol type="A">{opts}</ol>'
-            f'<details><summary>Answer</summary><p><b>{"ABCD"[answer]}.</b> {why}</p></details>'
-            f'<p class="printans">Answer: <b>{"ABCD"[answer]}.</b> {why}</p></div>')
-
-
-def say(text):
-    return f'<p class="say">“{text}”</p>'
-
-
-def session(n, title, minutes, need, body, llm):
-    return (f'<section class="sess" id="s{n}"><div class="eyebrow">Session {n} · about {minutes} minutes</div><h2>{title}</h2>'
-            f'<div class="need"><b>You need</b><ul>{"".join(f"<li>{x}</li>" for x in need)}</ul></div>{body}'
-            f'<div class="llm"><b>For you, the LLM version:</b> {llm}</div></section>')
-
-
 def sheet(pid, title, body, note=""):
     return (f'<section class="sheet" id="{pid}"><div class="eyebrow">Print sheet {pid.upper()}</div><h2>{title}</h2>'
             f'{f"<p class=note>{note}</p>" if note else ""}{body}</section>')
 
-
-# ---------- sessions ----------
-S1 = session(1, "Guessing what comes next", 60,
-    ["Sheet P1 (the story) and P2 (the empty table)", "A pencil and a coloured pencil", "About 10 LEGO bricks in two colours"],
-    "<h3>1 · Patterns (10 min)</h3><p>Lay out bricks: red, blue, red, blue, red. Ask what comes next. Then a harder one: red, red, blue, red, red, blue, red.</p>"
-    + say("When there is a pattern, you can guess what comes next.")
-    + check("patterns", "Yellow, green, green, yellow, green, green, yellow, … What comes next?",
-            ["yellow", "green", "red", "nothing"], 1,
-            "After each yellow come two greens. If he says yellow, point to the repeating block “yellow, green, green” with your finger.")
-    + "<h3>2 · Guess my word (10 min)</h3><p>Say sentences and stop before the last word: “Baloo is a big brown …”, “At night the sky is …”, “Mowgli was afraid of Shere …”. After each guess ask: <i>how did you know?</i> Steer him to: <i>because I have heard it before.</i></p>"
-    + check("next word", "“Shere Khan has sharp …” Which word is most likely next?",
-            ["teeth", "spoons", "Tuesdays", "books"], 0,
-            "He has heard “sharp teeth” many times. The others are possible words but nobody says them after “sharp”, so they are very unlikely.")
-    + "<h3>3 · Read the story (5 min)</h3><p>Read sheet P1 together. He reads alone if he can.</p>"
-    + "<h3>4 · Fill the table (25 min)</h3><p>For each word, look at the word right after it and make a mark in that word’s row on P2. Use a finger on each word. Three rules: “The” counts as “the”; “Shere Khan” is one word; a full stop is the word <b>(end)</b>. You keep the answer key (P3).</p>"
-    + say("The table remembers what came after each word.")
-    + check("reading a table (test early, do not trust)", "Kaa’s table: after <b>big</b> came <b>snake</b> |||| and <b>tree</b> |. After <b>big</b>, which word came most often, and how many times did <b>tree</b> come?",
-            ["snake, and tree came once", "tree, and tree came 4 times", "snake, and tree came 4 times", "big, and tree came once"], 0,
-            "Snake has 4 marks, tree has 1. If he struggles, the next sessions need you to read the rows with him: this was the early test from the plan.")
-    + "<h3>5 · Close (5 min)</h3>" + say("Next time we turn this table into a machine that writes."),
-    "this is next-word prediction. The table is a <i>bigram</i> model: the chance of each word given the one word before it. Counting it from text needs no teacher: the text is its own answer key (self-supervised learning).")
-
-bag_rows = ", ".join(f"<b>{escape(w)}</b>" for w in BAGS)
-S2 = session(2, "Building the next-word machine", 60,
-    ["His filled table from session 1", "Sheet P4 (slips) cut out, or scrap paper", f"{len(BAGS) + 1} cups, bowls or envelopes (one per bag)", "Sheet P5 (the rule card)"],
-    f"<h3>1 · One bag (10 min)</h3><p>A <b>slip</b> is a small piece of paper with one word on it. The <b>the</b> row says river 4 and trees 4, so put 4 “river” and 4 “trees” slips in a cup. He draws without looking, writes what came out, puts it back. Ten times.</p>"
-    + say("More slips in the bag means more likely to come out.")
-    + check("more slips, more likely", "A bag has 3 “jungle” slips and 1 “river” slip. Which comes out more often?",
-            ["river, it is shorter", "jungle, it has more slips", "both the same", "nobody can say"], 1,
-            "Three slips against one. If he says “both the same”, draw 12 times and count.")
-    + "<h3>2 · Chance is a part of the bag (10 min)</h3><p>3 jungle slips out of 4 slips: jungle comes out 3/4 of the time. He knows 1/2 and 1/4, so connect it: 2 of 4 is a half.</p>"
-    + check("comparing chances (test early, do not trust)", "Bag A has 2 “Kaa” slips out of 5. Bag B has 1 “Kaa” slip out of 3. Which bag gives Kaa more often?",
-            ["Bag B, 3 is smaller", "Bag A, 2/5 is more than 1/3", "the same, both have Kaa", "Bag B, it has fewer slips"], 1,
-            "2/5 is 40 in 100; 1/3 is about 33 in 100. This compares fractions with different bottoms, which the plan did not assume. If he cannot do it, skip the fraction and test it: draw 30 times from each bag and count the Kaas.")
-    + f"<h3>3 · The rule book (25 min)</h3><p>Make one cup for each row with more than one next word: {bag_rows}, plus a <b>start</b> cup for the first word of a sentence. Rows with only one next word need no cup: just write that word. Follow card P5 to write 3 sentences.</p>"
-    + check("what the machine can write", "Can the machine write “Baloo climbed the river.”?",
-            ["yes, every word is in the story", "no, Baloo is never followed by climbed", "yes, if we are lucky", "no, the story has no rivers"], 1,
-            "The Baloo row has only “ran” and “sat”. Each step must be a slip in the bag of the word before.")
-    + "<h3>4 · The big reveal (10 min)</h3>" + say("You built a language model. A chatbot does the same: look at the words so far, get the chance of each next word, pick one, again and again.")
-    + check("what a chatbot does", "How does a chatbot choose its next word?",
-            ["it copies a whole answer from a book", "it guesses from the chances of each next word", "a person types it", "it picks any word at all"], 1,
-            "One word at a time, by chance, from what usually comes next."),
-    "drawing a slip is sampling from a categorical distribution. A real model computes the chances with a neural network instead of a table, and the start cup is the beginning of the text.")
-
-S3 = session(3, "Why the machine says silly things", 60,
-    ["The sentences he made in session 2", "Sheet P6 (two-word table)", "The cups from session 2"],
-    "<h3>1 · Find the silly one (15 min)</h3><p>Run the machine until it writes something like “Baloo ran to the river ran fast.” (the river cup has one “ran” slip, from “The river ran fast”).</p>"
-    + say("When it looks in the river cup, it has already forgotten Baloo. It only remembers one word back.")
-    + check("one word back", "The machine wrote “Bagheera slept in the river.” The story never says that. How could it write it?",
-            ["it made a mistake in the cups", "each step only checks the last word, and every step is in the story", "it read another book", "Bagheera told it"], 1,
-            "slept→in, in→the, the→river are all in the story. Each step is fine; only the whole sentence is new.")
-    + "<h3>2 · Remember two words back (25 min)</h3><p>Now each row is a pair of words. With him, fill the empty rows on P6, then compare with the key.</p>"
-    + check("two words back", "With two-word rows, the machine has written “… river ran”. What can come next?",
-            ["only “fast”", "“to” or “fast”", "“the”", "(end)"], 0,
-            "The pair “river ran” appears once in the story, followed by “fast”. With one word back, “ran” also allowed “to”.")
-    + f"<h3>3 · The table explodes (15 min)</h3><p>The story has {WORDS} different words, so the one-word table has up to {WORDS} rows. Two words back could have {WORDS} × {WORDS} = {WORDS * WORDS} rows; our story only fills {len(TWO)} of them, so most rows would be empty.</p>"
-    + say("More memory makes better sentences, but needs a much bigger table and much more reading. Real chatbots remember thousands of words, so they use a cleverer memory than a table.")
-    + check("rows grow fast", "With 5 different words, how many two-word rows could there be?",
-            ["10", "25", "5", "7"], 1,
-            "5 first words × 5 second words = 25."),
-    "this is the context window. N-gram tables explode, so transformers replace the table with attention, which can look back over the whole text and reuse what you wrote earlier (even a name it never saw: induction heads).")
-
-S4 = session(4, "The game and the bead machine", 60,
-    ["Sheet P7 (board, rules, paper pawns) or 3 + 3 coins in two kinds", "Sheet P8 (19 cup cards), scissors, tape",
-     "19 cups: two egg cartons work", "LEGO bricks: " + ", ".join(f"{k} {name}" for name, k in sorted(BRICKS.items(), key=lambda kv: [c[0] for c in COLOURS].index(kv[0]))) + " (plus a few spares)"],
-    "<h3>1 · Learn Hexapawn (20 min)</h3><p>Read the rules on P7 and play 5 games against each other. Let him find out that the game is short.</p>"
-    + check("the rules", "A white pawn has a black pawn straight in front of it and nothing on its diagonals. What can it do?",
-            ["move forward and push it", "nothing: pawns move straight only to an empty square and take only on the diagonal", "jump over it", "take it"], 1,
-            "Straight moves need an empty square; captures are diagonal only.")
-    + "<h3>2 · Build HER (30 min)</h3><p>HER is the Hexapawn Educable Robot (Martin Gardner, 1962). Cut the 19 cards, tape each to a cup, and put in one brick for each arrow, in the arrow’s colour. Each card shows the position and its mirror picture: either picture uses that cup.</p>"
-    + say("Each cup is like a bag of slips. HER has no strategy at all: she just draws a brick and moves its arrow.")
-    + check("cups are bags", "A cup has 1 red and 1 blue brick. What is the chance HER plays the red arrow?",
-            ["1/4", "1/2", "all the time", "never"], 1,
-            "One red out of two bricks: half the time. The same as the slip bags."),
-    "each cup is a policy for one state: a probability for each action. Gardner’s machine had 24 boxes because it kept some mirror images separately; we merge every mirror onto one card, which gives his stated minimum of 19.")
-
-S5 = session(5, "Teaching HER by punishment", 60,
-    ["HER (the 19 cups)", "The board and pawns", "Sheet P9 (score chart)", "A small dish: the brick jail"],
-    "<h3>1 · The rules for training (5 min)</h3><ol><li>He plays white and always moves first.</li><li>On HER’s turn: find the card whose picture matches the board, shake the cup, draw a brick without looking, put it on top of the cup, and play that colour’s arrow on the matching picture.</li>"
-    "<li>If HER wins: put all her bricks back in their cups.</li><li>If HER loses: put only the brick of her <b>last</b> move in the jail. Put the others back.</li><li>If HER’s cup is empty, she gives up the game: jail the brick of her move before.</li></ol>"
-    + check("punishment", "HER lost. Her moves were: blue from cup 2, red from cup 8. What goes to the jail?",
-            ["both bricks", "the red brick from cup 8", "the blue brick from cup 2", "nothing"], 1,
-            "Only the last move is punished. The other moves might be good; they get their chance to be blamed later.")
-    + "<h3>2 · Play and chart (45 min)</h3><p>Play game after game. On P9, draw a line one step up for each HER win, one step down for each loss. Gardner reports that after 36 games (11 lost by HER) she played perfectly, and that a better opponent teaches her faster. With perfect play the second player always wins Hexapawn, so in the end he cannot beat her.</p>"
-    + say("Nobody told HER how to play. She only learned what <b>not</b> to do, from losing.")
-    + "<h3>3 · Both kinds of learning (10 min)</h3>" + say("Chatbots learn both ways. First they read, like our table. Then they practise and get feedback, like HER.")
-    + check("two kinds of learning", "Which part of a chatbot’s learning is like HER?",
-            ["reading lots of text", "practising and getting a score", "a person typing every answer", "drawing pictures"], 1,
-            "Reading is the table (sessions 1–3). Practising with a score is the bead machine."),
-    "this is reinforcement learning: a policy updated from outcomes only. Gardner’s rule only punishes; Michie’s MENACE (1961, 304 boxes, tic-tac-toe) also rewarded: +3 beads per open box for a win, +1 for a draw. Today’s reasoning models learn maths and code the same way, rewarded when the answer checks out.")
-
-S6 = session(6, "On a screen (optional)", 60,
-    ["A computer with Scratch", "Machine Learning for Kids (machinelearningforkids.co.uk), free"],
-    "<p>Two options; pick one per session.</p><ol><li><b>The slip bag in Scratch.</b> One list per word, “pick random item”, a loop that stops at (end). He programs the machine he already built by hand.</li>"
-    "<li><b>Teach with examples.</b> In Machine Learning for Kids, he gives labelled examples, the computer learns, and his Scratch game uses it. Then he tests it on examples it never saw.</li></ol>"
-    + check("test on new examples", "Why test the model on examples it never saw?",
-            ["to make it faster", "to see if it learned the idea, not just the examples", "because old examples are wrong", "to use less memory"], 1,
-            "A model can remember its examples and still fail on new ones."),
-    "labelled examples are supervised learning, the middle stage of a chatbot (fine-tuning on good answers), between reading and practising.")
 
 # ---------- print sheets ----------
 P1 = sheet("p1", "The story", '<div class="story">' + "".join(f"<p>{escape(s)}</p>" for s in SENTENCES) + "</div>")
@@ -292,10 +177,6 @@ P8 = sheet("p8", "The 19 cup cards for HER",
 P9 = sheet("p9", "HER’s learning chart",
     '<div class="chart">' + "".join(f"<span>{i}</span>" for i in range(5, 55, 5)) + "</div>",
     "Start at the middle line on the left. After each game draw one step right: up if HER won, down if she lost.")
-
-TOC = [("s1", "1 Guessing what comes next"), ("s2", "2 Building the machine"), ("s3", "3 Why silly"), ("s4", "4 Game and bead machine"),
-       ("s5", "5 Teaching HER"), ("s6", "6 On a screen"), ("p1", "P1 Story"), ("p2", "P2 Empty table"), ("p3", "P3 Table key"), ("p4", "P4 Slips"),
-       ("p5", "P5 Rule card"), ("p6", "P6 Two words"), ("p7", "P7 Board"), ("p8", "P8 Cup cards"), ("p9", "P9 Chart")]
 
 CSS = """
 :root{--ink:#1d2a22;--soft:#5b6b60;--leaf:#2e8b4f;--sun:#f6c945;--paper:#fffdf7;--line:#d9d4c3}
@@ -339,20 +220,20 @@ table.tt{border-collapse:collapse;width:100%}.tt th,.tt td{border:1px solid #999
  .cards{grid-template-columns:repeat(3,1fr)}}
 """
 
-INTRO = f"""<section id="start"><div class="eyebrow">Before you start</div><h2>How to use this kit</h2>
-<ul class="intro"><li>Six sessions of about an hour, one per week or whenever he is fresh. Stop when he is tired; the next session can repeat the last step.</li>
-<li>Each session card says what to prepare, what to do, words to say (in yellow), and a <b>check</b> after each idea. Open “Answer” only after he answers.</li>
-<li>Two checks are marked <b>test early, do not trust</b>: reading a table and comparing fractions with different bottoms. The plan did not assume these; if he struggles, slow down there.</li>
-<li>Print the sheets P1–P9 at the end (each starts on a new page). The on-screen prototype (sessions 1–3) is a warm-up, not a replacement: the paper is the lesson.</li></ul>
-<h3>Shopping and gathering</h3><ul class="intro"><li>Pencils, coloured pencils, scissors, tape</li><li>{len(BAGS) + 1} cups or envelopes for the slip bags (sessions 2–3)</li>
-<li>19 cups for HER: two egg cartons (sessions 4–5)</li><li>LEGO bricks in four colours: {", ".join(f"{k} {name}" for name, k in BRICKS.items())}, plus a few spares; beans or buttons work too</li>
-<li>3 + 3 pawns: coins of two kinds, or cut the paper pawns on P7</li></ul></section>"""
+SHEETS = {"p1": P1, "p2": P2, "p3": P3, "p4": P4, "p5": P5, "p6": P6, "p7": P7, "p8": P8, "p9": P9}
 
-html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The next-word machine: session kit</title><style>{CSS}</style></head><body>
-<header><h1>The next-word machine: session kit</h1><p>Six guided sessions for a parent and an 8-year-old, with every sheet to print.</p></header>
-<nav>{"".join(f'<a href="#{i}">{escape(t)}</a>' for i, t in TOC)}</nav>
-<main>{INTRO}{S1}{S2}{S3}{S4}{S5}{S6}{P1}{P2}{P3}{P4}{P5}{P6}{P7}{P8}{P9}</main></body></html>"""
+# Sheets already printed (next-word-machine-to-print.pdf). Changing one makes the paper wrong.
+PRINTED = {"p1", "p2", "p4", "p6", "p7", "p8", "p9"}
+FROZEN = HERE / "printed-sheets.sha256"
+digest = {k: hashlib.sha256(v.encode()).hexdigest() for k, v in SHEETS.items() if k in PRINTED}
+if FROZEN.exists():
+    frozen = dict(line.split() for line in FROZEN.read_text().splitlines())
+    changed = [k for k in PRINTED if frozen[k] != digest[k]]
+    assert not changed, f"printed sheets changed: {changed}"
+else:
+    FROZEN.write_text("".join(f"{k} {digest[k]}\n" for k in sorted(digest)))
 
-(HERE / "index.html").write_text(html)
+html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The next-word machine: sheets</title><style>{CSS}</style></head>
+<body><main>{"".join(SHEETS.values())}</main></body></html>"""
+(HERE / "sheets.html").write_text(html)
 print(f"words {WORDS}, bags {len(BAGS)}, slips {len(slips)}, two-word rows {len(TWO)}, cards {len(CARDS)}, bricks {dict(BRICKS)}")
