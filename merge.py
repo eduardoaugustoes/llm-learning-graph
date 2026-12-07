@@ -2,6 +2,7 @@
 
 Usage: python3 merge.py            # check only, print report
        python3 merge.py --write    # also write graph.json
+       python3 merge.py --extra DIR [--extra DIR2]   # check only, also reading DIR/subgraph_*.json (a new round)
 Checks: valid JSON, edges reference known nodes, no cycles, every node reaches ROOT, every leaf is a
 foundation, required fields present (in_the_world, competence_check, learn_from, status).
 """
@@ -25,7 +26,11 @@ A = lambda i: aliases.get(i, i)
 EXCL_KEY = lambda x: "reason" if "reason" in x and "replaced_by_or_status" not in x else "replaced_by_or_status"
 nodes, edges, excluded, problems, sources = dict(level1), list(base_edges), [], [], {}
 ATOMS = HERE / "research_notes" / "Atoms"
-for f in sorted(glob.glob(str(DIR / "subgraph_B*.json"))) + sorted(glob.glob(str(ATOMS / "subgraph_*.json"))):
+# A round not yet merged is checked with --extra; it never writes, so graph.json only grows from folders listed here.
+EXTRA = [Path(sys.argv[k + 1]) for k, a in enumerate(sys.argv[:-1]) if a == "--extra"]
+if EXTRA and "--write" in sys.argv: sys.exit("--extra is check-only: add the round's folder to merge.py, then --write")
+extra_files = [f for d in EXTRA for f in sorted(glob.glob(str(d / "subgraph_*.json")))]
+for f in sorted(glob.glob(str(DIR / "subgraph_B*.json"))) + sorted(glob.glob(str(ATOMS / "subgraph_*.json"))) + extra_files:
     try:
         sg = json.loads(Path(f).read_text())
     except Exception as e:
