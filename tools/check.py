@@ -1,6 +1,7 @@
-import json,glob,collections,sys
-D="~/llm-learning-graph/research_notes/Recursive expansion/"
-H="~/llm-learning-graph/"
+import json,glob,collections,sys,os
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+"/"  # the checkout this file is in
+D=ROOT+"research_notes/Recursive expansion/"
+H=ROOT
 al={k:v["canonical"] for k,v in json.load(open(D+"aliases.json")).items()}
 A=lambda i: al.get(i,i)
 base=json.load(open(H+"graph.json"))

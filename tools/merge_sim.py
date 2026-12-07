@@ -8,7 +8,7 @@ foundation, required fields present (in_the_world, competence_check, learn_from,
 import json, sys, collections, glob
 from pathlib import Path
 
-HERE = Path("~/llm-learning-graph")
+HERE = Path(__file__).resolve().parent.parent  # the checkout this file is in, so a worktree checks its own data
 DIR = HERE / "research_notes" / "Recursive expansion"
 REQUIRED = ["in_the_world", "competence_check", "learn_from", "status"]
 

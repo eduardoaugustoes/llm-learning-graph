@@ -19,6 +19,10 @@ base_edges = [e for e in base["edges"] if e[0] in level1 and e[1] in level1]
 AL = DIR / "aliases.json"
 aliases = {k: v["canonical"] for k, v in json.loads(AL.read_text()).items()} if AL.exists() else {}
 A = lambda i: aliases.get(i, i)
+# Field names: briefs before research-runner wrote why_needed, edge "reason", excluded "reason" and verdict "reason";
+# current briefs write needed_by, edge "link", excluded "replaced_by_or_status" and verdict "evidence".
+# Both are read, so the historical files merge unchanged. Edges are read by position, so "link" needs nothing here.
+EXCL_KEY = lambda x: "reason" if "reason" in x and "replaced_by_or_status" not in x else "replaced_by_or_status"
 nodes, edges, excluded, problems, sources = dict(level1), list(base_edges), [], [], {}
 ATOMS = HERE / "research_notes" / "Atoms"
 for f in sorted(glob.glob(str(DIR / "subgraph_B*.json"))) + sorted(glob.glob(str(ATOMS / "subgraph_*.json"))):
@@ -36,7 +40,7 @@ for f in sorted(glob.glob(str(DIR / "subgraph_B*.json"))) + sorted(glob.glob(str
             old = nodes[i]
             old.setdefault("branches", []).append(b)
             if n["canonical_text"] and not old.get("canonical_text"):  # the owner's own text wins
-                for k in ("name", "definition", "why_needed", "status", "status_note", "competence_check"):
+                for k in ("name", "definition", "needed_by", "why_needed", "status", "status_note", "competence_check"):
                     if n.get(k): old[k] = n[k]
                 old["canonical_text"] = True
             for k in ("in_the_world", "learn_from"):
@@ -73,10 +77,10 @@ for f in sorted(glob.glob(str(AUD / "verdicts_*.json"))):
         rm = {(A(e[0]), A(e[1])) for e in a.get("remove_edges", [])}
         edges = [e for e in edges if (e[0], e[1]) not in rm]
         gone = {x["name"] for x in a.get("remove_excluded", [])}
-        rev = {x["name"]: x.get("new_reason") for x in a.get("revise_excluded", [])}
+        rev = {x["name"]: x.get("new_replaced_by_or_status", x.get("new_reason")) for x in a.get("revise_excluded", [])}
         excluded = [x for x in excluded if x.get("name") not in gone]
         for x in excluded:
-            if x.get("name") in rev: x["reason"] = rev[x["name"]]; x["audit"] = True
+            if x.get("name") in rev: x[EXCL_KEY(x)] = rev[x["name"]]; x["audit"] = True
 
 RM = DIR / "edge_removals.json"
 removed = {(A(r[0]), A(r[1])) for r in json.loads(RM.read_text())} if RM.exists() else set()

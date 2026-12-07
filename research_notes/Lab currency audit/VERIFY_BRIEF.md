@@ -20,9 +20,9 @@ For every proposal assigned to you:
 
 Output: verdicts_<part>.json with
 {"verdicts":[{"lab":"...","index":<position in that lab's proposals>,"node":"...","action":"...",
-  "verdict":"accept|accept-modified|reject","reason":"...","source_check":"what you re-read and found",
+  "verdict":"accept|accept-modified|reject","evidence":"URL and the passage re-read that decides it","source_check":"what you re-read and found",
   "apply":{"set_status":"...","status_note":"...","add_sources":[...],"new_node":{...},"add_edges":[[pre,dep]],
            "remove_edges":[[pre,dep]]}}]}
-and verify_<part>.md: counts, every rejection and modification with reason, what you could not open.
+and verify_<part>.md: counts, every rejection and modification with its evidence, what you could not open.
 Do NOT edit subgraph files. Temporary files only in <scratchpad>/verify-audit-<part>/ ;
 never use rm — discard with mv … ~/.Trash/.

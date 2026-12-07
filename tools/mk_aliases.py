@@ -1,5 +1,6 @@
-import json
-D="~/llm-learning-graph/research_notes/Recursive expansion/"
+import json,os
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+"/"  # the checkout this file is in
+D=ROOT+"research_notes/Recursive expansion/"
 A={}
 def g(canon, reason, *aliases):
     for a in aliases: A[a]={"canonical":canon,"reason":"same concept: "+reason}

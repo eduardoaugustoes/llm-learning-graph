@@ -22,11 +22,11 @@ Every node must be actionable and happening in the world, not just a word:
   (e.g. "derive the gradient of softmax cross-entropy and implement it without autograd").
 - `learn_from`: 1–2 current resources (course, book chapter, paper, lecture) with URL.
 - `status`: `current` (active area), `stable-foundation` (settled, taught for 10+ years, still used),
-  `contested` (say what is disputed), or `declining` (kept only if a parent truly needs it; say why).
-- `why_needed`: which dependent node needs it and the concrete mechanism.
+  `contested` (say what is disputed), or `declining` (kept only if a parent truly needs it; name that parent and the step that uses it).
+- `needed_by`: the dependent node that needs it and the concrete mechanism it uses.
 
 Outdated material: do not include it as a prerequisite unless a current node genuinely depends on it.
-List what you dropped in `excluded` with the reason (e.g. "LSTMs: replaced by attention; only historical").
+List what you dropped in `excluded` with what replaced it or its status (e.g. "LSTMs: replaced by attention; only historical").
 
 ## When to stop (foundation)
 
@@ -53,7 +53,7 @@ ml.softmax-classification, rl.mdp-bellman, rl.policy-gradient, se.testing-and-de
 sec.vulnerability-classes, logic.formal-proof-type-theory
 
 Your branch node itself uses its graph id (e.g. "B6"). Level-2 candidates already listed for your branch in
-graph.json are a starting point, not a constraint: keep, merge, drop or add, with reasons.
+graph.json are a starting point, not a constraint: keep, merge, drop or add, each with its evidence.
 
 ## Output (write early, update as you go — if you are interrupted, the file must still be valid)
 
@@ -61,15 +61,15 @@ graph.json are a starting point, not a constraint: keep, merge, drop or add, wit
 ```json
 {"branch": "B6",
  "nodes": [{"id": "...", "name": "...", "kind": "topic|foundation", "depth": 2,
-            "definition": "...", "why_needed": "...", "status": "current|stable-foundation|contested|declining",
+            "definition": "...", "needed_by": "...", "status": "current|stable-foundation|contested|declining",
             "status_note": "...",
             "in_the_world": [{"claim": "...", "title": "...", "year": 2025, "url": "...", "tag": "fetched|snippet|memory"}],
             "competence_check": "You can ...",
             "learn_from": [{"title": "...", "year": 2025, "url": "..."}]}],
- "edges": [["prerequisite-id", "dependent-id", "reason"]],
- "excluded": [{"name": "...", "reason": "..."}]}
+ "edges": [["prerequisite-id", "dependent-id", "link"]],
+ "excluded": [{"name": "...", "replaced_by_or_status": "..."}]}
 ```
-   `depth` = shortest distance from your branch node (branch = 1). Edges go prerequisite -> dependent.
+   `depth` = shortest distance from your branch node (branch = 1). Edges go prerequisite -> dependent; `link` names what the dependent uses from the prerequisite.
 2. `notes_<B#>.md`: short narrative — how the branch decomposes, the key sources, what is contested, gaps.
 
 Both files go in ~/llm-learning-graph/research_notes/Recursive expansion/.

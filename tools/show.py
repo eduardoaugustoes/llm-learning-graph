@@ -1,5 +1,6 @@
-import json,glob,sys,collections
-D="~/llm-learning-graph/research_notes/Recursive expansion/"
+import json,glob,sys,collections,os
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+"/"  # the checkout this file is in
+D=ROOT+"research_notes/Recursive expansion/"
 nodes=collections.defaultdict(list); par=collections.defaultdict(set); ch=collections.defaultdict(set)
 for f in sorted(glob.glob(D+"subgraph_B*.json")):
     d=json.load(open(f))

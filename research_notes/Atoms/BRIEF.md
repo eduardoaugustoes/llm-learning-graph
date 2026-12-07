@@ -14,7 +14,7 @@ fractions, comparing numbers, reading a table, following a recipe of steps, if-t
 ## Each new node is an atom
 
 - One idea, about 1–3 hours to learn, with one concrete check: `competence_check` = "You can ...".
-- `necessity`: which parent's competence_check cannot be completed without this atom, and why.
+- `necessity`: which parent's competence_check fails without this atom, and at which step.
   If someone could do the parent's check without it, do not add it.
 - `used_in`: for atoms within two levels of the current leaves, the specific frontier mechanism already in the graph
   that relies on it, with a source (title, year, url, tag fetched|snippet|memory), e.g. "online softmax (running max
@@ -52,8 +52,8 @@ Your area owns the id prefix you are given; new atoms outside your prefix only i
             "used_in": [{"claim": "...", "title": "...", "year": 2025, "url": "...", "tag": "fetched"}],
             "competence_check": "You can ...", "learn_from": [{"title": "...", "url": "..."}],
             "hours": 2, "status": "stable-foundation", "status_note": ""}],
- "edges": [["prerequisite-id", "dependent-id", "reason"]],
- "excluded": [{"name": "...", "reason": "..."}]}
+ "edges": [["prerequisite-id", "dependent-id", "link"]],
+ "excluded": [{"name": "...", "replaced_by_or_status": "..."}]}
 ```
 Edges go prerequisite -> dependent and must connect your new atoms up to the leaves you expand.
 Notes: how you decomposed, which atoms look like hot spots (needed by many parents), sources, gaps.
