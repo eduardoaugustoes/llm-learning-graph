@@ -1,0 +1,29 @@
+{
+  "id": "example-two-parts",
+  "example": "Illustrative only: shows every field. Copy it to docs/workflows/rounds/<id>.json, write the round's BRIEF.md from research_notes/BRIEF_TEMPLATE.md, then fill in the real scope.",
+  "root": "/path/to/llm-learning-graph",
+  "round": "research_notes/Example round",
+  "brief": "research_notes/Example round/BRIEF.md",
+  "template": "research_notes/BRIEF_TEMPLATE.md",
+  "scratch": "<scratchpad>/research-example-two-parts",
+  "context": "One paragraph every agent reads: what is already merged, what this round must not do.",
+  "defaults": { "researcher": "opus", "verifier": "opus", "writer": "opus", "maxFixRounds": 1 },
+  "parts": [
+    {
+      "key": "rl",
+      "area": "RL post-training mechanisms",
+      "prefixes": ["rl.", "pt."],
+      "leaves": ["rl.policy-gradient", "pt.rlvr", "pt.reward-hacking"],
+      "out": { "subgraph": "subgraph_rl.json", "notes": "notes_rl.md", "verdicts": "verdicts_rl.json", "verifyNotes": "verify_rl.md" }
+    },
+    {
+      "key": "serving",
+      "area": "MoE serving and inference memory",
+      "prefixes": ["sys."],
+      "leaves": ["sys.kv-cache-attention-memory", "sys.expert-parallelism", "arch.moe.sparse-mixture-of-experts"],
+      "model": "opus",
+      "note": "Optional per-part line added to every prompt of this part.",
+      "out": { "subgraph": "subgraph_serving.json", "notes": "notes_serving.md", "verdicts": "verdicts_serving.json", "verifyNotes": "verify_serving.md" }
+    }
+  ]
+}
