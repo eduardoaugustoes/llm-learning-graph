@@ -15,7 +15,7 @@ text = "\n<!-- ¶ -->\n".join(p.read_text().strip() for p in parts).replace("<!-
 (root / "book.blocks.html").write_text(text + "\n")
 blocks = [b.strip() for b in (root / "book.blocks.html").read_text().split("<!-- ¶ -->") if b.strip()]
 
-labels = {"outline": "This weekend", "do": "Do it", "remember": "Remember", "story": "The story", "grownup": "For the grown-up"}
+labels = {"outline": "This weekend", "do": "Do it", "remember": "Remember", "story": "The story", "grownup": "For the grown-up", "rule": "The machine’s rule"}
 weekends, body = [], []
 for block in blocks:
     if block.startswith("<h2>"):
@@ -56,7 +56,7 @@ details.toc{{margin:0 0 1.5em}}details summary{{cursor:pointer;font-weight:700;m
 .why{{font-size:18px;margin:-2px 0 10px 14px;color:var(--bad)}}.why.r{{color:var(--ok)}}
 .box{{border-radius:10px;padding:14px 20px;margin:1.4em 0;background:var(--field)}}.box p{{margin:.3em 0}}.box ol{{margin:.3em 0;padding-left:1.3em}}
 .lab{{font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}}
-.box.do{{border-left:6px solid var(--acc)}}
+.box.rule{{border:2px solid var(--acc);background:none}}.box.do{{border-left:6px solid var(--acc)}}
 .box.outline{{background:none;border:2px solid var(--rule)}}
 .box.story{{background:none;border:2px dashed var(--rule);font:600 23px/1.7 Fraunces,Georgia,serif}}
 .box.remember{{background:var(--acc);color:#fff}}.box.remember .lab{{color:#fff}}.box.remember p{{font:600 24px/1.35 Fraunces,Georgia,serif}}

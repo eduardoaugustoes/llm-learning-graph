@@ -154,9 +154,12 @@ P4 = sheet("p4", f"Slips to cut ({len(slips)})",
     '<div class="slips">' + "".join(f'<div class="slip"><small>cup: {escape(r)}</small>{escape(w)}</div>' for r, w in slips) + "</div>",
     "Cut along the dashed lines. The small word says which cup the slip goes in.")
 P5 = sheet("p5", "The rule card",
-    '<ol class="rules"><li>Draw a slip from the <b>start</b> cup. Write the word.</li><li>Find the row of the last word you wrote.</li>'
-    "<li>If the row has one next word, write it. If it has a cup, shake the cup and draw a slip without looking. Write the word. Put the slip back.</li>"
-    "<li>Go back to step 2.</li><li>If you write <b>(end)</b>, put a full stop. The sentence is finished.</li></ol>")
+    '<ol class="rules"><li>Shake the <b>start</b> cup and draw a slip without looking. Write the word. Put the slip back.</li>'
+    "<li>Look at the last word you wrote. Does it have a cup?</li>"
+    "<li>If it has a cup: shake it, draw a slip without looking, read the new word, and put the slip back. "
+    "If it has no cup: its row on sheet P2 has only one next word. That is the new word.</li>"
+    "<li>If the new word is <b>(end)</b>, do not write it. Put a full stop. The sentence is finished.</li>"
+    "<li>If not, write the new word and go back to step 2.</li></ol>")
 blank_pairs = [("the", "river"), ("river", "ran"), ("ran", "to"), ("sat", "in")]
 assert all(p in TWO for p in blank_pairs)
 P6 = sheet("p6", "Two words back",
