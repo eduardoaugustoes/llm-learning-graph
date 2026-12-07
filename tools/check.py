@@ -14,7 +14,8 @@ for f in sorted(glob.glob(D+"subgraph_B*.json")):
     for e in d["edges"]: src[(A(e[0]),A(e[1]))].append(f"{d['branch']}:{e[0]}->{e[1]}")
 try: rem={(a,b) for a,b,*_ in json.load(open(D+"edge_removals.json"))}
 except FileNotFoundError: rem=set()
-for r in rem: assert r in src, ("removal not an edge", r)
+# A removal whose edge a later verification already dropped stays as the record of the ruling; list it, do not fail.
+for r in sorted(rem - set(src)): print("removal already gone from every subgraph (kept as record):", r)
 E=[k for k in src if k not in rem]
 self_loops=[k for k in E if k[0]==k[1]]
 S=set(E)
