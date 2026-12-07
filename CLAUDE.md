@@ -1,0 +1,10 @@
+# LLM learning graph
+
+A personal prerequisite graph (DAG) of the science behind frontier LLMs. `graph.json` is the source of truth; see
+`README.md` for the decisions so far.
+
+- Research rounds run through the `research` workflow. Follow `.claude/skills/graph-research/SKILL.md`; the config,
+  stages, safety rule and known limits are in `docs/workflows/README.md`.
+- Every research brief starts from `research_notes/BRIEF_TEMPLATE.md`. Ask agents for decisions, evidence and
+  consequences, never for their reasoning or "why" in a field or fixed format (README decision 6).
+- Historical `research_notes/**/subgraph_*.json`, `verdicts_*.json` and `notes_*.md` are records: never rewrite them.

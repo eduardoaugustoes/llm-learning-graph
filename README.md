@@ -22,6 +22,14 @@ Iteration 1 started from Joel Grus, *Data Science do Zero*, 2nd ed. (Alta Books,
    Deep research from sources worked: six Fable researchers, writer on Opus 5.5. Result: 11 branches B1–B11
    (`reports/Frontier LLM science branches.md`). Pure math moved to a foundation layer below level 1, per all ten surveyed curricula.
    Old N1–N8 mapping and the five areas they missed are in `graph.json` iterations[1].
+6. Research runner (2026-12-07). Eight research agents were stopped by the `reasoning_extraction` safeguard, on Fable 5.2 and Opus 5.5.
+   Anthropic's refusals doc defines it as "The request asks the model to reproduce its internal reasoning in the response text"
+   (https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback). The stopped agents' briefs all had fixed "why" slots
+   in their JSON (Recursive expansion, Atoms, the audit verifier); the one brief without them had no stops.
+   The fields were renamed: `why_needed` → `needed_by`, edge `reason` → `link`, excluded `reason` → `replaced_by_or_status`,
+   verdict `reason` → `evidence`; `merge.py` reads both, so the historical files merge unchanged. Briefs now start from
+   `research_notes/BRIEF_TEMPLATE.md`, and rounds run through the `research` workflow (research → verify → at most one fix → merge check;
+   one fresh retry per safety stop). See `docs/workflows/README.md` and the `graph-research` skill.
 
 ## Open
 
