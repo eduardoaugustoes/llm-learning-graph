@@ -10,7 +10,7 @@
    LAYOUT: modest title and four figures, the drawing at full width, branch progress rows, then the log and a table. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#191919,#efefef);--mute:light-dark(#666,#9c9c9c);
 --plane:light-dark(#d8d8d4,#2b2b29);--line:light-dark(#c9c9c4,#3a3a37);--hi:#ffe600;
---s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--decl:light-dark(#9a9a96,#6e6e6a)}
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--decl:light-dark(#9a9a96,#6e6e6a);--done:light-dark(#c2189f,#f05fd0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -54,7 +54,7 @@ th{font-weight:500;color:var(--mute)}
 <h1 id="title">The graph is growing</h1>
 <p class="sub">Prerequisites of “deep understanding of frontier LLMs”, from the goal at the top down to the foundations at the bottom. Each branch fills in as its researcher saves sources; nodes that just arrived glow yellow.</p>
 <div class="figs"><div><b id="fN">–</b><span>nodes</span></div><div><b id="fE">–</b><span>edges</span></div><div><b id="fF">–</b><span>foundations and atoms</span></div><div><b id="fB">–</b><span>branches verified of 11</span></div></div>
-<div class="legend"><span><i style="background:var(--ink);width:12px;height:12px"></i>goal and branches</span><span><i style="background:var(--s1)"></i>current topic</span><span><i style="background:var(--s3)"></i>atom</span><span><i class="sq" style="background:var(--s3)"></i>bottom: simple enough for a child</span><span>bigger = more of the graph rests on it</span><span><i style="background:var(--s2)"></i>contested</span><span><i style="background:var(--decl)"></i>declining</span><span>Click any node: blue lines go up to what needs it, aqua lines go down to what it rests on.</span></div>
+<div class="legend"><span><i style="background:var(--ink);width:12px;height:12px"></i>goal and branches</span><span><i style="background:var(--s1)"></i>current topic</span><span><i style="background:var(--s3)"></i>atom</span><span><i class="sq" style="background:var(--s3)"></i>bottom: simple enough for a child</span><span>bigger = more of the graph rests on it</span><span><i style="background:var(--done)"></i>done in a lesson</span><span><i style="background:var(--bg);box-shadow:inset 0 0 0 2px var(--done)"></i>stamped, next lesson</span><span><i style="background:var(--s2)"></i>contested</span><span><i style="background:var(--decl)"></i>declining</span><span>Click any node: blue lines go up to what needs it, aqua lines go down to what it rests on.</span></div>
 </section>
 <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Prerequisite graph"></svg><div id="tip"></div><aside id="card" hidden></aside><p class="empty band" id="wait" style="position:absolute;inset:0;margin:0">Connecting to the live graph…</p></div>
 <section class="band cols">
@@ -70,13 +70,13 @@ th{font-weight:500;color:var(--mute)}
 const $=id=>document.getElementById(id);
 let level1={nodes:[],edges:[]},branches={},events=[],merged=null,sel=decodeURIComponent(location.hash.slice(1))||null,firstSeen={},sim=null;
 const STATE={running:"researching",done:"researched",verified:"verified",flagged:"stopped",queued:"queued"};
-function colour(n){if(n.id==="ROOT"||/^B\d+$/.test(n.id))return"var(--ink)";if(n.status==="contested")return"var(--s2)";if(n.status==="declining")return"var(--decl)";if(n.kind==="foundation"||n.kind==="elementary")return"var(--s3)";if(n.kind==="atom")return"var(--s3)";return"var(--s1)"}
+function colour(n){if(n.id==="ROOT"||/^B\d+$/.test(n.id))return"var(--ink)";if(n.lesson==="d")return"var(--done)";if(n.status==="contested")return"var(--s2)";if(n.status==="declining")return"var(--decl)";if(n.kind==="foundation"||n.kind==="elementary")return"var(--s3)";if(n.kind==="atom")return"var(--s3)";return"var(--s1)"}
 function merge(){
   const nodes=new Map(),edges=new Map();
   for(const n of level1.nodes||[])nodes.set(n.id,{...n,br:new Set()});
   for(const e of level1.edges||[])edges.set(e[0]+"|"+e[1],{source:e[0],target:e[1]});
   if(merged){const KK={f:"foundation",t:"topic",a:"atom",e:"elementary"},SS={c:"current",s:"stable-foundation",x:"contested",d:"declining"};
-    for(const n of merged.nodes){if(!nodes.has(n[0]))nodes.set(n[0],{id:n[0],name:n[1],kind:KK[n[2]]||"topic",status:SS[n[3]]||"current",check:n[4]||"",heat:n[5]||0,br:new Set(n[6]?[n[6]]:[]),layer:n[7],born:n[8]})}
+    for(const n of merged.nodes){if(!nodes.has(n[0]))nodes.set(n[0],{id:n[0],name:n[1],kind:KK[n[2]]||"topic",status:SS[n[3]]||"current",check:n[4]||"",heat:n[5]||0,br:new Set(n[6]?[n[6]]:[]),layer:n[7],born:n[8],lesson:n[9]||""})}
     for(const e of merged.edges)edges.set(e[0]+"|"+e[1],{source:e[0],target:e[1]});
   }
   else for(const [b,sg] of Object.entries(branches)){
@@ -108,7 +108,7 @@ function draw(){
   const fresh=n=>Date.now()-firstSeen[n.id]<15*60000;
   const dot=gN.selectAll("g").data(G.N,d=>d.id).join("g").style("cursor","pointer");
   dot.append("circle").attr("r",d=>d.r+3).attr("fill",d=>fresh(d)?"var(--hi)":"none").attr("opacity",.85);
-  dot.each(function(d){const g=d3.select(this);if(d.kind==="foundation"||d.kind==="elementary")g.append("rect").attr("x",-d.r).attr("y",-d.r).attr("width",2*d.r).attr("height",2*d.r).attr("rx",1.5).attr("fill",colour(d)).attr("stroke","var(--bg)").attr("stroke-width",1.5);else g.append("circle").attr("r",d.r).attr("fill",colour(d)).attr("stroke","var(--bg)").attr("stroke-width",1.5)});
+  dot.each(function(d){const g=d3.select(this);if(d.kind==="foundation"||d.kind==="elementary")g.append("rect").attr("x",-d.r).attr("y",-d.r).attr("width",2*d.r).attr("height",2*d.r).attr("rx",1.5).attr("fill",colour(d)).attr("stroke",d.lesson==="s"?"var(--done)":"var(--bg)").attr("stroke-width",d.lesson==="s"?2.5:1.5);else g.append("circle").attr("r",d.r).attr("fill",colour(d)).attr("stroke",d.lesson==="s"?"var(--done)":"var(--bg)").attr("stroke-width",d.lesson==="s"?2.5:1.5)});
   const lab=gL.selectAll("text").data(G.N.filter(d=>d.id==="ROOT"||/^B\d+$/.test(d.id))).join("text").text(d=>d.id==="ROOT"?"Deep understanding of frontier LLMs":d.id).attr("text-anchor","middle").attr("dy",-12).attr("font-weight",500).attr("paint-order","stroke").attr("stroke","var(--bg)").attr("stroke-width",4);
   dot.on("mousemove",(ev,d)=>tip(ev,d)).on("mouseleave",()=>$("tip").style.display="none").on("click",(ev,d)=>{sel=sel===d.id?null:d.id;highlight()});
   if(sim)sim.stop();

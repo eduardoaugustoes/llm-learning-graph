@@ -66,9 +66,15 @@ elif cmd == "bundle":
     now = int(time.time() * 1000)
     for x in m.nodes: fs.setdefault(x, now)
     fs_f.write_text(json.dumps(fs))
+    # lessons: "d" = taught in a weekend done with the learner, "s" = in a stamped weekend not done yet
+    st_f = HERE / "lessons" / "next-word-machine" / "stamps.json"
+    stamps = {x["file"]: x for x in json.loads(st_f.read_text())["snapshots"] if x.get("stamped")} if st_f.exists() else {}
+    def lesson(n):
+        w = stamps.get((n.get("taught_in") or "").split("/")[-1].split(":")[0])
+        return ("d" if w.get("done") else "s") if w else ""
     K = {"foundation": "f", "topic": "t", "atom": "a", "elementary": "e"}; S = {"current": "c", "stable-foundation": "s", "contested": "x", "declining": "d"}
     out["merged"] = {"nodes": [[x, (n.get("name") or x)[:60], K.get(n.get("kind"), "t"), S.get(n.get("status"), "c"),
-                                (n.get("competence_check") or "")[:160], down(x), (n.get("branches") or [""])[0], layer(x), fs[x]]
+                                (n.get("competence_check") or "")[:160], down(x), (n.get("branches") or [""])[0], layer(x), fs[x], lesson(n)]
                                for x, n in m.nodes.items() if not (x == "ROOT" or (x.startswith("B") and x[1:].isdigit()))],
                      "edges": [e[:2] for e in m.edges]}
     for f in sorted((HERE / "research_notes" / "Atoms").glob("subgraph_*.json")):
