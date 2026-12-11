@@ -1,4 +1,4 @@
-"""Build the print sheets P1-P9 for The next-word machine: python3 build.py -> sheets.html.
+"""Build the print sheets P1-P10 for The next-word machine: python3 build.py -> sheets.html.
 
 Every table, slip, count and Hexapawn card is computed here from the story and the game rules. The sheets printed
  are frozen by hash (printed-sheets.sha256): the build fails if one of them changes."""
@@ -49,6 +49,10 @@ assert TWO[("river", "ran")] == Counter(fast=1)
 assert TWO[("the", "river")] == Counter({END: 3, "ran": 1})
 assert all(ONE[a][b] for a, b in [("Bagheera", "slept"), ("slept", "in"), ("in", "the"), ("the", "river")])
 assert WORDS == 16
+# Weekend 3 (sheet P10 and the brick roads) uses these three rows too
+assert ONE["sat"] == Counter(by=1) + Counter({"in": 1})
+assert ONE["Mowgli"] == Counter(ran=1, climbed=1, saw=1)
+assert ONE["Shere Khan"] == Counter({"sat": 1, END: 1})
 
 # ---------- Hexapawn: 19 boxes, each card shows the position and its mirror ----------
 def mirror(board):
@@ -181,6 +185,94 @@ P9 = sheet("p9", "HER’s learning chart",
     '<div class="chart">' + "".join(f"<span>{i}</span>" for i in range(5, 55, 5)) + "</div>",
     "Start at the middle line on the left. After each game draw one step right: up if HER won, down if she lost.")
 
+
+# ---------- Weekend 3: sheet P10, the child's record of the bricks (not printed yet, so not frozen) ----------
+def road(bricks, cup, *words):
+    """Deal the bricks equally onto the cup's slips, carry the bricks of the next word to its cup, deal again."""
+    numbers = [bricks]
+    for word in words:
+        slips_in_cup = sum(ONE[cup].values())
+        assert numbers[-1] % slips_in_cup == 0, (cup, numbers)
+        numbers.append(numbers[-1] // slips_in_cup * ONE[cup][word])
+        cup = word
+    return numbers
+
+
+def size(cup):
+    return sum(ONE[cup].values())
+
+
+ROAD = ("Baloo", "sat", "in")
+ROAD_SMALL, ROAD_BIG = road(4, *ROAD), road(12, *ROAD)
+EXTRA_ROAD = ("Shere Khan", "sat", "in")
+assert ROAD_SMALL == [4, 2, 1] and ROAD_BIG == [12, 6, 3] and road(4, *EXTRA_ROAD) == [4, 2, 1]
+RUNS = ROAD_BIG[0]                                     # the machine is run as many times as the big road has bricks
+TOSSES, ROLLS, COIN, DIE = 10, 12, ["heads", "tails"], [1, 2, 3, 4, 5, 6]
+DEALS = [(12, 3, "plates"), (12, 2, "plates"), (12, 4, "places"), (2 * size("ran"), size("ran"), "slips")]
+assert all(a % b == 0 for a, b, _ in DEALS)
+# a part of the bricks: cup, all the bricks, how many slips are taken
+PARTS = [("ran", 2 * size("ran"), ONE["ran"]["to"]), ("Mowgli", 4 * size("Mowgli"), 2), ("Baloo", 2 * size("Baloo"), ONE["Baloo"]["sat"])]
+assert [(b, size(c), b // size(c), k, b // size(c) * k) for c, b, k in PARTS] == [(8, 4, 2, 3, 6), (12, 3, 4, 2, 8), (4, 2, 2, 1, 2)]
+SWEETS, CHILDREN, DOTS, DOT_GROUPS, DOT_TAKEN = 12, 3, 12, 3, 2
+FOLDS = [1, 2, 3]
+HALVED = [4, 2, 1]
+assert [2 ** n for n in FOLDS] == [2, 4, 8] and all(a == 2 * b for a, b in zip(HALVED, HALVED[1:]))
+
+gap = '<span class="gap"></span>'
+
+
+def list_table(name, rows):
+    return (f'<div><p><b>{name}.</b> Every result, each one once. How many results? {gap}</p>'
+            f'<table class="tt cols"><tr><th>Result</th>{"<td></td>" * rows}</tr><tr><th>Marks</th>{"<td></td>" * rows}</tr></table></div>')
+
+
+def road_boxes(words, start=None):
+    steps = '<span class="arrow">&rarr;</span>'.join(f'<span class="stop"><b>{escape(w)}</b><span class="gap"></span></span>' for w in words)
+    return f'<div class="road">{f"<span class=from>Start with {start} bricks:</span>" if start else ""}{steps}</div>'
+
+
+def face(n):
+    return "".join('<span class="kid"><i></i></span>' for _ in range(n))
+
+
+P10 = (sheet("p10", "Bricks on the slips",
+    "<h3>What can happen?</h3>"
+    f'{list_table("The coin", len(COIN))}{list_table("The die", len(DIE))}'
+    f'<p><b>The {ROAD[0]} cup.</b> Every result: <span class="gap long"></span> How many results? {gap}</p>'
+    f'<div class="part"><b>Part A.</b><div class="two"><div class="draw low">Write every result of one coin toss. How many?</div>'
+    '<div class="draw low">Write every result of one roll of a die. How many?</div></div></div>'
+    "<h3>Deal them out</h3>"
+    "<table class=tt><tr><th>All the bricks</th><th>Shared into</th><th>Each gets</th><th>Write it with ÷</th></tr>"
+    + "".join(f"<tr><td>{a}</td><td>{b} {what}</td><td></td><td></td></tr>" for a, b, what in DEALS) + "</table>"
+    f'<div class="part"><b>Part B.</b> Deal the {SWEETS} sweets to the {CHILDREN} children, one at a time. Cross out a sweet, and make a small ring under a child.'
+    f'<div class="sweets">{"<i></i>" * SWEETS}</div><div class="kids">{face(CHILDREN)}</div>'
+    f"<p>{SWEETS} ÷ {CHILDREN} = {gap} &nbsp; Each child gets {gap}</p></div>"
+    "<h3>A part of the bricks</h3>"
+    "<table class=tt><tr><th>Cup</th><th>All the bricks</th><th>Slips</th><th>Bricks on one slip</th><th>The part</th><th>Bricks in the part</th></tr>"
+    + "".join(f"<tr><td>{escape(c)}</td><td>{b}</td><td></td><td></td><td>{k}/{size(c)}</td><td></td></tr>" for c, b, k in PARTS) + "</table>"
+    f'<div class="part"><b>Part C.</b> Make {DOTS} dots. Put a ring round each of {DOT_GROUPS} equal groups. Colour {DOT_TAKEN} groups.'
+    f'<div class="draw"></div><p>{DOT_TAKEN}/{DOT_GROUPS} of {DOTS} is {gap}</p></div>',
+    "Weekend 3. Write on this sheet as the book tells you.")
+    + '<section class="sheet" id="p10-back"><div class="eyebrow">Print sheet P10, other side</div><h2>Bricks on the slips: the road</h2>'
+    "<h3>Fold and count</h3>"
+    '<div class="two"><table class=tt><tr><th>Times folded</th><th>Equal parts</th></tr>'
+    + "".join(f"<tr><td>{n}</td><td></td></tr>" for n in FOLDS) + "</table>"
+    f'<div class="part"><b>Part D, the bricks.</b> Cross out half, {len(HALVED) - 1} times. Write the bricks left each time.'
+    f'<div class="bricksrow">{"<i></i>" * HALVED[0]}</div><p>{(gap + " ") * len(HALVED)} &nbsp; The last brick is 1 out of {gap}</p></div></div>'
+    '<div class="part"><b>Part D, the strips.</b><div class="glue">Glue strip 1 here</div>'
+    f"<p>Half of a half is 1 out of {gap} &nbsp; Strip 2: one part is 1 out of {gap}</p></div>"
+    "<h3>The brick road</h3>"
+    + f'<div class="two">{road_boxes(ROAD, ROAD_SMALL[0])}{road_boxes(ROAD, ROAD_BIG[0])}</div>'
+    + f"<p>With {ROAD_BIG[0]} bricks, the bricks say: {gap} out of {ROAD_BIG[0]}</p>"
+    f'<div class="part"><b>Part E.</b> The chance that {ROAD[0]}’s next two words are “{ROAD[1]} {ROAD[2]}”: {gap} out of {gap}'
+    f'<div class="two"><p>Once more, with the bricks put away. Start with {ROAD_SMALL[0]} bricks. Then write the chance: {gap} out of {gap}</p>{road_boxes(ROAD)}</div></div>'
+    "<h3>The Brick bet</h3>"
+    f"<p>My guess: {gap} of {RUNS} runs. &nbsp; The grown-up’s guess: {gap} of {RUNS} runs.</p>"
+    f"<table class=tt><tr><th>Run the machine {RUNS} times</th><th>Marks</th><th>How many</th></tr>"
+    f"<tr><td>{ROAD[1]} {ROAD[2]}</td><td></td><td></td></tr><tr><td>something else</td><td></td><td></td></tr></table>"
+    f"<p>The bricks said {ROAD_BIG[-1]} out of {RUNS}. The machine gave {gap} out of {RUNS}.</p>"
+    f'<div class="two"><h3>If there is time</h3>{road_boxes(EXTRA_ROAD, 4)}</div></section>')
+
 CSS = """
 :root{--ink:#1d2a22;--soft:#5b6b60;--leaf:#2e8b4f;--sun:#f6c945;--paper:#fffdf7;--line:#d9d4c3}
 *{box-sizing:border-box}body{margin:0;background:#efeadb;color:var(--ink);font:17px/1.55 "Avenir Next","Nunito","Segoe UI",sans-serif}
@@ -217,13 +309,28 @@ table.tt{border-collapse:collapse;width:100%}.tt th,.tt td{border:1px solid #999
 .chart{height:340px;border:1.5px solid #222;position:relative;display:flex;justify-content:space-between;align-items:flex-end;padding:0 4px;
  background:linear-gradient(#999,#999) 0 50%/100% 1.5px no-repeat,repeating-linear-gradient(90deg,transparent 0 calc(2% - 1px),#ddd calc(2% - 1px) 2%)}
 .chart span{font-size:11px;color:var(--soft);transform:translateY(16px)}
+#p10,#p10-back{font-size:15px;line-height:1.35}#p10 h2,#p10-back h2{margin:2px 0 4px;font-size:22px}#p10 .note{margin:0}
+#p10 h3,#p10-back h3{margin:9px 0 3px;font-size:16px}#p10 p,#p10-back p{margin:4px 0}#p10 .tt td,#p10-back .tt td{height:25px;padding:1px 10px}
+#p10 .tt th,#p10-back .tt th{font-size:13px;padding:2px 10px}#p10 .tt td:first-child,#p10-back .tt td:first-child{width:auto}
+#p10 .tt.cols th{width:90px}#p10 .tt.cols td{height:26px;font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.two>*{min-width:0}
+.gap{display:inline-block;width:40px;height:24px;border:1.5px solid #555;border-radius:4px;vertical-align:middle;margin:0 3px}.gap.long{width:200px}
+.part{border:2px solid var(--leaf);border-radius:10px;padding:4px 12px;margin:6px 0;break-inside:avoid}
+.draw{border:1.5px dashed #888;border-radius:6px;height:76px;margin:4px 0;padding:3px 8px;font-size:13px;color:var(--soft)}.draw.low{height:40px}
+.sweets{display:flex;gap:12px;justify-content:center;margin:6px 0}.sweets i{width:20px;height:20px;border-radius:50%;border:2px solid #222;display:inline-block}
+.kids{display:flex;justify-content:space-around;margin:2px 0}.kid{width:150px;height:50px;border-bottom:1.5px dashed #888;text-align:center}
+.kid i{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid #222;background:radial-gradient(circle at 35% 40%,#222 2px,transparent 3px),radial-gradient(circle at 65% 40%,#222 2px,transparent 3px)}
+.bricksrow{display:flex;gap:10px;margin:6px 0}.bricksrow i{width:44px;height:22px;border:2px solid #222;border-radius:3px;display:inline-block}
+.glue{border:1.5px dashed #888;height:100px;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:13px;margin:4px 0}
+.road{display:flex;align-items:flex-start;gap:6px;margin:6px 0}.road .from{font-size:13px;padding-top:2px;width:76px}
+.stop{display:inline-flex;flex-direction:column;align-items:center;gap:3px;min-width:54px;white-space:nowrap}.arrow{font-size:18px}
 @media(max-width:620px){section{padding:18px}.cards{grid-template-columns:repeat(2,1fr)}.slips{grid-template-columns:repeat(3,1fr)}}
 @media print{body{background:#fff}nav,header p{display:none}header{background:none;color:#000;padding:0}main{max-width:none;padding:0}
  section{border:0;border-radius:0;padding:0;margin:0;break-before:page}section:first-of-type{break-before:auto}details{display:none}.printans{display:block}
  .cards{grid-template-columns:repeat(3,1fr)}}
 """
 
-SHEETS = {"p1": P1, "p2": P2, "p3": P3, "p4": P4, "p5": P5, "p6": P6, "p7": P7, "p8": P8, "p9": P9}
+SHEETS = {"p1": P1, "p2": P2, "p3": P3, "p4": P4, "p5": P5, "p6": P6, "p7": P7, "p8": P8, "p9": P9, "p10": P10}
 
 # Sheets already printed (next-word-machine-to-print.pdf). Changing one makes the paper wrong.
 PRINTED = {"p1", "p2", "p4", "p6", "p7", "p8", "p9"}

@@ -35,7 +35,7 @@ footer{padding:48px 0 80px}
 @media print{.opt{break-inside:avoid}.quiz,.box,.tt{break-inside:avoid}h2{break-before:page}details{display:block}}
 </style></head><body>
 <header><h1>The Next-Word Machine</h1>
-<p class="sub">A book to read together. It starts with guessing the next word. It ends with how a chatbot learns: a chatbot is a computer program that you can write to, and it writes back.</p><p>This book is for two readers: a child and a grown-up. You read it together. Take turns: one page for the child, one page for the grown-up. When the book says “you”, it means the child. Read the parts in order, because each part only uses ideas from the parts before it.</p><details class="toc"><summary>Contents</summary><ol><li><a href="#w1">Weekend 1 — Guess what comes next</a></li><li><a href="#w2">Weekend 2 — The next-word machine</a></li></ol></details></header>
+<p class="sub">A book to read together. It starts with guessing the next word. It ends with how a chatbot learns: a chatbot is a computer program that you can write to, and it writes back.</p><p>This book is for two readers: a child and a grown-up. You read it together. Take turns: one page for the child, one page for the grown-up. When the book says “you”, it means the child. Read the parts in order, because each part only uses ideas from the parts before it.</p><details class="toc"><summary>Contents</summary><ol><li><a href="#w1">Weekend 1 — Guess what comes next</a></li><li><a href="#w2">Weekend 2 — The next-word machine</a></li><li><a href="#w3">Weekend 3 — A part of a part</a></li></ol></details></header>
 <main>
 <p>After each new idea there is a <b>check</b>. A check is a question with four answers. Pick one answer, and the book tells you if it is right, and why. Being wrong is fine. A wrong answer just shows you which part to read again.</p>
 <p>The book is cut into <b>weekends</b>. On Saturday you learn new ideas. On Sunday you make something or play something. Some boxes say <b>Do it</b>. Stop reading when you reach one, and do what it says before you go on.</p>
@@ -280,7 +280,182 @@ footer{padding:48px 0 80px}
 </div>
 <p><b>Weekend summary.</b> A cup holds one slip for each tally mark in a row of the table. More slips in the cup means the word is more likely. The chance of a word is its part of the cup: the slips with that word, out of all the slips, like 3/4. The machine follows a list of steps, in order. A rule says: if this is so, do that. The steps draw a first word from the start cup. Then they draw or write the next word, again and again. They stop at “(end)”. A machine that gives each next word a chance is a language model. To write, it picks one word, again and again. A chatbot has one inside.</p>
 <aside class="box remember"><div class="lab">Remember</div><p>A language model gives each next word a chance. To write, you pick one.</p></aside>
-<aside class="box grownup"><div class="lab">For the grown-up</div><p>This box is a list of words for the grown-up. The child can skip it. Drawing a slip is called <b>sampling</b>. A chatbot can also be set to always take the biggest chance. That is called <b>greedy decoding</b>. The chances in one cup add up to one whole: for “ran”, 3/4 and 1/4 make 4/4. A list of chances like that is a <b>probability distribution</b>, so each cup is a probability distribution. A real LLM does not use a table. It computes its chances with a <b>neural network</b>. That is a very large calculation, made of many small ones. The numbers inside it can be adjusted. A later weekend does one small calculation, a neuron, by hand. The machine’s steps, repeated one word at a time, are what LLM builders call <b>autoregressive generation</b>. Each new word is picked by looking at the words before it. Then the new word is added to the end, and the next word is picked. Real LLMs work with <b>tokens</b>, which are words or pieces of words. This book says “word” to keep it simple. Next weekend: why the machine says silly things, and what changes when it remembers two words instead of one.</p></aside>
+<aside class="box grownup"><div class="lab">For the grown-up</div><p>This box is a list of words for the grown-up. The child can skip it. Drawing a slip is called <b>sampling</b>. A chatbot can also be set to always take the biggest chance. That is called <b>greedy decoding</b>. The chances in one cup add up to one whole: for “ran”, 3/4 and 1/4 make 4/4. A list of chances like that is a <b>probability distribution</b>, so each cup is a probability distribution. A real LLM does not use a table. It computes its chances with a <b>neural network</b>. That is a very large calculation, made of many small ones. The numbers inside it can be adjusted. A later weekend does one small calculation, a neuron, by hand. The machine’s steps, repeated one word at a time, are what LLM builders call <b>autoregressive generation</b>. Each new word is picked by looking at the words before it. Then the new word is added to the end, and the next word is picked. Real LLMs work with <b>tokens</b>, which are words or pieces of words. This book says “word” to keep it simple. Next weekend: how likely is a whole sentence, like “Baloo sat in”?</p></aside>
+<h2 id="w3">Weekend 3 — A part of a part</h2>
+<aside class="box outline"><div class="lab">This weekend</div><ol><li>Write a list of everything that can happen.</li><li>Share bricks equally, and find a part of them.</li><li>Fold a paper strip to make half of a half.</li><li>Build a brick road for two words in a row.</li></ol></aside>
+<p>Last weekend you built the next-word machine. Each cup gives every next word a chance. The chance of a word is its part of the cup. First, a quick check that you remember how to write a chance.</p>
+<div class="quiz" data-quiz><p class="q">The “ran” cup has 3 “to” slips and 1 “fast” slip. What is the chance of “to”?</p>
+<button class="opt" data-why="That is the chance of “fast”. Count the “to” slips: there are three.">1/4</button>
+<button class="opt" data-why="This is the wrong way round. The second number is all the slips.">4/3</button>
+<button class="opt" data-correct data-why="Right! Three “to” slips out of four slips in the cup.">3/4</button>
+<button class="opt" data-why="The second number is all the slips in the cup. There are four.">3/3</button>
+</div>
+<p>Last weekend the machine wrote a new sentence. It began “Baloo sat in”. Each word was one draw from a cup. You know the chance of one draw. But what about two draws in a row? Start at the “Baloo” cup. How likely is it that the next two words are “sat in”? This weekend you find out, with bricks.</p>
+<aside class="box do"><div class="lab">Do it</div><p>The grown-up gets the things for this weekend. A coin, and a small cube with dots from a board game. 12 LEGO bricks of one colour. Five cups from last weekend: Baloo, sat, ran, Mowgli and Shere Khan. Three small plates. A pencil, a colouring pencil and glue. Your sheet P2, and the new sheet P10. Then cut three strips across a sheet of plain paper. Make each strip about two fingers wide.</p></aside>
+<h3>Saturday</h3>
+<p>Today has four new ideas. Take a break after the second one. The first idea is a list.</p>
+<p>Take the coin. One side of a coin is called <b>heads</b>. The other side is called <b>tails</b>. To <b>toss</b> a coin means to flip it up. It lands with one side up. That side is the <b>result</b> of the toss. A result is what happened in the end.</p>
+<div class="quiz" data-quiz><p class="q">You toss a coin. It lands with tails up. What is the result?</p>
+<button class="opt" data-why="A toss is the flip. The result is the side that lands up.">a toss</button>
+<button class="opt" data-correct data-why="Right! The side that lands up is the result.">tails</button>
+<button class="opt" data-why="Heads is the other side. This time tails is up.">heads</button>
+<button class="opt" data-why="The coin is the thing you toss. The result is the side up.">a coin</button>
+</div>
+<p>Now take the small cube with dots. It is called a <b>die</b>. A die has six sides. They show 1, 2, 3, 4, 5 and 6 dots. To <b>roll</b> a die means to throw it gently on the table. The side on top is the result of the roll.</p>
+<div class="quiz" data-quiz><p class="q">You roll a die. The side on top shows 5 dots. What is the result?</p>
+<button class="opt" data-correct data-why="Right! The result of a roll is the side on top.">5</button>
+<button class="opt" data-why="Six is the number of sides. The side on top shows 5.">6</button>
+<button class="opt" data-why="A roll is the throw. The result is the side on top.">a roll</button>
+<button class="opt" data-why="Tails is a result of a coin toss. This is a die.">tails</button>
+</div>
+<p>Before you give a chance, you write a <b>list</b>. The list has every result that can happen. Why? A chance tells how likely one result is. So first you must know every result. Each result is on the list once. You write the list first, before you toss or roll.</p>
+<aside class="box do"><div class="lab">Do it</div><p>Take sheet P10, <b>Bricks on the slips</b>. Find the part called “What can happen?”. Look at both sides of the coin. Write its list: every result, each one once. Then turn the die in your fingers. Write its list too. Count the results in each list. Do not toss or roll yet.</p></aside>
+<p>The list of the coin is: heads, tails. That is 2 results. The list of the die is: 1, 2, 3, 4, 5, 6. That is 6 results. You wrote both lists before anything happened. A list tells you what <i>can</i> happen.</p>
+<div class="quiz" data-quiz><p class="q">A bag holds a red brick, a blue brick and a green brick. You pull out one brick without looking. How many results are on the list?</p>
+<button class="opt" data-why="One pull gives one result. But the list has all that can happen.">1</button>
+<button class="opt" data-why="Six is the list of the die. This bag holds three bricks.">6</button>
+<button class="opt" data-correct data-why="Right! The list is red, blue, green. That is three results.">3</button>
+<button class="opt" data-why="Two is the list of the coin: heads, tails. Count the bricks.">2</button>
+</div>
+<aside class="box do"><div class="lab">Do it</div><p>Play “Not on the list”. The grown-up tosses the coin 10 times. Then the grown-up rolls the die 12 times. Each time, the child puts a tally mark beside the result. The grown-up wants a result that is not on the list. Such a result is a point for the grown-up. If there is none, the child wins.</p></aside>
+<p>The child won. Every mark sits beside a result on the list. Nothing else can happen. Now look at the marks of the die. Maybe one number has no mark.</p>
+<div class="quiz" data-quiz><p class="q">In 12 rolls, the die never showed a 4. Is 4 still on the list?</p>
+<button class="opt" data-why="The list is written before you roll. A 4 can still come.">No, a 4 never came up</button>
+<button class="opt" data-correct data-why="Right! The list has what can happen, not only what did.">Yes, a 4 can still come</button>
+<button class="opt" data-why="The 4 has no mark at all. It stays because it can come.">Yes, 4 has the most marks</button>
+<button class="opt" data-why="Look at the die. One of its six sides shows 4 dots.">No, the die has no 4</button>
+</div>
+<p>A number with no mark stays on the list. It did not come this time, but it can come.</p>
+<p>A cup has a list too. Each draw has a result: the word on the slip. So the list of a cup has every word in it.</p>
+<aside class="box do"><div class="lab">Do it</div><p>Tip out the “Baloo” cup. Write its list on sheet P10: every word, each one once. Then look at the “Baloo” row on your sheet P2. Is every word on your list also in that row? Put the slips back in the cup.</p></aside>
+<p>The list of the “Baloo” cup is: ran, sat. That is 2 results. The list was already on your sheet P2. A row of your table lists every word that can come next.</p>
+<div class="quiz" data-quiz><p class="q">The “sat” row on sheet P2 says “by |” and “in |”. What is the list for one draw from the “sat” cup?</p>
+<button class="opt" data-why="“sat” is the name of the cup. The list has the words on its slips.">sat</button>
+<button class="opt" data-why="“the” is not on a slip in this cup. It comes later.">by, in, the</button>
+<button class="opt" data-correct data-why="Right! Two results can happen: “by” or “in”.">by, in</button>
+<button class="opt" data-why="“in” can happen, but so can “by”. The list needs every result.">in</button>
+</div>
+<aside class="box do"><div class="lab">Do it</div><p>Now do part A on sheet P10. It is the box under “What can happen?”. First lay a piece of paper over your first two lists. Then write the coin list in the first small box. Write the die list in the second small box.</p></aside>
+<p>The second idea is <b>sharing equally</b>. You share things into groups. Equally means that each group gets the same number. The sure way to share equally is to <b>deal</b>. To deal means to give one to each group, in turn. You go round until nothing is left.</p>
+<aside class="box do"><div class="lab">Do it</div><p>Put 3 plates in a row. They are for Mowgli, Baloo and Bagheera. Take 12 bricks. Deal them: one for Mowgli, one for Baloo, one for Bagheera. Go round again and again, until no brick is left. Count the bricks on one plate. Then check the other two plates.</p></aside>
+<p>Each plate has 4 bricks. You shared 12 bricks into 3 equal groups. There is a sign for sharing: <b>÷</b>. We read it “shared into”. The sign = means “is”. So we write 12 ÷ 3 = 4. We read it “twelve shared into three is four”. The first number is all the bricks. The second number is how many groups. The last number is how many each group gets.</p>
+<div class="quiz" data-quiz><p class="q">You deal 6 bricks onto 2 plates. Each plate gets 3. How do you write it?</p>
+<button class="opt" data-correct data-why="Right! Six bricks, shared into two groups, is three each.">6 ÷ 2 = 3</button>
+<button class="opt" data-why="The first number is all the bricks. There are six, not two.">2 ÷ 6 = 3</button>
+<button class="opt" data-why="That says three plates. Here there are two plates.">6 ÷ 3 = 2</button>
+<button class="opt" data-why="The first number is all the bricks: six. Three is what each plate gets.">3 ÷ 2 = 6</button>
+</div>
+<aside class="box do"><div class="lab">Do it</div><p>On sheet P10, find “Deal them out”. Write your first deal in the first row. Then do three more deals with your hands. Write each one in its row. Deal 12 bricks onto 2 plates. Then deal 12 bricks onto 4 places. Use the 3 plates and a piece of paper. Last, tip out the “ran” cup. Lay its 4 slips in a row: to, to, to, fast. Deal 8 bricks onto the slips, one at a time. Leave the slips and their bricks on the table.</p></aside>
+<div class="quiz" data-quiz><p class="q">Think of a new deal: 10 bricks onto 2 plates. How many bricks does each plate get?</p>
+<button class="opt" data-why="Two is the number of plates. Share the ten bricks over them.">2</button>
+<button class="opt" data-why="Ten is all the bricks. They are shared over two plates.">10</button>
+<button class="opt" data-why="That adds 10 and 2. Sharing over 2 plates gives fewer on each plate.">12</button>
+<button class="opt" data-correct data-why="Right! 10 ÷ 2 = 5. Each plate gets five bricks.">5</button>
+</div>
+<p>Your rows should say 12 ÷ 2 = 6 and 12 ÷ 4 = 3. The last row should say 8 ÷ 4 = 2. So each slip has 2 bricks. Every deal worked. Each group got the same number, and no brick was left.</p>
+<aside class="box do"><div class="lab">Do it</div><p>Now do part B on sheet P10. Cross out one sweet, and make a small ring under one child. Do this one sweet at a time, child after child. Then write the line with ÷.</p></aside>
+<p>Now take a break. Leave the “ran” slips and their bricks on the table.</p>
+<p>The third idea uses a number you know: 3/4. Last weekend it meant three slips out of four. Now each slip has bricks on it. So 3/4 can also be a part of the bricks.</p>
+<aside class="box do"><div class="lab">Do it</div><p>Look at the “ran” slips on the table. Each slip has 2 bricks. Slide the three “to” slips together, with their bricks. Count the bricks on them.</p></aside>
+<p>You counted 6 bricks. The 8 bricks were in 4 equal groups. You took 3 of the groups. So 3/4 of 8 is 6. The “fast” slip has 1 of the 4 groups. So 1/4 of 8 is 2.</p>
+<p>That is how you find a <b>part of a number</b>. There are two moves. First look at the second number of the part. Share into that many equal groups. Then look at the first number of the part. Take that many groups, and count.</p>
+<aside class="box do"><div class="lab">Do it</div><p>Tip out the “Mowgli” cup. Lay its 3 slips in a row: ran, climbed, saw. Deal 12 bricks onto them. Push one slip away, with its bricks: that is 1/3 of 12. Push two slips together: that is 2/3 of 12. Count the bricks each time.</p></aside>
+<p>Each slip has 4 bricks. So 1/3 of 12 is 4. Two slips have 8 bricks. So 2/3 of 12 is 8.</p>
+<div class="quiz" data-quiz><p class="q">What is 3/4 of 12? Use your bricks if you like.</p>
+<button class="opt" data-why="Three is one group: 1/4 of 12. Take three groups.">3</button>
+<button class="opt" data-why="Four is the number of groups. Count the bricks in three groups.">4</button>
+<button class="opt" data-correct data-why="Right! 12 ÷ 4 = 3 in each group. Three groups hold 9.">9</button>
+<button class="opt" data-why="Eight is 2/3 of 12. Share into four groups this time.">8</button>
+</div>
+<p>One part has a short name. Share something into 2 equal parts. One of them is 1/2. We read it “one out of two”. Its short name is a <b>half</b>.</p>
+<aside class="box do"><div class="lab">Do it</div><p>Tip out the “Baloo” cup. Lay its 2 slips in a row: ran, sat. Deal 4 bricks onto them. Count the bricks on one slip. Then fill in “A part of the bricks” on sheet P10. It has one row for each cup you dealt. They are ran, Mowgli and Baloo. Put all the slips back in their cups.</p></aside>
+<p>Each slip has 2 bricks. So a half of 4 is 2. To find a half, share into 2 equal groups. Then take one group.</p>
+<div class="quiz" data-quiz><p class="q">What is a half of 12?</p>
+<button class="opt" data-correct data-why="Right! 12 ÷ 2 = 6. That is two equal groups of six.">6</button>
+<button class="opt" data-why="Two is the number of groups. Count the bricks in one group.">2</button>
+<button class="opt" data-why="Twelve is all of it. A half is one of two equal parts.">12</button>
+<button class="opt" data-why="Four is 1/3 of 12. A half needs two equal groups.">4</button>
+</div>
+<aside class="box do"><div class="lab">Do it</div><p>Now do part C on sheet P10. Make 12 dots with your pencil. Put a ring round each group, for 3 equal groups. Colour 2 groups. Count the dots in the coloured groups. Write that number: it is 2/3 of 12.</p></aside>
+<p>The fourth idea needs no cups. You take a half, and then a half of that half. You do it by folding paper. To <b>fold</b> a strip in half, bring its two ends together. Then press it flat. The two parts are equal: they have the same size.</p>
+<aside class="box do"><div class="lab">Do it</div><p>Take strip 1. Fold it in half, and open it. Count the equal parts: there are 2. Colour one part. That part is a half of the strip. Now fold the strip in half again. Do not open it. Fold it in half one more time. The small piece you hold is half of a half. Open the strip and count the equal parts.</p></aside>
+<p>You counted 4 equal parts. The fold lines show them. So half of a half is 1 out of 4 equal parts. This part has a name too: a <b>quarter</b>. A quarter is one of 4 equal parts.</p>
+<div class="quiz" data-quiz><p class="q">You fold a paper square in half, two times. Then you open it. What is one of its equal parts called?</p>
+<button class="opt" data-why="A half is one of 2 equal parts. Two folds make 4 parts.">a half</button>
+<button class="opt" data-correct data-why="Right! Half of a half is a quarter: one of 4 equal parts.">a quarter</button>
+<button class="opt" data-why="A fold is the line you press. The part has another name.">a fold</button>
+<button class="opt" data-why="A strip is a long piece of paper. This asks about one part.">a strip</button>
+</div>
+<aside class="box do"><div class="lab">Do it</div><p>Take strip 2. Fold it in half 3 times, without opening it. Then open it and count the equal parts. Write what you counted on sheet P10, in “Fold and count”.</p></aside>
+<p>Three folds make 8 equal parts. One part is 1 out of 8. Each fold makes every part into two parts. So the parts go 2, 4, 8.</p>
+<div class="quiz" data-quiz><p class="q">A strip is folded and has 4 equal parts. You fold it in half one more time. How many equal parts now?</p>
+<button class="opt" data-correct data-why="Right! Each of the 4 parts becomes two parts. That is 8.">8</button>
+<button class="opt" data-why="A fold does not add one part. Every part becomes two.">5</button>
+<button class="opt" data-why="That adds two parts. But every one of the 4 parts becomes two.">6</button>
+<button class="opt" data-why="The new fold changes every part. Each one becomes two.">4</button>
+</div>
+<p>You can take half of a half with bricks too.</p>
+<aside class="box do"><div class="lab">Do it</div><p>Put 4 bricks in a row. Push half of them away. Count the bricks that are left. Now push away half of those. Count again.</p></aside>
+<p>The bricks went 4, 2, 1. The last brick is half of a half of the bricks. Which part of the bricks is it? Count from the start: there were 4 bricks. So the last brick is 1 out of 4. It is not 1 out of 2.</p>
+<div class="quiz" data-quiz><p class="q">You cut a cake in half. Then you cut one half in half. You take one small piece. Which part of the whole cake is it?</p>
+<button class="opt" data-why="That counts from one half. Count from the whole cake.">1 out of 2</button>
+<button class="opt" data-why="The cake has three pieces now. But they are not equal parts.">1 out of 3</button>
+<button class="opt" data-why="That needs one more cut in half. Here there are two cuts.">1 out of 8</button>
+<button class="opt" data-correct data-why="Right! Half of a half is a quarter: 1 out of 4.">1 out of 4</button>
+</div>
+<aside class="box do"><div class="lab">Do it</div><p>Now do part D on sheet P10. Glue strip 1 in its place, and fill in the lines. Under the bricks on the sheet, cross out half, two times.</p></aside>
+<h3>Sunday</h3>
+<p>Yesterday you learned four ideas. You wrote a list, and you shared equally. You found a part of a number, and half of a half. Today you use them on one question. Start at the “Baloo” cup. What is the chance that the next two words are “sat in”?</p>
+<p>You will find it with a <b>brick road</b>. The bricks start at one cup. You deal them onto the slips of that cup. Then you <b>carry</b> some bricks to the next cup. To carry means to pick up and take along. The path of the bricks is the brick road.</p>
+<aside class="box do"><div class="lab">Do it</div><p>Build the road “Baloo sat in”. Write the numbers on sheet P10, in “The brick road”.</p><ol><li>Stand the “Baloo” cup and the “sat” cup on the table. Lay each cup’s slips in a row in front of it.</li><li>Put 4 bricks in front of the “Baloo” cup. Write 4 under “Baloo”.</li><li>Deal the 4 bricks onto the “ran” slip and the “sat” slip.</li><li>Pick up the bricks on “sat”. Carry them to the “sat” cup. Write how many under “sat”. The bricks on “ran” stay where they are.</li><li>Deal the carried bricks onto the “by” slip and the “in” slip. Write how many are on “in”.</li></ol></aside>
+<p>Read your road: 4, 2, 1. You started with 4 bricks. A half of them, 2 bricks, went to “sat”. A half of those, 1 brick, went to “in”. So 1 brick arrived, out of the 4 at the start.</p>
+<p>Why can bricks show a chance? Every slip in a cup has the same chance to come out. And every slip got the same number of bricks. So the part of the bricks that arrives is the chance. Now think of Baloo’s next two words. The chance that they are “sat in” is 1 out of 4.</p>
+<p>Why do we count from the start? The question starts at the “Baloo” cup. So all 4 bricks count. The 2 bricks left on “ran” count too. The brick on “in” is a part of a part. It is half of a half.</p>
+<div class="quiz" data-quiz><p class="q">Look at the bricks on your table. Three of them did not reach “in”. Where are they?</p>
+<button class="opt" data-why="Only half of the 4 bricks stayed on “ran”. Look at “by” too.">3 on “ran”</button>
+<button class="opt" data-why="You carried the “sat” bricks away. The “sat” slip is empty now.">2 on “sat”, 1 on “by”</button>
+<button class="opt" data-why="The first deal put 2 bricks on “ran”. They are still there.">1 on “ran”, 2 on “by”</button>
+<button class="opt" data-correct data-why="Right! With the brick on “in”, that makes all 4.">2 on “ran”, 1 on “by”</button>
+</div>
+<div class="quiz" data-quiz><p class="q">Now think of a new road. What is the chance of “sat by” after “Baloo”?</p>
+<button class="opt" data-why="That counts from the “sat” cup. Count from the bricks at the start.">1 out of 2</button>
+<button class="opt" data-why="That is the chance of “sat” alone. One more deal comes after it.">2 out of 4</button>
+<button class="opt" data-correct data-why="Right! One brick is on “by”, out of four at the start.">1 out of 4</button>
+<button class="opt" data-why="One brick is on “by”. So “sat by” can happen.">0 out of 4</button>
+</div>
+<aside class="box do"><div class="lab">Do it</div><p>Take strip 3. It is the Baloo strip. Fold it in half and open it. Write “ran” on one half and “sat” on the other half. Now fold only the “sat” end in, up to the middle line. Open it. Write “by” and “in” on the two small parts. Colour the “in” part.</p></aside>
+<p>The “sat” half was folded in half again. So the “in” part is half of a half of the strip. You know that part: a quarter, 1 out of 4. The strip and the bricks say the same thing.</p>
+<p>Now try the road with more bricks. This time you start with 12 bricks. First, think about what will happen.</p>
+<div class="quiz" data-quiz><p class="q">You start with 12 bricks at the “Baloo” cup. How many reach “in”?</p>
+<button class="opt" data-why="Six bricks reach “sat”. Deal them once more, onto “by” and “in”.">6</button>
+<button class="opt" data-correct data-why="Right! 12 at the start, then 6 on “sat”, then 3 on “in”.">3</button>
+<button class="opt" data-why="One is the answer for 4 bricks. With 12 bricks, more arrive.">1</button>
+<button class="opt" data-why="That shares 12 into three groups. The “Baloo” cup has two slips.">4</button>
+</div>
+<aside class="box do"><div class="lab">Do it</div><p>Build the road again with 12 bricks. Write the three numbers on sheet P10. Then write what the bricks say: how many arrive, out of 12.</p></aside>
+<p>The road with 12 bricks goes 12, 6, 3. So the bricks say: 3 out of 12. Is that a new chance? No. Find 1/4 of 12 with your two moves. Share 12 into 4 equal groups: 3 in each. Take 1 group: that is 3 bricks. So those 3 bricks are 1/4 of the 12. The part is the same: 1 out of 4. More bricks, same chance.</p>
+<div class="quiz" data-quiz><p class="q">With 8 bricks, the road goes 8, 4, 2. So 2 bricks arrive, out of 8. Which part is that?</p>
+<button class="opt" data-why="A half of 8 is 4. Only 2 bricks arrive.">1 out of 2</button>
+<button class="opt" data-correct data-why="Right! 8 ÷ 4 = 2. So 2 bricks are 1/4 of 8.">1 out of 4</button>
+<button class="opt" data-why="One out of 8 is one brick. Here two bricks arrive.">1 out of 8</button>
+<button class="opt" data-why="Two out of 4 is a half. A half of 8 is 4.">2 out of 4</button>
+</div>
+<aside class="box do"><div class="lab">Do it</div><p>Now do part E on sheet P10. First write the chance of “sat in” after “Baloo”. Use the numbers of the road with 4 bricks. Then put the bricks away, and write the road once more.</p></aside>
+<p>Now ask the machine itself. One <b>run</b> starts at the “Baloo” cup. Draw a slip. If it says “sat”, draw from the “sat” cup too. Put each slip back in its cup. A run gives “sat in”, or it gives something else.</p>
+<p>The bricks say: about 3 runs out of 12 give “sat in”. They tell what happens most often, not what happens every time. You cannot know the next slip.</p>
+<aside class="box do"><div class="lab">Do it</div><p>Play the Brick bet. Put all the slips back in their cups. The child and the grown-up each write a guess on sheet P10. How many of 12 runs will give “sat in”? Then the child runs the machine 12 times. After each run, put one tally mark on sheet P10. Put it beside “sat in” or beside “something else”. At the end, count the marks beside “sat in”. The nearer guess wins a brick.</p></aside>
+<p>Did you get 3? Maybe you got 2 or 4. That happens often. The bricks said about 3, not always 3. Run the machine 12 more times, and the number may change again.</p>
+<div class="quiz" data-quiz><p class="q">The bricks said 3 out of 12. Your machine gave “sat in” 5 times. What went wrong?</p>
+<button class="opt" data-why="The deal was right: 12, 6, 3. The bricks tell what happens most often.">The bricks were dealt badly</button>
+<button class="opt" data-why="No slip is lost. Each slip went back in its cup after the draw.">A slip is lost from a cup</button>
+<button class="opt" data-correct data-why="Right! You cannot know the next slip, so the count moves a little.">Nothing, chance is like that</button>
+<button class="opt" data-why="The machine uses no bricks. The bricks only show the chance.">The machine needs more bricks</button>
+</div>
+<aside class="box do"><div class="lab">Do it</div><p>If there is time, build one more road alone. It is “Shere Khan sat in”. Put 4 bricks in front of the “Shere Khan” cup. Its slips say “sat” and “(end)”. Deal the bricks, and carry the “sat” bricks to the “sat” cup. Deal again. Write the three numbers on sheet P10.</p></aside>
+<p>Why does this matter? A chatbot writes many words in a row. Each word is one pick, with its own chance. Now you can find the chance of two picks in a row.</p>
+<p><b>Weekend summary.</b> Before you give a chance, write a list. It has every result that can happen, each one once. A coin has 2 results, and a die has 6. To share equally, deal one at a time: 12 ÷ 3 = 4. A part of a number is some of its equal groups. So 3/4 of 8 is 6. Half of a half is a quarter: 1 out of 4. A brick road gives the chance of two words in a row. Deal the bricks, carry some to the next cup, and deal again. Count the bricks that arrive, out of the bricks at the start. For “sat in” after “Baloo”, that is 1 out of 4.</p>
+<aside class="box remember"><div class="lab">Remember</div><p>Two words in a row: the chance is a part of a part.</p></aside>
+<aside class="box grownup"><div class="lab">For the grown-up</div><p>This box is a list of words for the grown-up. The child can skip it. The list of every result is called the <b>sample space</b>, and each result is an <b>outcome</b>. Sharing equally is <b>division</b>. LLM builders find the chance of two words in a row by multiplying the two chances: 1/2 × 1/2 = 1/4. The bricks do the same work with whole numbers, so the child never multiplies fractions. Two things are left out on purpose. The book shows that 3 out of 12 is the same part as 1 out of 4 only with bricks (1/4 of 12 is 3); it gives no general rule for two parts that are the same. The book also does not carry the bricks left on “ran”. In 12 runs, getting “sat in” 2, 3 or 4 times is the usual result; any other number is still fine. The road “Shere Khan sat in” goes 4, 2, 1 too. Next weekend: every sentence Baloo can start, shown in one picture, and what happens when a cup does not hold the same number of each slip.</p></aside>
 </main><footer></footer>
 <script>
 for(const q of document.querySelectorAll('.quiz'))q.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.dataset.done)return;b.dataset.done=1;

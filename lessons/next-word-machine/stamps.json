@@ -62,6 +62,35 @@
           "line": 153
         }
       ]
+    },
+    {
+      "weekend": 3,
+      "file": "03-weekend3.html",
+      "stamped": "2026-12-11",
+      "done": null,
+      "teaches": [
+        {
+          "node": "elem.chance-and-likelihood.list-everything-that-can-happen",
+          "line": 42
+        },
+        {
+          "node": "elem.multiplication-division.sharing-equally",
+          "line": 83
+        },
+        {
+          "node": "elem.fractions-ratios-percentages.fraction-of-a-number",
+          "line": 111
+        },
+        {
+          "node": "elem.fractions-ratios-percentages.half-of-a-half",
+          "line": 145
+        },
+        {
+          "node": "lm.ngram.chance-of-two-words-in-a-row",
+          "line": 188
+        }
+      ],
+      "audit": "2026-12-11: all gates passed in round 1; trail [{\"round\":1,\"offPath\":[],\"notCurrent\":[],\"precision\":2,\"blocking\":0,\"prefixStop\":true,\"prefixFindings\":20,\"fixed\":22}]: path gate (0 off-path), currency gate (0 not current), precision gate (2 findings, fixed), prefix gate (0 blocking, stop rule met, 20 findings, fixed). 22 fixes applied to the text and to sheet P10. The record of the fixes and of what was cut is in RESEARCH.md, entry \"11/12/2026: Weekend 3 stamped\"."
     }
   ]
 }

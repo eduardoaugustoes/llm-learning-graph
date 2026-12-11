@@ -9,7 +9,7 @@ root = Path(__file__).parent
 parts = sorted((root / "src").glob("*.html"))
 sys.path.insert(0, str(root.parent / "kit"))
 with contextlib.redirect_stdout(io.StringIO()):
-    import build as kit  # the sheets P1-P9 and the story live in kit/build.py, once
+    import build as kit  # the sheets P1-P10 and the story live in kit/build.py, once
 story = "<p>" + "<br>".join(kit.SENTENCES) + "</p>"
 text = "\n<!-- ¶ -->\n".join(p.read_text().strip() for p in parts).replace("<!-- story from kit/build.py -->", story)
 (root / "book.blocks.html").write_text(text + "\n")
@@ -119,7 +119,7 @@ header{{padding-top:30mm;break-after:page}}details.toc{{display:none}}
 h2{{break-before:page;margin-top:0}}.quiz{{font-size:14pt}}.quiz ol{{margin:.2em 0;padding-left:1.6em}}.quiz li{{margin:.2em 0}}
 .see{{font-size:12pt;color:var(--mute);margin:.4em 0 0}}.key{{break-before:page}}.key p{{font-size:13pt;margin:.5em 0}}
 .key h3{{margin-top:0}}.keytable{{break-inside:avoid;margin-top:1em}}
-</style></head><body><header>{body[0]}{body[1]}<p>The sheets P1–P9 are at the back of this book.</p></header>
+</style></head><body><header>{body[0]}{body[1]}<p>The sheets P1–P{len(kit.SHEETS)} are at the back of this book.</p></header>
 <main>{chr(10).join(printed)}</main></body></html>"""
 (root / "print.html").write_text(print_page)
 print(f"print edition: {weekend} weekend(s) -> {root / 'print.html'}")
