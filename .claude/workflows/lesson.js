@@ -20,6 +20,7 @@ export const meta = {
 //   scratch: session scratchpad folder (required). maxRounds: audit rounds, default 4.
 //   models: {chooser, designer, judge, writer, checker, fixer}; default fable for all. root: repo root.
 //   choose: optional list of node ids that replaces the Choose stage (the controller already decided).
+//   context: optional text added to every prompt, e.g. the route chosen in a lesson-explore roadmap.
 const A = args || {}
 const ROOT = A.root || '~/llm-learning-graph'
 const COURSE = `${ROOT}/${A.course || 'lessons/next-word-machine'}`
@@ -43,7 +44,7 @@ Book rules: one source, two outputs. The text is ${BOOK}/src/NN-weekendN.html, b
 The course state: ${COURSE}/stamps.json (target node, snapshots, the nodes each weekend teaches). The concept plan ${COURSE}/next-word-machine-course-plan.md is history: take concepts from the graph, not from the plan.
 Graph tool: ${TOOL} status|audit <file>|next  (add --json).
 Scratch only in ${SCRATCH}/lesson/; never use rm, discard with mv ... ~/.Trash/<unique name>. Do not commit. Do not dispatch subagents.
-Write decisions, evidence (file:line, a node id with the text quoted from graph.json, or a URL with the passage) and consequences.`
+Write decisions, evidence (file:line, a node id with the text quoted from graph.json, or a URL with the passage) and consequences.${A.context ? '\nController context for this run: ' + A.context : ''}`
 
 const TEXT = { type: 'object', properties: { output: { type: 'string' }, concerns: { type: 'string' } }, required: ['output', 'concerns'] }
 const CHOICE = { type: 'object', properties: {
