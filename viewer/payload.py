@@ -68,9 +68,11 @@ elif cmd == "bundle":
     fs_f.write_text(json.dumps(fs))
     # lessons: "d" = taught in a weekend done with the learner, "s" = in a stamped weekend not done yet
     st_f = HERE / "lessons" / "next-word-machine" / "stamps.json"
-    stamps = {x["file"]: x for x in json.loads(st_f.read_text())["snapshots"] if x.get("stamped")} if st_f.exists() else {}
+    snaps = json.loads(st_f.read_text())["snapshots"] if st_f.exists() else []
+    stamps = {x["file"]: x for x in snaps if x.get("stamped")}
+    teaches = {t["node"]: x["file"] for x in snaps for t in x.get("teaches", [])}  # weekends written by the lesson workflow
     def lesson(n):
-        w = stamps.get((n.get("taught_in") or "").split("/")[-1].split(":")[0])
+        w = stamps.get(teaches.get(n.get("id")) or (n.get("taught_in") or "").split("/")[-1].split(":")[0])
         return ("d" if w.get("done") else "s") if w else ""
     K = {"foundation": "f", "topic": "t", "atom": "a", "elementary": "e"}; S = {"current": "c", "stable-foundation": "s", "contested": "x", "declining": "d"}
     out["merged"] = {"nodes": [[x, (n.get("name") or x)[:60], K.get(n.get("kind"), "t"), S.get(n.get("status"), "c"),

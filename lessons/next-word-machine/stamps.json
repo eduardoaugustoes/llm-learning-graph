@@ -1,9 +1,21 @@
 {
   "note": "Snapshots of the graph that the book teaches. A weekend is stamped when every node it teaches was checked against graph.json: on the path to the goal, current, in order. 'done' is the day it was done with the learner. viewer/payload.py colours the nodes whose taught_in names a stamped file: done = touched in a lesson, stamped only = next.",
+  "target": "arch.objective.autoregressive-next-token",
+  "hubs": [],
   "snapshots": [
-    {"weekend": 1, "file": "01-weekend1.html", "stamped": "2026-12-11", "done": null,
-     "audit": "13 of 14 taught atoms feed the n-gram chain without going through a coarse elem.* node; the brick-pattern warm-up (elem.patterns-and-sequences.repeating-unit, line 20) does not. Kept: it is the book's way into 'guess what comes next'."},
-    {"weekend": 2, "file": "02-weekend2.html", "stamped": null, "done": null,
-     "audit": "Pending two edits: line 55 (4/8 = 1/2, elem.fractions-ratios-percentages.same-amount-two-names) is off the path; the check 'How does a chatbot choose its next word?' marks 'always picks the biggest chance' wrong, but greedy decoding is current practice (lm.sampling-decoding)."}
+    {
+      "weekend": 1,
+      "file": "01-weekend1.html",
+      "stamped": "2026-12-11",
+      "done": null,
+      "audit": "13 of 14 taught atoms feed the n-gram chain without going through a coarse elem.* node; the brick-pattern warm-up (elem.patterns-and-sequences.repeating-unit, line 20) does not. Kept: it is the book's way into 'guess what comes next'."
+    },
+    {
+      "weekend": 2,
+      "file": "02-weekend2.html",
+      "stamped": null,
+      "done": null,
+      "audit": "Pending two edits: line 55 (4/8 = 1/2, elem.fractions-ratios-percentages.same-amount-two-names) is off the path; the check 'How does a chatbot choose its next word?' marks 'always picks the biggest chance' wrong, but greedy decoding is current practice (lm.sampling-decoding)."
+    }
   ]
 }

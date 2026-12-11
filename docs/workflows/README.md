@@ -102,6 +102,35 @@ returned in `stops`.
   `Illegal return statement` on the last line, because the runner allows a top-level `return`.
 - The named workflow is read when the session starts, so an edit made mid-session runs only through `scriptPath`.
 
+## The lesson workflow
+
+The book in `lessons/next-word-machine/` is a snapshot of one section of the graph, cut to what an 8-year-old can
+digest. The graph serves the goal; when the two disagree, the book changes (decision of 10/12/2026). The named workflow
+`lesson` (`.claude/workflows/lesson.js`) takes the next snapshot, in the order the Kid floor work was done by hand:
+
+| Stage | What it does | Tool or agent |
+|---|---|---|
+| Locate | what is taught (taught_in fields and stamps.json), what is on the path, candidates for the next step | `tools/lesson_path.py status` and `next` |
+| Choose | the smallest set of nodes, in order, one step up the path; flags nodes that are not child-sized | one agent |
+| Decompose | only for nodes that are not child-sized: writes a Kid floor round brief and config, runs `research` as a sub-workflow, then **stops with MERGE_NEEDED**: the controller merges and commits, then runs `lesson` again | agent, then the `research` workflow |
+| Design | three hands-on project proposals (continuity with the earlier objects; a game; build and measure), a judge scores them and writes `lessons/<course>/design/weekendN.md` | 3 agents and a judge |
+| Write | the weekend file, a new sheet if any, the count claims, the snapshot's `teaches` list in stamps.json; `render_pdf.sh` must pass | one agent |
+| Audit | per round: path audit (`lesson_path.py audit`), precision check of every statement against graph nodes, the `prefix-audit` workflow; one fixer applies the findings; up to `maxRounds` | tool, agent, workflow, agent |
+| Stamp | stamps.json `stamped`, a RESEARCH.md entry, the viewer data rebuilt; no commit | one agent |
+
+**Gates for a stamp:** no taught node off the path, none outside current or stable-foundation, no precision finding,
+and the prefix-audit stop rule. A node is **on the path** when it reaches the course target (stamps.json `target`)
+without passing through a hub: every coarse `elem.*` node reaches nearly everything, so a route through one proves
+nothing. A **next step** is an untaught node on the path with at least one taught parent.
+
+**Args:** `{mode: "next" | "audit", file (audit mode), weekend, date: "YYYY-MM-DD", scratch, maxRounds: 4,
+models: {chooser, designer, judge, writer, checker, fixer} (default fable), choose: [node ids] to skip Choose}`.
+Mode `next` stops if a weekend is still a draft (not stamped): audit it first. A weekend marked `done` is never
+edited; its findings come back as declined.
+
+**The viewer** colours nodes from stamped weekends: magenta for done in a lesson, a magenta ring for stamped and
+not done yet. `done` is set by the controller after the weekend happens; nothing automatic sets it.
+
 ## Known limits
 
 - **No clock in a script.** The runner cannot time an agent or cap it; `wf-profile.py` measures it afterwards.
