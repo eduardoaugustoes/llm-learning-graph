@@ -26,11 +26,12 @@ A = lambda i: aliases.get(i, i)
 EXCL_KEY = lambda x: "reason" if "reason" in x and "replaced_by_or_status" not in x else "replaced_by_or_status"
 nodes, edges, excluded, problems, sources = dict(level1), list(base_edges), [], [], {}
 ATOMS = HERE / "research_notes" / "Atoms"
+KID = HERE / "research_notes" / "Kid floor"
 # A round not yet merged is checked with --extra; it never writes, so graph.json only grows from folders listed here.
 EXTRA = [Path(sys.argv[k + 1]) for k, a in enumerate(sys.argv[:-1]) if a == "--extra"]
 if EXTRA and "--write" in sys.argv: sys.exit("--extra is check-only: add the round's folder to merge.py, then --write")
 extra_files = [f for d in EXTRA for f in sorted(glob.glob(str(d / "subgraph_*.json")))]
-for f in sorted(glob.glob(str(DIR / "subgraph_B*.json"))) + sorted(glob.glob(str(ATOMS / "subgraph_*.json"))) + extra_files:
+for f in sorted(glob.glob(str(DIR / "subgraph_B*.json"))) + sorted(glob.glob(str(ATOMS / "subgraph_*.json"))) + sorted(glob.glob(str(KID / "subgraph_*.json"))) + extra_files:
     try:
         sg = json.loads(Path(f).read_text())
     except Exception as e:

@@ -1,0 +1,28 @@
+{
+  "id": "kid-floor-1",
+  "root": "/path/to/llm-learning-graph",
+  "round": "research_notes/Kid floor",
+  "brief": "research_notes/Kid floor/BRIEF.md",
+  "template": "research_notes/BRIEF_TEMPLATE.md",
+  "scratch": "<scratchpad>/research-kid-floor-1",
+  "context": "The merged graph has 676 nodes; its bottom is 26 shared elem.* nodes. This round goes one level below ten of them (part floor) and adds the counting path from a bigram tally table up to arch.objective.autoregressive-next-token (part middle). The read-together book in lessons/next-word-machine/ is the parent's course for an 8-year-old; Weekend 1 (tally of which word came next) is done, Weekend 2 (chance as slips in a cup) is next. Do not redefine existing nodes, do not edit other rounds' files, do not touch graph.json.",
+  "defaults": { "researcher": "fable", "verifier": "fable", "writer": "fable", "maxFixRounds": 1 },
+  "parts": [
+    {
+      "key": "floor",
+      "area": "Child atoms below ten elem.* nodes, one exercise each, for an 8-year-old",
+      "prefixes": ["elem."],
+      "leaves": ["elem.patterns-and-sequences", "elem.counting-and-place-value", "elem.reading-graphs-and-tables", "elem.sorting-and-grouping", "elem.chance-and-likelihood", "elem.fractions-ratios-percentages", "elem.step-by-step-instructions", "elem.if-then-logic", "elem.functions-as-rules", "elem.multiplication-division"],
+      "note": "Sources for curriculum placement: corestandards.org codes, the England National Curriculum (Years 1-3), Khan Academy units, NRICH tasks. Give each atom taught_in from lessons/next-word-machine/book/src when the book teaches it.",
+      "out": { "subgraph": "subgraph_floor.json", "notes": "notes_floor.md", "verdicts": "verdicts_floor.json", "verifyNotes": "verify_floor.md" }
+    },
+    {
+      "key": "middle",
+      "area": "From a bigram tally table to the next-token objective",
+      "prefixes": ["lm.ngram."],
+      "leaves": ["arch.objective.autoregressive-next-token"],
+      "note": "Build only the counting path below the leaf (bigram counts, conditional relative frequency, sampling, Markov assumption, sparsity, MLE as counts, chain rule). Do not expand the leaf's other prerequisites.",
+      "out": { "subgraph": "subgraph_middle.json", "notes": "notes_middle.md", "verdicts": "verdicts_middle.json", "verifyNotes": "verify_middle.md" }
+    }
+  ]
+}

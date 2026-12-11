@@ -1,0 +1,2716 @@
+{
+ "area": "floor",
+ "expands": [
+  "elem.patterns-and-sequences",
+  "elem.counting-and-place-value",
+  "elem.reading-graphs-and-tables",
+  "elem.sorting-and-grouping",
+  "elem.chance-and-likelihood",
+  "elem.fractions-ratios-percentages",
+  "elem.step-by-step-instructions",
+  "elem.if-then-logic",
+  "elem.functions-as-rules",
+  "elem.multiplication-division"
+ ],
+ "nodes": [
+  {
+   "id": "elem.patterns-and-sequences.repeating-unit",
+   "name": "The part that repeats",
+   "kind": "elementary",
+   "definition": "A row is a repeating pattern when one short part (the unit) comes again and again in the same order; knowing the unit tells you the next item.",
+   "necessity": "elem.patterns-and-sequences (research_notes/Atoms/subgraph_calculus.json:1092): the step 'continue': the child must treat a row as made by a rule that fixes the next item. The repeating unit is the first form of that idea in the curricula below (Year 1, Level 1), before number rules.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: England Year 1 (non-statutory note), Victorian Level 1, NRICH age 5 to 7. No Common Core standard is cited for it.",
+   "curriculum": [
+    {
+     "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 1, VC2M1A02: \"recognise, continue and create repeating patterns with numbers, symbols, shapes and objects, identifying the repeating unit and recognising the importance of repetition in solving problems\"",
+     "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+     "year": null,
+     "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 1 (notes and guidance, non-statutory): \"They recognise and create repeating patterns with objects and with shapes.\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NRICH lists the task \"Repeating Patterns\" for age 5 to 7: \"Try continuing these patterns made from triangles. Can you create your own repeating pattern?\"",
+     "title": "NRICH, Repeating Patterns",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/repeating-patterns",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can circle the part that repeats in red, blue, blue, red, blue, blue, red and draw the next two.",
+   "learn_from": [
+    {
+     "title": "NRICH, Repeating Patterns (age 5 to 7)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/repeating-patterns"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": "lessons/next-word-machine/book/src/01-weekend1.html:20"
+  },
+  {
+   "id": "elem.patterns-and-sequences.add-the-same-each-time",
+   "name": "Add the same number each time",
+   "kind": "elementary",
+   "definition": "A number row where each number is the one before plus the same amount, like 5, 8, 11, 14 (add 3).",
+   "necessity": "elem.patterns-and-sequences (research_notes/Atoms/subgraph_calculus.json:1092): the step 'continue 5, 8, 11, …': the child must add 3 to 11, then 3 again.",
+   "status": "stable-foundation",
+   "status_note": "School content in all three curricula read for this round; placement is in the curriculum entries.",
+   "curriculum": [
+    {
+     "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 2, VC2M2A01: \"recognise, describe and create additive patterns that increase or decrease by a constant amount, using numbers, shapes and objects, and identify missing elements in the pattern\"",
+     "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+     "year": null,
+     "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 2 (statutory): \"count in steps of 2, 3, and 5 from 0, and in 10s from any number, forward and backward\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Common Core, Grade 2, standard 2.NBT.A.2: \"Count within 1000; skip-count by 5s, 10s, and 100s.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write the next three numbers of 5, 8, 11, 14 when the rule is 'add 3'.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, Skip Counting",
+     "year": 2026,
+     "url": "https://www.mathsisfun.com/numbers/skip-counting.html"
+    },
+    {
+     "title": "NRICH, Buzzy Bee (age 5 to 7)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/buzzy-bee"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.patterns-and-sequences.find-the-jump",
+   "name": "Find the jump between neighbours",
+   "kind": "atom",
+   "definition": "To find the rule of a number row, work out how far it is from each number to the next; if the jump is always the same, the rule is 'add that number'.",
+   "necessity": "elem.patterns-and-sequences (research_notes/Atoms/subgraph_calculus.json:1092): the step 'state each rule' for 5, 8, 11, …: the rule 'add 3' is found by taking the jump 5 to 8 and checking it again from 8 to 11.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: Common Core Grade 3 (3.OA.D.9) and Grade 4 (4.OA.C.5), NRICH age 5 to 7. No England or Victorian entry is cited.",
+   "curriculum": [
+    {
+     "claim": "Common Core, Grade 4, standard 4.OA.C.5: \"Generate a number or shape pattern that follows a given rule. Identify apparent features of the pattern that were not explicit in the rule itself. For example, given the rule \"Add 3\" and the starting number 1, generate terms in the resulting sequence\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Common Core, Grade 3, standard 3.OA.D.9: \"Identify arithmetic patterns (including patterns in the addition table or multiplication table), and explain them using properties of operations.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NRICH lists the task \"Buzzy Bee\" for age 5 to 7: \"She decorated it with counting patterns in all directions.\" \"What might the missing numbers be? How do you know?\"",
+     "title": "NRICH, Buzzy Bee",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/buzzy-bee",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write the jump under each gap of 4, 9, 14, 19, say the rule, and fill the gap in 7, 10, __, 16.",
+   "learn_from": [
+    {
+     "title": "NRICH, Buzzy Bee (age 5 to 7)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/buzzy-bee"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.patterns-and-sequences.doubling-each-time",
+   "name": "Double each time",
+   "kind": "elementary",
+   "definition": "A number row where each number is the one before added to itself: 2, 4, 8, 16.",
+   "necessity": "elem.patterns-and-sequences (research_notes/Atoms/subgraph_calculus.json:1092): the step 'continue 2, 4, 8, 16, …': the child must double 16 to get 32.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: England Year 1 (non-statutory note), Victorian Level 2, NRICH age 5 to 7. No Common Core entry is cited.",
+   "curriculum": [
+    {
+     "claim": "England National Curriculum, mathematics, Year 1 (notes and guidance, non-statutory): \"doubling numbers and quantities\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 2, VC2M2A03: \"recall and demonstrate proficiency with multiplication facts for twos; extend and apply facts to develop the related division facts using doubling and halving\"",
+     "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+     "year": null,
+     "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NRICH lists the task \"Magic Plant\" for age 5 to 7: \"On Friday at 9am, the magic plant was only 2 centimetres tall.\" \"Every twenty four hours, it doubled its height.\" \"How tall was it on Monday at 9am?\"",
+     "title": "NRICH, Magic Plant",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/magic-plant",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can start at 3 and double four times, writing each number (3, 6, 12, 24, 48).",
+   "learn_from": [
+    {
+     "title": "NRICH, Magic Plant (age 5 to 7)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/magic-plant"
+    },
+    {
+     "title": "NRICH, Double or Halve? (game, age 5 to 7)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/double-or-halve"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.patterns-and-sequences.same-jump-or-growing-jump",
+   "name": "Same jump, or a jump that grows?",
+   "kind": "atom",
+   "definition": "If the jumps of a row are all the same, the rule is 'add'; if each jump is as big as the number it starts from, the rule is 'double'.",
+   "necessity": "elem.patterns-and-sequences (research_notes/Atoms/subgraph_calculus.json:1092): the step 'state each rule' for 2, 4, 8, 16, …: the jumps are 2, 4, 8, so 'add the same' fails and the child must test 'double' instead.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: NRICH age 5 to 7 (one task) and Common Core Grade 4 (4.OA.C.5). No England or Victorian entry is cited; the only curriculum standard is Grade 4.",
+   "curriculum": [
+    {
+     "claim": "NRICH lists the task \"The Tomato and the Bean\" for age 5 to 7: one plant grows a steady 5 cm a day and the other doubles its daily growth; the task asks when they are the same height (page summary as fetched).",
+     "title": "NRICH, The Tomato and the Bean",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/tomato-and-bean",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Common Core, Grade 4, standard 4.OA.C.5: \"Generate a number or shape pattern that follows a given rule. Identify apparent features of the pattern that were not explicit in the rule itself.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write the jumps under 2, 4, 8, 16 and under 2, 5, 8, 11, and write 'double' or 'add 3' next to the right row.",
+   "learn_from": [
+    {
+     "title": "NRICH, The Tomato and the Bean (age 5 to 7)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/tomato-and-bean"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.counting-and-place-value.one-mark-per-thing",
+   "name": "One tally mark for each thing",
+   "kind": "elementary",
+   "definition": "To count things as they come, draw one short line for each one; the number of lines is how many. The fifth line goes across the four before it.",
+   "necessity": "elem.counting-and-place-value (research_notes/Atoms/subgraph_computing.json:22): the step 'count the items in a row': each item must be counted once and only once; the tally mark is that pairing on paper.",
+   "status": "stable-foundation",
+   "status_note": "School content in all three curricula read for this round; placement is in the curriculum entries.",
+   "curriculum": [
+    {
+     "claim": "Common Core, Kindergarten, standard K.CC.B.4a: \"When counting objects, say the number names in the standard order, pairing each object with one and only one number name and each number name with one and only one object.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 1, VC2M1ST01: \"acquire and record data for categorical variables in various ways including using digital tools, objects, images, drawings, lists, tally marks and symbols\"",
+     "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+     "year": null,
+     "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 2 (statutory): \"interpret and construct simple pictograms, tally charts, block diagrams and tables\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can draw tally marks for the 13 words of a sentence, one mark per word, and write the number.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, Tally Marks",
+     "year": 2025,
+     "url": "https://www.mathsisfun.com/data/tally-marks.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": "lessons/next-word-machine/book/src/01-weekend1.html:74"
+  },
+  {
+   "id": "elem.counting-and-place-value.start-at-zero-or-one",
+   "name": "Numbering from 0 or from 1",
+   "kind": "atom",
+   "definition": "If you number a row of boxes starting at 1, the last number is how many boxes there are; if you start at 0, the last number is one less than how many.",
+   "necessity": "elem.counting-and-place-value (research_notes/Atoms/subgraph_computing.json:22): the step 'starting from 0 or from 1': numbering six items from 0 ends at 5, and the child must still answer 'six items'.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: England Year 1 (statutory) and Common Core Grade 2 (2.MD.B.6). No Victorian entry is cited. The learn_from page shows a number line through 0 but does not teach the one-less rule.",
+   "curriculum": [
+    {
+     "claim": "England National Curriculum, mathematics, Year 1 (statutory): \"count to and across 100, forwards and backwards, beginning with 0 or 1, or from any given number\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Common Core, Grade 2, standard 2.MD.B.6: \"Represent whole numbers as lengths from 0 on a number line diagram with equally spaced points corresponding to the numbers 0, 1, 2, ...\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can number a row of 6 boxes from 1, then again from 0, and write how many boxes there are each time.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, Number Line (a line through 0 with negative numbers and an interactive line; it does not teach the one-less rule)",
+     "year": null,
+     "url": "https://www.mathsisfun.com/number-line.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.counting-and-place-value.tens-and-ones",
+   "name": "Tens and ones",
+   "kind": "elementary",
+   "definition": "In a two-digit number the left digit says how many bundles of ten and the right digit says how many single ones: 37 is 3 tens and 7 ones.",
+   "necessity": "elem.counting-and-place-value (research_notes/Atoms/subgraph_computing.json:22): the step 'say what the 4 in 4,307 is worth': the worth of a digit by its place starts with tens and ones.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: Common Core Grade 1, England Year 2, NRICH age 5 to 7.",
+   "curriculum": [
+    {
+     "claim": "Common Core, Grade 1, standard 1.NBT.B.2: \"Understand that the two digits of a two-digit number represent amounts of tens and ones. Understand the following as special cases: a. 10 can be thought of as a bundle of ten ones — called a \"ten.\"\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 2 (statutory): \"recognise the place value of each digit in a two-digit number (10s, 1s)\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NRICH lists the task \"Snail One Hundred\" for age 5 to 7: \"In this game about tens and ones, you move counters along the snail's body and in a spiral around its shell.\"",
+     "title": "NRICH, Snail One Hundred",
+     "year": null,
+     "url": "https://nrich.maths.org/games/snail-one-hundred",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can draw 37 as bundles of ten and single sticks, and write how many tens and how many ones.",
+   "learn_from": [
+    {
+     "title": "NRICH, Snail One Hundred (game, age 5 to 7)",
+     "year": null,
+     "url": "https://nrich.maths.org/games/snail-one-hundred"
+    },
+    {
+     "title": "Maths Is Fun, Place Value",
+     "year": null,
+     "url": "https://www.mathsisfun.com/place-value.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.counting-and-place-value.which-number-is-larger",
+   "name": "Which of two numbers is larger",
+   "kind": "atom",
+   "definition": "To compare two numbers, look at the biggest place first: more tens wins; if the tens are the same, more ones wins.",
+   "necessity": "elem.counting-and-place-value (research_notes/Atoms/subgraph_computing.json:22): the step 'say which of two numbers is larger': for 47 and 74 the child must compare tens before ones.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: Common Core Grade 1, England Year 2.",
+   "curriculum": [
+    {
+     "claim": "Common Core, Grade 1, standard 1.NBT.B.3: \"Compare two two-digit numbers based on meanings of the tens and ones digits, recording the results of comparisons with the symbols >, =, and <.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 2 (statutory): \"compare and order numbers from 0 up to 100; use <, > and = signs\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can circle the larger number in each pair: 47 and 74, 58 and 52, 39 and 41.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, Equal, Greater or Less Than",
+     "year": null,
+     "url": "https://www.mathsisfun.com/equal-less-greater.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.counting-and-place-value.hundreds",
+   "name": "Hundreds, tens and ones",
+   "kind": "atom",
+   "definition": "Ten tens make one hundred; in a three-digit number the first digit says how many hundreds: 352 is 3 hundreds, 5 tens and 2 ones.",
+   "necessity": "elem.counting-and-place-value (research_notes/Atoms/subgraph_computing.json:22): the step 'say what the 4 in 4,307 is worth': the 3 in 4,307 is 3 hundreds, and thousands are built from hundreds the same way hundreds are built from tens.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: Common Core Grade 2, England Year 3.",
+   "curriculum": [
+    {
+     "claim": "Common Core, Grade 2, standard 2.NBT.A.1: \"Understand that the three digits of a three-digit number represent amounts of hundreds, tens, and ones; e.g., 706 equals 7 hundreds, 0 tens, and 6 ones.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 3 (statutory): \"recognise the place value of each digit in a 3-digit number (100s, 10s, 1s)\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write 352 as 3 hundreds + 5 tens + 2 ones, and say what the 5 is worth.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, Place Value",
+     "year": null,
+     "url": "https://www.mathsisfun.com/place-value.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.counting-and-place-value.thousands-and-zero-holds-a-place",
+   "name": "Thousands, and zero holding a place",
+   "kind": "atom",
+   "definition": "Ten hundreds make one thousand; a 0 in a number means 'none of this place' and keeps the other digits in their places: 4,307 is 4 thousands, 3 hundreds, 0 tens, 7 ones.",
+   "necessity": "elem.counting-and-place-value (research_notes/Atoms/subgraph_computing.json:22): the step 'say what the 4 in 4,307 is worth': the answer '4 thousands' needs the thousands place, and the 0 must be read as an empty tens place, not skipped.",
+   "status": "stable-foundation",
+   "status_note": "England places four-digit place value in Year 4; Common Core has the 0-placeholder example in Grade 2 and multi-digit numbers in Grade 4.",
+   "curriculum": [
+    {
+     "claim": "England National Curriculum, mathematics, Year 4 (statutory): \"recognise the place value of each digit in a four-digit number (1,000s, 100s, 10s, and 1s)\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Common Core, Grade 2, standard 2.NBT.A.1: \"e.g., 706 equals 7 hundreds, 0 tens, and 6 ones.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NRICH lists the task \"The Thousands Game\" for age 7 to 11: \"Each child in Class 3 took four numbers out of the bag. Who had made the highest even number?\"",
+     "title": "NRICH, The Thousands Game",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/thousands-game",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write 4,307 in a thousands-hundreds-tens-ones table and say what the 4 and the 0 are worth.",
+   "learn_from": [
+    {
+     "title": "NRICH, The Thousands Game (age 7 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/thousands-game"
+    },
+    {
+     "title": "NRICH, Nice or Nasty (age 7 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/nice-or-nasty"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.reading-graphs-and-tables.rows-and-columns",
+   "name": "Rows and columns of a table",
+   "kind": "elementary",
+   "definition": "A table is made of boxes; boxes side by side are a row, boxes one under another are a column, and the heading names each column. To read it, find the row, then read across.",
+   "necessity": "elem.reading-graphs-and-tables (research_notes/Atoms/subgraph_calculus.json:1144): the step 'find the largest entry of a table': an entry is found by its row and column before any entries can be compared.",
+   "status": "stable-foundation",
+   "status_note": "School content in all three curricula read for this round; placement is in the curriculum entries.",
+   "curriculum": [
+    {
+     "claim": "England National Curriculum, mathematics, Year 2 (statutory): \"interpret and construct simple pictograms, tally charts, block diagrams and tables\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Common Core, Grade 1, standard 1.MD.C.4: \"Organize, represent, and interpret data with up to three categories; ask and answer questions about the total number of data points, how many in each category, and how many more or less are in one category than in another.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 2, VC2M2ST01: \"acquire data for categorical variables through surveys, observation, experiment and using digital tools; sort data into relevant categories and display data using lists and tables\"",
+     "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+     "year": null,
+     "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can look at a table with rows 'big' (snake 3, tree 1) and 'small' (bird 2) and write what is in the row for 'small'.",
+   "learn_from": [
+    {
+     "title": "NRICH, Sticky Data (age 5 to 7)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/sticky-data"
+    },
+    {
+     "title": "Maths Is Fun, Tally Marks",
+     "year": 2025,
+     "url": "https://www.mathsisfun.com/data/tally-marks.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": "lessons/next-word-machine/book/src/01-weekend1.html:83"
+  },
+  {
+   "id": "elem.reading-graphs-and-tables.largest-entry-in-a-table",
+   "name": "The largest entry of a table",
+   "kind": "atom",
+   "definition": "To find the largest entry, read every count in the table and keep the biggest one, with the name of its row.",
+   "necessity": "elem.reading-graphs-and-tables (research_notes/Atoms/subgraph_calculus.json:1144): the step 'find the largest entry of a table'.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: Common Core Grade 1, England Year 2. The Maths Is Fun entry gives no school year.",
+   "curriculum": [
+    {
+     "claim": "England National Curriculum, mathematics, Year 2 (statutory): \"ask and answer simple questions by counting the number of objects in each category and sorting the categories by quantity\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Common Core, Grade 1, standard 1.MD.C.4: \"ask and answer questions about the total number of data points, how many in each category, and how many more or less are in one category than in another.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Maths Is Fun 'Tally Marks' ends its survey table with: \"Result: 4 people liked Yellow, 5 liked Red, 6 liked Blue, only 1 liked Green and 4 people liked Pink. The most popular color was Blue.\" (the England Year 2 entry above gives the school year).",
+     "title": "Maths Is Fun, Tally Marks",
+     "year": 2025,
+     "url": "https://www.mathsisfun.com/data/tally-marks.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can circle the biggest count in a table of favourite colours (yellow 4, red 5, blue 6, green 1, pink 4) and write its colour.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, Tally Marks",
+     "year": 2025,
+     "url": "https://www.mathsisfun.com/data/tally-marks.html"
+    },
+    {
+     "title": "NRICH, Ladybird Count (age 5 to 7)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/ladybird-count"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.reading-graphs-and-tables.read-a-bar-against-the-scale",
+   "name": "Read a bar against the number scale",
+   "kind": "elementary",
+   "definition": "In a bar chart the numbers go up the side like a ruler; the top of a bar lines up with its value on that scale.",
+   "necessity": "elem.reading-graphs-and-tables (research_notes/Atoms/subgraph_calculus.json:1144): the step 'read a value off a line graph': the value is read on the same side scale that a bar chart uses, and bar charts come first in all three curricula below.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: Common Core Grade 2 and Grade 3, England Year 3.",
+   "curriculum": [
+    {
+     "claim": "Common Core, Grade 2, standard 2.MD.D.10: \"Draw a picture graph and a bar graph (with single-unit scale) to represent a data set with up to four categories.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 3 (statutory): \"interpret and present data using bar charts, pictograms and tables\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Common Core, Grade 3, standard 3.MD.B.3: \"Draw a scaled picture graph and a scaled bar graph to represent a data set with several categories.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can read the heights of four bars on a chart whose side scale goes 0, 1, 2 … 6 and write each number.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, Bar Graphs",
+     "year": null,
+     "url": "https://www.mathsisfun.com/data/bar-graphs.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.reading-graphs-and-tables.read-a-point-on-a-line-graph",
+   "name": "Read a point on a line graph",
+   "kind": "atom",
+   "definition": "On a line graph, pick a place on the bottom line (for example a time), go straight up to the line, then straight across to the side scale: that number is the value.",
+   "necessity": "elem.reading-graphs-and-tables (research_notes/Atoms/subgraph_calculus.json:1144): the step 'read a value off a line graph'.",
+   "status": "stable-foundation",
+   "status_note": "England places time graphs in Year 4 and line-graph problems in Year 5; Common Core has no line graphs in K-3.",
+   "curriculum": [
+    {
+     "claim": "England National Curriculum, mathematics, Year 4 (statutory): \"interpret and present discrete and continuous data using appropriate graphical methods, including bar charts and time graphs\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 5 (statutory): \"solve comparison, sum and difference problems using information presented in a line graph\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Maths Is Fun 'Line Graphs' opens with a temperature table (8:00 24°, 10:00 32°, 12:00 36°, 14:00 29°) drawn as a line graph: \"Line Graph: a graph that shows information connected in some way (usually as it changes over time).\" (school year: the England Year 4 entry above).",
+     "title": "Maths Is Fun, Line Graphs",
+     "year": null,
+     "url": "https://www.mathsisfun.com/data/line-graphs.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can read, on a line graph of the temperature at 8:00, 10:00, 12:00 and 14:00, the temperature at 12:00.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, Line Graphs",
+     "year": null,
+     "url": "https://www.mathsisfun.com/data/line-graphs.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.reading-graphs-and-tables.line-going-up-or-down",
+   "name": "Where the line goes up and where it goes down",
+   "kind": "atom",
+   "definition": "Reading a line graph from left to right, the value is rising where the line climbs, falling where it drops, and staying the same where it is flat.",
+   "necessity": "elem.reading-graphs-and-tables (research_notes/Atoms/subgraph_calculus.json:1144): the step 'say where a curve goes up or down'.",
+   "status": "stable-foundation",
+   "status_note": "England Year 4 (non-statutory note) and NRICH age 7 to 11.",
+   "curriculum": [
+    {
+     "claim": "England National Curriculum, mathematics, Year 4 (notes and guidance, non-statutory): \"Pupils begin to relate the graphical representation of data to recording change over time.\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NRICH lists the task \"Take Your Dog for a Walk\" for age 7 to 11: a graph shows \"how far Pat is walking from the gate after a certain amount of time\"; the task asks to reproduce a graph that rises, goes flat, then falls (page summary as fetched).",
+     "title": "NRICH, Take Your Dog for a Walk",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/take-your-dog-walk",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can colour the rising parts of a line graph green and the falling parts red, and mark the highest point.",
+   "learn_from": [
+    {
+     "title": "NRICH, Take Your Dog for a Walk (age 7 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/take-your-dog-walk"
+    },
+    {
+     "title": "Maths Is Fun, Line Graphs",
+     "year": null,
+     "url": "https://www.mathsisfun.com/data/line-graphs.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.sorting-and-grouping.group-by-one-property",
+   "name": "Make groups by one property",
+   "kind": "elementary",
+   "definition": "To sort things into groups, pick one property (colour, suit, shape) and put together the things that have the same value of it, ignoring everything else about them.",
+   "necessity": "elem.sorting-and-grouping (research_notes/Atoms/subgraph_computing.json:324): the step 'split a pile of cards into groups by suit': the child must use the suit and ignore the number on the card.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: Common Core Kindergarten, England Year 2, NRICH age 5 to 7.",
+   "curriculum": [
+    {
+     "claim": "Common Core, Kindergarten, standard K.MD.B.3: \"Classify objects into given categories; count the numbers of objects in each category and sort the categories by count.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 2 (statutory): \"compare and sort common 2-D and 3-D shapes and everyday objects\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NRICH lists the task \"Sort the Street\" for age 5 to 7: \"Sort the houses in my street into different groups. Can you do it in any other ways?\"",
+     "title": "NRICH, Sort the Street",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/sort-street",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can sort 12 drawn cards into groups by suit, then sort the same cards again by colour.",
+   "learn_from": [
+    {
+     "title": "NRICH, Sort the Street (age 5 to 7)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/sort-street"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.sorting-and-grouping.same-group-even-if-it-looks-different",
+   "name": "Same group, even if it looks different",
+   "kind": "atom",
+   "definition": "Two things go in the same group when they are the same for the sorting rule, even if they look different in another way: the 2 and the king of hearts are both hearts; 'The' and 'the' are the same word.",
+   "necessity": "elem.sorting-and-grouping (research_notes/Atoms/subgraph_computing.json:324): the step 'split a pile of cards into groups by suit': a new card must join an existing group, not start a new one because its number is new.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: Common Core Kindergarten (K.MD.B.3, classify into given categories) and NRICH age 5 to 7. Neither source states the idea 'same for the rule, different in look' in those words.",
+   "curriculum": [
+    {
+     "claim": "Common Core, Kindergarten, standard K.MD.B.3: \"Classify objects into given categories\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NRICH lists the task \"Sorting Numbers\" for age 5 to 7: \"Numbers can be sorted in many different ways.\" The task gives sets such as odd numbers between 20 and 40 and asks for a title for each set (page summary as fetched).",
+     "title": "NRICH, Sorting Numbers",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/sorting-numbers",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can put each of The, the, Ran, ran, river into a group of 'same word' and write how many groups you made (3).",
+   "learn_from": [
+    {
+     "title": "NRICH, Sorting Numbers (age 5 to 7)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/sorting-numbers"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": "lessons/next-word-machine/book/src/01-weekend1.html:107"
+  },
+  {
+   "id": "elem.sorting-and-grouping.one-group-per-kind-then-count",
+   "name": "One group for each kind, then count each group",
+   "kind": "atom",
+   "definition": "Each different kind gets exactly one group (or one row), however many times it turns up; then you count how many are in each group.",
+   "necessity": "elem.sorting-and-grouping (research_notes/Atoms/subgraph_computing.json:324): the step 'split a pile of cards into groups by suit': the result must be four groups, one per suit, with no suit in two places; counting each group shows that no card was left out.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: Common Core Kindergarten, England Year 2, NRICH age 5 to 7.",
+   "curriculum": [
+    {
+     "claim": "Common Core, Kindergarten, standard K.MD.B.3: \"count the numbers of objects in each category and sort the categories by count.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 2 (statutory): \"ask and answer simple questions by counting the number of objects in each category and sorting the categories by quantity\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NRICH lists the task \"Sticky Data\" for age 5 to 7: children put name sticky notes into block diagrams to answer questions such as \"how many girls are there in your group?\"",
+     "title": "NRICH, Sticky Data",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/sticky-data",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can list each different word of 'the cat saw the dog and the bird' once, and tally how many times each one comes.",
+   "learn_from": [
+    {
+     "title": "NRICH, Sticky Data (age 5 to 7)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/sticky-data"
+    },
+    {
+     "title": "Maths Is Fun, Tally Marks",
+     "year": 2025,
+     "url": "https://www.mathsisfun.com/data/tally-marks.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": "lessons/next-word-machine/book/src/01-weekend1.html:103"
+  },
+  {
+   "id": "elem.sorting-and-grouping.put-numbers-in-order",
+   "name": "Put numbers in order",
+   "kind": "elementary",
+   "definition": "To put number cards in order, find the smallest and put it first, then the smallest of what is left, and so on to the largest.",
+   "necessity": "elem.sorting-and-grouping (research_notes/Atoms/subgraph_computing.json:324): the step 'sort ten cards by number'.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: England Year 2; CS Unplugged lessons for ages 5 to 7.",
+   "curriculum": [
+    {
+     "claim": "England National Curriculum, mathematics, Year 2 (statutory): \"compare and order numbers from 0 up to 100; use <, > and = signs\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "CS Unplugged 'Sorting networks' offers lessons for 'Ages 5 to 7': \"Sorting Networks are used to sort values into ascending order by comparing pairs of values\".",
+     "title": "CS Unplugged, Sorting networks",
+     "year": null,
+     "url": "https://www.csunplugged.org/en/topics/sorting-networks/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write the cards 7, 3, 10, 1, 8, 5, 2, 9, 4, 6 in order from smallest to largest.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, Ordering Numbers",
+     "year": 2025,
+     "url": "https://www.mathsisfun.com/ordering-numbers.html"
+    },
+    {
+     "title": "CS Unplugged, Sorting networks (lessons for ages 5 to 7)",
+     "year": null,
+     "url": "https://www.csunplugged.org/en/topics/sorting-networks/"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.chance-and-likelihood.you-cannot-know-the-next-one",
+   "name": "You cannot know the next one, but you can count many",
+   "kind": "elementary",
+   "definition": "When you draw a slip without looking or toss a coin, you cannot know what comes this time; but if you do it many times and count, each result comes about as often as its share.",
+   "necessity": "elem.chance-and-likelihood (research_notes/Atoms/subgraph_calculus.json:832): the step 'give the chance of heads': the answer is a number about many tosses, not a guess of the next toss.",
+   "status": "stable-foundation",
+   "status_note": "Victorian Curriculum places repeated chance experiments at Level 3; Common Core has no probability before Grade 7; the England primary programme of study read for this round has no probability strand.",
+   "curriculum": [
+    {
+     "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 3, VC2M3P02: \"conduct repeated chance experiments; identify and describe possible outcomes, record the results, and recognise and discuss the variation\"",
+     "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+     "year": null,
+     "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Common Core, Grade 7, standard 7.SP.C.6: \"Approximate the probability of a chance event by collecting data on the chance process that produces it and observing its long-run relative frequency\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can toss a coin 10 times, tally heads and tails, and write whether you could tell before each toss what it would be.",
+   "learn_from": [
+    {
+     "title": "NRICH, Domino Pick (age 5 to 7)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/domino-pick"
+    },
+    {
+     "title": "NRICH, Odds or Sixes? (age 7 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/odds-or-sixes"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": "lessons/next-word-machine/book/src/02-weekend2.html:31"
+  },
+  {
+   "id": "elem.chance-and-likelihood.more-likely-less-likely",
+   "name": "More likely, less likely, certain, impossible",
+   "kind": "atom",
+   "definition": "Something is more likely when it happens more often: more slips of a word in the cup means that word is more likely. No slips means impossible; only that word means certain.",
+   "necessity": "elem.chance-and-likelihood (research_notes/Atoms/subgraph_calculus.json:832): the steps 'the chance of heads, of rolling a six': the child must first be able to say that a six is less likely than 'not a six', before putting a number on it.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: Victorian Level 3; NRICH age 5 to 7 and age 7 to 11. Common Core has no probability before Grade 7 and England Years 1-6 have none. The book teaches 'more likely' (02-weekend2.html:35) and 'can never come' (02-weekend2.html:107); the words 'certain' and 'impossible' are not in the book.",
+   "curriculum": [
+    {
+     "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 3, VC2M3P01: \"identify practical activities and everyday events that involve chance, and describe possible outcomes and events as 'likely' or 'unlikely' and identify some events as 'certain' or 'impossible', explaining reasoning\"",
+     "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+     "year": null,
+     "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NRICH lists the task \"Probable Words\" for age 5 to 7: \"Can you pick out the words which tell you how likely is it that you will actually go to the park in each case?\"",
+     "title": "NRICH, Probable Words",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/probable-words",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NRICH lists the task \"Odds or Sixes?\" for age 7 to 11: \"If the number is odd, Tania wins that round.\" \"If the number is a six, Derek wins.\" \"Who is more likely to win the game? Why?\"",
+     "title": "NRICH, Odds or Sixes?",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/odds-or-sixes",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can say which word is more likely from a cup with 5 'jungle' slips and 1 'river' slip, and name one word that is impossible to draw.",
+   "learn_from": [
+    {
+     "title": "NRICH, Probable Words (age 5 to 7)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/probable-words"
+    },
+    {
+     "title": "NRICH, Odds or Sixes? (age 7 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/odds-or-sixes"
+    },
+    {
+     "title": "Maths Is Fun, Probability Line",
+     "year": null,
+     "url": "https://www.mathsisfun.com/probability_line.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": "lessons/next-word-machine/book/src/02-weekend2.html:35"
+  },
+  {
+   "id": "elem.chance-and-likelihood.list-everything-that-can-happen",
+   "name": "List everything that can happen",
+   "kind": "atom",
+   "definition": "Before giving a chance, write down every result that can happen, each once: a coin has 2 (heads, tails); a die has 6 (1, 2, 3, 4, 5, 6).",
+   "necessity": "elem.chance-and-likelihood (research_notes/Atoms/subgraph_calculus.json:832): the step 'the chance of rolling a six': the answer 1 out of 6 needs the list of six faces.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: Victorian Level 3 ('identify and describe possible outcomes') and Level 5 ('list the possible outcomes'). Common Core has no probability before Grade 7 and England Years 1-6 have none.",
+   "curriculum": [
+    {
+     "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 3, VC2M3P02: \"conduct repeated chance experiments; identify and describe possible outcomes, record the results, and recognise and discuss the variation\"",
+     "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+     "year": null,
+     "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 5, VC2M5P01: \"list the possible outcomes of chance experiments involving equally likely outcomes and compare to those that are not equally likely\"",
+     "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+     "year": null,
+     "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write all the results of one coin toss and of one roll of a die, and count how many there are of each.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, Probability (sections 'Tossing a Coin', 'Throwing Dice', marbles example)",
+     "year": null,
+     "url": "https://www.mathsisfun.com/data/probability.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.chance-and-likelihood.chance-as-a-part-of-all",
+   "name": "Chance as a part of all",
+   "kind": "atom",
+   "definition": "When every result is as likely as the others, the chance of something is the number of results where it happens out of the number of all results, written as a fraction: heads 1/2, a six 1/6, 3 'to' slips of 4 slips 3/4.",
+   "necessity": "elem.chance-and-likelihood (research_notes/Atoms/subgraph_calculus.json:832): the steps 'give the chance of heads, of rolling a six': the answers 1/2 and 1/6.",
+   "status": "stable-foundation",
+   "status_note": "Curriculum placement is later than age 8 (Victorian Level 6; Common Core Grade 7). The book teaches it at age 8 with slips in a cup, using only halves, quarters and thirds.",
+   "curriculum": [
+    {
+     "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 6, VC2M6P01: \"describe probabilities using fractions, decimals and percentages; recognise that probabilities lie on numerical scales of 0–1 or 0%–100%\"",
+     "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+     "year": null,
+     "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Common Core, Grade 7, standard 7.SP.C.5: \"Understand that the probability of a chance event is a number between 0 and 1 that expresses the likelihood of the event occurring.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Maths Is Fun 'Probability': \"Probability of an event happening = Number of ways it can happen / Total number of outcomes\", with a coin (1/2), a die (1/6) and 5 marbles of which 4 are blue (4/5). The page gives no school year.",
+     "title": "Maths Is Fun, Probability",
+     "year": null,
+     "url": "https://www.mathsisfun.com/data/probability.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write the chance of heads, the chance of a six, and the chance of 'to' from a cup with 3 'to' slips and 1 'fast' slip.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, Probability (sections 'Tossing a Coin', 'Throwing Dice', marbles example)",
+     "year": null,
+     "url": "https://www.mathsisfun.com/data/probability.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": "lessons/next-word-machine/book/src/02-weekend2.html:44"
+  },
+  {
+   "id": "elem.chance-and-likelihood.two-in-a-row-by-listing",
+   "name": "Two in a row, by listing",
+   "kind": "atom",
+   "definition": "For two tosses, list every pair that can happen: HH, HT, TH, TT. Two heads is 1 of the 4 pairs, so its chance is 1/4.",
+   "necessity": "elem.chance-and-likelihood (research_notes/Atoms/subgraph_calculus.json:832): the step 'the chance of two heads in a row': the answer 1/4.",
+   "status": "stable-foundation",
+   "status_note": "Curriculum placement is Grade 7 (Common Core 7.SP.C.8); no source read for this round places it at age 5 to 9. Reachable at 8 by listing the four pairs, since 1/4 is assumed knowledge.",
+   "curriculum": [
+    {
+     "claim": "Common Core, Grade 7, standard 7.SP.C.8: \"Find probabilities of compound events using organized lists, tables, tree diagrams, and simulation. a. Understand that, just as with simple events, the probability of a compound event is the fraction of outcomes in the sample space for which the compound event occurs.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Maths Is Fun 'Probability Tree Diagrams' extends a coin toss \"to two tosses of a coin\": \"The probability of \"Head, Head\" is 0.5×0.5 = 0.25\". The page gives no school year.",
+     "title": "Maths Is Fun, Probability Tree Diagrams",
+     "year": null,
+     "url": "https://www.mathsisfun.com/data/probability-tree-diagrams.html",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write the four results of tossing a coin twice, circle 'heads, heads', and write its chance.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, Probability Tree Diagrams (first example: two tosses of a coin)",
+     "year": null,
+     "url": "https://www.mathsisfun.com/data/probability-tree-diagrams.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.fractions-ratios-percentages.so-many-parts-out-of-all",
+   "name": "So many parts out of all the parts",
+   "kind": "elementary",
+   "definition": "A fraction a/b says 'a out of b equal parts': the bottom number is all the parts, the top number is the parts you mean. 3 slips out of 4 slips is 3/4.",
+   "necessity": "elem.fractions-ratios-percentages (research_notes/Atoms/subgraph_calculus.json:936): the steps 'simplify 6/8' and '2/3 of 12': both start from reading 6/8 as 6 of 8 equal parts and 2/3 as 2 of 3 equal parts.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: England Year 2 and Year 3, Common Core Grade 3.",
+   "curriculum": [
+    {
+     "claim": "Common Core, Grade 3, standard 3.NF.A.1: \"Understand a fraction 1/b as the quantity formed by 1 part when a whole is partitioned into b equal parts; understand a fraction a/b as the quantity formed by a parts of size 1/b.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 2 (statutory): \"recognise, find, name and write fractions 1/3, 1/4, 2/4 and 3/4 of a length, shape, set of objects or quantity\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 3 (statutory): \"recognise, find and write fractions of a discrete set of objects: unit fractions and non-unit fractions with small denominators\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write the fraction of 'to' slips in a cup with 3 'to' slips and 1 'fast' slip, and shade 3/4 of a bar cut into 4.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, Fractions",
+     "year": null,
+     "url": "https://www.mathsisfun.com/fractions.html"
+    },
+    {
+     "title": "NRICH, Fair Feast (age 5 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/fair-feast"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": "lessons/next-word-machine/book/src/02-weekend2.html:44"
+  },
+  {
+   "id": "elem.fractions-ratios-percentages.same-amount-two-names",
+   "name": "The same amount with two names",
+   "kind": "atom",
+   "definition": "Two fractions are equal when they are the same part of the whole: 4 of 8 slips is half the cup, so 4/8 is the same as 1/2; 6/8 is the same as 3/4.",
+   "necessity": "elem.fractions-ratios-percentages (research_notes/Atoms/subgraph_calculus.json:936): the step 'simplify 6/8': 3/4 is an answer only because 6/8 and 3/4 are the same amount.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: England Year 2 and Year 3, Common Core Grade 3.",
+   "curriculum": [
+    {
+     "claim": "Common Core, Grade 3, standard 3.NF.A.3: \"a. Understand two fractions as equivalent (equal) if they are the same size, or the same point on a number line. b. Recognize and generate simple equivalent fractions, e.g., 1/2 = 2/4, 4/6 = 2/3.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 2 (statutory): \"write simple fractions, for example 1/2 of 6 = 3 and recognise the equivalence of 2/4 and 1/2\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 3 (statutory): \"recognise and show, using diagrams, equivalent fractions with small denominators\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can shade 6/8 of one bar and 3/4 of an equal bar under it, and write whether the shaded parts are the same length.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, Equivalent Fractions",
+     "year": null,
+     "url": "https://www.mathsisfun.com/equivalent_fractions.html"
+    },
+    {
+     "title": "NRICH, Matching Fractions (age 7 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/matching-fractions"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": "lessons/next-word-machine/book/src/02-weekend2.html:55"
+  },
+  {
+   "id": "elem.fractions-ratios-percentages.simplify-by-sharing-top-and-bottom",
+   "name": "Simplify: divide top and bottom by the same number",
+   "kind": "atom",
+   "definition": "Dividing the top and the bottom of a fraction by the same number gives the same amount with smaller numbers: 6/8, both divided by 2, is 3/4.",
+   "necessity": "elem.fractions-ratios-percentages (research_notes/Atoms/subgraph_calculus.json:936): the step 'simplify 6/8'.",
+   "status": "stable-foundation",
+   "status_note": "England: Year 4 non-statutory note, statutory in Year 6; Common Core Grade 4. Later than most 8-year-olds' school year.",
+   "curriculum": [
+    {
+     "claim": "England National Curriculum, mathematics, Year 4 (notes and guidance, non-statutory): \"Pupils use factors and multiples to recognise equivalent fractions and simplify where appropriate (for example, 6/9 = 2/3 or 1/4 = 2/8).\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 6 (statutory): \"use common factors to simplify fractions; use common multiples to express fractions in the same denomination\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Common Core, Grade 4, standard 4.NF.A.1: \"Explain why a fraction a/b is equivalent to a fraction (n × a)/(n × b) by using visual fraction models\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can simplify 6/8 and 4/12 by dividing top and bottom by the same number, and draw 6/8 and 3/4 to show they match.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, Simplifying Fractions (Method 1)",
+     "year": null,
+     "url": "https://www.mathsisfun.com/simplifying-fractions.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.fractions-ratios-percentages.fraction-of-a-number",
+   "name": "A fraction of a number",
+   "kind": "atom",
+   "definition": "To find 2/3 of 12, share 12 into 3 equal groups (4 in each) and take 2 of the groups (8).",
+   "necessity": "elem.fractions-ratios-percentages (research_notes/Atoms/subgraph_calculus.json:936): the step 'compute 2/3 of 12'.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: England Year 2 and Year 3, NRICH age 5 to 11.",
+   "curriculum": [
+    {
+     "claim": "England National Curriculum, mathematics, Year 3 (statutory): \"recognise, find and write fractions of a discrete set of objects: unit fractions and non-unit fractions with small denominators\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 2 (statutory): \"write simple fractions, for example 1/2 of 6 = 3 and recognise the equivalence of 2/4 and 1/2\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NRICH lists the task \"Fair Feast\" for age 5 to 11: \"Here is a picnic that Petros and Michael are going to share equally. Can you tell us what each of them will have?\"",
+     "title": "NRICH, Fair Feast",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/fair-feast",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can draw 12 dots, ring them in 3 equal groups, colour 2 groups, and write 2/3 of 12.",
+   "learn_from": [
+    {
+     "title": "NRICH, Fair Feast (age 5 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/fair-feast"
+    },
+    {
+     "title": "Maths Is Fun, Fractions",
+     "year": null,
+     "url": "https://www.mathsisfun.com/fractions.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.fractions-ratios-percentages.times-as-much",
+   "name": "How many times as much",
+   "kind": "atom",
+   "definition": "To compare two amounts by 'times', ask how many of the first make the second: 6 is one and a half times 4, because 4 and half of 4 make 6.",
+   "necessity": "elem.fractions-ratios-percentages (research_notes/Atoms/subgraph_calculus.json:936): the step 'going from 4 to 6 is a ratio of 1.5': the child must see 6 as 4 plus half of 4.",
+   "status": "stable-foundation",
+   "status_note": "Whole-number 'times as' is England Year 3 (non-statutory note); ratio is Year 6 and Common Core Grade 6. Writing one and a half as 1.5 belongs to the existing node elem.decimals-and-rounding.",
+   "curriculum": [
+    {
+     "claim": "England National Curriculum, mathematics, Year 3 (notes and guidance, non-statutory): \"Pupils solve simple problems in contexts, deciding which of the 4 operations to use and why. These include measuring and scaling contexts, (for example 4 times as high, 8 times as long etc)\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 6 (statutory): \"solve problems involving the relative sizes of 2 quantities where missing values can be found by using integer multiplication and division facts\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Common Core, Grade 6, standard 6.RP.A.1: \"Understand the concept of a ratio and use ratio language to describe a ratio relationship between two quantities.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can draw a bar of 4 squares and a bar of 6 squares and write: '6 is ___ times 4' (one and a half).",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, Ratios",
+     "year": null,
+     "url": "https://www.mathsisfun.com/numbers/ratio.html"
+    },
+    {
+     "title": "NRICH, Pumpkin Pie Problem (age 7 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/pumpkin-pie-problem"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.fractions-ratios-percentages.percent-as-out-of-100",
+   "name": "Percent means out of 100",
+   "kind": "atom",
+   "definition": "A percent is a fraction with 100 at the bottom: 50% is 50 out of 100, which is a half; so adding half of a number to it is going up by 50%.",
+   "necessity": "elem.fractions-ratios-percentages (research_notes/Atoms/subgraph_calculus.json:936): the step 'or +50%': the child must turn 'half of 4 more' into 50 out of 100.",
+   "status": "stable-foundation",
+   "status_note": "England Year 5; Common Core Grade 6. Later than age 8.",
+   "curriculum": [
+    {
+     "claim": "England National Curriculum, mathematics, Year 5 (statutory): \"recognise the per cent symbol (%) and understand that per cent relates to 'number of parts per 100', and write percentages as a fraction with denominator 100, and as a decimal fraction\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Common Core, Grade 6, standard 6.RP.A.3c: \"Find a percent of a quantity as a rate per 100 (e.g., 30% of a quantity means 30/100 times the quantity)\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NRICH lists the task \"Doughnut Percents\" for age 7 to 14: \"Can you make doughnuts by matching these fractions, decimals and percentages?\"",
+     "title": "NRICH, Doughnut Percents",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/doughnut-percents",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can shade 50 squares of a 10-by-10 grid, write the shaded part as a percent and as a fraction, and write what 50% of 4 is.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, Introduction to Percents",
+     "year": null,
+     "url": "https://www.mathsisfun.com/percentage.html"
+    },
+    {
+     "title": "NRICH, Doughnut Percents (age 7 to 14)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/doughnut-percents"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.step-by-step-instructions.do-the-steps-in-order",
+   "name": "Do the steps in order, one at a time",
+   "kind": "elementary",
+   "definition": "A list of numbered steps is followed from step 1 down, one step at a time, doing exactly what each step says and nothing else.",
+   "necessity": "elem.step-by-step-instructions (research_notes/Atoms/subgraph_calculus.json:1196): the step 'follow a five-step recipe': the steps must be done in the written order, none skipped.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: Victorian Foundation, England computing key stage 1, Code.org Course C (second grade).",
+   "curriculum": [
+    {
+     "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Foundation, VC2MFA01: \"follow a short sequence of instructions; recognise, copy, continue and create repeating patterns represented in different ways\"",
+     "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+     "year": null,
+     "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, computing, key stage 1: \"understand what algorithms are, how they are implemented as programs on digital devices, and that programs execute by following precise and unambiguous instructions\"",
+     "title": "National curriculum in England: computing programmes of study",
+     "year": 2013,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Code.org Course C (\"developed for students in and around the second grade\"), Lesson 3: \"students will design algorithms to instruct a \"robot\" to stack cups in different patterns. Students will take turns participating as the robot, responding only to the algorithm defined by their peers.\" The grade wording is on the course overview page https://curriculum.code.org/csf-20/coursec/ , not on the lesson page.",
+     "title": "Code.org CS Fundamentals 2020-2021, Course C, Lesson 3: My Robotic Friends Jr.",
+     "year": 2020,
+     "url": "https://curriculum.code.org/csf-20/coursec/3/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can follow a card with 5 numbered steps for drawing a house and tick each step as you do it.",
+   "learn_from": [
+    {
+     "title": "Code.org CS Fundamentals Course C, Lesson 3: My Robotic Friends Jr. (unplugged)",
+     "year": 2020,
+     "url": "https://curriculum.code.org/csf-20/coursec/3/"
+    },
+    {
+     "title": "CS Unplugged, Kidbots, Rescue Mission (ages 5 to 7, lesson 1, 30 minutes)",
+     "year": null,
+     "url": "https://www.csunplugged.org/en/topics/kidbots/unit-plan/rescue-mission/"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": "lessons/next-word-machine/book/src/02-weekend2.html:88"
+  },
+  {
+   "id": "elem.step-by-step-instructions.use-the-answer-you-just-got",
+   "name": "Each step starts from the answer you just got",
+   "kind": "atom",
+   "definition": "In a number recipe each step works on the result of the step before, so you write the result after every step: start 4; add 3 gives 7; double gives 14.",
+   "necessity": "elem.step-by-step-instructions (research_notes/Atoms/subgraph_calculus.json:1196): the step 'report every intermediate result': step 3 can only be done on the written result of step 2.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: Common Core Grade 3 (two-step word problems), Victorian Level 3, NRICH age 7 to 11.",
+   "curriculum": [
+    {
+     "claim": "NRICH lists the task \"Follow the Numbers\" for age 7 to 11: \"My first suggestion is to add the digits together then multiply (times) by 2.\" \"We add the 5 and 6, 5+6=11\" \"We multiply the 11 by 2, 2 × 11 = 22, and that's the first part of the journey.\"",
+     "title": "NRICH, Follow the Numbers",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/follow-numbers",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Common Core, Grade 3, standard 3.OA.D.8: \"Solve two-step word problems using the four operations.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 3, VC2M3N09: \"follow and create algorithms involving a sequence of steps and decisions to investigate numbers; describe any emerging patterns\"",
+     "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+     "year": null,
+     "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can start with 4 and do: add 3, double, take away 4, add 10, halve, writing the number after every step (7, 14, 10, 20, 10).",
+   "learn_from": [
+    {
+     "title": "NRICH, Follow the Numbers (age 7 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/follow-numbers"
+    },
+    {
+     "title": "NRICH, The Number Crunching Machine (age 7 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/number-crunching-machine"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.step-by-step-instructions.go-back-and-repeat-until-stop",
+   "name": "Go back and repeat, until the stop rule",
+   "kind": "atom",
+   "definition": "A step can send you back to an earlier step, so the steps in between happen again and again; one step says when to stop.",
+   "necessity": "elem.step-by-step-instructions (research_notes/Atoms/subgraph_calculus.json:1196): the variant check in research_notes/Atoms/subgraph_computing.json:390 ('a written recipe of ten steps with a repeat in it'): the child must jump back, and must know when to leave the repeat. The check at the line cited first has no repeat.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: Code.org Course C (second grade), England computing key stage 2 (ages 7 to 11), NRICH age 7 to 11.",
+   "curriculum": [
+    {
+     "claim": "England National Curriculum, computing, key stage 2: \"use sequence, selection, and repetition in programs; work with variables and various forms of input and output\"",
+     "title": "National curriculum in England: computing programmes of study",
+     "year": 2013,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Code.org Course C (\"developed for students in and around the second grade\"), Lesson 9: \"students will need to identify repeated patterns in their instructions that could be replaced with a loop.\" The grade wording is on the course overview page https://curriculum.code.org/csf-20/coursec/ , not on the lesson page.",
+     "title": "Code.org CS Fundamentals 2020-2021, Course C, Lesson 9: My Loopy Robotic Friends Jr.",
+     "year": 2020,
+     "url": "https://curriculum.code.org/csf-20/coursec/9/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NRICH lists the task \"Follow the Numbers\" for age 7 to 11: \"We carry on with this rule\" … \"10 leads to 2, 2 leads to 4, 4 leads to 8 and we are back to where we got to in the second part of the journey.\"",
+     "title": "NRICH, Follow the Numbers",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/follow-numbers",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can follow: '1. Write 1. 2. Double the last number and write it. 3. If it is over 50, stop. 4. Go back to step 2', and write the row you get (1, 2, 4, 8, 16, 32, 64).",
+   "learn_from": [
+    {
+     "title": "Code.org CS Fundamentals Course C, Lesson 9: My Loopy Robotic Friends Jr. (unplugged)",
+     "year": 2020,
+     "url": "https://curriculum.code.org/csf-20/coursec/9/"
+    },
+    {
+     "title": "NRICH, Follow the Numbers (age 7 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/follow-numbers"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": "lessons/next-word-machine/book/src/02-weekend2.html:92"
+  },
+  {
+   "id": "elem.step-by-step-instructions.same-steps-same-result",
+   "name": "Same steps, same result for everyone",
+   "kind": "atom",
+   "definition": "If the steps are exact, two people who follow them from the same start get the same result; if they get different results, a step was unclear or someone did not follow it.",
+   "necessity": "elem.step-by-step-instructions (research_notes/Atoms/subgraph_calculus.json:1196): the variant check in research_notes/Atoms/subgraph_computing.json:390 ('produce the same result as someone else following it').",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: England computing key stage 1 and Code.org Course C (second grade). Neither states 'two followers get the same result' in those words.",
+   "curriculum": [
+    {
+     "claim": "England National Curriculum, computing, key stage 1: \"programs execute by following precise and unambiguous instructions\"",
+     "title": "National curriculum in England: computing programmes of study",
+     "year": 2013,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Code.org Course C, Lesson 3: \"This activity lays the groundwork for the programming that students will do throughout the course as they learn the importance of defining a clearly communicated algorithm.\" (Course C: \"developed for students in and around the second grade\"). The grade wording is on the course overview page https://curriculum.code.org/csf-20/coursec/ , not on the lesson page.",
+     "title": "Code.org CS Fundamentals 2020-2021, Course C, Lesson 3: My Robotic Friends Jr.",
+     "year": 2020,
+     "url": "https://curriculum.code.org/csf-20/coursec/3/",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can follow a 5-step number recipe from 6 while a grown-up follows it too, then compare the two results and find the step where they differ, if they do.",
+   "learn_from": [
+    {
+     "title": "Code.org CS Fundamentals Course C, Lesson 3: My Robotic Friends Jr. (unplugged)",
+     "year": 2020,
+     "url": "https://curriculum.code.org/csf-20/coursec/3/"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.if-then-logic.yes-or-no-question",
+   "name": "A question with a yes or a no",
+   "kind": "elementary",
+   "definition": "The 'if' part of a rule is a question about one case that has exactly one answer, yes or no: 'Is the total over 10?' For 6 + 5 the answer is yes; for 4 + 3 it is no.",
+   "necessity": "elem.if-then-logic (research_notes/Atoms/subgraph_calculus.json:988): the step 'apply the rule … to a list of cases': for each case the child must first decide whether the total is over 10.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: Code.org Course D (third-grade reading level) and NRICH age 5 to 11. No national curriculum entry is cited.",
+   "curriculum": [
+    {
+     "claim": "Code.org Course D (\"created for students who read at roughly a third grade level\"), Lesson 11, objective: \"Determine whether a conditional is met based on criteria.\" The grade wording is on the course overview page https://curriculum.code.org/csf-20/coursed/ , not on the lesson page.",
+     "title": "Code.org CS Fundamentals 2020-2021, Course D, Lesson 11: Conditionals with Cards",
+     "year": 2020,
+     "url": "https://curriculum.code.org/csf-20/coursed/11/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NRICH lists the task \"Carroll Diagrams\" for age 5 to 11: \"Can you drag the numbers into their correct places? How do you know where to put them?\" (boxes labelled by properties such as 'odd' and 'less than 10').",
+     "title": "NRICH, Carroll Diagrams",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/carroll-diagrams",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write yes or no next to each of these for the question 'Is the total over 10?': 6 + 5, 4 + 3, 9 + 1, 8 + 8.",
+   "learn_from": [
+    {
+     "title": "Code.org CS Fundamentals Course D, Lesson 11: Conditionals with Cards (unplugged)",
+     "year": 2020,
+     "url": "https://curriculum.code.org/csf-20/coursed/11/"
+    },
+    {
+     "title": "NRICH, Carroll Diagrams (age 5 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/carroll-diagrams"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.if-then-logic.if-yes-then-do",
+   "name": "If the answer is yes, then do it",
+   "kind": "atom",
+   "definition": "An if-then rule says what to do when the answer is yes: 'If the total is over 10, it is not allowed.' When the answer is no, this rule does nothing.",
+   "necessity": "elem.if-then-logic (research_notes/Atoms/subgraph_calculus.json:988): the step 'apply the rule … to a list of cases': after deciding yes or no, the child must mark 'not allowed' only on the yes cases.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: Victorian Level 3, Code.org Course D (third-grade reading level), England computing key stage 2 ('selection', ages 7 to 11).",
+   "curriculum": [
+    {
+     "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 3, VC2M3N09: \"follow and create algorithms involving a sequence of steps and decisions to investigate numbers; describe any emerging patterns\"",
+     "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+     "year": null,
+     "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Code.org Course D, Lesson 11: \"Students will learn to use if statements to declare when a certain command should be run\"; warm-up: \"The condition was IF you were quiet for 30 seconds\" (Course D: \"roughly a third grade level\"). The grade wording is on the course overview page https://curriculum.code.org/csf-20/coursed/ , not on the lesson page.",
+     "title": "Code.org CS Fundamentals 2020-2021, Course D, Lesson 11: Conditionals with Cards",
+     "year": 2020,
+     "url": "https://curriculum.code.org/csf-20/coursed/11/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, computing, key stage 2: \"use sequence, selection, and repetition in programs\"",
+     "title": "National curriculum in England: computing programmes of study",
+     "year": 2013,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can cross out every pair whose total is over 10 in this list: 6 + 5, 4 + 3, 9 + 1, 8 + 8, 2 + 7.",
+   "learn_from": [
+    {
+     "title": "Code.org CS Fundamentals Course D, Lesson 11: Conditionals with Cards (unplugged)",
+     "year": 2020,
+     "url": "https://curriculum.code.org/csf-20/coursed/11/"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": "lessons/next-word-machine/book/src/02-weekend2.html:90"
+  },
+  {
+   "id": "elem.if-then-logic.if-otherwise",
+   "name": "If … otherwise …",
+   "kind": "atom",
+   "definition": "A rule with 'otherwise' says what to do for yes and what to do for no, so exactly one of the two things happens: 'If the word has a cup, draw a slip; otherwise write the only next word.'",
+   "necessity": "elem.if-then-logic (research_notes/Atoms/subgraph_calculus.json:988): the variant check in research_notes/Atoms/subgraph_computing.json:368 ('if the number is even, halve it, otherwise add one'): the no cases also need an action.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: Victorian Level 3 ('steps and decisions') and Code.org Course D (if / else, third-grade reading level).",
+   "curriculum": [
+    {
+     "claim": "Code.org Course D, Lesson 11: \"Students will learn to use if statements to declare when a certain command should be run, as well as if / else statements\" (Course D: \"roughly a third grade level\"). The grade wording is on the course overview page https://curriculum.code.org/csf-20/coursed/ , not on the lesson page.",
+     "title": "Code.org CS Fundamentals 2020-2021, Course D, Lesson 11: Conditionals with Cards",
+     "year": 2020,
+     "url": "https://curriculum.code.org/csf-20/coursed/11/",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 3, VC2M3N09: \"follow and create algorithms involving a sequence of steps and decisions to investigate numbers; describe any emerging patterns\"",
+     "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+     "year": null,
+     "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can apply 'if the number is even, halve it, otherwise add one' to 8, 5, 12 and 7 and write each result (4, 6, 6, 8).",
+   "learn_from": [
+    {
+     "title": "Code.org CS Fundamentals Course D, Lesson 11: Conditionals with Cards (unplugged)",
+     "year": 2020,
+     "url": "https://curriculum.code.org/csf-20/coursed/11/"
+    },
+    {
+     "title": "Code.org CS Fundamentals Course D, Lesson 12: If/Else with Bee",
+     "year": 2020,
+     "url": "https://curriculum.code.org/csf-20/coursed/12/"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": "lessons/next-word-machine/book/src/02-weekend2.html:90"
+  },
+  {
+   "id": "elem.if-then-logic.two-questions-with-and-or-not",
+   "name": "Two questions joined by 'and', and 'not'",
+   "kind": "atom",
+   "definition": "'A and B' is yes only when both answers are yes; 'not A' is yes exactly when A is no. A number that is 'odd and less than 10' must pass both questions.",
+   "necessity": "elem.if-then-logic (research_notes/Atoms/subgraph_calculus.json:988): the variant check in research_notes/Atoms/subgraph_computing.json:368 ('decide whether x > 3 and x < 5 is true for x = 4').",
+   "status": "stable-foundation",
+   "status_note": "NRICH age 5 to 11 (Carroll diagram). England's computing programme names Boolean logic only at key stage 3 (\"understand simple Boolean logic [for example, AND, OR and NOT]\"); no K-3 standard read for this round names 'and' and 'not'.",
+   "curriculum": [
+    {
+     "claim": "NRICH lists the task \"Carroll Diagrams\" for age 5 to 11: a pupil solution on the page labels the four boxes \"odd, less than 10\", \"not odd, less than 10\", \"odd, not less than 10\", \"not odd, not less than 10\".",
+     "title": "NRICH, Carroll Diagrams",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/carroll-diagrams",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can put the numbers 3, 8, 11 and 14 into a 2-by-2 grid with columns 'odd' and 'not odd' and rows 'less than 10' and 'not less than 10'.",
+   "learn_from": [
+    {
+     "title": "NRICH, Carroll Diagrams (age 5 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/carroll-diagrams"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.functions-as-rules.number-machine",
+   "name": "A number machine",
+   "kind": "elementary",
+   "definition": "A number machine takes a number in, does its rule to it, and gives a number out: the 'add 3' machine turns 5 into 8.",
+   "necessity": "elem.functions-as-rules (research_notes/Atoms/subgraph_calculus.json:962): the step 'fill an input-output table': each row of the table is one run of the machine.",
+   "status": "stable-foundation",
+   "status_note": "NRICH age 7 to 11; Common Core Grade 4; Victorian Level 4. No K-3 standard read for this round names the machine picture; the arithmetic inside it is Grade 1-2.",
+   "curriculum": [
+    {
+     "claim": "NRICH lists the task \"Function Machines\" for age 7 to 11: \"If the numbers 5, 7 and 4 go into this function machine, what numbers will come out?\"",
+     "title": "NRICH, Function Machines",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/function-machines",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Common Core, Grade 4, standard 4.OA.C.5: \"Generate a number or shape pattern that follows a given rule.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 4, VC2M4N10: \"follow and create algorithms involving a sequence of steps and decisions that use addition or multiplication to generate sets of numbers; identify and describe any emerging patterns\"",
+     "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+     "year": null,
+     "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write what comes out of an 'add 3' machine for the numbers 2, 5 and 10.",
+   "learn_from": [
+    {
+     "title": "NRICH, Function Machines (age 7 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/function-machines"
+    },
+    {
+     "title": "Maths Is Fun, What is a Function? (section 'Input, Relationship, Output')",
+     "year": null,
+     "url": "https://www.mathsisfun.com/sets/function.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.functions-as-rules.same-in-same-out",
+   "name": "The same number in always gives the same number out",
+   "kind": "atom",
+   "definition": "A number machine has no chance in it: if 5 goes in twice, the same number comes out both times. A cup of slips is not a machine of this kind, because the same cup can give different words.",
+   "necessity": "elem.functions-as-rules (research_notes/Atoms/subgraph_calculus.json:962): the step 'guess the rule from a finished table': a rule can be guessed only if each input has one fixed output; the variant check in research_notes/Atoms/subgraph_computing.json:258 asks for it directly ('say why the same input always gives the same output').",
+   "status": "stable-foundation",
+   "status_note": "Named as a standard only in Common Core Grade 8; NRICH uses the idea at age 7 to 11.",
+   "curriculum": [
+    {
+     "claim": "NRICH lists the task \"What's in the Box?\" for age 7 to 11: \"In the picture below, four whole numbers are being put into the box.\" Each is multiplied by the same number inside the box (page summary as fetched).",
+     "title": "NRICH, What's in the Box?",
+     "year": null,
+     "url": "https://nrich.maths.org/5576",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Common Core defines the idea formally in Grade 8 (8.F.A.1): \"Understand that a function is a rule that assigns to each input exactly one output.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can put 4 into a 'double it' machine three times, write the three outputs, and write whether a 'draw a slip from the cup' box would also give the same thing three times.",
+   "learn_from": [
+    {
+     "title": "NRICH, What's in the Box? (age 7 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/5576"
+    },
+    {
+     "title": "Maths Is Fun, What is a Function? (section 'Input, Relationship, Output')",
+     "year": null,
+     "url": "https://www.mathsisfun.com/sets/function.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.functions-as-rules.in-out-table",
+   "name": "The in-out table",
+   "kind": "atom",
+   "definition": "A table with a column 'in' and a column 'out' records the machine: each row holds one number that went in and the number that came out.",
+   "necessity": "elem.functions-as-rules (research_notes/Atoms/subgraph_calculus.json:962): the step 'fill an input-output table'.",
+   "status": "stable-foundation",
+   "status_note": "NRICH age 7 to 11; Common Core Grade 4-5.",
+   "curriculum": [
+    {
+     "claim": "Maths Is Fun 'What is a Function?' shows the rule \"Multiply by 2\" as a three-column table Input, Relationship, Output (0 → 0, 1 → 2, 7 → 14). The page gives no school year.",
+     "title": "Maths Is Fun, What is a Function?",
+     "year": null,
+     "url": "https://www.mathsisfun.com/sets/function.html",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Common Core, Grade 5, standard 5.OA.B.3: \"Generate two numerical patterns using two given rules. Identify apparent relationships between corresponding terms.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NRICH lists the task \"Function Machines\" for age 7 to 11: \"If the numbers 5, 7 and 4 go into this function machine, what numbers will come out?\"",
+     "title": "NRICH, Function Machines",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/function-machines",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fill the 'out' column of a table for the 'add 3' machine with 'in' 1, 2, 3, 10.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, What is a Function? (section 'Input, Relationship, Output')",
+     "year": null,
+     "url": "https://www.mathsisfun.com/sets/function.html"
+    },
+    {
+     "title": "NRICH, Function Machines (age 7 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/function-machines"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.functions-as-rules.two-step-machine",
+   "name": "A machine with two steps",
+   "kind": "atom",
+   "definition": "A rule can have two steps done in order: 'double it and add one' turns 3 into 6 and then into 7.",
+   "necessity": "elem.functions-as-rules (research_notes/Atoms/subgraph_calculus.json:962): the step 'fill an input-output table for double it and add one': each output needs both steps, in that order.",
+   "status": "stable-foundation",
+   "status_note": "NRICH age 7 to 11.",
+   "curriculum": [
+    {
+     "claim": "NRICH lists the task \"Function Machines\" for age 7 to 11: \"Can you work out what happens in the three circles?\" (a machine made of several steps in a row).",
+     "title": "NRICH, Function Machines",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/function-machines",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NRICH lists the task \"The Number Crunching Machine\" for age 7 to 11: \"Put a number at the top of the machine and collect a number at the bottom.\" \"What do you get?\"",
+     "title": "NRICH, The Number Crunching Machine",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/number-crunching-machine",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fill the 'out' column for 'double it and add one' with 'in' 1, 2, 3, 5, 10 (3, 5, 7, 11, 21).",
+   "learn_from": [
+    {
+     "title": "NRICH, Function Machines (age 7 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/function-machines"
+    },
+    {
+     "title": "NRICH, The Number Crunching Machine (age 7 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/number-crunching-machine"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.functions-as-rules.guess-the-rule",
+   "name": "Guess the rule from a finished table",
+   "kind": "atom",
+   "definition": "Given the in and out numbers, try a rule on the first row, then test it on every other row; keep it only if it fits them all.",
+   "necessity": "elem.functions-as-rules (research_notes/Atoms/subgraph_calculus.json:962): the step 'guess the rule from a finished table'.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: Common Core Grade 3 (3.OA.D.9); NRICH age 5 to 7 ('I Like ...', read on the NRICH list page) and age 7 to 11. No England or Victorian entry is cited.",
+   "curriculum": [
+    {
+     "claim": "NRICH lists the task \"Function Machines\" for age 7 to 11: \"This one is a bit more of a puzzle.\" \"Can you work out what happens in the three circles?\"",
+     "title": "NRICH, Function Machines",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/function-machines",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NRICH lists the task \"I Like ...\" for age 5 to 7: \"Mr Gilderdale is playing a game with his class. What rule might he have chosen? How would you test your idea?\" (listing page as fetched).",
+     "title": "NRICH, Multiplication and Division: Age 5-7 (task list)",
+     "year": null,
+     "url": "https://nrich.maths.org/curriculum/multiplication-and-division-age-5-7",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Common Core, Grade 3, standard 3.OA.D.9: \"Identify arithmetic patterns (including patterns in the addition table or multiplication table), and explain them using properties of operations.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can look at the table in 1, 2, 3, 4 → out 4, 5, 6, 7, write the rule, and check it on every row.",
+   "learn_from": [
+    {
+     "title": "NRICH, Function Machines (age 7 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/function-machines"
+    },
+    {
+     "title": "NRICH, What's in the Box? (age 7 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/5576"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.multiplication-division.equal-groups",
+   "name": "Equal groups",
+   "kind": "elementary",
+   "definition": "Multiplying counts equal groups: 3 × 4 means 3 groups of 4, which is 4 + 4 + 4 = 12.",
+   "necessity": "elem.multiplication-division (research_notes/Atoms/subgraph_calculus.json:1014): the step 'multiply 23 × 14': 23 × 4 means 23 groups of 4 (or 4 groups of 23) before any splitting.",
+   "status": "stable-foundation",
+   "status_note": "School content in all three curricula read for this round; placement is in the curriculum entries.",
+   "curriculum": [
+    {
+     "claim": "Common Core, Grade 3, standard 3.OA.A.1: \"Interpret products of whole numbers, e.g., interpret 5 × 7 as the total number of objects in 5 groups of 7 objects each.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 2 (statutory): \"solve problems involving multiplication and division, using materials, arrays, repeated addition, mental methods, and multiplication and division facts, including problems in contexts\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 2, VC2M2A04: \"apply repetition in arithmetic operations, including multiplication as repeated addition and division as repeated subtraction\"",
+     "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+     "year": null,
+     "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can draw 3 groups of 4 dots, write 4 + 4 + 4 and 3 × 4, and write the total.",
+   "learn_from": [
+    {
+     "title": "NRICH, Clapping Times (age 5 to 7)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/clapping-times"
+    },
+    {
+     "title": "Maths Is Fun, Skip Counting",
+     "year": 2026,
+     "url": "https://www.mathsisfun.com/numbers/skip-counting.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.multiplication-division.rows-and-columns-of-dots",
+   "name": "Rows and columns of dots",
+   "kind": "atom",
+   "definition": "Equal groups can be drawn as rows of dots: 3 rows of 4 is 3 × 4. Turned on its side it is 4 rows of 3, so 3 × 4 = 4 × 3.",
+   "necessity": "elem.multiplication-division (research_notes/Atoms/subgraph_calculus.json:1014): the step 'splitting it into 23 × 10 + 23 × 4': the split is a cut of the dot rectangle into two smaller rectangles.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: Common Core Grade 2, England Year 2.",
+   "curriculum": [
+    {
+     "claim": "Common Core, Grade 2, standard 2.OA.C.4: \"Use addition to find the total number of objects arranged in rectangular arrays with up to 5 rows and up to 5 columns; write an equation to express the total as a sum of equal addends.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 2 (statutory): \"show that multiplication of 2 numbers can be done in any order (commutative) and division of 1 number by another cannot\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 2 (notes and guidance, non-statutory): \"Pupils work with a range of materials and contexts in which multiplication and division relate to grouping and sharing discrete and continuous quantities, to arrays and to repeated addition.\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can draw 3 rows of 5 dots, write 3 × 5, turn the page and write the other fact you see (5 × 3).",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, Division (fair sharing; rows and columns illustration)",
+     "year": null,
+     "url": "https://www.mathsisfun.com/numbers/division.html"
+    },
+    {
+     "title": "Maths Is Fun, Array (definition)",
+     "year": 2025,
+     "url": "https://www.mathsisfun.com/definitions/array.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.multiplication-division.sharing-equally",
+   "name": "Sharing equally",
+   "kind": "elementary",
+   "definition": "Dividing shares a number into equal groups: 12 ÷ 3 = 4 because 12 things dealt out to 3 people give 4 each.",
+   "necessity": "elem.multiplication-division (research_notes/Atoms/subgraph_calculus.json:1014): the step 'divide 96 by 8': the meaning of 96 ÷ 8 as 96 shared into 8 equal groups.",
+   "status": "stable-foundation",
+   "status_note": "Placement in the entries below: England Year 1 (non-statutory note), Common Core Grade 3, NRICH age 5 to 7.",
+   "curriculum": [
+    {
+     "claim": "Common Core, Grade 3, standard 3.OA.A.2: \"Interpret whole-number quotients of whole numbers, e.g., interpret 56 ÷ 8 as the number of objects in each share when 56 objects are partitioned equally into 8 shares\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 1 (notes and guidance, non-statutory): \"Through grouping and sharing small quantities, pupils begin to understand: multiplication and division\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NRICH lists the task \"Share Bears\" for age 5 to 7: \"Yasmin and Zach have some bears to share. Which numbers of bears can they share equally so that there are none left over?\"",
+     "title": "NRICH, Share Bears",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/share-bears",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can deal 12 drawn sweets to 3 children one at a time, and write 12 ÷ 3 and how many each gets.",
+   "learn_from": [
+    {
+     "title": "NRICH, Share Bears (age 5 to 7)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/share-bears"
+    },
+    {
+     "title": "Maths Is Fun, Division (fair sharing; rows and columns illustration)",
+     "year": null,
+     "url": "https://www.mathsisfun.com/numbers/division.html"
+    },
+    {
+     "title": "NRICH, Lots of Lollies (age 5 to 7)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/lots-lollies"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.multiplication-division.times-ten",
+   "name": "Ten times a number",
+   "kind": "atom",
+   "definition": "Ten groups of a number make each of its ones into a ten and each of its tens into a hundred: 23 × 10 is 2 hundreds and 3 tens, 230.",
+   "necessity": "elem.multiplication-division (research_notes/Atoms/subgraph_calculus.json:1014): the step '23 × 10' inside 'splitting it into 23 × 10 + 23 × 4'.",
+   "status": "stable-foundation",
+   "status_note": "One-digit times a multiple of ten is Common Core Grade 3; a two-digit number times 10 is Grade 4 and England Year 5 (\"multiply and divide whole numbers and those involving decimals by 10, 100 and 1,000\").",
+   "curriculum": [
+    {
+     "claim": "Common Core, Grade 3, standard 3.NBT.A.3: \"Multiply one-digit whole numbers by multiples of 10 in the range 10–90 (e.g., 9 × 80, 5 × 60) using strategies based on place value and properties of operations.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Common Core, Grade 4, standard 4.NBT.A.1: \"Recognize that in a multi-digit whole number, a digit in one place represents ten times what it represents in the place to its right.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 2 (notes and guidance, non-statutory): \"They connect the 10 multiplication table to place value\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "NRICH lists the task \"Which is Quicker?\" for age 7 to 11: \"Which is quicker, counting up to 30 in ones or counting up to 300 in tens? Why?\"",
+     "title": "NRICH, Which is Quicker?",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/which-quicker",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can write 4 × 10, 12 × 10 and 23 × 10, and draw 23 × 10 as 2 hundred-squares and 3 ten-sticks.",
+   "learn_from": [
+    {
+     "title": "NRICH, Which is Quicker? (age 7 to 11)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/which-quicker"
+    },
+    {
+     "title": "Maths Is Fun, Place Value",
+     "year": null,
+     "url": "https://www.mathsisfun.com/place-value.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.multiplication-division.split-a-number-to-multiply",
+   "name": "Split a number to multiply it",
+   "kind": "atom",
+   "definition": "A hard multiplication can be cut into two easy ones and the answers added: 23 × 4 = 20 × 4 + 3 × 4 = 80 + 12 = 92.",
+   "necessity": "elem.multiplication-division (research_notes/Atoms/subgraph_calculus.json:1014): the step 'multiply 23 × 14 by splitting': 23 × 4 is itself done by a split, and the split of 14 into 10 and 4 is the same move.",
+   "status": "stable-foundation",
+   "status_note": "Common Core Grade 3; England Year 3-4.",
+   "curriculum": [
+    {
+     "claim": "Common Core, Grade 3, standard 3.OA.B.5: \"Knowing that 8 × 5 = 40 and 8 × 2 = 16, one can find 8 × 7 as 8 × (5 + 2) = (8 × 5) + (8 × 2) = 40 + 16 = 56. (Distributive property.)\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 4 (statutory): \"solve problems involving multiplying and adding, including using the distributive law to multiply two-digit numbers by 1 digit\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 3 (statutory): \"write and calculate mathematical statements for multiplication and division using the multiplication tables that they know, including for two-digit numbers times one-digit numbers, using mental and progressing to formal written methods\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can draw 4 rows of 13 dots, cut the picture into 4 rows of 10 and 4 rows of 3, and write 13 × 4 = 40 + 12 = 52.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, Commutative, Associative and Distributive Laws (section 'Distributive Law')",
+     "year": null,
+     "url": "https://www.mathsisfun.com/associative-commutative-distributive.html"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.multiplication-division.two-digit-times-two-digit",
+   "name": "Two-digit times two-digit, by splitting",
+   "kind": "atom",
+   "definition": "To multiply by a two-digit number, split it into tens and ones, multiply by each part and add: 23 × 14 = 23 × 10 + 23 × 4 = 230 + 92 = 322.",
+   "necessity": "elem.multiplication-division (research_notes/Atoms/subgraph_calculus.json:1014): the step 'multiply 23 × 14 by splitting it into 23 × 10 + 23 × 4'.",
+   "status": "stable-foundation",
+   "status_note": "Common Core Grade 4; England Year 5. Later than age 8.",
+   "curriculum": [
+    {
+     "claim": "Common Core, Grade 4, standard 4.NBT.B.5: \"Multiply a whole number of up to four digits by a one-digit whole number, and multiply two two-digit numbers, using strategies based on place value and the properties of operations. Illustrate and explain the calculation by using equations, rectangular arrays, and/or area models.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 5 (statutory): \"multiply numbers up to 4 digits by a one- or two-digit number using a formal written method, including long multiplication for two-digit numbers\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can work out 23 × 14 by writing 23 × 10, then 23 × 4, then adding the two answers.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, Long Multiplication (first example: 612 x 4, then 612 x 20, then add)",
+     "year": 2025,
+     "url": "https://www.mathsisfun.com/numbers/multiplication-long.html"
+    }
+   ],
+   "hours": 0.75,
+   "taught_in": ""
+  },
+  {
+   "id": "elem.multiplication-division.divide-by-splitting",
+   "name": "Divide by splitting the number",
+   "kind": "atom",
+   "definition": "To divide a big number, split it into parts that are easy to share and add the answers: 96 = 80 + 16, so 96 ÷ 8 = 10 + 2 = 12.",
+   "necessity": "elem.multiplication-division (research_notes/Atoms/subgraph_calculus.json:1014): the step 'divide 96 by 8'.",
+   "status": "stable-foundation",
+   "status_note": "Common Core Grade 4; England Year 4 (mental, derived facts). Later than most 8-year-olds' school year.",
+   "curriculum": [
+    {
+     "claim": "Common Core, Grade 4, standard 4.NBT.B.6: \"Find whole-number quotients and remainders with up to four-digit dividends and one-digit divisors, using strategies based on place value, the properties of operations, and/or the relationship between multiplication and division.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 4 (statutory): \"use place value, known and derived facts to multiply and divide mentally, including: multiplying by 0 and 1; dividing by 1; multiplying together 3 numbers\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can work out 96 ÷ 8 by writing 96 = 80 + 16, sharing each part into 8, and adding the two answers.",
+   "learn_from": [
+    {
+     "title": "Maths Is Fun, Division (fair sharing; rows and columns illustration)",
+     "year": null,
+     "url": "https://www.mathsisfun.com/numbers/division.html"
+    },
+    {
+     "title": "NRICH, Lots of Biscuits! (age 5 to 7; sharing out)",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/lots-biscuits"
+    }
+   ],
+   "hours": 0.75,
+   "taught_in": ""
+  }
+ ],
+ "edges": [
+  [
+   "elem.patterns-and-sequences.repeating-unit",
+   "elem.patterns-and-sequences",
+   "the next item is fixed by what came before"
+  ],
+  [
+   "elem.patterns-and-sequences.add-the-same-each-time",
+   "elem.patterns-and-sequences",
+   "continuing 5, 8, 11 by adding 3"
+  ],
+  [
+   "elem.patterns-and-sequences.add-the-same-each-time",
+   "elem.patterns-and-sequences.find-the-jump",
+   "a row made by adding the same number"
+  ],
+  [
+   "elem.patterns-and-sequences.find-the-jump",
+   "elem.patterns-and-sequences",
+   "stating the rule 'add 3' for 5, 8, 11"
+  ],
+  [
+   "elem.patterns-and-sequences.doubling-each-time",
+   "elem.patterns-and-sequences",
+   "continuing 2, 4, 8, 16 by doubling"
+  ],
+  [
+   "elem.patterns-and-sequences.find-the-jump",
+   "elem.patterns-and-sequences.same-jump-or-growing-jump",
+   "the jumps written under the row"
+  ],
+  [
+   "elem.patterns-and-sequences.doubling-each-time",
+   "elem.patterns-and-sequences.same-jump-or-growing-jump",
+   "the rule 'double' as a candidate"
+  ],
+  [
+   "elem.patterns-and-sequences.same-jump-or-growing-jump",
+   "elem.patterns-and-sequences",
+   "telling 'double' from 'add' when stating each rule"
+  ],
+  [
+   "elem.counting-and-place-value.one-mark-per-thing",
+   "elem.counting-and-place-value",
+   "one count for each item, none twice"
+  ],
+  [
+   "elem.counting-and-place-value.one-mark-per-thing",
+   "elem.counting-and-place-value.start-at-zero-or-one",
+   "one number for each box"
+  ],
+  [
+   "elem.counting-and-place-value.start-at-zero-or-one",
+   "elem.counting-and-place-value",
+   "counting a row with labels that start at 0"
+  ],
+  [
+   "elem.counting-and-place-value.tens-and-ones",
+   "elem.counting-and-place-value",
+   "the worth of a digit comes from its place"
+  ],
+  [
+   "elem.counting-and-place-value.tens-and-ones",
+   "elem.counting-and-place-value.which-number-is-larger",
+   "tens compared before ones"
+  ],
+  [
+   "elem.counting-and-place-value.which-number-is-larger",
+   "elem.counting-and-place-value",
+   "saying which of two numbers is larger"
+  ],
+  [
+   "elem.counting-and-place-value.tens-and-ones",
+   "elem.counting-and-place-value.hundreds",
+   "ten of one place make one of the next"
+  ],
+  [
+   "elem.counting-and-place-value.hundreds",
+   "elem.counting-and-place-value.thousands-and-zero-holds-a-place",
+   "hundreds, the place below thousands"
+  ],
+  [
+   "elem.counting-and-place-value.thousands-and-zero-holds-a-place",
+   "elem.counting-and-place-value",
+   "the worth of the 4 in 4,307"
+  ],
+  [
+   "elem.reading-graphs-and-tables.rows-and-columns",
+   "elem.reading-graphs-and-tables.largest-entry-in-a-table",
+   "each entry found by row and column"
+  ],
+  [
+   "elem.reading-graphs-and-tables.largest-entry-in-a-table",
+   "elem.reading-graphs-and-tables",
+   "finding the largest entry of a table"
+  ],
+  [
+   "elem.reading-graphs-and-tables.read-a-bar-against-the-scale",
+   "elem.reading-graphs-and-tables.read-a-point-on-a-line-graph",
+   "reading a height on the side scale"
+  ],
+  [
+   "elem.reading-graphs-and-tables.read-a-point-on-a-line-graph",
+   "elem.reading-graphs-and-tables",
+   "reading a value off a line graph"
+  ],
+  [
+   "elem.reading-graphs-and-tables.read-a-point-on-a-line-graph",
+   "elem.reading-graphs-and-tables.line-going-up-or-down",
+   "points on the line read left to right"
+  ],
+  [
+   "elem.reading-graphs-and-tables.line-going-up-or-down",
+   "elem.reading-graphs-and-tables",
+   "saying where the line goes up or down"
+  ],
+  [
+   "elem.sorting-and-grouping.group-by-one-property",
+   "elem.sorting-and-grouping.same-group-even-if-it-looks-different",
+   "the one property that decides the group"
+  ],
+  [
+   "elem.sorting-and-grouping.same-group-even-if-it-looks-different",
+   "elem.sorting-and-grouping",
+   "placing every card in the group of its suit"
+  ],
+  [
+   "elem.sorting-and-grouping.group-by-one-property",
+   "elem.sorting-and-grouping.one-group-per-kind-then-count",
+   "groups made by one property"
+  ],
+  [
+   "elem.sorting-and-grouping.one-group-per-kind-then-count",
+   "elem.sorting-and-grouping",
+   "one group per suit, each counted"
+  ],
+  [
+   "elem.sorting-and-grouping.put-numbers-in-order",
+   "elem.sorting-and-grouping",
+   "sorting ten cards by number"
+  ],
+  [
+   "elem.chance-and-likelihood.you-cannot-know-the-next-one",
+   "elem.chance-and-likelihood.more-likely-less-likely",
+   "likely is about how often, over many draws"
+  ],
+  [
+   "elem.chance-and-likelihood.you-cannot-know-the-next-one",
+   "elem.chance-and-likelihood.list-everything-that-can-happen",
+   "the results of one draw or toss"
+  ],
+  [
+   "elem.chance-and-likelihood.more-likely-less-likely",
+   "elem.chance-and-likelihood.chance-as-a-part-of-all",
+   "more of it means more likely"
+  ],
+  [
+   "elem.chance-and-likelihood.list-everything-that-can-happen",
+   "elem.chance-and-likelihood.chance-as-a-part-of-all",
+   "the count of all results"
+  ],
+  [
+   "elem.fractions-ratios-percentages.so-many-parts-out-of-all",
+   "elem.chance-and-likelihood.chance-as-a-part-of-all",
+   "writing 'so many out of all' as a fraction"
+  ],
+  [
+   "elem.chance-and-likelihood.chance-as-a-part-of-all",
+   "elem.chance-and-likelihood",
+   "the chance of heads and of a six as fractions"
+  ],
+  [
+   "elem.chance-and-likelihood.list-everything-that-can-happen",
+   "elem.chance-and-likelihood.two-in-a-row-by-listing",
+   "the list of all pairs"
+  ],
+  [
+   "elem.chance-and-likelihood.chance-as-a-part-of-all",
+   "elem.chance-and-likelihood.two-in-a-row-by-listing",
+   "1 of 4 written as 1/4"
+  ],
+  [
+   "elem.chance-and-likelihood.two-in-a-row-by-listing",
+   "elem.chance-and-likelihood",
+   "the chance of two heads in a row"
+  ],
+  [
+   "elem.fractions-ratios-percentages.so-many-parts-out-of-all",
+   "elem.fractions-ratios-percentages.same-amount-two-names",
+   "a fraction as parts out of all"
+  ],
+  [
+   "elem.fractions-ratios-percentages.same-amount-two-names",
+   "elem.fractions-ratios-percentages.simplify-by-sharing-top-and-bottom",
+   "the result is the same amount"
+  ],
+  [
+   "elem.multiplication-division.sharing-equally",
+   "elem.fractions-ratios-percentages.simplify-by-sharing-top-and-bottom",
+   "dividing 6 and 8 by 2"
+  ],
+  [
+   "elem.fractions-ratios-percentages.simplify-by-sharing-top-and-bottom",
+   "elem.fractions-ratios-percentages",
+   "simplifying 6/8"
+  ],
+  [
+   "elem.fractions-ratios-percentages.so-many-parts-out-of-all",
+   "elem.fractions-ratios-percentages.fraction-of-a-number",
+   "2 of 3 equal parts"
+  ],
+  [
+   "elem.multiplication-division.sharing-equally",
+   "elem.fractions-ratios-percentages.fraction-of-a-number",
+   "sharing 12 into 3 equal groups"
+  ],
+  [
+   "elem.fractions-ratios-percentages.fraction-of-a-number",
+   "elem.fractions-ratios-percentages",
+   "computing 2/3 of 12"
+  ],
+  [
+   "elem.fractions-ratios-percentages.fraction-of-a-number",
+   "elem.fractions-ratios-percentages.times-as-much",
+   "half of 4 is 2"
+  ],
+  [
+   "elem.multiplication-division.equal-groups",
+   "elem.fractions-ratios-percentages.times-as-much",
+   "'times' as so many groups of the same size"
+  ],
+  [
+   "elem.fractions-ratios-percentages.times-as-much",
+   "elem.fractions-ratios-percentages",
+   "saying 6 is 1.5 times 4"
+  ],
+  [
+   "elem.fractions-ratios-percentages.same-amount-two-names",
+   "elem.fractions-ratios-percentages.percent-as-out-of-100",
+   "50/100 is the same amount as 1/2"
+  ],
+  [
+   "elem.fractions-ratios-percentages.times-as-much",
+   "elem.fractions-ratios-percentages.percent-as-out-of-100",
+   "the extra 2 is half of 4"
+  ],
+  [
+   "elem.fractions-ratios-percentages.percent-as-out-of-100",
+   "elem.fractions-ratios-percentages",
+   "saying 4 to 6 is +50%"
+  ],
+  [
+   "elem.step-by-step-instructions.do-the-steps-in-order",
+   "elem.step-by-step-instructions.use-the-answer-you-just-got",
+   "steps done in order"
+  ],
+  [
+   "elem.step-by-step-instructions.use-the-answer-you-just-got",
+   "elem.step-by-step-instructions",
+   "reporting every intermediate result of a five-step recipe"
+  ],
+  [
+   "elem.step-by-step-instructions.do-the-steps-in-order",
+   "elem.step-by-step-instructions.go-back-and-repeat-until-stop",
+   "steps done in order"
+  ],
+  [
+   "elem.step-by-step-instructions.go-back-and-repeat-until-stop",
+   "elem.step-by-step-instructions",
+   "following a recipe with a repeat in it"
+  ],
+  [
+   "elem.step-by-step-instructions.do-the-steps-in-order",
+   "elem.step-by-step-instructions.same-steps-same-result",
+   "steps done exactly as written"
+  ],
+  [
+   "elem.step-by-step-instructions.same-steps-same-result",
+   "elem.step-by-step-instructions",
+   "two followers reaching the same result"
+  ],
+  [
+   "elem.if-then-logic.yes-or-no-question",
+   "elem.if-then-logic.if-yes-then-do",
+   "the yes or no for each case"
+  ],
+  [
+   "elem.if-then-logic.if-yes-then-do",
+   "elem.if-then-logic",
+   "applying 'if the total is over 10, it is not allowed' to each case"
+  ],
+  [
+   "elem.if-then-logic.if-yes-then-do",
+   "elem.if-then-logic.if-otherwise",
+   "the action for the yes cases"
+  ],
+  [
+   "elem.if-then-logic.if-otherwise",
+   "elem.if-then-logic",
+   "following a rule that has an 'otherwise'"
+  ],
+  [
+   "elem.if-then-logic.yes-or-no-question",
+   "elem.if-then-logic.two-questions-with-and-or-not",
+   "one yes-or-no answer for each question"
+  ],
+  [
+   "elem.if-then-logic.two-questions-with-and-or-not",
+   "elem.if-then-logic",
+   "deciding a condition made of two parts"
+  ],
+  [
+   "elem.functions-as-rules.number-machine",
+   "elem.functions-as-rules.same-in-same-out",
+   "a machine with a rule"
+  ],
+  [
+   "elem.functions-as-rules.same-in-same-out",
+   "elem.functions-as-rules",
+   "one fixed output for each input"
+  ],
+  [
+   "elem.functions-as-rules.number-machine",
+   "elem.functions-as-rules.in-out-table",
+   "one run of the machine per row"
+  ],
+  [
+   "elem.reading-graphs-and-tables.rows-and-columns",
+   "elem.functions-as-rules.in-out-table",
+   "a row read across two columns"
+  ],
+  [
+   "elem.functions-as-rules.in-out-table",
+   "elem.functions-as-rules.two-step-machine",
+   "the table to fill"
+  ],
+  [
+   "elem.step-by-step-instructions.use-the-answer-you-just-got",
+   "elem.functions-as-rules.two-step-machine",
+   "the second step works on the result of the first"
+  ],
+  [
+   "elem.patterns-and-sequences.doubling-each-time",
+   "elem.functions-as-rules.two-step-machine",
+   "doubling a number"
+  ],
+  [
+   "elem.functions-as-rules.two-step-machine",
+   "elem.functions-as-rules",
+   "filling the table for 'double it and add one'"
+  ],
+  [
+   "elem.functions-as-rules.in-out-table",
+   "elem.functions-as-rules.guess-the-rule",
+   "the finished table"
+  ],
+  [
+   "elem.functions-as-rules.same-in-same-out",
+   "elem.functions-as-rules.guess-the-rule",
+   "each input has one fixed output"
+  ],
+  [
+   "elem.patterns-and-sequences.find-the-jump",
+   "elem.functions-as-rules.guess-the-rule",
+   "the jump from 'in' to 'out'"
+  ],
+  [
+   "elem.functions-as-rules.guess-the-rule",
+   "elem.functions-as-rules",
+   "guessing the rule from a finished table"
+  ],
+  [
+   "elem.multiplication-division.equal-groups",
+   "elem.multiplication-division.rows-and-columns-of-dots",
+   "each row is one equal group"
+  ],
+  [
+   "elem.multiplication-division.equal-groups",
+   "elem.multiplication-division.times-ten",
+   "ten equal groups"
+  ],
+  [
+   "elem.counting-and-place-value.hundreds",
+   "elem.multiplication-division.times-ten",
+   "ten tens make a hundred"
+  ],
+  [
+   "elem.multiplication-division.rows-and-columns-of-dots",
+   "elem.multiplication-division.split-a-number-to-multiply",
+   "the dot rectangle that is cut in two"
+  ],
+  [
+   "elem.multiplication-division.times-ten",
+   "elem.multiplication-division.split-a-number-to-multiply",
+   "the tens part, such as 20 × 4"
+  ],
+  [
+   "elem.multiplication-division.times-ten",
+   "elem.multiplication-division.two-digit-times-two-digit",
+   "23 × 10"
+  ],
+  [
+   "elem.multiplication-division.split-a-number-to-multiply",
+   "elem.multiplication-division.two-digit-times-two-digit",
+   "23 × 4, and the split of 14 into 10 and 4"
+  ],
+  [
+   "elem.multiplication-division.two-digit-times-two-digit",
+   "elem.multiplication-division",
+   "multiplying 23 × 14 as 23 × 10 + 23 × 4"
+  ],
+  [
+   "elem.multiplication-division.sharing-equally",
+   "elem.multiplication-division.divide-by-splitting",
+   "sharing each part into 8"
+  ],
+  [
+   "elem.multiplication-division.split-a-number-to-multiply",
+   "elem.multiplication-division.divide-by-splitting",
+   "the same split, used backwards"
+  ],
+  [
+   "elem.multiplication-division.times-ten",
+   "elem.multiplication-division.divide-by-splitting",
+   "8 × 10 = 80"
+  ],
+  [
+   "elem.multiplication-division.divide-by-splitting",
+   "elem.multiplication-division",
+   "dividing 96 by 8"
+  ],
+  [
+   "elem.counting-and-place-value.hundreds",
+   "elem.counting-and-place-value",
+   "the hundreds place of 4,307"
+  ],
+  [
+   "elem.reading-graphs-and-tables.rows-and-columns",
+   "elem.reading-graphs-and-tables",
+   "finding an entry by its row and column"
+  ],
+  [
+   "elem.sorting-and-grouping.group-by-one-property",
+   "elem.sorting-and-grouping",
+   "splitting a pile by one property (suit)"
+  ],
+  [
+   "elem.chance-and-likelihood.more-likely-less-likely",
+   "elem.chance-and-likelihood",
+   "saying which of two events is likelier before giving a number"
+  ],
+  [
+   "elem.fractions-ratios-percentages.so-many-parts-out-of-all",
+   "elem.fractions-ratios-percentages",
+   "reading 6/8 and 2/3 as parts out of all"
+  ],
+  [
+   "elem.step-by-step-instructions.do-the-steps-in-order",
+   "elem.step-by-step-instructions",
+   "following five steps in the written order"
+  ],
+  [
+   "elem.functions-as-rules.in-out-table",
+   "elem.functions-as-rules",
+   "the input-output table itself"
+  ],
+  [
+   "elem.multiplication-division.split-a-number-to-multiply",
+   "elem.multiplication-division",
+   "the splitting move (distributive idea) named in the leaf definition"
+  ]
+ ],
+ "excluded": [
+  {
+   "name": "Times-table fluency (know all products to 10 × 10 from memory)",
+   "replaced_by_or_status": "Not a child atom: Common Core 3.OA.C.7 sets it as an end-of-Grade-3 result (\"By the end of Grade 3, know from memory all products of two one-digit numbers\") and England sets tables to 12 × 12 for Year 4, so it is months of practice, not one sitting. The atoms equal-groups and split-a-number-to-multiply build each needed fact."
+  },
+  {
+   "name": "A sorting method by hand (selection sort, bubble sort)",
+   "replaced_by_or_status": "The leaf check 'sort ten cards by number' can be passed without a named method; England places 'key algorithms … for sorting and searching' at key stage 3 (computing programme of study). Already a node above this layer if the graph needs it."
+  },
+  {
+   "name": "Ratio notation a:b",
+   "replaced_by_or_status": "The leaf check asks for 'a ratio of 1.5', which is 'times as much'; England Year 6 only says pupils 'might use the notation a:b to record their work' (non-statutory)."
+  },
+  {
+   "name": "Multiplying the chances of two events (1/2 × 1/2)",
+   "replaced_by_or_status": "Two heads in a row is reached here by listing the four pairs (Common Core 7.SP.C.8 'organized lists'); multiplying fractions is Common Core Grade 5 and the product rule belongs to the existing math.prob.* nodes."
+  },
+  {
+   "name": "Writing one and a half as the decimal 1.5",
+   "replaced_by_or_status": "Belongs to the existing node elem.decimals-and-rounding, which this round does not expand."
+  },
+  {
+   "name": "Plotting your own line graph on axes",
+   "replaced_by_or_status": "The leaf check only reads a graph; plotting belongs to the existing node elem.coordinate-plane."
+  },
+  {
+   "name": "The rule for the n-th number of a row (position rule)",
+   "replaced_by_or_status": "The leaf check asks for the rule that takes each number to the next; England places position rules at key stage 3 (\"generate terms of a sequence from either a term-to-term or a position-to-term rule\")."
+  },
+  {
+   "name": "Written long multiplication and long division in columns",
+   "replaced_by_or_status": "The leaf check names the split method (23 × 10 + 23 × 4); the column methods are England Year 5-6 and are a layout of the same split."
+  },
+  {
+   "name": "Remainders, and halving a number until it reaches 1",
+   "replaced_by_or_status": "Asked only by the variant check of elem.multiplication-division in research_notes/Atoms/subgraph_computing.json ('share 17 sweets among 5 children and say what is left over, and halve 64 until you reach 1'); not expanded in this round, left as a gap."
+  },
+  {
+   "name": "Scaled pictograms (one picture stands for 2, 5 or 10)",
+   "replaced_by_or_status": "England Year 3 ('simple scales … in pictograms and bar charts'); the leaf check uses a table and a line graph, not a pictogram."
+  },
+  {
+   "name": "'Or' as a third way to join two conditions",
+   "replaced_by_or_status": "No leaf check read for this round uses 'or' in its task (the variant checks use 'and' and 'otherwise'); England's computing programme places AND, OR and NOT at key stage 3. Left out until a parent check needs it."
+  }
+ ]
+}

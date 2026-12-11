@@ -1,0 +1,18 @@
+{
+  "area": "joins",
+  "note": "Controller edges joining part floor's child atoms to part middle's bridge nodes; the brief kept the two parts from linking to each other. Each link names the book line where the child uses the atom inside the bridge idea.",
+  "expands": [],
+  "nodes": [],
+  "edges": [
+    ["elem.counting-and-place-value.one-mark-per-thing", "lm.ngram.bigram-count-table", "one tally mark each time a word follows the row's word (book 01-weekend1.html:74, :105)"],
+    ["elem.reading-graphs-and-tables.rows-and-columns", "lm.ngram.bigram-count-table", "one row per word; what came next is read across that row (01-weekend1.html:83, :103)"],
+    ["elem.sorting-and-grouping.one-group-per-kind-then-count", "lm.ngram.bigram-count-table", "each different word gets one row, and each next word is written once then tallied (01-weekend1.html:103, :105)"],
+    ["elem.sorting-and-grouping.same-group-even-if-it-looks-different", "lm.ngram.bigram-count-table", "'The' and 'the' share one row (01-weekend1.html:107)"],
+    ["elem.chance-and-likelihood.you-cannot-know-the-next-one", "lm.ngram.sampling-from-bigram-model", "each word is drawn without looking, so the next word cannot be known (02-weekend2.html:31, :90)"],
+    ["elem.chance-and-likelihood.chance-as-a-part-of-all", "lm.ngram.next-word-relative-frequency", "chance of 'to' after 'ran' = 3 slips of 4 in the cup (02-weekend2.html:44)"],
+    ["elem.fractions-ratios-percentages.so-many-parts-out-of-all", "lm.ngram.next-word-relative-frequency", "3/4 written as count over row total (02-weekend2.html:44)"],
+    ["elem.step-by-step-instructions.go-back-and-repeat-until-stop", "lm.ngram.sampling-from-bigram-model", "steps 2 to 5 repeat until '(end)' is drawn (02-weekend2.html:92)"],
+    ["elem.if-then-logic.if-otherwise", "lm.ngram.sampling-from-bigram-model", "if the last word has a cup draw from it, otherwise follow its row (02-weekend2.html:90)"]
+  ],
+  "excluded": []
+}

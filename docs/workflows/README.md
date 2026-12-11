@@ -115,5 +115,11 @@ returned in `stops`.
   'ml.neural-nets-backprop'))`: `edge_removals.json` still lists that edge, but no subgraph file has it any more, and the
   script asserts every removal is a live edge. This was already the case before the runner; `merge.py` (which ignores
   stale removals) is the check that counts.
+- **Sites that refuse agents.** Khan Academy serves a "Client Challenge" page to WebFetch and curl, and
+  corestandards.org per-standard pages return 404 (kid-floor-1, 2026-12-10). Name the Common Core standards PDF and
+  NRICH or national-curriculum pages in the brief instead, so agents do not spend time retrying.
+- **Parts cannot link to each other's new ids** while they run in parallel. When a round needs links between parts,
+  the controller adds them after the run in `<round>/subgraph_joins.json` (no nodes, edges only, each `link` naming
+  its evidence), as in `research_notes/Kid floor/`.
 - **Resume.** `resumeFromRunId` works only in the session that started the run, and it needs the same args. From
   another session, rerun only the parts not done: their files are on disk, and the researcher continues from them.
