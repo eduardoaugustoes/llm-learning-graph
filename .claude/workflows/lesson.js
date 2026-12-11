@@ -126,7 +126,10 @@ if (MODE === 'next') {
 
   phase('Choose')
   if (A.choose) {
-    choice = { weekend, title: A.title || `Weekend ${weekend}`, steps: A.choose.map(n => ({ node: n, child_sized: !!(next.candidates.find(c => c.id === n) || {}).child_sized, evidence: 'chosen by the controller' })), decompose: A.choose.filter(n => !(next.candidates.find(c => c.id === n) || {}).child_sized), left_out: '', concerns: '' }
+    // a chosen node need not be a candidate (its taught parent may come earlier in the same weekend): size it from the graph
+    const sz = await tool(`${TOOL} sized ${A.choose.join(' ')} --json`, 'locate:sized', 'Locate')
+    const small = n => !!(sz[n] && sz[n].child_sized)
+    choice = { weekend, title: A.title || `Weekend ${weekend}`, steps: A.choose.map(n => ({ node: n, child_sized: small(n), evidence: `chosen by the controller; tool sized: ${JSON.stringify(sz[n])}` })), decompose: A.choose.filter(n => !small(n)), left_out: '', concerns: '' }
   } else {
     choice = await guarded(`${HOUSE}
 

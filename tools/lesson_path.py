@@ -3,6 +3,7 @@
 Usage: python3 tools/lesson_path.py status [--json]
        python3 tools/lesson_path.py audit <weekend file name, e.g. 02-weekend2.html> [--json]
        python3 tools/lesson_path.py next [--json] [--top N]
+       python3 tools/lesson_path.py sized <id>... [--json]   (in the graph, child-sized, on the path: for nodes chosen outside the candidates)
        python3 tools/lesson_path.py ranges <weekend file> --json   (block ranges in book.blocks.html, for the prefix audit)
        --course lessons/next-word-machine   (default; its stamps.json names the target and the snapshots)
 
@@ -84,6 +85,10 @@ def node_row(x):
 
 
 mode = args[0] if args else "status"
+def sized(x):  # one sitting of 45 minutes or less: an atom, and an elem.* one or one of 0.75 hours or less
+    return N[x].get("kind") in ("atom", "elementary") and (x.startswith("elem.") or (N[x].get("hours") or 99) <= 0.75)
+
+
 if mode == "status":
     out = {"target": TARGET, "snapshots": [{"file": s["file"], "weekend": s.get("weekend"), "state": state(s["file"]),
             "nodes": sorted(x for x, (f, _) in taught.items() if f == s["file"])} for s in S["snapshots"]],
@@ -103,11 +108,13 @@ elif mode == "next":
         if not grows_from: continue  # a next step builds on something already taught
         missing = sorted(p for p in pa[x] if p not in taught)
         untaught_below = len([a for a in ancestors(x) if a not in taught and a not in HUBS])
-        child_sized = N[x].get("kind") in ("atom", "elementary") and (x.startswith("elem.") or (N[x].get("hours") or 99) <= 0.75)
+        child_sized = sized(x)
         cands.append(dict(node_row(x), grows_from=grows_from, missing_parents=missing, untaught_below=untaught_below, child_sized=child_sized,
                           feeds_on_path=sorted(c for c in ch[x] if c == TARGET or (c not in HUBS and reaches_target(c)))))
     cands.sort(key=lambda r: (len([m for m in r["missing_parents"] if m not in HUBS]), not r["child_sized"], r["untaught_below"], r["id"]))
     out = {"target": TARGET, "taught": len(taught), "candidates": cands[:top], "dropped": max(0, len(cands) - top)}
+elif mode == "sized":  # sized <id>...: child-sized, in the graph, on the path, for nodes chosen outside the candidates
+    out = {x: {"in_graph": x in N, "child_sized": x in N and sized(x), "on_path": x in N and (x == TARGET or reaches_target(x))} for x in args[1:]}
 elif mode == "ranges":  # block ranges of one weekend in book.blocks.html, for the prefix audit's readers
     f, size = args[1], 19
     blocks = (course / "book" / "book.blocks.html").read_text().split("<!-- ¶ -->")
