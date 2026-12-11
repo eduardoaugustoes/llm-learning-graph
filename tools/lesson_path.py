@@ -39,6 +39,9 @@ S = json.loads((course / "stamps.json").read_text())
 TARGET = S.get("target", "arch.objective.autoregressive-next-token")
 HUBS = {x for x in N if re.fullmatch(r"elem\.[^.]+", x)} | set(S.get("hubs", []))
 snap = {s["file"]: s for s in S["snapshots"]}
+# progress is private and optional: <course>/progress.json {"done": {"<weekend>": "YYYY-MM-DD"}}; the public copy has none
+P = json.loads((course / "progress.json").read_text()) if (course / "progress.json").exists() else {}
+done = {s["file"] for s in S["snapshots"] if str(s.get("weekend")) in P.get("done", {})}
 
 taught = {}  # node -> (file, line)
 for x, n in N.items():
@@ -75,7 +78,7 @@ def ancestors(x):
 
 def state(f):
     s = snap.get(f, {})
-    return "done" if s.get("done") else "stamped" if s.get("stamped") else "draft"
+    return "done" if f in done else "stamped" if s.get("stamped") else "draft"
 
 
 def node_row(x):

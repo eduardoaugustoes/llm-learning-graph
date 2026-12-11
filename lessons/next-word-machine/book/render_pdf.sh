@@ -4,7 +4,8 @@ set -e
 cd "$(dirname "$0")"
 python3 build.py
 python3 claims.py >/dev/null
-python3 ~/.claude/skills/progressive-course/quiz_lint.py book.blocks.html >/dev/null
+LINT=~/.claude/skills/progressive-course/quiz_lint.py  # the progressive-course skill; skipped when absent
+[ -f "$LINT" ] && python3 "$LINT" book.blocks.html >/dev/null
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 TMP=.build; mkdir -p "$TMP"
 "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=20000 --print-to-pdf="$TMP/text.pdf" "file://$PWD/print.html" 2>/dev/null

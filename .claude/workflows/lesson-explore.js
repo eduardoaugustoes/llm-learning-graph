@@ -23,7 +23,7 @@ const K = A.routes || 4
 const M = Object.assign({ framer: 'fable', explorer: 'fable', judge: 'fable' }, A.models || {})
 
 const HOUSE = `Project: a prerequisite graph (DAG) of the science behind frontier LLMs, repo ${ROOT}; graph.json is the source of truth (nodes with id, name, kind, definition, competence_check; edges [prerequisite, dependent, link]).
-The course ${COURSE} is a read-together book for a parent and an 8-year-old. Each weekend is a snapshot of one section of the graph, cut to a size the child can digest, and it must move him up the path to the target node in ${COURSE}/stamps.json. A child atom is one idea an 8-year-old learns in one sitting of 45 minutes or less from paper and objects, placed at ages 5-9 by a curriculum source.
+The course ${COURSE} is a read-together book for a grown-up and a child of 8 to 10. Each weekend is a snapshot of one section of the graph, cut to a size the child can digest, and it must move the child up the path to the target node in ${COURSE}/stamps.json. A child atom is one idea a child of 8 to 10 learns in one sitting of 45 minutes or less from paper and objects, placed at ages 5-9 by a curriculum source.
 Course state: ${A.state.status} (what is taught, done, stamped) and ${A.state.next} (untaught nodes on the path that grow from a taught node). The book text is ${COURSE}/book/src/; the sheets are in ${COURSE}/kit/build.py (P1, P2, P4, P6, P7, P8, P9 are printed and frozen: reusing them is free, changing them is not allowed). ${COURSE}/next-word-machine-course-plan.md is the old plan: history, useful for ideas, not a source of concepts.
 Graph tool: python3 ${ROOT}/tools/lesson_path.py status|next|audit <file> (add --json).
 This is exploration: write nothing in the repo except where told. Scratch only in ${SCRATCH}/explore/; never use rm, discard with mv ... ~/.Trash/<unique name>. Do not commit. Do not dispatch subagents.
@@ -57,12 +57,12 @@ const BREAKDOWN = { type: 'object', properties: {
   order: { type: 'array', items: { type: 'string' }, description: 'atoms in teaching order' },
   weekends_needed: { type: 'integer', description: 'weekends to teach the whole route at about 2 hours a weekend' },
   graph_change: { type: 'string', description: 'new nodes and edges the merge would add, as counts and a short list' },
-  hard_part: { type: 'string', description: 'the piece most likely to be too big for an 8-year-old, and the evidence' },
+  hard_part: { type: 'string', description: 'the piece most likely to be too big for a child of 8 to 10, and the evidence' },
   concerns: { type: 'string' } }, required: ['pieces', 'order', 'weekends_needed', 'graph_change', 'hard_part', 'concerns'] }
 const PROJECT = { type: 'object', properties: {
   title: { type: 'string' },
   materials: { type: 'array', items: { type: 'string' } },
-  saturday: { type: 'string', description: 'what the child does with his hands, step by step, and the atom each step teaches' },
+  saturday: { type: 'string', description: 'what the child does with their hands, step by step, and the atom each step teaches' },
   sunday: { type: 'string', description: 'the make or play part' },
   check: { type: 'string', description: 'the paper check, and the competence_check it proves' },
   later: { type: 'array', items: { type: 'string' }, description: 'one line per later weekend of the route: its project' },
@@ -98,7 +98,7 @@ Return pieces, order, weekends_needed, graph_change, hard_part, concerns.`, { la
 
 Route ${i + 1}, "${route.name}": ${JSON.stringify(route)}
 Its breakdown into child atoms: ${JSON.stringify(breakdown)}
-Design the hands-on project of the route's first weekend. Weekend 1 worked because the child did the real thing with his hands (a tally table of the story, sheet P2) and the concept was exactly that action; Weekend 2 turned the table into slips in cups and chances. Make each atom one action like that, with a paper check that proves its competence_check. Home materials and the printed sheets; at most one new sheet. Saturday is new ideas, Sunday is make or play. Then one line per later weekend of the route.
+Design the hands-on project of the route's first weekend. Weekend 1 worked because the child did the real thing with their hands (a tally table of the story, sheet P2) and the concept was exactly that action; Weekend 2 turned the table into slips in cups and chances. Make each atom one action like that, with a paper check that proves its competence_check. Home materials and the printed sheets; at most one new sheet. Saturday is new ideas, Sunday is make or play. Then one line per later weekend of the route.
 Return title, materials, saturday, sunday, check, later, new_sheet, concerns.`, { label: `project:${i + 1}`, phase: 'Explore', schema: PROJECT, model: M.explorer }).then(project => ({ route, breakdown, project })),
 )
 const ok = explored.filter(Boolean)

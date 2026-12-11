@@ -39,7 +39,7 @@ const FILE = A.file || (N ? `${String(N).padStart(2, '0')}-weekend${N}.html` : n
 // Shared house rules. Prompts ask for decisions, evidence and consequences, never for an agent's own deliberation
 // (docs/workflows/README.md, "The safety rule").
 const HOUSE = `Project: a prerequisite graph (DAG) of the science behind frontier LLMs, repo ${ROOT}; graph.json is the source of truth.
-The course ${COURSE} is a read-together book for a parent and an 8-year-old. It is a snapshot of one section of the graph, cut to a size the child can digest. The graph serves the goal; when the book and the graph disagree, the book changes.
+The course ${COURSE} is a read-together book for a grown-up and a child of 8 to 10. It is a snapshot of one section of the graph, cut to a size the child can digest. The graph serves the goal; when the book and the graph disagree, the book changes.
 Book rules: one source, two outputs. The text is ${BOOK}/src/NN-weekendN.html, blocks separated by the line <!-- ¶ -->; the sheets' data is ${COURSE}/kit/build.py; ${BOOK}/render_pdf.sh rebuilds index.html (screen) and next-word-machine.pdf (paper). Never create other HTML or PDF files. Simple English, sentences of 12 words or fewer, every term taught before it is used, a check (4 options, one correct, feedback on every option) right after every concept. Sheets P1, P2, P4, P6, P7, P8, P9 are printed: kit/build.py fails if they change, so work around their text.
 The course state: ${COURSE}/stamps.json (target node, snapshots, the nodes each weekend teaches). The concept plan ${COURSE}/next-word-machine-course-plan.md is history: take concepts from the graph, not from the plan.
 Graph tool: ${TOOL} status|audit <file>|next  (add --json).
@@ -138,7 +138,7 @@ Course state (tool status): ${JSON.stringify(status)}
 Candidates (tool next; untaught nodes on the path to the target that grow from a taught node, fewest missing parents first): ${JSON.stringify(next.candidates)}
 Read the last stamped weekend file in ${BOOK}/src/ and stamps.json.
 Pick the smallest set of nodes, in teaching order, that moves the child one step up the path to the target: one or two nodes for a weekend (a weekend is about 2 hours over Saturday and Sunday). Prefer a node that feeds the target directly or through one node. A node that is taught only in part (stamps.json audit notes say so) may be chosen again for its other part; say which part.
-For each chosen node give child_sized (an 8-year-old learns it in one sitting of 45 minutes or less from paper and objects, and it needs only taught nodes and the assumed knowledge in the plan). List in decompose every chosen node that is not child-sized.
+For each chosen node give child_sized (a child of 8 to 10 learns it in one sitting of 45 minutes or less from paper and objects, and it needs only taught nodes and the assumed knowledge in the plan). List in decompose every chosen node that is not child-sized.
 Return weekend, title, steps (node, child_sized, evidence), decompose, left_out, concerns.`, { label: 'choose', phase: 'Choose', schema: CHOICE, model: M.chooser })
     if (!choice) return { status: 'BLOCKED', at: 'Choose', stops }
   }
@@ -169,7 +169,7 @@ Return config (path), configJson (the file content verbatim), concerns.`, { labe
 
 Design the hands-on project for weekend ${weekend} ("${choice.title}"). It teaches, in this order: ${choice.steps.map(s => s.node).join(', ')}. Read each node in graph.json (competence_check, definition, learn_from) and the last stamped weekend in ${BOOK}/src/.
 Your angle: ${angle}
-Weekend 1 worked because the child did the real thing with his hands (a tally table of the story, sheet P2) and the concept was exactly that action. Make each node one action like that: the child's hands do the concept, and the check on paper proves the node's competence_check. Home materials only; at most one new sheet. Saturday is new ideas, Sunday is make or play.
+Weekend 1 worked because the child did the real thing with their hands (a tally table of the story, sheet P2) and the concept was exactly that action. Make each node one action like that: the child's hands do the concept, and the check on paper proves the node's competence_check. Home materials only; at most one new sheet. Saturday is new ideas, Sunday is make or play.
 Return the design (title, materials, activities per node with day, minutes, child_does and check, new_sheet, continuity, concerns). Write nothing to the repo.`, { label: `design:${i}`, phase: 'Design', schema: DESIGN, model: M.designer })))
   const ok = proposals.map((p, i) => ({ p, i })).filter(x => x.p)
   if (!ok.length) return { status: 'BLOCKED', at: 'Design', stops, choice }
@@ -187,7 +187,7 @@ Return winner, scores, spec (path), grafted, concerns.`, { label: 'design:judge'
 Write weekend ${weekend}, "${choice.title}", as ${BOOK}/src/${file}, from the design spec ${design.spec}. Match the markup, block types and voice of the earlier weekend files exactly (read ${BOOK}/src/ and ${BOOK}/build.py for the block types it renders). Open with a recall check of the weekend before; end with a summary block and what comes next.
 If the spec has a new sheet, add it to ${COURSE}/kit/build.py with the next free number; never change a printed sheet.
 Add every count or number the text states to ${BOOK}/claims.py so it is computed, not typed.
-In ${COURSE}/stamps.json add a snapshot {"weekend": ${weekend}, "file": "${file}", "stamped": null, "done": null, "teaches": [{"node": id, "line": n}], "audit": ""} with one entry per node, at the line where the child first does it.
+In ${COURSE}/stamps.json add a snapshot {"weekend": ${weekend}, "file": "${file}", "stamped": null, "teaches": [{"node": id, "line": n}], "audit": ""} with one entry per node, at the line where the child first does it.
 Run ${BOOK}/render_pdf.sh and fix until it passes (it runs build.py, claims.py and quiz_lint.py).
 Return file, blocks, checks, teaches, build (last lines of the output), concerns.`, { label: 'write', phase: 'Write', schema: WROTE, model: M.writer })
   if (!wrote) return { status: 'BLOCKED', at: 'Write', stops, choice, design }
@@ -210,7 +210,7 @@ Return findings (line, quote, kind, evidence, fix), checked, concerns. Edit noth
   const prefix = await workflow({ scriptPath: '~/.claude/skills/progressive-course/prefix-audit.workflow.js' }, {
     blocks: `${BOOK}/book.blocks.html`, round: `nwm-${file.replace('.html', '')}-${round}`, cwd: BOOK, reportDir: `${BOOK}/audit`,
     ranges: span.ranges, readers: span.ranges.length,
-    assumed: `${COURSE}/next-word-machine-course-plan.md`, reader: 'an 8-year-old reading together with a parent; short English sentences' })
+    assumed: `${COURSE}/next-word-machine-course-plan.md`, reader: 'a child of 8 to 10 reading together with a parent; short English sentences' })
   const pf = (precision && precision.findings) || []
   const blocking = pf.filter(f => f.kind !== 'imprecise')  // imprecise findings are fixed but do not block a stamp
   const pc = prefix ? (prefix.confirmed || []).length + (prefix.other || []).length : -1
@@ -222,7 +222,7 @@ Return findings (line, quote, kind, evidence, fix), checked, concerns. Edit noth
   // a passing round still has its non-blocking findings fixed once before the stamp (the progressive-course stop rule)
   const fix = await guarded(`${HOUSE}
 
-Apply the audit findings to ${BOOK}/src/${file} (and only that weekend; a weekend marked done in stamps.json is never edited: report its findings as declined with evidence "done with the learner").
+Apply the audit findings to ${BOOK}/src/${file} (and only that weekend; a weekend already done by a learner (${COURSE}/progress.json, private, may be absent) is never edited: report its findings as declined with evidence "done by a learner").
 Graph audit (tool): off-path ${JSON.stringify(graph.off_path)}, not current ${JSON.stringify(graph.not_current)}. Cut or replace each off-path passage, and remove its node from the snapshot's teaches list in stamps.json; a node listed only through a taught_in field in research_notes is a record: leave the record, and note the cut in the snapshot's audit field.
 Precision findings: ${JSON.stringify(pf)}
 Prefix audit: confirmed ${JSON.stringify(prefix ? prefix.confirmed : 'not run')}; other ${JSON.stringify(prefix ? prefix.other : [])}; reports in ${BOOK}/audit/.

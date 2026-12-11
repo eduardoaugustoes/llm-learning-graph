@@ -8,6 +8,15 @@ Iteration 1 started from Joel Grus, *Data Science do Zero*, 2nd ed. (Alta Books,
 - `research_notes/` holds every sourced study (see its README index); `reports/` holds the syntheses.
 - Each expansion is one entry in `iterations` and one git commit, so `git log -p graph.json` shows how the graph grew.
 
+## For parents and teachers: the Next-Word Machine
+
+A free book a grown-up and a child of about 8 to 10 read together, one weekend at a time, from a tally table of a
+story to how a chatbot picks its next word. Each weekend is a snapshot of one path through this graph, cut to a size a
+child can take in, and built by the `lesson-explore` and `lesson` workflows.
+**Read or print it at https://eduardoaugustoes.github.io/llm-learning-graph/**; the source is in
+[`lessons/next-word-machine/`](lessons/next-word-machine/). Code is MIT; the graph, notes and book are CC BY-SA 4.0
+(`LICENSE`).
+
 ## Decisions so far
 
 1. The book was first split into direct and side chapters, then into four tiers: Core, Foundation, Harvest one idea, Dated/off-goal.

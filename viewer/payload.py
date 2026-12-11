@@ -66,8 +66,11 @@ elif cmd == "bundle":
     now = int(time.time() * 1000)
     for x in m.nodes: fs.setdefault(x, now)
     fs_f.write_text(json.dumps(fs))
-    # lessons: "d" = taught in a weekend done with the learner, "s" = in a stamped weekend not done yet
+    # lessons: "w<N>" = taught in stamped weekend N of the book (public). Which weekends a learner has done is private:
+    # it goes to data/progress.json (git-ignored, never published), which the viewer reads only if it is there.
     st_f = HERE / "lessons" / "next-word-machine" / "stamps.json"
+    pr_f = HERE / "lessons" / "next-word-machine" / "progress.json"
+    done_w = set(json.loads(pr_f.read_text()).get("done", {})) if pr_f.exists() else set()
     snaps = json.loads(st_f.read_text())["snapshots"] if st_f.exists() else []
     stamps = {x["file"]: x for x in snaps if x.get("stamped")}
     teaches = {t["node"]: x["file"] for x in snaps for t in x.get("teaches", [])}  # weekends written by the lesson workflow
@@ -75,12 +78,14 @@ elif cmd == "bundle":
         f = teaches.get(n.get("id")) or (n.get("taught_in") or "").split("/")[-1].split(":")[0]
         if n.get("id") not in teaches and any(x["file"] == f and "teaches" in x for x in snaps): f = ""  # list overrides record
         w = stamps.get(f)
-        return ("d" if w.get("done") else "s") if w else ""
+        return f"w{w['weekend']}" if w else ""
     K = {"foundation": "f", "topic": "t", "atom": "a", "elementary": "e"}; S = {"current": "c", "stable-foundation": "s", "contested": "x", "declining": "d"}
     out["merged"] = {"nodes": [[x, (n.get("name") or x)[:60], K.get(n.get("kind"), "t"), S.get(n.get("status"), "c"),
                                 (n.get("competence_check") or "")[:160], down(x), (n.get("branches") or [""])[0], layer(x), fs[x], lesson(n)]
                                for x, n in m.nodes.items() if not (x == "ROOT" or (x.startswith("B") and x[1:].isdigit()))],
                      "edges": [e[:2] for e in m.edges]}
+    done_nodes = sorted(r[0] for r in out["merged"]["nodes"] if r[9] and r[9][1:] in done_w)
+    (D / "progress.json").write_text(json.dumps({"done": done_nodes}))
     for f in sorted((HERE / "research_notes" / "Atoms").glob("subgraph_*.json")):
         try: a = json.loads(f.read_text()); out["branches"][a.get("area", f.stem)] = {"state": st.get(a.get("area"), "running"), "nodes": [0]*len(a.get("nodes", [])), "edges": [], "area": True}
         except Exception: pass

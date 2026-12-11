@@ -1,7 +1,7 @@
 """Build the print sheets P1-P10 for The next-word machine: python3 build.py -> sheets.html.
 
 Every table, slip, count and Hexapawn card is computed here from the story and the game rules. The sheets printed
- are frozen by hash (printed-sheets.sha256): the build fails if one of them changes."""
+are frozen by hash (printed-sheets.sha256): the build fails if one of them changes."""
 from collections import Counter, defaultdict
 from html import escape
 import hashlib
