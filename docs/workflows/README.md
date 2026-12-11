@@ -137,6 +137,23 @@ edited; its findings come back as declined.
 **The viewer** colours nodes from stamped weekends: magenta for done in a lesson, a magenta ring for stamped and
 not done yet. `done` is set by the controller after the weekend happens; nothing automatic sets it.
 
+## The lesson-explore workflow
+
+`.claude/workflows/lesson-explore.js` runs before `lesson`, when the mentor wants to see ahead. It changes nothing in the
+book or the graph; it writes one file, `lessons/<course>/design/roadmap-weekendN.md`.
+
+| Stage | Agents | Output |
+|---|---|---|
+| Routes | 1 | `routes` distinct routes (default 4) for the next `ahead` weekends (default 3), each naming the target's parents it reaches |
+| Explore | 2 per route, pipelined | the breakdown into child atoms (with curriculum placement), then the first weekend's hands-on project |
+| Rank | 1 | scores on goal, granularity, hands_on, continuity, cost; benefits, risks, and the `choose` list per route |
+
+Args: `scratch` (required), `state: {status, next}` (paths of `lesson_path.py status --json` and `next --json --top 12`,
+written by the controller), `ahead`, `routes`, `hints` (route ideas to cover), `models` (default fable).
+Then the mentor picks a route, and the controller runs `lesson` with `mode: "next"` and that route's `choose`. If a
+chosen node is not child-sized, `lesson` stops at Decompose with `MERGE_NEEDED`: the research round's atoms are merged
+into `graph.json` (graph-research skill, After), the viewer data is rebuilt, and `lesson` runs again.
+
 ## Known limits
 
 - **No clock in a script.** The runner cannot time an agent or cap it; `wf-profile.py` measures it afterwards.
