@@ -72,7 +72,9 @@ elif cmd == "bundle":
     stamps = {x["file"]: x for x in snaps if x.get("stamped")}
     teaches = {t["node"]: x["file"] for x in snaps for t in x.get("teaches", [])}  # weekends written by the lesson workflow
     def lesson(n):
-        w = stamps.get(teaches.get(n.get("id")) or (n.get("taught_in") or "").split("/")[-1].split(":")[0])
+        f = teaches.get(n.get("id")) or (n.get("taught_in") or "").split("/")[-1].split(":")[0]
+        if n.get("id") not in teaches and any(x["file"] == f and "teaches" in x for x in snaps): f = ""  # list overrides record
+        w = stamps.get(f)
         return ("d" if w.get("done") else "s") if w else ""
     K = {"foundation": "f", "topic": "t", "atom": "a", "elementary": "e"}; S = {"current": "c", "stable-foundation": "s", "contested": "x", "declining": "d"}
     out["merged"] = {"nodes": [[x, (n.get("name") or x)[:60], K.get(n.get("kind"), "t"), S.get(n.get("status"), "c"),

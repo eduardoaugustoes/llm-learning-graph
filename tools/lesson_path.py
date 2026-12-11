@@ -3,6 +3,7 @@
 Usage: python3 tools/lesson_path.py status [--json]
        python3 tools/lesson_path.py audit <weekend file name, e.g. 02-weekend2.html> [--json]
        python3 tools/lesson_path.py next [--json] [--top N]
+       python3 tools/lesson_path.py ranges <weekend file> --json   (block ranges in book.blocks.html, for the prefix audit)
        --course lessons/next-word-machine   (default; its stamps.json names the target and the snapshots)
 
 Taught nodes come from two places: the taught_in field of nodes in graph.json ("<path>/<file>:<line>"), and the
@@ -24,6 +25,9 @@ args = sys.argv[1:]
 course = ROOT / (args[args.index("--course") + 1] if "--course" in args else "lessons/next-word-machine")
 as_json = "--json" in args
 top = int(args[args.index("--top") + 1]) if "--top" in args else 15
+for flag in ("--course", "--top"):  # leave only the positionals: mode, then the file for audit
+    if flag in args: i = args.index(flag); del args[i:i + 2]
+args = [a for a in args if a != "--json"]
 
 g = json.loads((ROOT / "graph.json").read_text())
 N = {n["id"]: n for n in g["nodes"]}
@@ -41,6 +45,9 @@ for x, n in N.items():
     if t:
         f, _, line = t.split("/")[-1].partition(":")
         taught[x] = (f, int(line) if line.isdigit() else None)
+for s in S["snapshots"]:
+    if "teaches" in s:  # a weekend's own list overrides the taught_in records that point at the same file
+        for x in [x for x, (f, _) in taught.items() if f == s["file"]]: del taught[x]
 for s in S["snapshots"]:
     for t in s.get("teaches", []):
         taught[t["node"]] = (s["file"], t.get("line"))
@@ -101,6 +108,15 @@ elif mode == "next":
                           feeds_on_path=sorted(c for c in ch[x] if c == TARGET or (c not in HUBS and reaches_target(c)))))
     cands.sort(key=lambda r: (len([m for m in r["missing_parents"] if m not in HUBS]), not r["child_sized"], r["untaught_below"], r["id"]))
     out = {"target": TARGET, "taught": len(taught), "candidates": cands[:top], "dropped": max(0, len(cands) - top)}
+elif mode == "ranges":  # block ranges of one weekend in book.blocks.html, for the prefix audit's readers
+    f, size = args[1], 19
+    blocks = (course / "book" / "book.blocks.html").read_text().split("<!-- ¶ -->")
+    heads = [i + 1 for i, b in enumerate(blocks) if "<h2>" in b]
+    files = sorted((course / "book" / "src").glob("*.html"))
+    k = [x.name for x in files].index(f)
+    first, last = heads[k], (heads[k + 1] - 1 if k + 1 < len(heads) else len(blocks))
+    out = {"file": f, "first": first, "last": last,
+           "ranges": [[a, min(a + size - 1, last)] for a in range(first, last + 1, size)]}
 else:
     sys.exit(__doc__)
 

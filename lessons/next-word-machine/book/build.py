@@ -15,7 +15,7 @@ text = "\n<!-- ¶ -->\n".join(p.read_text().strip() for p in parts).replace("<!-
 (root / "book.blocks.html").write_text(text + "\n")
 blocks = [b.strip() for b in (root / "book.blocks.html").read_text().split("<!-- ¶ -->") if b.strip()]
 
-labels = {"outline": "This weekend", "do": "Do it", "remember": "Remember", "story": "The story", "grownup": "For the grown-up", "rule": "The machine’s rule"}
+labels = {"outline": "This weekend", "do": "Do it", "remember": "Remember", "story": "The story", "grownup": "For the grown-up", "rule": "The machine’s steps"}
 weekends, body = [], []
 for block in blocks:
     if block.startswith("<h2>"):

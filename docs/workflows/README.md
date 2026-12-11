@@ -118,8 +118,14 @@ digest. The graph serves the goal; when the two disagree, the book changes (deci
 | Audit | per round: path audit (`lesson_path.py audit`), precision check of every statement against graph nodes, the `prefix-audit` workflow; one fixer applies the findings; up to `maxRounds` | tool, agent, workflow, agent |
 | Stamp | stamps.json `stamped`, a RESEARCH.md entry, the viewer data rebuilt; no commit | one agent |
 
-**Gates for a stamp:** no taught node off the path, none outside current or stable-foundation, no precision finding,
-and the prefix-audit stop rule. A node is **on the path** when it reaches the course target (stamps.json `target`)
+**Gates for a stamp:** no taught node off the path, none outside current or stable-foundation, no precision finding
+of kind wrong, outdated or off-path (imprecise findings are fixed but do not block: in the first run every fresh
+checker found 3 or 4 new ones, so a zero gate never closed), and the prefix-audit stop rule over the weekend's own
+blocks (`lesson_path.py ranges`; readers still see every block before them). A weekend's `teaches` list in
+stamps.json overrides the `taught_in` records that point at the same file, since records are not edited.
+
+**Resume caveat:** a tool call whose agent finished but returned an error text is cached as a result. After fixing
+the tool, start a fresh run; resuming replays the error. A node is **on the path** when it reaches the course target (stamps.json `target`)
 without passing through a hub: every coarse `elem.*` node reaches nearly everything, so a route through one proves
 nothing. A **next step** is an untaught node on the path with at least one taught parent.
 

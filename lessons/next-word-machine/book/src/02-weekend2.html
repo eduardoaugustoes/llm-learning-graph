@@ -1,6 +1,6 @@
 <h2>Weekend 2 — The next-word machine</h2>
 <!-- ¶ -->
-<aside class="outline"><ol><li>Pull words out of a cup without looking.</li><li>Say how likely each word is, with a number.</li><li>Follow a list of steps that writes a whole sentence.</li><li>Find out what this has to do with a chatbot.</li></ol></aside>
+<aside class="outline"><ol><li>Pull words out of a cup without looking.</li><li>Write down how likely each word is.</li><li>Follow a list of steps that writes a whole sentence.</li><li>Find out what this has to do with a chatbot.</li></ol></aside>
 <!-- ¶ -->
 <p>Last weekend you made a table on sheet P2. It shows what came after each word in the story. This weekend the table becomes a machine that writes sentences by itself. First, a quick check that you remember how to read the table.</p>
 <!-- ¶ -->
@@ -13,13 +13,20 @@
 <!-- ¶ -->
 <h3>Saturday</h3>
 <!-- ¶ -->
-<p>Today is about one new idea: <b>chance</b>. The chance of something tells you how often it happens when you cannot know for sure. To feel what chance is, we use slips and cups.</p>
+<p>Today is about one new idea: <b>chance</b>. The chance of something tells you how often it happens when you cannot know for sure. To find a chance, you look at many days, or many pulls, like this one. Then you count how often the thing happened. To feel what chance is, we use slips and cups.</p>
 <!-- ¶ -->
-<p>A <b>slip</b> is a small piece of paper with one word on it. Sheet P4 is full of slips. Each slip has a big word. It also has a small label, like “cup: the”. The label tells you which cup the slip goes in.</p>
+<div class="quiz" data-quiz><p class="q">You cannot know if it will rain tomorrow. What does the chance of rain tell you?</p>
+<button class="opt" data-why="Nobody can know that for sure. Chance only tells you how often.">that it will rain tomorrow for sure</button>
+<button class="opt" data-why="That is about you, not about the rain. Count the rainy days.">how often you wear your raincoat outside</button>
+<button class="opt" data-correct data-why="Right! You count the rainy days among many days like tomorrow.">how often it rains on days like tomorrow</button>
+<button class="opt" data-why="Rain will come again some day. The chance tells you how often it rains.">that it will never, ever rain again</button>
+</div>
+<!-- ¶ -->
+<p>A <b>slip</b> is a small piece of paper with one word on it. Sheet P4 is full of slips. Each slip has one word in large letters. The slips go in cups. A cup is for one word in your table, like the cup for “the”. Each slip also has a small label, like “cup: the”. The label tells you which cup the slip goes in.</p>
 <!-- ¶ -->
 <aside class="do"><p>The grown-up cuts out the slips on sheet P4. Take a cup, and write “the” on a piece of tape on the cup. Find the slips that say “cup: the”. There are eight: four say “river” and four say “trees”. Put them in the cup.</p></aside>
 <!-- ¶ -->
-<p>Where do those eight slips come from? Look at the row for “the” on your sheet P2. It says “river ||||” and “trees ||||”. So the cup holds one slip for every tally mark in that row. The cup is the row, made into paper.</p>
+<p>Where do those eight slips come from? Look at the row for “the” on your sheet P2. It says “river ||||” and “trees ||||”. So the cup holds one slip for every tally mark in that row. The cup is the row, made into slips.</p>
 <!-- ¶ -->
 <div class="quiz" data-quiz><p class="q">The row for “Shere Khan” says “sat |” and “(end) |”. What goes in the “Shere Khan” cup?</p>
 <button class="opt" data-correct data-why="Right! One slip for every tally mark: one “sat” and one “(end)”.">one “sat” slip and one “(end)” slip</button>
@@ -28,7 +35,7 @@
 <button class="opt" data-why="The cup holds the words that came after “Shere Khan”, not the name itself.">one “Shere Khan” slip only</button>
 </div>
 <!-- ¶ -->
-<aside class="do"><p>Shake the “the” cup. The child pulls out one slip without looking. Write down the word on scrap paper, then put the slip back in the cup. Do this ten times. Count how many times you got “river” and how many times you got “trees”.</p></aside>
+<aside class="do"><p>Shake the “the” cup. The child pulls out one slip without looking. Write down the word on scrap paper. Then put the slip back in the cup. That way the cup is the same every time you pull. Do this ten times. Count how many times you got “river” and how many times you got “trees”.</p></aside>
 <!-- ¶ -->
 <p>You probably got some of each, maybe five and five, maybe six and four. You could not know which slip was next. Most of the time, the two words come out about the same number of times, because the cup has the same number of each. If yours did not, that is fine: you cannot know which slip comes next.</p>
 <!-- ¶ -->
@@ -41,7 +48,7 @@
 <button class="opt" data-why="We cannot know which slip comes next, but we can say which word comes more often.">nobody can say anything</button>
 </div>
 <!-- ¶ -->
-<p>We can say how likely a word is with a number. You already know that 1/4 means one part out of four equal parts. In the same way, <b>3/4</b> means three parts out of four. The “ran” cup has four slips, and three of them say “to”. So the chance of “to” is 3/4: three out of four. It means that if you pull many times, about three pulls out of every four give “to”. The chance of “fast” is 1/4: one out of four.</p>
+<p>We can write down how likely a word is. The “ran” cup has four slips. Three of them say “to”. We write that as <b>3/4</b>. We read it “three out of four”. The first number is the “to” slips. The second number is all the slips. So the chance of “to” is 3/4. It means that if you pull many times, about three pulls out of every four give “to”. The chance of “fast” is 1/4: one out of four.</p>
 <!-- ¶ -->
 <p>So the chance of a word is its part of the cup. You count the slips with that word, and you count all the slips in the cup. Then you write the first number, a slash /, and the second number: 3/4. The second number is always all the slips in the cup.</p>
 <!-- ¶ -->
@@ -52,44 +59,51 @@
 <button class="opt" data-why="That would mean “saw” always comes out. But “ran” and “climbed” are in the cup too.">1/1</button>
 </div>
 <!-- ¶ -->
-<p>Now look back at the “the” cup. It has four “river” slips out of eight slips, so the chance of “river” is 4/8. But four out of eight is exactly half of the cup. Put the four river slips in one pile and the four trees slips in another. The two piles are the same size, so each pile is half of the cup. So 4/8 is the same as 1/2, and “river” and “trees” each have a chance of 1/2.</p>
+<p>Now look back at the “the” cup. It has eight slips, and four of them say “river”. So the chance of “river” is 4/8: four out of eight. The chance of “trees” is 4/8 too. The two chances are the same. The cup has the same number of each.</p>
 <!-- ¶ -->
-<div class="quiz" data-quiz><p class="q">A cup has 2 “Kaa” slips and 2 “Baloo” slips. What is the chance of “Kaa”?</p>
-<button class="opt" data-why="The cup has four slips, and two of them say “Kaa”, not one. Make two equal piles.">1/4</button>
-<button class="opt" data-correct data-why="Right! Two out of four is half the cup: 2/4 is the same as 1/2.">1/2</button>
-<button class="opt" data-why="That would mean “Kaa” always comes out. But there are “Baloo” slips too.">2/2</button>
-<button class="opt" data-why="The second number is all the slips in the cup: four, not two.">4/2</button>
+<div class="quiz" data-quiz><p class="q">A cup has 2 “Kaa” slips and 3 “Baloo” slips. What is the chance of “Kaa”?</p>
+<button class="opt" data-why="The second number is all the slips in the cup: five, not three.">2/3</button>
+<button class="opt" data-correct data-why="Right! Two “Kaa” slips out of five slips in the cup.">2/5</button>
+<button class="opt" data-why="That is the chance of “Baloo”. Count the “Kaa” slips: there are two.">3/5</button>
+<button class="opt" data-why="This is the wrong way round. The second number is all the slips.">5/2</button>
 </div>
 <!-- ¶ -->
 <h3>Sunday</h3>
 <!-- ¶ -->
 <p>Yesterday you learned that a cup of slips gives each word a chance. Today you build the whole machine and let it write. The machine needs more cups, and a list of steps to follow.</p>
 <!-- ¶ -->
-<p>Some rows on sheet P2 have more than one next word. The “Mowgli” row has “ran”, “climbed” and “saw”. Those rows need a cup, because the machine must choose. Other rows have only one next word. The “to” row only has “the”. Those rows need no cup, because there is nothing to choose: you just write that word.</p>
+<p>Some rows on sheet P2 have more than one next word. The “Mowgli” row has “ran”, “climbed” and “saw”. Those rows need a cup, because the machine must choose. The machine chooses by pulling one slip from the cup, without looking. Other rows have only one next word. The “to” row only has “the”. Those rows need no cup, because there is nothing to choose: you just write that word.</p>
 <!-- ¶ -->
-<p>The machine also needs a first word. So there is one more cup, called <b>start</b>. Its slips are the first words of the nine sentences: three “Mowgli”, two “Baloo”, two “Bagheera”, one “the” and one “Shere Khan”. Every sentence the machine writes begins with a slip from the start cup.</p>
+<div class="quiz" data-quiz><p class="q">The “slept” row on sheet P2 says only “in |”. Does the “slept” row need a cup?</p>
+<button class="opt" data-why="Only a row with more than one next word needs a cup. This row has one.">Yes, every row needs a cup</button>
+<button class="opt" data-why="The length of the word does not matter. Count the next words in the row.">Yes, “slept” is a long word</button>
+<button class="opt" data-correct data-why="Right! Only “in” can come next, so you just write “in”.">No, there is nothing to choose</button>
+<button class="opt" data-why="The row is not empty. It has one next word: “in”.">No, the row is empty</button>
+</div>
 <!-- ¶ -->
-<div class="quiz" data-quiz><p class="q">How many “Mowgli” slips go in the start cup?</p>
-<button class="opt" data-why="Each sentence that starts with Mowgli gives one slip, and three sentences do.">one, like every other word</button>
+<p>The machine also needs a first word. So there is one more cup, called <b>start</b>. Its slips are the first words of the nine sentences. Each sentence gives one slip. Every sentence the machine writes begins with a slip from the start cup.</p>
+<!-- ¶ -->
+<div class="quiz" data-quiz><p class="q">Look at the story on sheet P1. How many “Mowgli” slips go in the start cup?</p>
+<button class="opt" data-why="Count the sentences that start with “Mowgli”. Each one gives one slip.">one, like every other word</button>
 <button class="opt" data-correct data-why="Right! Three sentences in the story start with “Mowgli”.">three, one for each sentence</button>
 <button class="opt" data-why="Mowgli has his own cup too, but that cup holds the words after Mowgli.">none, Mowgli has his own cup</button>
 <button class="opt" data-why="Nine is all the slips in the start cup. Only three of them say “Mowgli”.">nine, one for each sentence</button>
 </div>
 <!-- ¶ -->
-<aside class="do"><p>You already have the “the” cup from yesterday. Make eight more cups with tape labels: start, Mowgli, ran, river, Baloo, Bagheera, sat and Shere Khan. Put each slip in the cup that its small label names. Now you have nine cups.</p></aside>
+<aside class="do"><p>You already have the “the” cup from yesterday. Make eight more cups. Write each name on a piece of tape: start, Mowgli, ran, river, Baloo, Bagheera, sat and Shere Khan. Put each slip in the cup that its small label names. Now you have nine cups.</p></aside>
 <!-- ¶ -->
-<div class="quiz" data-quiz><p class="q">The machine just wrote “in”. The “in” row on sheet P2 says only “the ||”. What does the machine do next?</p>
-<button class="opt" data-why="There is no “in” cup. Its row has only one next word, so there is nothing to choose.">Pull a slip from the “in” cup</button>
-<button class="opt" data-why="The sentence only stops at (end). The “in” row says “the”, not “(end)”.">Stop, because the sentence is done</button>
-<button class="opt" data-why="The start cup is only for the first word of a sentence.">Pull a slip from the start cup</button>
-<button class="opt" data-correct data-why="Right! The row has only one next word, so the machine writes “the”.">Write “the” without any cup</button>
-</div>
-<!-- ¶ -->
-<p>Now the machine needs a list of steps. A list of steps that you follow in order is called a <b>rule</b>. Here is the machine’s rule. It is also on sheet P5, the rule card, if you want it on the table.</p>
+<p>Now the machine needs a list of steps. You follow the steps in order, one at a time. Some steps hold a <b>rule</b>. A rule says: if this is so, do that. The steps use one word in a new way. You know how to draw with a pencil. Here, to <b>draw</b> a slip means to pull it out of the cup. Here are the machine’s steps. Look for the word “if” in steps 3, 4 and 5. The steps are also on sheet P5, the rule card.</p>
 <!-- ¶ -->
 <aside class="rule"><ol><li>Shake the <b>start</b> cup and draw a slip without looking. Write the word. Put the slip back.</li><li>Look at the last word you wrote. Does it have a cup?</li><li>If it has a cup: shake it, draw a slip without looking, read the new word, and put the slip back. If it has no cup: its row on sheet P2 has only one next word. That is the new word.</li><li>If the new word is <b>(end)</b>, do not write it. Put a full stop. The sentence is finished.</li><li>If not, write the new word and go back to step 2.</li></ol></aside>
 <!-- ¶ -->
-<p>Step 5 sends you back to step 2. So steps 2 to 5 happen again and again, one word each time. The only way out is step 4: when the new word is “(end)”, the machine writes a full stop, and the sentence stops. That is why we wrote “(end)” in the table last weekend. Without it, the machine would never know when to stop.</p>
+<div class="quiz" data-quiz><p class="q">The machine just wrote “in”. The “in” row on sheet P2 says only “the ||”. In step 3, what is the new word?</p>
+<button class="opt" data-why="There is no “in” cup. Its row has only one next word, so there is nothing to choose.">a slip from the “in” cup</button>
+<button class="opt" data-why="The “in” row does not say “(end)”. It says “the”.">“(end)”, so the sentence stops</button>
+<button class="opt" data-why="The start cup is only for the first word of a sentence.">a slip from the start cup</button>
+<button class="opt" data-correct data-why="Right! “in” has no cup. Its row has only one next word: “the”.">“the”, without any cup</button>
+</div>
+<!-- ¶ -->
+<p>Step 5 sends you back to step 2. So steps 2 to 5 happen again and again, one word each time. The only way out is step 4: when the new word is “(end)”, the machine writes a full stop, and the sentence stops. That is why we wrote “(end)” in the table last weekend. Without it, the machine would have no way to end a sentence.</p>
 <!-- ¶ -->
 <div class="quiz" data-quiz><p class="q">The new word is “(end)”. What happens now?</p>
 <button class="opt" data-why="Step 5 only sends you back if the word was not “(end)”.">Go back to step 2 for one more</button>
@@ -98,22 +112,45 @@
 <button class="opt" data-correct data-why="Right! Step 4: “(end)” means a full stop, and the sentence is done.">Put a full stop: it is finished</button>
 </div>
 <!-- ¶ -->
-<p>Let’s follow the rule once. Step 1: from the start cup we draw “Baloo”. We write it. Then steps 2, 3 and 5: “Baloo” has a cup, and we draw “sat”, so we write “sat”. “sat” has a cup, and we draw “in”. “in” has no cup; its row says “the”, so we write “the”. “the” has a cup, and we draw “river”. “river” has a cup, and we draw “(end)”. Step 4 stops us. The machine wrote: “Baloo sat in the river.”</p>
+<p>Let’s follow the steps once. Step 1: from the start cup we draw “Baloo”. We write it. Then steps 2 to 5. “Baloo” has a cup, and we draw “sat”. Step 4 asks: is it “(end)”? No. So step 5: we write “sat”, and go back to step 2. “sat” has a cup, and we draw “in”. “in” has no cup; its row says “the”, so we write “the”. “the” has a cup, and we draw “river”. “river” has a cup, and we draw “(end)”. Step 4 stops us. The machine wrote: “Baloo sat in the river.”</p>
 <!-- ¶ -->
 <p>Look at the story again. Baloo sat <i>by</i> the river, but nobody sat <i>in</i> the river. So “Baloo sat in the river” is a new sentence. The machine made it from small pieces of the story: “Baloo sat”, “sat in”, “in the”, “the river” and “river (end)”. Each piece came from one row of your table.</p>
 <!-- ¶ -->
 <div class="quiz" data-quiz><p class="q">Can the machine write “Baloo climbed the river.”?</p>
-<button class="opt" data-why="Every word is in the story, but that is not enough. Each next word must be in the cup of the word before it.">Yes, every word is in the story</button>
+<button class="opt" data-why="Every word is in the story, but that is not enough. Each next word must be in the row of the word before it.">Yes, every word is in the story</button>
 <button class="opt" data-correct data-why="Right! The “Baloo” cup only has “ran” and “sat”, so “climbed” can never come after “Baloo”.">No, Baloo’s cup has no “climbed”</button>
 <button class="opt" data-why="Luck cannot help. A word that is not in the cup can never come out of it.">Yes, if we are lucky enough</button>
 <button class="opt" data-why="The story has a river: “Mowgli ran to the river.” The problem is somewhere else.">No, the story has no river</button>
 </div>
 <!-- ¶ -->
-<aside class="do"><p>Follow the rule to write three sentences. The child draws the slips and writes the words. After each sentence, look at the story together: is the sentence in the story, or is it new?</p></aside>
+<aside class="do"><p>Follow the steps to write three sentences. The child draws the slips and writes the words. After each sentence, look at the story together: is the sentence in the story, or is it new?</p></aside>
 <!-- ¶ -->
-<p>Here is the big news. You built a <b>language model</b>. A language model is a machine that gives every possible next word a chance, and then picks one. Your cups give the chances, and drawing a slip picks one. A row with only one next word is like a cup where every slip says the same word: its chance is a whole, 1/1. It is called a language model because it works with words, and words are what a language is made of.</p>
+<p>Here is the big news. You built a <b>language model</b>. A language model is a machine that gives every possible next word a chance. To write, you pick one word from those chances. Your cups give the chances. Drawing a slip is the picking. Why this name? It says “language” because it works with words. Words are what a language is made of. A “model” is a small copy of something big. Your cups are a small copy of how the story uses words.</p>
 <!-- ¶ -->
-<p>A chatbot has a language model inside it. It does almost what your machine does. Your machine looks only at the last word. A chatbot looks at all the words so far. Then it gives every next word a chance, and it picks one. Then it does it again, one word at a time, until the answer is done. Its chances come from far more text than our nine sentences, and it does not use cups. But the step is the same.</p>
+<div class="quiz" data-quiz><p class="q">In your machine, which part gives each next word its chance?</p>
+<button class="opt" data-why="Drawing is the picking. The chances are in the cup before you draw.">drawing a slip</button>
+<button class="opt" data-correct data-why="Right! The slips in a cup give each next word its chance.">the cups of slips</button>
+<button class="opt" data-why="The full stop only ends a sentence. It gives no chances.">the full stop</button>
+<button class="opt" data-why="The pencil only writes the word down. It gives no chances.">the pencil</button>
+</div>
+<!-- ¶ -->
+<div class="quiz" data-quiz><p class="q">What is a language model?</p>
+<button class="opt" data-why="A list of words gives no chances. A language model gives each next word a chance.">a big book that lists every word of the story</button>
+<button class="opt" data-why="A person is not a machine. A language model is a machine that gives chances.">a person who writes down every story they hear</button>
+<button class="opt" data-correct data-why="Right! It gives each next word a chance. Then you pick one.">a machine that gives each next word a chance</button>
+<button class="opt" data-why="A cup with one slip is just one row. A language model gives chances for every next word.">a cup that always holds just one single slip</button>
+</div>
+<!-- ¶ -->
+<p>What about a row with only one next word? It is like a cup where every slip says the same word. That word always comes out. The “saw” row says only “Shere Khan |”. If it had a cup, the cup would hold one slip, and only that one. So after “saw”, the chance of “Shere Khan” is 1/1: one out of one.</p>
+<!-- ¶ -->
+<div class="quiz" data-quiz><p class="q">The “fast” row on sheet P2 says only “(end) |”. What is the chance of “(end)” after “fast”?</p>
+<button class="opt" data-correct data-why="Right! One slip out of one, so “(end)” always comes next.">1/1</button>
+<button class="opt" data-why="That would mean two slips in the cup. The row has only one tally mark.">1/2</button>
+<button class="opt" data-why="Nine is the number of cups. Count only the tally marks in this row.">1/9</button>
+<button class="opt" data-why="The second number is all the slips. The first number cannot be bigger than it.">2/1</button>
+</div>
+<!-- ¶ -->
+<p>A chatbot has a language model inside it. It does almost what your machine does. Your machine looks only at the last word. A chatbot looks at all the words so far. Then it gives every next word a chance, and it picks one. Then it does it again, one word at a time, until the answer is done. Its chances come from far more text than our nine sentences, and it does not use cups. But it also writes one word at a time, from chances.</p>
 <!-- ¶ -->
 <div class="quiz" data-quiz><p class="q">Before it picks the next word, which words does a chatbot look at?</p>
 <button class="opt" data-why="That is what your paper machine does. A chatbot looks further back.">only the last word</button>
@@ -123,14 +160,14 @@
 </div>
 <!-- ¶ -->
 <div class="quiz" data-quiz><p class="q">How does a chatbot choose its next word?</p>
-<button class="opt" data-why="Not always: a word with fewer slips can still come out, just less often.">It always picks the biggest chance</button>
+<button class="opt" data-why="The length of a word does not matter. Only its chance matters.">It picks the longest word</button>
 <button class="opt" data-why="A word with no chance can never come out, like a word with no slip in the cup.">It picks a word that has no chance</button>
 <button class="opt" data-why="It does not look up whole answers. It picks one word at a time.">It looks up the whole answer</button>
 <button class="opt" data-correct data-why="Right! It gives each next word a chance and picks one, then does it again.">It picks from the chances</button>
 </div>
 <!-- ¶ -->
-<p><b>Weekend summary.</b> A cup holds one slip for each tally mark in a row of the table. More slips in the cup means the word is more likely. The chance of a word is its part of the cup: the slips with that word, out of all the slips, like 3/4. A rule is a list of steps you follow in order. The machine’s rule draws a first word from the start cup, then draws or writes the next word again and again, and stops at “(end)”. A machine that gives each next word a chance and picks one is a language model. A chatbot has one inside.</p>
+<p><b>Weekend summary.</b> A cup holds one slip for each tally mark in a row of the table. More slips in the cup means the word is more likely. The chance of a word is its part of the cup: the slips with that word, out of all the slips, like 3/4. The machine follows a list of steps, in order. A rule says: if this is so, do that. The steps draw a first word from the start cup. Then they draw or write the next word, again and again. They stop at “(end)”. A machine that gives each next word a chance is a language model. To write, it picks one word, again and again. A chatbot has one inside.</p>
 <!-- ¶ -->
-<aside class="remember"><p>A language model gives each next word a chance, and picks one.</p></aside>
+<aside class="remember"><p>A language model gives each next word a chance. To write, you pick one.</p></aside>
 <!-- ¶ -->
-<aside class="grownup"><p>Drawing a slip is called <b>sampling</b>. The chances in one cup add up to one whole: for “ran”, 3/4 and 1/4 make 4/4. A list of chances like that is a <b>probability distribution</b>, so each cup is a probability distribution. A real LLM does not use a table. It computes its chances with a <b>neural network</b>: a very large set of number settings that can be adjusted. Weekend 9 makes a tiny one by hand. The machine’s rule, repeated one word at a time, is what LLM builders call <b>autoregressive generation</b>: each new word is chosen from the words before it. Real LLMs work with <b>tokens</b>, which are words or pieces of words. This book says “word” to keep it simple. Next weekend: why the machine says silly things, and what changes when it remembers two words instead of one.</p></aside>
+<aside class="grownup"><p>This box is a list of words for the grown-up. The child can skip it. Drawing a slip is called <b>sampling</b>. A chatbot can also be set to always take the biggest chance. That is called <b>greedy decoding</b>. The chances in one cup add up to one whole: for “ran”, 3/4 and 1/4 make 4/4. A list of chances like that is a <b>probability distribution</b>, so each cup is a probability distribution. A real LLM does not use a table. It computes its chances with a <b>neural network</b>. That is a very large calculation, made of many small ones. The numbers inside it can be adjusted. A later weekend does one small calculation, a neuron, by hand. The machine’s steps, repeated one word at a time, are what LLM builders call <b>autoregressive generation</b>. Each new word is picked by looking at the words before it. Then the new word is added to the end, and the next word is picked. Real LLMs work with <b>tokens</b>, which are words or pieces of words. This book says “word” to keep it simple. Next weekend: why the machine says silly things, and what changes when it remembers two words instead of one.</p></aside>

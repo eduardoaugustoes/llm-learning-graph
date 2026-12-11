@@ -199,19 +199,23 @@ for (let round = 1; round <= MAX && !passed; round++) {
   const precision = await guarded(`${HOUSE}
 
 Check ${audited} statement by statement against the graph. Read ${BOOK}/src/${file} and, for context, the weekends before it.
-For every statement about language models, chatbots, LLMs, chance, counting or how a machine works, find the graph node that covers it (search graph.json by id, name, definition and competence_check) and compare. Report a finding when the statement is wrong, imprecise in a way that a later weekend would have to undo, or outdated; also when a quiz marks as wrong an answer that is true of current practice. Simplifications that the book names as simplifications are fine.
+For every statement about language models, chatbots, LLMs, chance, counting or how a machine works, find the graph node that covers it (search graph.json by id, name, definition and competence_check) and compare. Report a finding when the statement is wrong (kind wrong), out of date (kind outdated), or imprecise in a way that a later weekend would have to undo (kind imprecise); a quiz that marks as wrong an answer that is true of current practice is kind wrong. Wrong, outdated and off-path findings block the stamp; imprecise ones are fixed but do not block, so use imprecise only for wording that a later weekend would have to correct. Simplifications that the book names as simplifications are fine.
 These nodes are off the path to the target (tool audit): ${JSON.stringify(graph.off_path)}. For each, report the passage that teaches it as an off-path finding, with the text to cut or replace.
 Return findings (line, quote, kind, evidence, fix), checked, concerns. Edit nothing.`, { label: `audit:precision-${round}`, phase: 'Audit', schema: PRECISION, model: M.checker })
+  const span = await tool(`${TOOL} ranges ${file} --json`, `audit:ranges-${round}`, 'Audit')
   const prefix = await workflow({ scriptPath: '~/.claude/skills/progressive-course/prefix-audit.workflow.js' }, {
     blocks: `${BOOK}/book.blocks.html`, round: `nwm-${file.replace('.html', '')}-${round}`, cwd: BOOK, reportDir: `${BOOK}/audit`,
+    ranges: span.ranges, readers: span.ranges.length,
     assumed: `${COURSE}/next-word-machine-course-plan.md`, reader: 'an 8-year-old reading together with a parent; short English sentences' })
   const pf = (precision && precision.findings) || []
+  const blocking = pf.filter(f => f.kind !== 'imprecise')  // imprecise findings are fixed but do not block a stamp
   const pc = prefix ? (prefix.confirmed || []).length + (prefix.other || []).length : -1
-  last = { round, offPath: graph.off_path, notCurrent: graph.not_current, precision: pf.length, prefixStop: prefix && prefix.stopRuleMet, prefixFindings: pc }
+  last = { round, offPath: graph.off_path, notCurrent: graph.not_current, precision: pf.length, blocking: blocking.length, prefixStop: prefix && prefix.stopRuleMet, prefixFindings: pc }
   trail.push(last)
-  log(`round ${round}: off-path ${graph.off_path.length}, precision ${pf.length}, prefix findings ${pc}, stop rule ${prefix && prefix.stopRuleMet}`)
-  passed = !!(precision && prefix && prefix.stopRuleMet && !graph.off_path.length && !graph.not_current.length && !pf.length)
-  if (passed) break
+  log(`round ${round}: off-path ${graph.off_path.length}, precision ${pf.length} (${blocking.length} blocking), prefix findings ${pc}, stop rule ${prefix && prefix.stopRuleMet}`)
+  passed = !!(precision && prefix && prefix.stopRuleMet && !graph.off_path.length && !graph.not_current.length && !blocking.length)
+  if (passed && !pc) break
+  // a passing round still has its non-blocking findings fixed once before the stamp (the progressive-course stop rule)
   const fix = await guarded(`${HOUSE}
 
 Apply the audit findings to ${BOOK}/src/${file} (and only that weekend; a weekend marked done in stamps.json is never edited: report its findings as declined with evidence "done with the learner").
@@ -221,7 +225,7 @@ Prefix audit: confirmed ${JSON.stringify(prefix ? prefix.confirmed : 'not run')}
 Fix every finding, keeping the checks after every concept and the line numbers in stamps.json teaches in step with the file. Decline a finding only with evidence (run it, or quote graph.json). Run ${BOOK}/render_pdf.sh until it passes.
 Return applied, declined (finding, evidence), build (last lines), concerns.`, { label: `audit:fix-${round}`, phase: 'Audit', schema: FIXED, model: M.fixer })
   trail[trail.length - 1].fixed = fix ? fix.applied : 'blocked'
-  if (!fix) break
+  if (!fix || passed) break
 }
 
 if (!passed) return { status: 'NOT_STAMPED', file, weekend, trail, choice, design, wrote, stops }
