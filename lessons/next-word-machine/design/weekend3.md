@@ -56,13 +56,13 @@ chance, write down every result that can happen, each once: a coin has 2 (heads,
 
 **The child does.**
 1. Holds the coin and looks at both sides. Writes the list before tossing, each result once: heads, tails. Counts: 2.
-2. Turns the die in his fingers. Writes each face once: 1, 2, 3, 4, 5, 6. Counts: 6.
+2. Turns the die in their fingers. Writes each face once: 1, 2, 3, 4, 5, 6. Counts: 6.
 3. Game "Catch me out". The grown-up tosses the coin 10 times and rolls the die 12 times, and tries to get a result
    that is not on the list. The child puts one tally mark beside the result each time. A result with no place on the
    list is a point for the grown-up. There is none, so the child wins.
 4. Looks at the table. Every mark sits beside a result on the list. A die face with no mark stays on the list.
 5. Bridge to the cups. Tips out the Baloo cup and writes its list the same way: ran, sat. 2 results. The list was
-   already there: it is the Baloo row of his sheet P2.
+   already there: it is the Baloo row of their sheet P2.
 
 **Check (P10 part A).** Two empty boxes: "Write every result of one coin toss. How many?" and "Write every result of
 one roll of a die. How many?" Expected: heads, tails, 2; 1 2 3 4 5 6, 6. This is the node's competence_check: "You can
@@ -88,14 +88,14 @@ Node: `elem.multiplication-division.sharing-equally`. Definition: "Dividing shar
 1. Puts 3 plates in a row and names them Mowgli, Baloo, Bagheera. Deals 12 bricks one at a time, plate after plate,
    until none is left. Counts one plate: 4. Checks that the others are the same.
 2. Learns the sign ÷ ("shared into") and writes 12 ÷ 3 = 4 in table 2.
-3. Does three more deals with his hands, one row and one ÷ line each: 12 into 2, 12 into 4, then the cup.
+3. Does three more deals with their hands, one row and one ÷ line each: 12 into 2, 12 into 4, then the cup.
 4. The cup: tips out the ran cup, lays its 4 slips in a row (to, to, to, fast), and deals 8 bricks, one onto each slip
    in turn. 2 on each slip: 8 ÷ 4 = 2. The slips stay on the table with their bricks.
 
 Only numbers that deal evenly are used. Leftovers are not in the node.
 
 **Check (P10 part B).** 12 sweets drawn in a row, 3 children drawn below. The child crosses out one sweet and draws
-it under one child, one at a time and in turn. Then he writes "12 ÷ 3 = __" and "each child gets __". Expected 4 and
+it under one child, one at a time and in turn. Then the child writes "12 ÷ 3 = __" and "each child gets __". Expected 4 and
 4. This is the competence_check: "You can deal 12 drawn sweets to 3 children one at a time, and write 12 ÷ 3 and how
 many each gets."
 
@@ -113,8 +113,8 @@ groups (4 in each) and take 2 of the groups (8)."
 **Materials.** 12 bricks, the ran, Mowgli and Baloo cups, P10 side 1 (table 3), colouring pencil.
 
 **The child does.**
-1. The ran slips are still on the table, 2 bricks on each. He slides the three "to" slips together with their bricks
-   and counts: 6. He reads last weekend's 3/4 in a new way: 3/4 of 8 is 6. The "fast" slip holds 1/4 of 8: 2.
+1. The ran slips are still on the table, 2 bricks on each. The child slides the three "to" slips together with their bricks
+   and counts: 6. Then reads last weekend's 3/4 in a new way: 3/4 of 8 is 6. The "fast" slip holds 1/4 of 8: 2.
 2. Mowgli cup: lays out its 3 slips (ran, climbed, saw) and deals 12 bricks, 4 on each. Pushes one slip away: 1/3 of
    12 is 4. Pushes two slips together: 2/3 of 12 is 8.
 3. Baloo cup: 2 slips (ran, sat), deals 4 bricks, 2 on each: 1/2 of 4 is 2. The word "half" is taught here: 1/2 is
@@ -147,12 +147,12 @@ the piece you hold is 1 of 4 equal parts of the whole, a quarter. Halve once mor
 2. Folds strip 1 in half and in half again without opening. Holds the folded piece: half of a half. Opens and counts:
    4 equal parts. One part is 1 out of 4. Its name is a quarter.
 3. Strip 2: three folds, opens, counts 8. One part is "1 out of 8", written only in those words.
-4. Writes what he counted in table 4: times folded 1, 2, 3; equal parts 2, 4, 8.
+4. Writes what they counted in table 4: times folded 1, 2, 3; equal parts 2, 4, 8.
 5. Bricks: 4 in a row, pushes half away (2 left), pushes half of those away (1 left). Writes 4, 2, 1. The brick left
    is 1 out of the 4, not 1 out of 2.
 
-**Check (P10 part D).** He glues strip 1 on the sheet and writes "half of a half is 1 out of __" (4). He writes "1 out
-of __" (8) for strip 2. Under four drawn bricks he crosses out half two times and writes __, __, __ (4, 2, 1) and "1
+**Check (P10 part D).** The child glues strip 1 on the sheet and writes "half of a half is 1 out of __" (4). Then writes "1 out
+of __" (8) for strip 2. Under four drawn bricks they cross out half two times and writes __, __, __ (4, 2, 1) and "1
 out of __" (4). These are the three parts of the competence_check, in its order: "fold a paper strip in half 2 times,
 open it, count the equal parts and write 'half of a half is 1 out of 4'; fold it a third time and write '1 out of 8';
 then halve 4 bricks 2 times, write 4, 2, 1 under them and write '1 out of 4'."

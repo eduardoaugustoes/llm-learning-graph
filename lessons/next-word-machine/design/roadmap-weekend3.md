@@ -56,7 +56,7 @@ the plan changed.
 
 ## Route A. The chance of a whole sentence (a part of a part)
 
-**Idea.** The child finds how likely a whole sentence of his machine is: a part of a part at every word. Longer
+**Idea.** The child finds how likely a whole sentence of their machine is: a part of a part at every word. Longer
 sentences are rarer; one step that never happened gives chance 0.
 
 **Toward the target.** Reaches `lm.ngram.sentence-probability-chain-rule`, a direct parent of the target (edge text:
@@ -191,8 +191,8 @@ with fewer marks in each.
 | 11 | `arch.objective.no-table-for-every-history` | new | not sized in the breakdown |
 
 **Too big, and how it was broken down.** "16 groups of 16" is two-digit times two-digit (England Year 5). The child
-does the idea on lists he can draw: 3 words give 9 rows, 5 words give 25 (5 in the story, 20 empty), and 2 words give
-2, 4, 8 rows for one, two, three words back. The book states 16, 21, 256 without asking him to compute. Weekend 5 as
+does the idea on lists they can draw: 3 words give 9 rows, 5 words give 25 (5 in the story, 20 empty), and 2 words give
+2, 4, 8 rows for one, two, three words back. The book states 16, 21, 256 without asking them to compute. Weekend 5 as
 first drawn held about 185 minutes and became two weekends.
 
 **Graph change if merged.** 6 new atoms and 18 edges from the breakdown, plus the route's own 4 new nodes: 10 in all.
