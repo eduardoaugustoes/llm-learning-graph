@@ -1,0 +1,28 @@
+{
+  "id": "kid-floor-w3",
+  "root": "/path/to/llm-learning-graph",
+  "round": "research_notes/Kid floor 3",
+  "brief": "research_notes/Kid floor 3/BRIEF.md",
+  "template": "research_notes/BRIEF_TEMPLATE.md",
+  "scratch": "<scratchpad>/lesson-w3/research-kid-floor-w3",
+  "context": "The merged graph has 744 nodes. The read-together book in lessons/next-word-machine/ is a parent's course for an 8-year-old; Weekends 1 and 2 (a bigram machine made of paper cups and slips) are done. Weekends 3 to 5 follow route A of lessons/next-word-machine/design/roadmap-weekend3.md: the chance of a whole sentence, found by sharing bricks along its words, up to the existing node lm.ngram.sentence-probability-chain-rule. This round writes the 7 child atoms of that route (1 in part floor, 6 in part sentence) and the edges that put them and 4 existing atoms on the path without a one-dot elem.* hub. The ids are fixed in the brief, so a part may name the other part's new ids in its edges. Do not redefine existing nodes, do not edit other rounds' files, do not touch graph.json or the book. Temporary files only in the scratch folder; never use rm, discard with mv to ~/.Trash/ under a unique name.",
+  "defaults": { "researcher": "fable", "verifier": "fable", "writer": "fable", "maxFixRounds": 1 },
+  "parts": [
+    {
+      "key": "floor",
+      "area": "Half of a half: one child atom below the fraction atoms, and the edges into it",
+      "prefixes": ["elem."],
+      "leaves": ["elem.multiplication-division.sharing-equally", "elem.fractions-ratios-percentages.fraction-of-a-number"],
+      "note": "The two leaves exist and are child-sized: write no node entry for them, only edges. The one new node is elem.fractions-ratios-percentages.half-of-a-half; its dependent is lm.ngram.chance-of-two-words-in-a-row, which part sentence writes (the check is in the brief: 4 bricks, 2, 1, '1 out of 4'). Write edges 1 to 3 of the brief only. Curriculum sources that open: the Victorian Curriculum F-10 Version 2.0 mathematics page, the Australian Curriculum v9 site, the England National Curriculum on gov.uk, the Common Core standards PDF, NRICH task pages.",
+      "out": { "subgraph": "subgraph_floor.json", "notes": "notes_floor.md", "verdicts": "verdicts_floor.json", "verifyNotes": "verify_floor.md" }
+    },
+    {
+      "key": "sentence",
+      "area": "From the chance of one next word to the chance of a whole sentence, in six child atoms",
+      "prefixes": ["lm.ngram."],
+      "leaves": ["lm.ngram.sentence-probability-chain-rule"],
+      "note": "Write the six new lm.ngram.* atoms of the brief and every edge whose dependent is an lm.ngram.* node (edges 4 to 18 of the brief), including the edges from elem.fractions-ratios-percentages.half-of-a-half, which part floor writes. Do not redefine the leaf and do not expand its other prerequisites. Each atom carries curriculum entries for the single moves and one in_the_world entry from the Jurafsky and Martin chapter 3 draft. Give the 11 chains of the path condition in notes_sentence.md.",
+      "out": { "subgraph": "subgraph_sentence.json", "notes": "notes_sentence.md", "verdicts": "verdicts_sentence.json", "verifyNotes": "verify_sentence.md" }
+    }
+  ]
+}

@@ -35927,6 +35927,445 @@
       "depth": 4
     },
     {
+      "id": "elem.fractions-ratios-percentages.half-of-a-half",
+      "name": "Half of a half",
+      "kind": "atom",
+      "definition": "Halve a thing, then halve one of the halves: the piece you hold is 1 of 4 equal parts of the whole, a quarter. Halve once more and it is 1 of 8 equal parts. A strip folded in half 2 times opens into 4 equal parts, folded 3 times into 8; 4 bricks halved 2 times go 4, 2, 1, and the 1 brick left is 1 out of the 4.",
+      "necessity": "lm.ngram.chance-of-two-words-in-a-row (research_notes/Kid floor 3/BRIEF.md:98): the last step of the check 'Baloo sat in' from the Baloo cup, 4 bricks, 2 go to 'sat', 1 goes to 'in'. The second halving is done on the 2 bricks that reached the sat cup, and the answer names that 1 brick as a part of the 4 at the start: '1 out of 4', not '1 out of 2'.",
+      "status": "stable-foundation",
+      "status_note": "Placement of the whole idea in the entries below: Victorian Level 2 (VC2M2N03) and Australian Curriculum v9 Year 2 (AC9M2N03), both with the elaboration 'a quarter is a half of a half and ... an eighth is a half of a quarter'. England and Common Core place halves and quarters of one whole (Year 1, Grade 1) and do not state 'half of a half' in the passages read. The eighth is used only as '1 out of 8 equal parts'; the written forms 1/8 and 1/2 x 1/2 are not part of this atom.",
+      "curriculum": [
+        {
+          "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 2, VC2M2N03: \"recognise and describe one-half as one of 2 equal parts of a whole and connect halves, quarters and eighths through repeated halving\"; elaboration: \"using repeated halving to subdivide shapes and objects in different ways to make corresponding halves, quarters and eighths; naming the parts and comparing the size of them to notice that they are all the same size; and demonstrating that a quarter is a half of a half and that an eighth is a half of a quarter\"",
+          "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+          "year": null,
+          "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+          "tag": "fetched"
+        },
+        {
+          "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 2, VC2M2N03, elaboration (the strip and the collection): \"equally folding a strip of paper, dividing a lump of playdough or separating a cup of water into 2 equal parts, and then selecting one of the parts and naming it 'one-half'; or comparing half of a collection of 10 counters with half of a shape or object\"",
+          "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+          "year": null,
+          "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+          "tag": "fetched"
+        },
+        {
+          "claim": "Australian Curriculum v9, Mathematics, Year 2, Number, AC9M2N03: \"recognise and describe one-half as one of 2 equal parts of a whole and connect halves, quarters and eighths through repeated halving\"; elaboration: \"using repeated halving to subdivide shapes and objects in different ways to make corresponding halves, quarters and eighths; naming the parts and comparing the size of them to notice that they are all the same size, and demonstrating that a quarter is a half of a half and that an eighth is a half of a quarter\"",
+          "title": "Australian Curriculum: Mathematics F-6, Version 9.0, curriculum content (ACARA download)",
+          "year": 2022,
+          "url": "https://v9.australiancurriculum.edu.au/content/dam/en/curriculum/ac-version-9/downloads/mathematics/mathematics-curriculum-content-f-6-v9.docx",
+          "tag": "fetched"
+        },
+        {
+          "claim": "England National Curriculum, mathematics, Year 1 (statutory): \"recognise, find and name a half as 1 of 2 equal parts of an object, shape or quantity\" and \"recognise, find and name a quarter as 1 of 4 equal parts of an object, shape or quantity\". The Year 1 and Year 2 passages read do not state that a quarter is a half of a half.",
+          "title": "National curriculum in England: mathematics programmes of study",
+          "year": 2021,
+          "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+          "tag": "fetched"
+        },
+        {
+          "claim": "England National Curriculum, mathematics, Year 2 (notes and guidance, non-statutory), halving a number by sharing: \"They begin to relate these to fractions and measures (for example, 40 ÷ 2 = 20, 20 is a half of 40).\"",
+          "title": "National curriculum in England: mathematics programmes of study",
+          "year": 2021,
+          "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+          "tag": "fetched"
+        },
+        {
+          "claim": "Common Core, Grade 1, Geometry (1.G), standard 3: \"Partition circles and rectangles into two and four equal shares, describe the shares using the words halves, fourths, and quarters, and use the phrases half of, fourth of, and quarter of. Describe the whole as two of, or four of the shares. Understand for these examples that decomposing into more equal shares creates smaller shares.\"",
+          "title": "Common Core State Standards for Mathematics",
+          "year": 2010,
+          "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+          "tag": "fetched"
+        },
+        {
+          "claim": "AAMT Top Drawer Teachers, activity \"Folding patterns\", curriculum link Year 2 (\"Recognise and interpret common uses of halves, quarters and eighths of shapes and collections ACMNA033\", the earlier Australian Curriculum code): \"Fold the strip again and then fold it in two a second time. ... Unfold the strip and check that there are four equal parts and three folds. Ask the students to identify quarters.\"",
+          "title": "Top Drawer Teachers (Australian Association of Mathematics Teachers), Folding patterns",
+          "year": null,
+          "url": "https://topdrawer.aamt.edu.au/Patterns/Activities/Folding-patterns",
+          "tag": "fetched"
+        }
+      ],
+      "competence_check": "You can fold a paper strip in half 2 times, open it, count the equal parts and write 'half of a half is 1 out of 4'; fold it a third time and write '1 out of 8'; then halve 4 bricks 2 times, write 4, 2, 1 under them and write '1 out of 4'.",
+      "learn_from": [
+        {
+          "title": "AAMT Top Drawer Teachers, Folding patterns (a 30 cm strip folded in two, then again; table of times folded, equal parts and the name of each part)",
+          "year": null,
+          "url": "https://topdrawer.aamt.edu.au/Patterns/Activities/Folding-patterns"
+        },
+        {
+          "title": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 2, VC2M2N03 elaborations (halving collections, folding a strip, repeated halving)",
+          "year": null,
+          "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum"
+        },
+        {
+          "title": "NRICH, Paper Halving (age 5 to 11): halving one sheet and showing that the two parts are halves",
+          "year": null,
+          "url": "https://nrich.maths.org/problems/paper-halving"
+        }
+      ],
+      "hours": 0.5,
+      "taught_in": "",
+      "canonical_text": true,
+      "branches": [
+        "floor-w3"
+      ],
+      "depth": 7
+    },
+    {
+      "id": "lm.ngram.chance-of-two-words-in-a-row",
+      "name": "The chance of two next words in a row, with bricks",
+      "kind": "atom",
+      "definition": "To find the chance that a cup's word is followed by one word and then by another: put bricks on the cup, deal them equally onto its slips, carry the bricks of the first next word to that word's cup, deal them there, and look at the bricks on the second next word. Those bricks, out of the bricks at the start, are the chance of the two words in a row. For 'Baloo sat in': 4 bricks on the Baloo cup (ran 1, sat 1), 2 go to 'sat'; on the sat cup (by 1, in 1), 1 goes to 'in'. 1 out of 4.",
+      "necessity": "lm.ngram.share-bricks-down-a-sentence: its check ('Mowgli saw Shere Khan.' from 18 bricks: 18, 6, 2, 2, 1) is this deal-and-carry step done four times; without one step the child has no second number to write. Also lm.ngram.sentence-tree: the step 'check one end of the tree with 4 bricks (4, 2, 2, 1)'.",
+      "status": "stable-foundation",
+      "status_note": "No source read places the whole idea (the chance of two dependent draws in a row) at age 5 to 9. Nearest placement of the whole idea: Common Core Grade 7 (7.SP.C.8, compound events) and, as a written product, England Year 6 ('multiply simple pairs of proper fractions', 1/4 × 1/2 = 1/8). The entries below place each single move: sharing equally (Victorian Level 1, Common Core Grade 3), half of a set (England Year 2), a fraction of a set of objects (England Year 3), repeated halving (Victorian Level 2). The language-model form is Eq. 3.9 of the August 2026 Jurafsky and Martin draft with two factors.",
+      "curriculum": [
+        {
+          "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 1, VC2M1N06: \"use mathematical modelling to solve practical problems involving equal sharing and grouping; represent the situations with diagrams, physical and virtual materials, and use calculation strategies to solve the problem\"",
+          "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+          "year": null,
+          "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+          "tag": "fetched"
+        },
+        {
+          "claim": "Common Core, Grade 3, standard 3.OA.A.2: \"Interpret whole-number quotients of whole numbers, e.g., interpret 56 ÷ 8 as the number of objects in each share when 56 objects are partitioned equally into 8 shares\"",
+          "title": "Common Core State Standards for Mathematics",
+          "year": 2010,
+          "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+          "tag": "fetched"
+        },
+        {
+          "claim": "England National Curriculum, mathematics, Year 2 (statutory): \"write simple fractions, for example 1/2 of 6 = 3 and recognise the equivalence of 2/4 and 1/2\"",
+          "title": "National curriculum in England: mathematics programmes of study",
+          "year": 2021,
+          "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+          "tag": "fetched"
+        },
+        {
+          "claim": "England National Curriculum, mathematics, Year 3 (statutory): \"recognise, find and write fractions of a discrete set of objects: unit fractions and non-unit fractions with small denominators\"",
+          "title": "National curriculum in England: mathematics programmes of study",
+          "year": 2021,
+          "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+          "tag": "fetched"
+        },
+        {
+          "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 2, VC2M2N03: \"recognise and describe one-half as one of 2 equal parts of a whole and connect halves, quarters and eighths through repeated halving\"",
+          "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+          "year": null,
+          "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+          "tag": "fetched"
+        },
+        {
+          "claim": "England National Curriculum, mathematics, Year 6 (statutory): \"multiply simple pairs of proper fractions, writing the answer in its simplest form [for example, 1/4 × 1/2 = 1/8]\"",
+          "title": "National curriculum in England: mathematics programmes of study",
+          "year": 2021,
+          "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+          "tag": "fetched"
+        }
+      ],
+      "in_the_world": [
+        {
+          "claim": "'Given the bigram assumption for the probability of an individual word, we can compute the probability of a complete word sequence by substituting Eq. 3.7 into Eq. 3.4: P(w1:n) ≈ product over k of P(wk|wk−1)' (Eq. 3.9). On the mini-corpus the two factors for 'am' then 'Sam' after 'I' are 'P(am|I) = 2/3' and 'P(Sam|am) = 1/2'.",
+          "title": "Jurafsky and Martin, Speech and Language Processing, 3rd ed. draft of August 19, 2026, Chapter 3 'N-gram Language Models', section 3.1.1 (Eq. 3.9) and section 3.1.2 (mini-corpus calculations)",
+          "year": 2026,
+          "url": "https://web.stanford.edu/~jurafsky/slp3/3.pdf",
+          "tag": "fetched"
+        }
+      ],
+      "competence_check": "You can put 4 bricks on the Baloo cup (ran 1, sat 1), deal them onto the slips, carry the bricks of 'sat' to the sat cup (by 1, in 1), deal again, write the brick numbers 4, 2, 1 under 'Baloo sat in', and write the chance that Baloo's next two words are 'sat in': 1 out of 4.",
+      "learn_from": [
+        {
+          "title": "NRICH, Which Team Will Win? (two throws in a row recorded as whole numbers on a tree; listed for age 11 to 14, to be done with an adult)",
+          "year": null,
+          "url": "https://nrich.maths.org/problems/which-team-will-win"
+        },
+        {
+          "title": "Jurafsky and Martin, Speech and Language Processing, 3rd ed. draft of August 19, 2026, Chapter 3 'N-gram Language Models', section 3.1.2, the mini-corpus of three sentences and its bigram probabilities (for the adult)",
+          "year": 2026,
+          "url": "https://web.stanford.edu/~jurafsky/slp3/3.pdf"
+        }
+      ],
+      "hours": 0.75,
+      "taught_in": "",
+      "canonical_text": true,
+      "branches": [
+        "sentence"
+      ],
+      "depth": 6
+    },
+    {
+      "id": "lm.ngram.sentence-tree",
+      "name": "The tree of next words from one cup",
+      "kind": "atom",
+      "definition": "A drawing of everything the machine can write from one cup: the cup's word at the root, one branch for each different next word, and from each of those words its own branches, down to a chosen number of words. Each path from the root to an end is one run of words the machine can write. Counting the ends gives the right chance only when every cup on the tree splits evenly. From 'sat' (by 1, in 1), then 'the', then river 4 or trees 4, the tree has 4 ends, and each is 1 out of 4.",
+      "necessity": "lm.ngram.unequal-branches-share-the-bricks: its check starts from the drawn tree from the Baloo cup (ran / sat, then to / fast and by / in) and its 4 counted ends; without the tree there are no ends to count and no wrong answer '1 out of 4' to correct.",
+      "status": "stable-foundation",
+      "status_note": "No source read places a tree of chances at age 5 to 9. Nearest placement of the whole idea: Common Core Grade 7 (7.SP.C.8b, sample spaces by tree diagrams); NRICH states the tree diagram 'is taught formally in the lower years of secondary school'. The entries below place the single moves: a tree as a way to sort and list (NRICH, age 7 to 11 and age 5 to 11), naming the possible outcomes (Victorian Level 3). The full tree of the machine is not drawn: it never ends (river -> ran -> to -> the -> river; the story at lessons/next-word-machine/kit/build.py:14-16, counts asserted at :44-46), so the tree stops after a set number of words.",
+      "curriculum": [
+        {
+          "claim": "NRICH lists the task \"The Hair Colour Game\" for age 7 to 11: \"Mrs Bunting showed them a way of recording the way they had sorted themselves into different groups, called a tree diagram. At the bottom were all the pairs of cubes. Then they divided into two branches. [...] Then they divided into whether they had black cubes or yellow cubes. Now there were four branches.\" Teachers' Resources: \"This problem is designed to introduce, and practise making tree diagrams in a way practical for young children.\" The tree sorts children; the page gives no chance.",
+          "title": "NRICH, The Hair Colour Game",
+          "year": null,
+          "url": "https://nrich.maths.org/problems/hair-colour-game",
+          "tag": "fetched"
+        },
+        {
+          "claim": "NRICH article for age 5 to 11: \"One way of listing all possible outcomes is by using a tree diagram. This idea is taught formally in the lower years of secondary school, but we can introduce the idea of tree diagrams for sorting much earlier. Take a look at The Hair Colour Game for an engaging introduction.\"",
+          "title": "NRICH, Progression in Primary Probability (Lynne McClure)",
+          "year": 2011,
+          "url": "https://nrich.maths.org/articles/progression-primary-probability",
+          "tag": "fetched"
+        },
+        {
+          "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 3, VC2M3P02: \"conduct repeated chance experiments; identify and describe possible outcomes, record the results, and recognise and discuss the variation\"",
+          "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+          "year": null,
+          "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+          "tag": "fetched"
+        },
+        {
+          "claim": "Common Core, Grade 7, standard 7.SP.C.8: \"Find probabilities of compound events using organized lists, tables, tree diagrams, and simulation.\" 8b: \"Represent sample spaces for compound events using methods such as organized lists, tables and tree diagrams.\"",
+          "title": "Common Core State Standards for Mathematics",
+          "year": 2010,
+          "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+          "tag": "fetched"
+        }
+      ],
+      "in_the_world": [
+        {
+          "claim": "Footnote 1: 'We need the end-symbol to make the bigram grammar a true probability distribution. Without an end-symbol, instead of the sentence probabilities of all sentences summing to one, the sentence probabilities for all sentences of a given length would sum to one.' Section 3.4: 'generate bigrams by first generating a random bigram that starts with <s> (according to its bigram probability). Let's say the second word of that bigram is w. We next choose a random bigram starting with w'. The ends of a tree cut after a set number of words are the 'sentences of a given length', and each branch is one such choice.",
+          "title": "Jurafsky and Martin, Speech and Language Processing, 3rd ed. draft of August 19, 2026, Chapter 3 'N-gram Language Models', section 3.1.2, footnote 1, and section 3.4 'Sampling sentences from a language model'",
+          "year": 2026,
+          "url": "https://web.stanford.edu/~jurafsky/slp3/3.pdf",
+          "tag": "fetched"
+        }
+      ],
+      "competence_check": "You can draw the tree of the next three words from the sat cup (by or in; then 'the'; then river or trees, 4 slips each), write the 4 runs of words at its ends, write the chance of 'sat in the trees' as 1 out of 4, and check it with 4 bricks (4, 2, 2, 1; at the 'the' cup one brick goes to each of the two equal piles).",
+      "learn_from": [
+        {
+          "title": "NRICH, The Hair Colour Game (age 7 to 11): making a tree diagram with cubes, two branches then four",
+          "year": null,
+          "url": "https://nrich.maths.org/problems/hair-colour-game"
+        },
+        {
+          "title": "Maths Is Fun, Probability Tree Diagrams (first example: two tosses of a coin)",
+          "year": null,
+          "url": "https://www.mathsisfun.com/data/probability-tree-diagrams.html"
+        }
+      ],
+      "hours": 0.67,
+      "taught_in": "",
+      "canonical_text": true,
+      "branches": [
+        "sentence"
+      ],
+      "depth": 7
+    },
+    {
+      "id": "lm.ngram.unequal-branches-share-the-bricks",
+      "name": "When the branches are not equal, share the bricks by slips",
+      "kind": "atom",
+      "definition": "When a cup has more slips of one word than of another, the ends of the tree are not equally likely, and counting ends gives a wrong chance. The right number comes from the bricks: each slip gets the same number of bricks, so a word with 3 slips carries on 3 shares and a word with 1 slip carries on 1. From the Baloo cup the tree has 4 ends (ran to, ran fast, sat by, sat in), but with 8 bricks 'ran' gets 4 and, on the ran cup (to 3, fast 1), 'to' gets 3 and 'fast' gets 1. 'Baloo ran fast' is 1 out of 8, not 1 out of 4.",
+      "necessity": "lm.ngram.share-bricks-down-a-sentence: the first step of its check, at the start cup (9 slips: Mowgli 3, Baloo 2, Bagheera 2, the 1, Shere Khan 1). The 18 bricks go 2 to a slip and 'Mowgli' carries on 6 for its 3 slips; a child who gives each of the 5 words the same share cannot get 6.",
+      "status": "stable-foundation",
+      "status_note": "No source read places the idea at age 5 to 9. Nearest placements: Victorian Level 5 (VC2M5P01, outcomes that are not equally likely), and NRICH lessons where 10 and 11 year-old pupils fill a tree with whole numbers for a die with four yellow and two blue faces. The entries below place the single moves: a fraction of a set of objects (England Year 3) and equal sharing (Victorian Level 1, Common Core Grade 3). The whole-number tree is the same device as the NRICH 'natural frequencies' tree.",
+      "curriculum": [
+        {
+          "claim": "NRICH article listed for age 11 to 14, on lessons observed with younger pupils: \"a tree diagram and 2-way table completed with the expected number of each outcome at each stage, using simple probabilities (eg. chance of getting a blue face on a die with four yellow and two blue faces) to find expected results in whole numbers (natural frequencies)\"; \"10 and 11 year-old students were quite comfortable with working out together the numbers to put in the boxes, using the fact that the Yetis had four chances to score compared to the Beavers two chances\"; \"It is crucial not to rush into fractions too soon.\"",
+          "title": "NRICH, Why Start With Tree Diagrams? (Jenny Gage)",
+          "year": 2013,
+          "url": "https://nrich.maths.org/articles/why-start-tree-diagrams",
+          "tag": "fetched"
+        },
+        {
+          "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 5, VC2M5P01: \"list the possible outcomes of chance experiments involving equally likely outcomes and compare to those that are not equally likely\"",
+          "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+          "year": null,
+          "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+          "tag": "fetched"
+        },
+        {
+          "claim": "England National Curriculum, mathematics, Year 3 (statutory): \"recognise, find and write fractions of a discrete set of objects: unit fractions and non-unit fractions with small denominators\"",
+          "title": "National curriculum in England: mathematics programmes of study",
+          "year": 2021,
+          "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+          "tag": "fetched"
+        },
+        {
+          "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 1, VC2M1N06: \"use mathematical modelling to solve practical problems involving equal sharing and grouping; represent the situations with diagrams, physical and virtual materials, and use calculation strategies to solve the problem\"",
+          "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+          "year": null,
+          "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+          "tag": "fetched"
+        },
+        {
+          "claim": "Common Core, Grade 3, standard 3.OA.A.2: \"Interpret whole-number quotients of whole numbers, e.g., interpret 56 ÷ 8 as the number of objects in each share when 56 objects are partitioned equally into 8 shares\"",
+          "title": "Common Core State Standards for Mathematics",
+          "year": 2010,
+          "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+          "tag": "fetched"
+        }
+      ],
+      "in_the_world": [
+        {
+          "claim": "'to compute a particular bigram probability of a word wn given a previous word wn-1, we'll compute the count of the bigram C(wn-1 wn) and normalize by the sum of all the bigrams that share the same first word wn-1' (Eq. 3.10). Mini-corpus: 'P(I|<s>) = 2/3 = 0.67', 'P(Sam|<s>) = 1/3 = 0.33': two branches from the start mark with unequal chances, set by the counts.",
+          "title": "Jurafsky and Martin, Speech and Language Processing, 3rd ed. draft of August 19, 2026, Chapter 3 'N-gram Language Models', section 3.1.2, Eq. 3.10-3.11 and the mini-corpus calculations",
+          "year": 2026,
+          "url": "https://web.stanford.edu/~jurafsky/slp3/3.pdf",
+          "tag": "fetched"
+        }
+      ],
+      "competence_check": "You can draw the tree of the next two words from the Baloo cup (ran or sat; then to or fast, by or in), count its 4 ends, then put 8 bricks on the Baloo cup, deal them by slips (ran 4, sat 4; on the ran cup to 3, fast 1), and write the chance of 'Baloo ran fast' as 1 out of 8, and say that counting the ends (1 out of 4) is wrong here.",
+      "learn_from": [
+        {
+          "title": "NRICH, Which Team Will Win? (a die with four yellow and two blue faces; results and expected numbers on a tree diagram, 36 games; listed for age 11 to 14, to be done with an adult)",
+          "year": null,
+          "url": "https://nrich.maths.org/problems/which-team-will-win"
+        },
+        {
+          "title": "NRICH, Why Start With Tree Diagrams? (whole numbers on the tree before fractions)",
+          "year": 2013,
+          "url": "https://nrich.maths.org/articles/why-start-tree-diagrams"
+        }
+      ],
+      "hours": 0.67,
+      "taught_in": "",
+      "canonical_text": true,
+      "branches": [
+        "sentence"
+      ],
+      "depth": 6
+    },
+    {
+      "id": "lm.ngram.share-bricks-down-a-sentence",
+      "name": "The chance of a whole sentence: share bricks from the start cup to the end mark",
+      "kind": "atom",
+      "definition": "Put bricks on the start cup. At each cup deal the bricks equally onto the slips and carry on only the bricks of the sentence's next word, word after word, until the slip '(end)'. The bricks that reach '(end)', out of the bricks put on the start cup, are the chance that the machine writes this whole sentence. For 'Mowgli saw Shere Khan.' with 18 bricks: 18 at the start, 6 on Mowgli, 2 on saw, 2 on Shere Khan, 1 on (end). 1 out of 18.",
+      "necessity": "lm.ngram.sentence-probability-chain-rule: the step 'compute the chance of <s> I am Sam </s>'. Done with bricks it is this walk on the cups of the three sentences: 9 at the start mark, 6 on I, 4 on am, 2 on Sam, 1 on the end mark: 1 out of 9. Without the walk the step needs the written product 2/3 x 2/3 x 1/2 x 1/2, which is England Year 6.",
+      "status": "stable-foundation",
+      "status_note": "No source read places the whole idea (the chance of a path of dependent draws) at age 5 to 9. Nearest placement: as a written product of fractions, England Year 6; as compound events, Common Core Grade 7 (7.SP.C.8). Each single step is placed in the entries below: a fraction of a set of objects (England Year 3), the link between a unit fraction 'of' and division (England Year 3 note), equal sharing (Common Core Grade 3). The language-model form is the worked product after Figure 3.2 of the August 2026 Jurafsky and Martin draft.",
+      "curriculum": [
+        {
+          "claim": "England National Curriculum, mathematics, Year 3 (statutory): \"recognise, find and write fractions of a discrete set of objects: unit fractions and non-unit fractions with small denominators\"",
+          "title": "National curriculum in England: mathematics programmes of study",
+          "year": 2021,
+          "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+          "tag": "fetched"
+        },
+        {
+          "claim": "England National Curriculum, mathematics, Year 3 (notes and guidance, non-statutory): \"Pupils understand the relation between unit fractions as operators (fractions of), and division by integers.\"",
+          "title": "National curriculum in England: mathematics programmes of study",
+          "year": 2021,
+          "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+          "tag": "fetched"
+        },
+        {
+          "claim": "Common Core, Grade 3, standard 3.OA.A.2: \"Interpret whole-number quotients of whole numbers, e.g., interpret 56 ÷ 8 as the number of objects in each share when 56 objects are partitioned equally into 8 shares\"",
+          "title": "Common Core State Standards for Mathematics",
+          "year": 2010,
+          "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+          "tag": "fetched"
+        },
+        {
+          "claim": "England National Curriculum, mathematics, Year 6 (statutory): \"multiply simple pairs of proper fractions, writing the answer in its simplest form [for example, 1/4 × 1/2 = 1/8]\"",
+          "title": "National curriculum in England: mathematics programmes of study",
+          "year": 2021,
+          "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+          "tag": "fetched"
+        },
+        {
+          "claim": "Common Core, Grade 7, standard 7.SP.C.8: \"Find probabilities of compound events using organized lists, tables, tree diagrams, and simulation.\" 8b: \"Represent sample spaces for compound events using methods such as organized lists, tables and tree diagrams.\"",
+          "title": "Common Core State Standards for Mathematics",
+          "year": 2010,
+          "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+          "tag": "fetched"
+        }
+      ],
+      "in_the_world": [
+        {
+          "claim": "'Now we can compute the probability of sentences like I want English food or I want Chinese food by simply multiplying the appropriate bigram probabilities together, as follows: P(<s> i want english food </s>) = P(i|<s>)P(want|i)P(english|want)P(food|english)P(</s>|food) = 0.25 × 0.33 × 0.0011 × 0.5 × 0.68 = 0.000031'. The product starts at <s> and its last factor is the end mark, P(</s>|food).",
+          "title": "Jurafsky and Martin, Speech and Language Processing, 3rd ed. draft of August 19, 2026, Chapter 3 'N-gram Language Models', section 3.1.2, the worked product after Figure 3.2",
+          "year": 2026,
+          "url": "https://web.stanford.edu/~jurafsky/slp3/3.pdf",
+          "tag": "fetched"
+        }
+      ],
+      "competence_check": "You can put 18 bricks on the start cup (9 slips: Mowgli 3, Baloo 2, Bagheera 2, the 1, Shere Khan 1), share them along 'Mowgli saw Shere Khan (end)' (Mowgli: ran 1, climbed 1, saw 1; saw: Shere Khan 1; Shere Khan: sat 1, (end) 1), write the brick numbers 18, 6, 2, 2, 1 under the words, and write the chance of the sentence: 1 out of 18.",
+      "learn_from": [
+        {
+          "title": "Jurafsky and Martin, Speech and Language Processing, 3rd ed. draft of August 19, 2026, Chapter 3 'N-gram Language Models', section 3.1.2, the mini-corpus bigram probabilities and the worked product for 'i want english food' (for the adult)",
+          "year": 2026,
+          "url": "https://web.stanford.edu/~jurafsky/slp3/3.pdf"
+        },
+        {
+          "title": "NRICH, Why Start With Tree Diagrams? (expected whole numbers at each stage of a tree)",
+          "year": 2013,
+          "url": "https://nrich.maths.org/articles/why-start-tree-diagrams"
+        }
+      ],
+      "hours": 0.75,
+      "taught_in": "",
+      "canonical_text": true,
+      "branches": [
+        "sentence"
+      ],
+      "depth": 5
+    },
+    {
+      "id": "lm.ngram.unseen-step-gives-zero",
+      "name": "A step the story never had gives the whole sentence chance 0",
+      "kind": "atom",
+      "definition": "If the sentence asks for a next word that has no slip in the cup, no brick can move on, and nothing reaches '(end)': the chance of the whole sentence is 0, however likely its other steps are. The machine can never write it. 'Baloo climbed the river.': 9 bricks on the start cup, 2 on Baloo, and the Baloo cup (ran 1, sat 1) has no 'climbed' slip, so 0 bricks go on. 0 out of 9.",
+      "necessity": "lm.ngram.sentence-probability-chain-rule: the step 'say why <s> I am ham </s> gets 0'. On the cups of the three sentences the am cup holds Sam 1 and end mark 1 and no 'ham' slip, so the 4 bricks on 'am' stop there. Without this atom the child has no rule for a missing slip.",
+      "status": "stable-foundation",
+      "status_note": "The first entry below places the word 'impossible' at Victorian Level 3 (VC2M3P01); the second places equal sharing (Victorian Level 1, VC2M1N06), the move that puts the 9 bricks on the 9 slips of the start cup. The book has so far said 'can never' (02-weekend2.html:121-122) and has not used the word 'impossible'. No source read places at age 5 to 9 the idea that one impossible step makes the whole run impossible. The book raises the case at lessons/next-word-machine/book/src/02-weekend2.html:119-123 ('Can the machine write “Baloo climbed the river.”?'). The language-model form is section 3.6 of the August 2026 Jurafsky and Martin draft. Giving unseen steps a small chance (smoothing) is not part of this node: see excluded.",
+      "curriculum": [
+        {
+          "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 3, VC2M3P01: \"identify practical activities and everyday events that involve chance, and describe possible outcomes and events as ‘likely’ or ‘unlikely’ and identify some events as ‘certain’ or ‘impossible’, explaining reasoning\"",
+          "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+          "year": null,
+          "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+          "tag": "fetched"
+        },
+        {
+          "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 1, VC2M1N06: \"use mathematical modelling to solve practical problems involving equal sharing and grouping; represent the situations with diagrams, physical and virtual materials, and use calculation strategies to solve the problem\"",
+          "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+          "year": null,
+          "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+          "tag": "fetched"
+        }
+      ],
+      "in_the_world": [
+        {
+          "claim": "'These unseen sequences or zeros—sequences that don't occur in the training set but do occur in the test set—are a problem for two reasons. [...] Second, if the probability of any word in the test set is 0, the probability of the whole test set is 0.'",
+          "title": "Jurafsky and Martin, Speech and Language Processing, 3rd ed. draft of August 19, 2026, Chapter 3 'N-gram Language Models', section 3.6 'Smoothing, Interpolation, and Backoff', first two paragraphs",
+          "year": 2026,
+          "url": "https://web.stanford.edu/~jurafsky/slp3/3.pdf",
+          "tag": "fetched"
+        }
+      ],
+      "competence_check": "You can put 9 bricks on the start cup, carry Baloo's 2 bricks to the Baloo cup (ran 1, sat 1), look for a 'climbed' slip, and write how many bricks reach the end of 'Baloo climbed the river.' (0 out of 9), say that the machine can never write it (it is impossible), and name the step that has no slip (Baloo -> climbed).",
+      "learn_from": [
+        {
+          "title": "Jurafsky and Martin, Speech and Language Processing, 3rd ed. draft of August 19, 2026, Chapter 3 'N-gram Language Models', section 3.6, first two paragraphs ('ruby slippers' and the zeros) (for the adult)",
+          "year": 2026,
+          "url": "https://web.stanford.edu/~jurafsky/slp3/3.pdf"
+        },
+        {
+          "title": "Victorian Curriculum F-10 Version 2.0: Mathematics, Level 3, VC2M3P01 and its elaborations (events that are 'certain' or 'impossible')",
+          "year": null,
+          "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum"
+        }
+      ],
+      "hours": 0.25,
+      "taught_in": "",
+      "canonical_text": true,
+      "branches": [
+        "sentence"
+      ],
+      "depth": 5
+    },
+    {
       "id": "interp.activation-verbalisers",
       "name": "Activation verbalisers and lenses: decoding activations into language",
       "definition": "Methods that turn a residual-stream activation into readable output without a fixed feature dictionary. (1) A natural language autoencoder trains a verbaliser LLM to describe an activation and a reconstructor LLM to rebuild the activation from the description; the verbaliser is optimised with RL on negative reconstruction error plus a KL penalty. (2) An activation oracle (after LatentQA) is an LLM fine-tuned to answer questions about activations injected into its input. (3) Linear lenses (logit, Jacobian, template) score an activation against per-token directions, the Jacobian lens by its average linearised effect on the likelihood of each token now or later. Outputs are hypotheses: they can confabulate and do not identify which components caused a behaviour.",
@@ -48686,6 +49125,91 @@
       "the sequence log-likelihood as a sum of next-token log-probabilities is the logarithm of this product"
     ],
     [
+      "elem.fractions-ratios-percentages.fraction-of-a-number",
+      "elem.fractions-ratios-percentages.half-of-a-half",
+      "'a half of' a number of bricks, taken 2 times: 1/2 of 4 is 2 (Baloo cup: ran 1, sat 1), then 1/2 of 2 is 1 (sat cup: by 1, in 1)"
+    ],
+    [
+      "elem.multiplication-division.sharing-equally",
+      "elem.fractions-ratios-percentages.half-of-a-half",
+      "dealing the bricks onto 2 slips so both get the same: 4 ÷ 2 = 2 on the Baloo cup, 2 ÷ 2 = 1 on the sat cup"
+    ],
+    [
+      "elem.fractions-ratios-percentages.so-many-parts-out-of-all",
+      "elem.fractions-ratios-percentages.half-of-a-half",
+      "naming the piece left as a part of all the equal parts: 1 out of 4 parts of the opened strip, 1 out of the 4 bricks, 1 out of 8 after the third fold ('three out of four', lessons/next-word-machine/book/src/02-weekend2.html:51)"
+    ],
+    [
+      "elem.fractions-ratios-percentages.half-of-a-half",
+      "lm.ngram.chance-of-two-words-in-a-row",
+      "4 bricks halved twice (4, 2, 1): half of the Baloo cup's bricks go to 'sat', half of those go to 'in', and the 1 brick left is one of 4 parts"
+    ],
+    [
+      "elem.fractions-ratios-percentages.fraction-of-a-number",
+      "lm.ngram.chance-of-two-words-in-a-row",
+      "finding the bricks of one word as a fraction of the bricks on the cup: 1/2 of 4 is 2 (Baloo: ran 1, sat 1), 1/2 of 2 is 1 (sat: by 1, in 1); with 12 bricks, 6 then 3"
+    ],
+    [
+      "lm.ngram.next-word-relative-frequency",
+      "lm.ngram.chance-of-two-words-in-a-row",
+      "the chance of each single step, read from the cup: 'sat' is 1 slip of the 2 in the Baloo cup, 'in' is 1 slip of the 2 in the sat cup (02-weekend2.html:51-53)"
+    ],
+    [
+      "elem.chance-and-likelihood.two-in-a-row-by-listing",
+      "lm.ngram.sentence-tree",
+      "listing every pair and counting: the 4 ends of the tree from 'sat' (by-river, by-trees, in-river, in-trees) are counted like HH, HT, TH, TT, and one end is 1 of 4"
+    ],
+    [
+      "lm.ngram.sampling-from-bigram-model",
+      "lm.ngram.sentence-tree",
+      "each branch is one draw of the machine from the cup of the last word; a word with no cup ('by', 'in') has one branch, the word in its row ('the') (02-weekend2.html:97, :103, :115)"
+    ],
+    [
+      "lm.ngram.chance-of-two-words-in-a-row",
+      "lm.ngram.sentence-tree",
+      "the brick check of one end of the tree: 4 bricks on the sat cup, 2 on 'in', 2 on 'the', 1 on 'trees' agrees with 1 end out of 4"
+    ],
+    [
+      "lm.ngram.sentence-tree",
+      "lm.ngram.unequal-branches-share-the-bricks",
+      "the tree from the Baloo cup and its 4 counted ends (ran to, ran fast, sat by, sat in), which the bricks then show are not equally likely"
+    ],
+    [
+      "elem.fractions-ratios-percentages.fraction-of-a-number",
+      "lm.ngram.unequal-branches-share-the-bricks",
+      "a non-unit fraction of the bricks: on the ran cup (to 3, fast 1) the 4 bricks go 1 to a slip, so 'to' has 3/4 of 4 = 3 and 'fast' has 1/4 of 4 = 1"
+    ],
+    [
+      "lm.ngram.chance-of-two-words-in-a-row",
+      "lm.ngram.share-bricks-down-a-sentence",
+      "the deal-and-carry step, done once per word: 18 -> 6 (Mowgli) -> 2 (saw) -> 2 (Shere Khan) -> 1 ((end))"
+    ],
+    [
+      "lm.ngram.unequal-branches-share-the-bricks",
+      "lm.ngram.share-bricks-down-a-sentence",
+      "sharing by slips at a cup with unequal words: the start cup has 9 slips, 18 bricks go 2 to a slip, and 'Mowgli' carries on 6 for its 3 slips"
+    ],
+    [
+      "lm.ngram.share-bricks-down-a-sentence",
+      "lm.ngram.unseen-step-gives-zero",
+      "the walk from the start cup that stops: 9 bricks, 2 on Baloo, no 'climbed' slip in the Baloo cup, 0 at (end)"
+    ],
+    [
+      "elem.chance-and-likelihood.more-likely-less-likely",
+      "lm.ngram.unseen-step-gives-zero",
+      "a word with no slip in the cup is impossible to draw (the node's check: 'name one word that is impossible to draw'; in the book, 02-weekend2.html:121: '“climbed” can never come after “Baloo”'), here said of a whole sentence"
+    ],
+    [
+      "lm.ngram.share-bricks-down-a-sentence",
+      "lm.ngram.sentence-probability-chain-rule",
+      "the check done with bricks instead of a written product: '<s> I am Sam </s>' with 9 bricks goes 9, 6, 4, 2, 1, so 1 out of 9 (the product 2/3 x 2/3 x 1/2 x 1/2 = 1/9)"
+    ],
+    [
+      "lm.ngram.unseen-step-gives-zero",
+      "lm.ngram.sentence-probability-chain-rule",
+      "the second half of the check: '<s> I am ham </s>' gets 0 because the am cup (Sam 1, end mark 1) has no 'ham' slip, so the 4 bricks on 'am' stop"
+    ],
+    [
       "interp.activation-verbalisers",
       "B9"
     ],
@@ -48989,6 +49513,13 @@
       "model": "claude-fable-5-2 researchers, verifiers and writer (research workflow run kid-floor-1)",
       "method": "research workflow: 2 parts, source verification, one fix round, merge check; config docs/workflows/rounds/kid-floor-1.json",
       "summary": "Kid floor: 51 child atoms below ten elem.* nodes (one exercise each, for an 8-year-old, with curriculum placement and the book line that teaches it) and 5 lm.ngram.* bridge nodes from a bigram tally table up to arch.objective.autoregressive-next-token, joined by 9 controller edges (subgraph_joins.json). Verify: floor 20 accept, 31 accept-modified, 0 reject; middle 5 accept-modified, 2 reject (sparsity, MLE) removed. First --write since iteration 2, so graph.json now also carries the Recursive expansion, Atoms and audit rounds that merge.py already read: 744 nodes, 2510 edges, 0 problems."
+    },
+    {
+      "n": 4,
+      "date": "2026-12-11",
+      "model": "claude-fable-5-2 researchers, verifiers and writer (research workflow run kid-floor-w3, from the lesson workflow Decompose stage)",
+      "method": "lesson workflow, route A of lessons/next-word-machine/design/roadmap-weekend3.md (lesson-explore): research workflow, 2 parts, source verification, one fix round, merge check; config docs/workflows/rounds/kid-floor-w3.json",
+      "summary": "Kid floor 3: the child-sized path from a part of a part to the chance of a whole sentence. 1 elem atom (half-of-a-half, under sharing-equally, fraction-of-a-number, so-many-parts-out-of-all) and 5 lm.ngram bridge nodes (chance-of-two-words-in-a-row, sentence-tree, unequal-branches-share-the-bricks, share-bricks-down-a-sentence, unseen-step-gives-zero) into lm.ngram.sentence-probability-chain-rule; 17 edges. Verify: floor 1 accept-modified; sentence 4 accept, 1 accept-modified, 1 reject (longer-sentence-smaller-chance) removed. Areas renamed floor-w3 and sentence-w3 so provenance differs from Kid floor. Whole ideas have no source at ages 5-9; single moves do (notes_sentence.md). 750 nodes, 2527 edges, 0 problems."
     }
   ],
   "excluded": [
@@ -50447,6 +50978,76 @@
       "name": "lm.ngram.mle-relative-frequency (count over row total as the maximum-likelihood estimate)",
       "replaced_by_or_status": "Removed in the fix round: the existing edge math.stats.estimation-mle -> arch.objective.autoregressive-next-token already carries the statement, and the leaf's check asks for a loss computed by hand, not for a proof that the count ratio maximises the likelihood. Its check repeated math.prob.likelihood-of-iid-data (research_notes/Atoms/subgraph_probability.json) followed by the Bernoulli MLE of math.stats.estimation-mle (research_notes/Recursive expansion/subgraph_B9.json). Its four sources were confirmed by the verifier (SLP3 3.pdf sections 3.1.2 and 3.8; SLP3 7.pdf Eq. 7.53-7.54; Karpathy makemore notebook cells 26 and 57). Not in the course plan.",
       "branch": "middle"
+    },
+    {
+      "name": "The written product 1/2 × 1/2 = 1/4 (multiplying fractions)",
+      "replaced_by_or_status": "Not a child atom and ruled out by the round brief (research_notes/Kid floor 3/BRIEF.md:50, 153-154). England places it in Year 6 (statutory): \"multiply simple pairs of proper fractions, writing the answer in its simplest form [for example, 1/4 × 1/2 = 1/8]\" (https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study). The atom's check is passed by folding and by halving bricks, with no product written.",
+      "branch": "floor-w3"
+    },
+    {
+      "name": "Equal fractions: 2/4 is the same as 1/2, 2/8 is the same as 1/4",
+      "replaced_by_or_status": "Already a node, elem.fractions-ratios-percentages.same-amount-two-names (graph.json), and ruled out for this route by the round brief (research_notes/Kid floor 3/BRIEF.md:50, 153). The atom's check names one part out of 4 or out of 8 and never renames a fraction.",
+      "branch": "floor-w3"
+    },
+    {
+      "name": "Sixteenths and further folds; the doubling of the number of parts (2, 4, 8, 16) as a rule",
+      "replaced_by_or_status": "No step of the dependent's check uses it: 'Baloo sat in' halves 2 times (4, 2, 1). The doubling rule is the existing node elem.patterns-and-sequences.doubling-each-time; the child counts the parts of the opened strip instead. The Top Drawer activity carries the table on to more folds for 'able students' (https://topdrawer.aamt.edu.au/Patterns/Activities/Folding-patterns).",
+      "branch": "floor-w3"
+    },
+    {
+      "name": "Thirds by folding",
+      "replaced_by_or_status": "Not on this route: the Baloo and sat cups split in 2. NRICH Paper Halving gives it only as an extension (\"Repeat the same for thirds.\", https://nrich.maths.org/problems/paper-halving). Thirds of a number of bricks are covered by the existing atom elem.fractions-ratios-percentages.fraction-of-a-number (2/3 of 12 is 8).",
+      "branch": "floor-w3"
+    },
+    {
+      "name": "The written product of fractions as the child's method (2/3 x 2/3 x 1/2 x 1/2)",
+      "replaced_by_or_status": "Not a child atom: England places 'multiply simple pairs of proper fractions, writing the answer in its simplest form [for example, 1/4 × 1/2 = 1/8]' in Year 6 (https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study). It stays as the existing node lm.ngram.sentence-probability-chain-rule; the six atoms reach the same numbers with whole bricks, and no check of this part asks for a product.",
+      "branch": "sentence"
+    },
+    {
+      "name": "Equal fractions (writing 3 out of 12 as 1 out of 4)",
+      "replaced_by_or_status": "Out of scope by the round brief (research_notes/Kid floor 3/BRIEF.md, 'The unit' and 'Stop rule'); the book cut it from Weekend 2. Every check keeps the form 'so many out of so many' with the bricks put on the first cup as the second number. Existing nodes: elem.fractions-ratios-percentages.same-amount-two-names, elem.fractions-ratios-percentages.simplify-by-sharing-top-and-bottom.",
+      "branch": "sentence"
+    },
+    {
+      "name": "The full tree of every sentence of the machine",
+      "replaced_by_or_status": "Cannot be drawn: the cups hold a loop (river: ran 1; ran: to 3; to: the 3; the: river 4; the story at lessons/next-word-machine/kit/build.py:14-16, counts asserted at :44-46), so the tree never ends. lm.ngram.sentence-tree stops after a set number of words. SLP3 August 2026 draft, section 3.1.2, footnote 1, treats the two cases: with an end symbol all sentences sum to one, without it the sentences of each length do (https://web.stanford.edu/~jurafsky/slp3/3.pdf).",
+      "branch": "sentence"
+    },
+    {
+      "name": "Counting the ends of a tree as the chance when a cup has unequal slips",
+      "replaced_by_or_status": "Gives a wrong number on the real cups: from the Baloo cup the tree has 4 ends, but 'Baloo ran fast' is 1 brick out of 8 (ran: to 3, fast 1; lessons/next-word-machine/kit/build.py:46). Kept only as the wrong answer that lm.ngram.unequal-branches-share-the-bricks corrects; Common Core 7.SP.C.8a ties counting outcomes to 'the fraction of outcomes in the sample space', and 7.SP.C.7b names models that 'may not be uniform' (https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf).",
+      "branch": "sentence"
+    },
+    {
+      "name": "Fractions written on the branches of the tree and multiplied along a path",
+      "replaced_by_or_status": "Not at age 5 to 9: NRICH, Progression in Primary Probability, states the tree diagram 'is taught formally in the lower years of secondary school' (https://nrich.maths.org/articles/progression-primary-probability), and NRICH, Why Start With Tree Diagrams?, states 'It is crucial not to rush into fractions too soon', keeping whole numbers on the tree (https://nrich.maths.org/articles/why-start-tree-diagrams). The atoms use whole bricks.",
+      "branch": "sentence"
+    },
+    {
+      "name": "'Baloo sat in the river.' from the start cup as a brick walk",
+      "replaced_by_or_status": "Needs 288 bricks for whole numbers at every cup (288, 64, 32, 16, 16, 8, 6), as the round brief states; not used in any check. The start-cup walks used are 'Mowgli saw Shere Khan.' with 18 bricks; 'Baloo sat in the trees.' with 36 bricks (36, 8, 4, 2, 2, 1, 1) is left for the book, with one brick to each of the two equal piles at the 'the' cup.",
+      "branch": "sentence"
+    },
+    {
+      "name": "Smoothing for the zero (Laplace, add-k, interpolation, backoff)",
+      "replaced_by_or_status": "Out of scope by the round brief's stop rule, and already excluded from the graph in research_notes/Kid floor/subgraph_middle.json (excluded entry 'Smoothing, interpolation and backoff'): no check of lm.ngram.sentence-probability-chain-rule uses it. SLP3 August 2026 draft, section 3.6 (https://web.stanford.edu/~jurafsky/slp3/3.pdf).",
+      "branch": "sentence"
+    },
+    {
+      "name": "Log probabilities and perplexity",
+      "replaced_by_or_status": "Not child atoms and not below this leaf: they are uses of the leaf by its dependents (SLP3 August 2026 draft, section 3.1.3 Eq. 3.13 and section 3.3, https://web.stanford.edu/~jurafsky/slp3/3.pdf). Quoted only as the current use of lm.ngram.longer-sentence-smaller-chance.",
+      "branch": "sentence"
+    },
+    {
+      "name": "The other prerequisites of the leaf (math.prob.conditional-bayes, elem.multiplication-division) and trigrams",
+      "replaced_by_or_status": "Not expanded, by the round brief's stop rule. The leaf keeps its existing edges from them in graph.json.",
+      "branch": "sentence"
+    },
+    {
+      "name": "One more word never makes the chance bigger (id lm.ngram.longer-sentence-smaller-chance in the round brief)",
+      "replaced_by_or_status": "Left out in the fix round: no dependent's check uses it. The leaf's competence_check (graph.json, node lm.ngram.sentence-probability-chain-rule: \"compute the chance of '<s> I am Sam </s>' ... as 2/3 x 2/3 x 1/2 x 1/2 = 1/9, and say why '<s> I am ham </s>' gets 0\") has no step that needs it, and the leaf was its only dependent (research_notes/BRIEF_TEMPLATE.md section 3; research_notes/Kid floor 3/BRIEF.md, field necessity). Removed with brief edges 14 and 17. The fact itself is sourced and stays true: SLP3 August 2026 draft, https://web.stanford.edu/~jurafsky/slp3/3.pdf, section 3.1.3 ('the more probabilities we multiply together, the smaller the product becomes') and section 3.3 ('the probability of a test set gets smaller the longer the text'). It can be a remark in Weekend 5 on the row 18, 6, 2, 2, 1 without a graph node. A node needs a dependent whose check uses it: the mentor's decision.",
+      "branch": "sentence"
     }
   ]
 }

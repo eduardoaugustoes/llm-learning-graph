@@ -1,0 +1,124 @@
+{
+ "area": "floor-w3",
+ "expands": [
+  "elem.multiplication-division.sharing-equally",
+  "elem.fractions-ratios-percentages.fraction-of-a-number"
+ ],
+ "nodes": [
+  {
+   "id": "elem.fractions-ratios-percentages.half-of-a-half",
+   "name": "Half of a half",
+   "kind": "atom",
+   "definition": "Halve a thing, then halve one of the halves: the piece you hold is 1 of 4 equal parts of the whole, a quarter. Halve once more and it is 1 of 8 equal parts. A strip folded in half 2 times opens into 4 equal parts, folded 3 times into 8; 4 bricks halved 2 times go 4, 2, 1, and the 1 brick left is 1 out of the 4.",
+   "necessity": "lm.ngram.chance-of-two-words-in-a-row (research_notes/Kid floor 3/BRIEF.md:98): the last step of the check 'Baloo sat in' from the Baloo cup, 4 bricks, 2 go to 'sat', 1 goes to 'in'. The second halving is done on the 2 bricks that reached the sat cup, and the answer names that 1 brick as a part of the 4 at the start: '1 out of 4', not '1 out of 2'.",
+   "status": "stable-foundation",
+   "status_note": "Placement of the whole idea in the entries below: Victorian Level 2 (VC2M2N03) and Australian Curriculum v9 Year 2 (AC9M2N03), both with the elaboration 'a quarter is a half of a half and ... an eighth is a half of a quarter'. England and Common Core place halves and quarters of one whole (Year 1, Grade 1) and do not state 'half of a half' in the passages read. The eighth is used only as '1 out of 8 equal parts'; the written forms 1/8 and 1/2 x 1/2 are not part of this atom.",
+   "curriculum": [
+    {
+     "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 2, VC2M2N03: \"recognise and describe one-half as one of 2 equal parts of a whole and connect halves, quarters and eighths through repeated halving\"; elaboration: \"using repeated halving to subdivide shapes and objects in different ways to make corresponding halves, quarters and eighths; naming the parts and comparing the size of them to notice that they are all the same size; and demonstrating that a quarter is a half of a half and that an eighth is a half of a quarter\"",
+     "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+     "year": null,
+     "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 2, VC2M2N03, elaboration (the strip and the collection): \"equally folding a strip of paper, dividing a lump of playdough or separating a cup of water into 2 equal parts, and then selecting one of the parts and naming it 'one-half'; or comparing half of a collection of 10 counters with half of a shape or object\"",
+     "title": "Victorian Curriculum F-10 Version 2.0: Mathematics",
+     "year": null,
+     "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Australian Curriculum v9, Mathematics, Year 2, Number, AC9M2N03: \"recognise and describe one-half as one of 2 equal parts of a whole and connect halves, quarters and eighths through repeated halving\"; elaboration: \"using repeated halving to subdivide shapes and objects in different ways to make corresponding halves, quarters and eighths; naming the parts and comparing the size of them to notice that they are all the same size, and demonstrating that a quarter is a half of a half and that an eighth is a half of a quarter\"",
+     "title": "Australian Curriculum: Mathematics F-6, Version 9.0, curriculum content (ACARA download)",
+     "year": 2022,
+     "url": "https://v9.australiancurriculum.edu.au/content/dam/en/curriculum/ac-version-9/downloads/mathematics/mathematics-curriculum-content-f-6-v9.docx",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 1 (statutory): \"recognise, find and name a half as 1 of 2 equal parts of an object, shape or quantity\" and \"recognise, find and name a quarter as 1 of 4 equal parts of an object, shape or quantity\". The Year 1 and Year 2 passages read do not state that a quarter is a half of a half.",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "England National Curriculum, mathematics, Year 2 (notes and guidance, non-statutory), halving a number by sharing: \"They begin to relate these to fractions and measures (for example, 40 ÷ 2 = 20, 20 is a half of 40).\"",
+     "title": "National curriculum in England: mathematics programmes of study",
+     "year": 2021,
+     "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+     "tag": "fetched"
+    },
+    {
+     "claim": "Common Core, Grade 1, Geometry (1.G), standard 3: \"Partition circles and rectangles into two and four equal shares, describe the shares using the words halves, fourths, and quarters, and use the phrases half of, fourth of, and quarter of. Describe the whole as two of, or four of the shares. Understand for these examples that decomposing into more equal shares creates smaller shares.\"",
+     "title": "Common Core State Standards for Mathematics",
+     "year": 2010,
+     "url": "https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf",
+     "tag": "fetched"
+    },
+    {
+     "claim": "AAMT Top Drawer Teachers, activity \"Folding patterns\", curriculum link Year 2 (\"Recognise and interpret common uses of halves, quarters and eighths of shapes and collections ACMNA033\", the earlier Australian Curriculum code): \"Fold the strip again and then fold it in two a second time. ... Unfold the strip and check that there are four equal parts and three folds. Ask the students to identify quarters.\"",
+     "title": "Top Drawer Teachers (Australian Association of Mathematics Teachers), Folding patterns",
+     "year": null,
+     "url": "https://topdrawer.aamt.edu.au/Patterns/Activities/Folding-patterns",
+     "tag": "fetched"
+    }
+   ],
+   "competence_check": "You can fold a paper strip in half 2 times, open it, count the equal parts and write 'half of a half is 1 out of 4'; fold it a third time and write '1 out of 8'; then halve 4 bricks 2 times, write 4, 2, 1 under them and write '1 out of 4'.",
+   "learn_from": [
+    {
+     "title": "AAMT Top Drawer Teachers, Folding patterns (a 30 cm strip folded in two, then again; table of times folded, equal parts and the name of each part)",
+     "year": null,
+     "url": "https://topdrawer.aamt.edu.au/Patterns/Activities/Folding-patterns"
+    },
+    {
+     "title": "Victorian Curriculum F-10 Version 2.0, Mathematics, Level 2, VC2M2N03 elaborations (halving collections, folding a strip, repeated halving)",
+     "year": null,
+     "url": "https://f10.vcaa.vic.edu.au/learning-areas/mathematics/curriculum"
+    },
+    {
+     "title": "NRICH, Paper Halving (age 5 to 11): halving one sheet and showing that the two parts are halves",
+     "year": null,
+     "url": "https://nrich.maths.org/problems/paper-halving"
+    }
+   ],
+   "hours": 0.5,
+   "taught_in": ""
+  }
+ ],
+ "edges": [
+  [
+   "elem.fractions-ratios-percentages.fraction-of-a-number",
+   "elem.fractions-ratios-percentages.half-of-a-half",
+   "'a half of' a number of bricks, taken 2 times: 1/2 of 4 is 2 (Baloo cup: ran 1, sat 1), then 1/2 of 2 is 1 (sat cup: by 1, in 1)"
+  ],
+  [
+   "elem.multiplication-division.sharing-equally",
+   "elem.fractions-ratios-percentages.half-of-a-half",
+   "dealing the bricks onto 2 slips so both get the same: 4 ÷ 2 = 2 on the Baloo cup, 2 ÷ 2 = 1 on the sat cup"
+  ],
+  [
+   "elem.fractions-ratios-percentages.so-many-parts-out-of-all",
+   "elem.fractions-ratios-percentages.half-of-a-half",
+   "naming the piece left as a part of all the equal parts: 1 out of 4 parts of the opened strip, 1 out of the 4 bricks, 1 out of 8 after the third fold ('three out of four', lessons/next-word-machine/book/src/02-weekend2.html:51)"
+  ]
+ ],
+ "excluded": [
+  {
+   "name": "The written product 1/2 × 1/2 = 1/4 (multiplying fractions)",
+   "replaced_by_or_status": "Not a child atom and ruled out by the round brief (research_notes/Kid floor 3/BRIEF.md:50, 153-154). England places it in Year 6 (statutory): \"multiply simple pairs of proper fractions, writing the answer in its simplest form [for example, 1/4 × 1/2 = 1/8]\" (https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study). The atom's check is passed by folding and by halving bricks, with no product written."
+  },
+  {
+   "name": "Equal fractions: 2/4 is the same as 1/2, 2/8 is the same as 1/4",
+   "replaced_by_or_status": "Already a node, elem.fractions-ratios-percentages.same-amount-two-names (graph.json), and ruled out for this route by the round brief (research_notes/Kid floor 3/BRIEF.md:50, 153). The atom's check names one part out of 4 or out of 8 and never renames a fraction."
+  },
+  {
+   "name": "Sixteenths and further folds; the doubling of the number of parts (2, 4, 8, 16) as a rule",
+   "replaced_by_or_status": "No step of the dependent's check uses it: 'Baloo sat in' halves 2 times (4, 2, 1). The doubling rule is the existing node elem.patterns-and-sequences.doubling-each-time; the child counts the parts of the opened strip instead. The Top Drawer activity carries the table on to more folds for 'able students' (https://topdrawer.aamt.edu.au/Patterns/Activities/Folding-patterns)."
+  },
+  {
+   "name": "Thirds by folding",
+   "replaced_by_or_status": "Not on this route: the Baloo and sat cups split in 2. NRICH Paper Halving gives it only as an extension (\"Repeat the same for thirds.\", https://nrich.maths.org/problems/paper-halving). Thirds of a number of bricks are covered by the existing atom elem.fractions-ratios-percentages.fraction-of-a-number (2/3 of 12 is 8)."
+  }
+ ]
+}
